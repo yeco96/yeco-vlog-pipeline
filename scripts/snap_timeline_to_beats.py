@@ -46,22 +46,43 @@ def find_nearest_beat(t_target, downbeats_s, tolerance):
     return None
 
 
-def music_track_at_time(t_abs, music_tracks, schedule):
+def music_track_at_time(t_abs, music_tracks, schedule, beats_cache):
     """Devuelve (track_name, t_within_track) en t_abs del video final.
-    Si schedule existe, mapea t_abs a track según segmentos.
-    Sino, todos los tracks corren en secuencia (track 0 desde t=0)."""
+
+    Mapping:
+      - Si music_schedule existe: índice del segmento = índice de track. t_within = t_abs - cumulative_before_segment.
+      - Si no: concat secuencial de tracks. Usa beats_cache[track]['duration_s'] para cumular.
+        Cuando t_abs supera la suma total, hace loop (módulo).
+    """
     if not music_tracks:
         return None, None
-    if not schedule:
+    if schedule:
+        cur_offset = 0
+        for i, seg in enumerate(schedule):
+            if t_abs < seg["end"]:
+                track_idx = min(i, len(music_tracks) - 1)
+                return music_tracks[track_idx], t_abs - cur_offset
+            cur_offset = seg["end"]
+        track_idx = min(len(schedule), len(music_tracks) - 1)
+        return music_tracks[track_idx], t_abs - cur_offset
+    # Concat secuencial: necesita duraciones de cada track (del beats cache)
+    track_durs = []
+    for t in music_tracks:
+        if t in beats_cache:
+            track_durs.append(beats_cache[t].get("duration_s", 60.0))
+        else:
+            track_durs.append(60.0)  # fallback estimación
+    total = sum(track_durs)
+    if total <= 0:
         return music_tracks[0], t_abs
-    cur_offset = 0
-    for i, seg in enumerate(schedule):
-        if t_abs < seg["end"]:
-            track_idx = min(i, len(music_tracks) - 1)
-            return music_tracks[track_idx], t_abs - cur_offset
-        cur_offset = seg["end"]
-    track_idx = min(len(schedule), len(music_tracks) - 1)
-    return music_tracks[track_idx], t_abs - cur_offset
+    # Loop si excede
+    t_mod = t_abs % total
+    cum = 0
+    for i, dur in enumerate(track_durs):
+        if t_mod < cum + dur:
+            return music_tracks[i], t_mod - cum
+        cum += dur
+    return music_tracks[-1], t_mod - cum
 
 
 def main():
@@ -127,7 +148,7 @@ def main():
         t_out_abs = t_abs + dur_orig
 
         # Música activa en t_out_abs
-        track, t_within = music_track_at_time(t_out_abs, music_tracks, schedule)
+        track, t_within = music_track_at_time(t_out_abs, music_tracks, schedule, beats_cache)
         if track not in beats_cache:
             n_no_beat += 1
             t_abs += dur_orig

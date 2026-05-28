@@ -118,7 +118,7 @@
     {
       "src": "GX013947.MP4",
       "in": 0,
-      "out": 24,
+      "out": 23.788,
       "rotate180": true,
       "speed": 1.0,
       "act": "ch2",
@@ -127,7 +127,9 @@
       "pull_quote": "QUE BONITO · NO CONOCIA YO",
       "quote_start": 4.0,
       "quote_end": 12.0,
-      "note": "esto es parte del camino"
+      "note": "esto es parte del camino",
+      "out_orig_before_snap": 24,
+      "snap_delta_s": -0.212
     },
     {
       "src": "GX013961.MP4",
@@ -271,33 +273,39 @@
     {
       "src": "GX013971.MP4",
       "in": 175,
-      "out": 202,
+      "out": 201.953,
       "rotate180": true,
       "speed": 1.0,
       "act": "ch4",
       "pull_quote": "100 METROS DE BARRANCO",
       "quote_start": 8.0,
       "quote_end": 18.0,
-      "note": "100 metros barranco - tension peak"
+      "note": "100 metros barranco - tension peak",
+      "out_orig_before_snap": 202,
+      "snap_delta_s": -0.047
     },
     {
       "src": "GX013970.MP4",
       "in": 420,
-      "out": 448,
+      "out": 447.921,
       "rotate180": true,
       "speed": 1.0,
       "act": "ch4",
-      "note": "trail puro, mucha vuelta"
+      "note": "trail puro, mucha vuelta",
+      "out_orig_before_snap": 448,
+      "snap_delta_s": -0.079
     },
     {
       "src": "GX013962.MP4",
       "in": 230,
-      "out": 258,
+      "out": 258.351,
       "rotate180": true,
       "speed": 1.0,
       "act": "ch4",
       "title": "RUMBO AL MIRADOR",
-      "note": "subida pre-climax, paisaje montaña"
+      "note": "subida pre-climax, paisaje montaña",
+      "out_orig_before_snap": 258,
+      "snap_delta_s": 0.351
     },
     {
       "src": "GX013962.MP4",
@@ -317,19 +325,21 @@
     {
       "src": "GX013962.MP4",
       "in": 600,
-      "out": 622,
+      "out": 622.138,
       "rotate180": true,
       "speed": 1.0,
       "act": "climax",
       "pull_quote": "LA LLANTA NO SE JODE",
       "quote_start": 4.0,
       "quote_end": 13.0,
-      "note": "10:00-10:22 ah la llanta no se jode (alivio)"
+      "note": "10:00-10:22 ah la llanta no se jode (alivio)",
+      "out_orig_before_snap": 622,
+      "snap_delta_s": 0.138
     },
     {
       "src": "GX023962.MP4",
       "in": 0,
-      "out": 28,
+      "out": 28.003,
       "rotate180": true,
       "speed": 1.0,
       "act": "ch6",
@@ -338,7 +348,9 @@
       "pull_quote": "IGUAL NO ESTA LLOVIENDO",
       "quote_start": 6.0,
       "quote_end": 14.0,
-      "note": "Dei no se, cambiamos aqui, igual no esta lloviendo"
+      "note": "Dei no se, cambiamos aqui, igual no esta lloviendo",
+      "out_orig_before_snap": 28,
+      "snap_delta_s": 0.003
     },
     {
       "src": "GX023962.MP4",
@@ -355,48 +367,56 @@
     {
       "src": "GX023962.MP4",
       "in": 75,
-      "out": 100,
+      "out": 100.019,
       "rotate180": true,
       "speed": 1.0,
       "act": "ch6",
       "pull_quote": "ESTO NO SUENA",
       "quote_start": 12.0,
       "quote_end": 18.0,
-      "note": "preocupacion del bike, esto no suena"
+      "note": "preocupacion del bike, esto no suena",
+      "out_orig_before_snap": 100,
+      "snap_delta_s": 0.019
     },
     {
       "src": "GX013979.MP4",
       "in": 3,
-      "out": 19,
+      "out": 19.196,
       "rotate180": true,
       "speed": 0.9,
       "act": "ch6",
       "title": "NEBLINA",
-      "note": "neblina densa"
+      "note": "neblina densa",
+      "out_orig_before_snap": 19,
+      "snap_delta_s": 0.218
     },
     {
       "src": "GX023962.MP4",
       "in": 114,
-      "out": 124,
+      "out": 123.985,
       "rotate180": true,
       "speed": 1.0,
       "act": "ch6",
       "pull_quote": "VAMOS · BAJAMOS DE AQUI",
       "quote_start": 1.0,
       "quote_end": 8.0,
-      "note": "vamos bajamos de aqui (decision)"
+      "note": "vamos bajamos de aqui (decision)",
+      "out_orig_before_snap": 124,
+      "snap_delta_s": -0.015
     },
     {
       "src": "GX013962.MP4",
       "in": 258,
-      "out": 280,
+      "out": 280.171,
       "rotate180": true,
       "speed": 1.0,
       "act": "outro",
       "title": "PURA VIDA",
       "chapter": "VII. Pura Vida",
       "stats": "54 CLIPS · 84 MIN RAW · COPEY DE DOTA · 5+ RIDERS",
-      "note": "Vista mirador final - grupo en parada panoramica"
+      "note": "Vista mirador final - grupo en parada panoramica",
+      "out_orig_before_snap": 280,
+      "snap_delta_s": 0.171
     },
     {
       "src": "GX013966.MP4",
