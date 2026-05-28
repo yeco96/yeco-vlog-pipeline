@@ -43,8 +43,8 @@ Catálogo completo en `editorial/TIER_SYSTEM.md`. El pipeline actual cubre la ma
 - **Cultural moments** — editorial + regex en `score_story.py`
 - **Timestamps + stats** — `auto_populate_overlays.py` por chapter + climax + outro
 - **Ambient track** — `assign_ambient_track.py` por mood dominante
-- **Ken Burns** — flag `ken_burns: true` per-clip (render_v3 zoompan). Auto: `auto_mark_ken_burns.py` lo activa en clips wide-paisaje (top cinematic score)
-- **Xfade entre chapters** — opt-in via `timeline.xfade_chapters: true` + `xfade_chapters_duration_s` (default 1.0). render_v3 corre **two-pass**: pass 1 rinde cada chapter a un mp4 intermedio (`work/_tmp/chapters_xfade/chXX.mp4`), pass 2 los stitchea con xfade + acrossfade. ffprobea los intermedios para usar duraciones reales en los offsets (evita desfase si un clip rinde más corto de lo teórico). Comprime tiempo total en `(n_chapters - 1) × xfade_dur` s. **Caveat**: incompatible con `ken_burns` cuando un chapter tiene >1 clip con zoompan (heap OOM histórico de zoompan + concat). Si activás xfade_chapters, deshabilitá ken_burns en esos clips
+- **Ken Burns** — flag `ken_burns: true` per-clip. Implementado en render_v3 via `crop` con expresión time-varying + `scale,setsar=1` (NO zoompan: bufferea frames y explota la heap con concat). Auto: `auto_mark_ken_burns.py` lo activa en clips wide-paisaje (top cinematic score)
+- **Xfade entre chapters** — opt-in via `timeline.xfade_chapters: true` + `xfade_chapters_duration_s` (default 1.0). render_v3 corre **two-pass**: pass 1 rinde cada chapter a un mp4 intermedio (`work/_tmp/chapters_xfade/chXX.mp4`), pass 2 los stitchea con xfade + acrossfade. ffprobea los intermedios para usar duraciones reales en los offsets (evita desfase si un clip rinde más corto de lo teórico). Comprime tiempo total en `(n_chapters - 1) × xfade_dur` s. Compatible con `ken_burns` desde que se migró a crop (May 28)
 
 **NO aplicar**:
 - ❌ Color por hora del día — el LUT primario ya hace heavy lift

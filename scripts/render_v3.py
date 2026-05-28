@@ -52,8 +52,6 @@ Campos opcionales del timeline JSON:
     output: "vlog_v3.mp4"
     xfade_chapters: false                     — opt-in: two-pass xfade entre chapters
     xfade_chapters_duration_s: 1.0            — duración del xfade en boundaries
-                                                 caveat: incompatible con ken_burns
-                                                 en chapters con >1 clip (zoompan OOM)
 """
 import json, os, sys, io, subprocess
 from pathlib import Path
@@ -128,17 +126,21 @@ def build_clip_filter(clip, idx, total_clips, proxy=False, use_rnnoise=True):
         chain.append(f"setpts={1/speed:.4f}*PTS")
 
     # 6b. Ken Burns (drone-fake) — OPT-IN per clip
-    # ⚠️ HISTÓRICO: zoompan crasheó con 'Cannot allocate memory' al 16% con
-    #    ~40 clips en v5 (ver scripts/legacy/render_v5.py:54). Por eso default OFF.
-    #    Usar SOLO en clips puntuales (paisajes wide). Si crashea el render con
-    #    muchos clips, desactivar y procesar por chunks.
+    # Implementación via crop + scale con expresión time-varying.
+    # NO usar zoompan: bufferea frames (1 input → N output) y explota la heap
+    # con concat de varios clips (OOM histórico). crop opera 1:1 sin buffer,
+    # compatible con xfade_chapters two-pass.
     if clip.get("ken_burns", False):
-        # Zoom suave 1.0 → 1.15 sobre la duración del clip
-        # n_frames asumiendo fps=30
         dur_s = (clip["out"] - clip["in"]) / speed
-        n_frames = int(dur_s * 30)
+        # z(t) = 1.0 → 1.15 lineal sobre dur_s, clamped (por si t > dur_s).
+        z = f"(1+0.15*min(t/{dur_s:.3f}\\,1))"
+        # setsar=1 al final: el scale post-crop produce SAR raro (~7515:7504)
+        # y concat detecta mismatch con clips sin ken_burns (SAR 1:1).
         chain.append(
-            f"zoompan=z='min(zoom+0.0008,1.15)':d={n_frames}:s=1920x1080:fps=30"
+            f"crop="
+            f"w='1920/{z}':h='1080/{z}':"
+            f"x='(1920-1920/{z})/2':y='(1080-1080/{z})/2',"
+            f"scale=1920:1080:flags=lanczos,setsar=1"
         )
 
     # 7. TITLE overlay
