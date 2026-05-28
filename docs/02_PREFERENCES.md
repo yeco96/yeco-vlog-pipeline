@@ -20,24 +20,43 @@ Características:
 
 ## ⚙️ Tier improvements aplicar
 
-Del catálogo de 18 (ver `05_TIER_SYSTEM.md`):
+Del catálogo de 18 (ver `05_TIER_SYSTEM.md`).
 
-**Aplicar siempre**:
-- ✅ #1 J-cuts audio
-- ✅ #2 Crossfade xfade entre actos
-- ✅ #3 Music drops en momentos críticos
-- ✅ #4 Speed ramps en revelaciones/caídas
-- ✅ #5 Timestamps en pantalla
-- ✅ #6 Chapters YouTube (siempre, es gratis)
-- ✅ #7 Minimap (solo en transiciones geográficas necesarias)
-- ✅ #8 Stats overlay (solo en momentos clave)
-- ✅ #9 SFX pack
-- ✅ #11 Pull-quotes en pantalla
-- ✅ #12 Question hook intro
-- ✅ #15 Cold open dramático
-- ✅ #16 Callbacks narrativos
-- ✅ #17 Drone-fake Ken Burns en paisajes
-- ✅ #18 Cultural moments
+> **Nota (2026-05-28)**: este bloque se corrigió a partir del audit del
+> código real de `scripts/render_v3.py`. Antes todo estaba marcado ✅ sin
+> distinguir si el código realmente lo hacía. Ahora separamos en tres
+> sub-listas honestas. Ver `PLAN_MEJORAS.md` § 2 para el detalle de la
+> brecha y § 8 (M8) para la priorización de implementar lo faltante.
+
+**A · Implementado en render_v3 y aplicar siempre** (el código lo hace, la
+annotation por defecto lo lleva):
+
+- ✅ #3 Music drops en momentos críticos — via `music_schedule`
+- ✅ #4 Speed ramps en revelaciones/caídas — via `clip.speed`
+- ✅ #6 Chapters YouTube (siempre, es gratis) — via 2ª pasada
+- ✅ #11 Pull-quotes en pantalla — via `clip.pull_quote`
+- ✅ #12 Question hook intro — via `title` overlay primer clip
+- ✅ #16 Callbacks narrativos — manual, sin chequeo automático
+- ✅ #18 Cultural moments — editorial + regex en `score_story.py`
+
+**B · Implementado en render_v3 pero típicamente vacío en la annotation —
+hay que poblarlo viaje por viaje**:
+
+- ⚠️ #5 Timestamps en pantalla — feature OK, en los timelines actuales hay 1 por video (debería ser ≥1 por capítulo). Ver `PLAN_MEJORAS.md` M2.
+- ⚠️ #8 Stats overlay — feature OK, 2-8 por video (subutilizado).
+- ⚠️ #9 SFX pack — feature OK (timeline.sfx[] con adelay+amix), pero 0 SFX events en los 4 viajes activos. Bajar 6-8 stems a `sfx/` y citarlos. Ver `PLAN_MEJORAS.md` M3.
+- ⚠️ #15 Cold open dramático — soportado parcialmente con `clip.mute_audio:true` (silencia). Falta el corte-a-negro entre cold open e intro. Ver `PLAN_MEJORAS.md` M8.
+
+**C · Pendiente render v3.1 — marcado ✅ históricamente pero el código aún
+no lo hace**:
+
+- 🚧 #1 J-cuts audio anticipándose al corte visual — hoy sólo hay `audio_extend` que pad-ea silencio al final del clip; no es lo mismo.
+- 🚧 #2 Crossfade xfade entre actos — el concat de clips es duro. El xfade entre tracks de música sí existe; entre clips de video no.
+- 🚧 #7 Minimap PNG animado en esquina — `build_route_map.py` genera HTML interactivo, no PNG overlay. Workaround manual: snapshot Google Maps insertado como clip estático en el timeline.
+- 🚧 #17 Drone-fake Ken Burns — no hay `zoompan` en `render_v3.py`. Se puede emular insertando clips zoomados ya re-encodeados.
+
+Estimaciones y priorización de implementar el bloque C: ver
+`PLAN_MEJORAS.md` § 3 M8.
 
 **NO aplicar**:
 - ❌ #10 Color por hora del día (el LUT ya hace heavy lift)
@@ -160,9 +179,19 @@ no da** — mejor 20 min apretados que 28 con relleno.
 
 ## ✅ Defaults que aplico SIN preguntar
 
+> **Nota (2026-05-28)**: defaults de thumbnail re-alineados con
+> `OBJETIVO.md` § 6.5 ("thumbnail con cara + texto 3 palabras"). El default
+> anterior (16 best-of, #3, "<KM> KM EN MOTO") venía del primer vlog y no
+> matchea el patrón de los referentes (Lexie Limitless, Pows, MagaaaBassMan).
+> Ver `PLAN_MEJORAS.md` M7.
+
 Si el usuario delega, aplico:
-- Thumbnail: extraigo 16 best-of y elijo el #3 (suele ser dos motos en off-road)
-- Texto thumbnail: `<KM> KM EN MOTO` + ruta secundaria
+- Thumbnail: extraigo 16 best-of, **priorizo frames con cara detectable +
+  selfie del rider con paisaje atrás**. Si no hay cara clara, fallback al
+  #3 (suele ser dos motos en off-road).
+- Texto thumbnail: **3 palabras grandes** con un micro-conflicto o sorpresa
+  (`ME CAÍ`, `NO LOGRAMOS`, `MUCHO MIEDO`, `SOLOS EN MONTAÑA`). Si no hay
+  micro-conflicto del transcript, fallback a `<KM> KM EN MOTO`.
 - Música: bajo según mood de cada capítulo
 - SFX: extraigo motor de tus clips + bajo whoosh/impact de Pixabay
 - Minimap: snapshot Google Maps satelital en 2-3 transiciones geográficas grandes
