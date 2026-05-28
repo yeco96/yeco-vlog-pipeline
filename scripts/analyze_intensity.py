@@ -1,78 +1,65 @@
-# TEMPLATE — reemplazar 'providencia_2025-07-03' y 'intensity_providencia' por nombre del nuevo viaje.
-"""Analiza intensidad por segundo de cada clip de Providencia usando los LRV (480p) como proxy.
+r"""Genérico: analiza intensidad por segundo de cada clip de un proyecto.
 
-Para cada clip:
-- Audio RMS por segundo (vía ffmpeg astats)
-- Frame difference por segundo (vía cv2 sobre 1 frame por segundo)
+Reemplaza analyze_intensity_<viaje>.py per-project (eran 90% iguales).
+
+Uso:
+  python scripts/analyze_intensity.py projects/<viaje>
+  python scripts/analyze_intensity.py projects/providencia_v3
+  python scripts/analyze_intensity.py projects/quepos_2025-06-22
+
+Para cada clip de <project>/raw/ (prefiere LRV 480p si existe, sino MP4):
+  - Audio RMS short-term loudness (vía ffmpeg ebur128)
+  - Frame difference por segundo (vía cv2 sobre 1 frame/seg, downsample 320x180)
 
 Output:
-- work/intensity_providencia/<clip>.json  (1 por clip)
-- work/intensity_providencia_master.json  (índice global)
+  <project>/work/intensity/<clip>.json   (1 por clip, cacheado)
+  <project>/work/intensity_master.json   (índice global)
 
-Tiempo esperado: ~3-5 min por clip x 54 = 3-4 hr CPU... mejor usar LRV (480p) y sample cada 2 sec frame_diff
+Tiempo: ~30s por clip × 50 = ~25 min CPU para un proyecto típico.
 """
-import os, sys, json, subprocess, io, time
+import os, sys, json, subprocess, io, time, argparse
 from pathlib import Path
-
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-
-ROOT = Path(r"C:\Users\Usuario\Videos\video")
-RAW = ROOT / "projects" / "providencia_2025-07-03" / "raw"
-OUT_DIR = ROOT / "work" / "intensity_providencia"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
-MASTER = ROOT / "work" / "intensity_providencia_master.json"
-
-FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
-FFPROBE = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffprobe.exe"
 
 import cv2
 import numpy as np
 
-
-def audio_rms_per_second(media_path):
-    """Use ffmpeg astats to get RMS per 1s window. Returns dict {sec: rms_db}."""
-    cmd = [
-        FFMPEG, "-hide_banner", "-nostats", "-i", str(media_path),
-        "-af", "astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level",
-        "-f", "null", "-"
-    ]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='ignore')
-    # astats con reset=1 produce stats por frame de audio (1024 samples a 48kHz = 21ms)
-    # demasiado granular. Mejor usar volumedetect que da media global. Plan B: usar ebur128.
-    return None  # not used; replaced below
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
+FFPROBE = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffprobe.exe"
 
 
 def audio_rms_via_ebur128(media_path):
-    """ebur128 con 1s short-term loudness. Returns list of (t_s, loudness_lu)."""
+    """ebur128 short-term loudness, returns list of (t_s, loudness_lu)."""
     cmd = [
         FFMPEG, "-hide_banner", "-nostats", "-i", str(media_path),
         "-af", "ebur128=metadata=1:framelog=quiet,ametadata=print:key=lavfi.r128.S",
         "-f", "null", "-"
     ]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='ignore')
-    # parse: lines like "frame:N  pts:X  pts_time:T" then "lavfi.r128.S=-12.3"
     out = []
     pts_t = None
     for line in r.stderr.splitlines() + r.stdout.splitlines():
         line = line.strip()
-        # strip "[Parsed_ametadata_1 @ ADDR] " prefix if present
         if line.startswith("[") and "]" in line:
             line = line.split("]", 1)[1].strip()
         if line.startswith("frame:") and "pts_time:" in line:
             try:
                 pts_t = float(line.split("pts_time:")[1].split()[0])
-            except: pass
+            except Exception:
+                pass
         elif line.startswith("lavfi.r128.S=") and pts_t is not None:
             try:
                 val = float(line.split("=")[1])
                 out.append((pts_t, val))
-            except: pass
+            except Exception:
+                pass
             pts_t = None
     return out
 
 
 def frame_diff_per_second(video_path, sample_every_s=1.0):
-    """Open video with cv2, read 1 frame per N seconds, compute mean abs diff with previous."""
+    """Read 1 frame per N seconds, compute mean abs diff vs previous frame (320x180)."""
     cap = cv2.VideoCapture(str(video_path))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     n_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -83,8 +70,8 @@ def frame_diff_per_second(video_path, sample_every_s=1.0):
     while t < duration:
         cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
         ok, frame = cap.read()
-        if not ok: break
-        # downsample to 320x180 for speed
+        if not ok:
+            break
         small = cv2.resize(frame, (320, 180))
         gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
         if prev is not None:
@@ -98,23 +85,17 @@ def frame_diff_per_second(video_path, sample_every_s=1.0):
 
 def process_clip(media_path, out_path):
     t0 = time.time()
-    # LRV puede no tener audio; en ese caso usar MP4
-    has_audio = False
-    r = subprocess.run([FFPROBE, "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type",
-                        "-of", "csv=p=0", str(media_path)], capture_output=True, text=True)
+    r = subprocess.run([FFPROBE, "-v", "error", "-select_streams", "a", "-show_entries",
+                        "stream=codec_type", "-of", "csv=p=0", str(media_path)],
+                       capture_output=True, text=True)
     has_audio = "audio" in r.stdout
 
     audio_data = []
     if has_audio:
         audio_data = audio_rms_via_ebur128(media_path)
     else:
-        # fallback: tomar audio del MP4 hermano
-        mp4 = media_path.with_suffix(".MP4")
-        if mp4.exists() and mp4 != media_path:
-            audio_data = audio_rms_via_ebur128(mp4)
-        # también probar si el archivo es .LRV y existe el .MP4 con mismo número
-        if not audio_data and media_path.suffix == ".LRV":
-            # GL013962.LRV -> GX013962.MP4
+        # LRV puede no tener audio — fallback al MP4 hermano (GL013962.LRV -> GX013962.MP4)
+        if media_path.suffix == ".LRV":
             mp4_name = "GX" + media_path.stem[2:] + ".MP4"
             mp4 = media_path.parent / mp4_name
             if mp4.exists():
@@ -124,29 +105,48 @@ def process_clip(media_path, out_path):
 
     result = {
         "media": media_path.name,
-        "audio_loudness_short_term": audio_data,  # [(t_s, LU)]
-        "frame_diff": visual_data,                # [(t_s, mean_abs_diff)]
+        "audio_loudness_short_term": audio_data,
+        "frame_diff": visual_data,
         "elapsed_s": round(time.time() - t0, 1),
     }
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
+    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     return result
 
 
 def main():
-    # Preferimos LRV si existe (más rápido); audio lo sacamos del MP4 si LRV no lo tiene
-    lrv_files = sorted(RAW.glob("GL*.LRV"))
-    if not lrv_files:
-        print("No LRV files found; usando MP4")
-        media_files = sorted(RAW.glob("GX*.MP4"))
-    else:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("project_dir", help="Path al directorio del proyecto (ej: projects/providencia_v3)")
+    ap.add_argument("--force", action="store_true", help="Reprocesar aunque exista cache")
+    args = ap.parse_args()
+
+    project_dir = Path(args.project_dir).resolve()
+    if not project_dir.exists():
+        print(f"[ERR] No existe: {project_dir}")
+        sys.exit(1)
+
+    raw_dir = project_dir / "raw"
+    work_dir = project_dir / "work"
+    out_dir = work_dir / "intensity"
+    master_path = work_dir / "intensity_master.json"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    lrv_files = sorted(raw_dir.glob("GL*.LRV"))
+    if lrv_files:
         media_files = lrv_files
+        print(f"Procesando {len(lrv_files)} LRV (480p, rápido)")
+    else:
+        media_files = sorted(raw_dir.glob("GX*.MP4")) + sorted(raw_dir.glob("GH*.MP4"))
+        print(f"No hay LRV — procesando {len(media_files)} MP4 (más lento)")
+
+    if not media_files:
+        print(f"[ERR] No hay clips en {raw_dir}")
+        sys.exit(2)
 
     master = []
     for i, mp in enumerate(media_files, 1):
-        out_path = OUT_DIR / f"{mp.stem}.json"
-        if out_path.exists():
-            with open(out_path, encoding="utf-8") as f:
+        out_path = out_dir / f"{mp.stem}.json"
+        if out_path.exists() and not args.force:
+            with open(out_path, encoding='utf-8') as f:
                 data = json.load(f)
             print(f"[{i:2}/{len(media_files)}] {mp.name} (cached)")
             master.append({"file": mp.name, "out": str(out_path), "elapsed_s": data.get("elapsed_s")})
@@ -160,9 +160,9 @@ def main():
         except Exception as e:
             print(f"[{i:2}/{len(media_files)}] {mp.name}  ERROR: {e}")
 
-    with open(MASTER, "w", encoding="utf-8") as f:
-        json.dump({"clips": master}, f, ensure_ascii=False, indent=2)
-    print(f"\nMaster: {MASTER}")
+    master_path.write_text(json.dumps({"clips": master}, ensure_ascii=False, indent=2),
+                          encoding='utf-8')
+    print(f"\nMaster: {master_path}")
 
 
 if __name__ == "__main__":
