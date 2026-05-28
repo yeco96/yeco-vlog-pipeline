@@ -81,7 +81,7 @@ python scripts/audio_analysis.py
 - ❌ Música épica gigante tipo Inception
 - ❌ Música con voz cantada en cualquier idioma
 
-(Ver `08_BRAND_IDENTITY.md` sección "Music Identity")
+(Ver `editorial/BRAND_IDENTITY.md` sección "Music Identity")
 
 ## 📝 Atribución
 

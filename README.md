@@ -29,15 +29,18 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 │   ├── new_project.py, orchestrator.py, self_contain_project.py, ...
 │   ├── env.sh
 │   └── legacy/          # referencias preservadas (render_v5 para features futuras, retranscribe_collapsed template)
-├── docs/                # Documentación
+├── docs/                # Documentación (raíz = lo que la AI lee en cada video)
 │   ├── COMO_HACER_UN_VIDEO.md   # ← MASTER PLAYBOOK (entry point)
 │   ├── OBJETIVO.md              # norte editorial del canal
-│   ├── 00_SETUP.md              # instalación del entorno
-│   ├── 02_PREFERENCES.md        # defaults técnicos
-│   ├── 05_TIER_SYSTEM.md        # catálogo 18 mejoras
-│   ├── PULL_QUOTES_GUIDE.md     # criterios pull-quotes naturales
+│   ├── PREFERENCES.md           # defaults editoriales narrativos
+│   ├── TROUBLESHOOTING.md       # errores conocidos
 │   ├── MUSIC_CATALOG.md         # tracks disponibles por mood
-│   └── ...                      # ver índice completo en COMO_HACER_UN_VIDEO.md
+│   ├── PULL_QUOTES_GUIDE.md     # criterios pull-quotes naturales
+│   ├── setup/                   # onboarding (SETUP, QUICKSTART_TUTORIAL)
+│   ├── reference/               # convenciones técnicas (MULTI_PROJECT, ADRENALINE_SCORING)
+│   ├── editorial/               # branding + referencias (TIER_SYSTEM, FILMING, BRAND, PUBLISHING, ...)
+│   ├── meta/                    # contexto AI/roadmap/backup (FUTURE, BACKUP, AI_GAPS)
+│   └── audits/                  # audits históricos (PLAN_MEJORAS_YYYY-MM)
 ├── templates/           # clip_annotation.yaml, timeline_skeleton.json, ...
 ├── examples/            # annotation_example_*.yaml, build_timeline_*.py
 ├── requirements.txt     # Python deps
@@ -63,7 +66,7 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 ```
 
 > `raw/`, `raw_proxy/`, `work/`, `output/` ya **no existen** en la raíz. Cada
-> viaje los tiene self-contained bajo `projects/<viaje>/` (ver `docs/15_MULTI_PROJECT.md`).
+> viaje los tiene self-contained bajo `projects/<viaje>/` (ver `docs/reference/MULTI_PROJECT.md`).
 
 ## Stack técnico
 
@@ -165,7 +168,7 @@ Cada viaje vive **self-contained** en `projects/<viaje>/`:
 - `projects/<viaje>/clip_annotation.yaml` — anotación humana clip-por-clip
 
 Los clips raw se **hardlinkean** del directorio raíz `raw/` (cero costo de disco,
-mismo inode). Patrón documentado en `docs/15_MULTI_PROJECT.md`.
+mismo inode). Patrón documentado en `docs/reference/MULTI_PROJECT.md`.
 
 Los scripts compartidos (render, whisper, inventory, etc.) viven en `scripts/`
 como **única fuente**. Per-project scripts usan paths relativos a su propio
@@ -174,12 +177,12 @@ como **única fuente**. Per-project scripts usan paths relativos a su propio
 ## Sistema de mejoras Tier
 
 18 técnicas probadas para vlogs moto agrupadas en 3 tiers (quick wins → polish
-→ big swings). Detalles en `docs/05_TIER_SYSTEM.md`.
+→ big swings). Detalles en `docs/editorial/TIER_SYSTEM.md`.
 
 ## Contribuir
 
 Repo personal de pipeline de producción. Las decisiones del canal (LUT, fonts,
-audio targets, narrativa) están en `docs/02_PREFERENCES.md`.
+audio targets, narrativa) están en `docs/PREFERENCES.md`.
 
 ---
 

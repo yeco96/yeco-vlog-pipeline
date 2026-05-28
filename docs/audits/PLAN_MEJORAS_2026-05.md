@@ -8,7 +8,7 @@ de `scripts/render_v3.py` + `scripts/manifest.yaml` + las cuatro
 `projects/<viaje>/` activas.
 
 Norte: `docs/OBJETIVO.md` (no se toca).
-Defaults técnicos: `docs/02_PREFERENCES.md`.
+Defaults técnicos: `docs/PREFERENCES.md`.
 
 ---
 
@@ -20,7 +20,7 @@ Cosas que no puedo decidir solo y que congelan acciones río abajo.
 |---|---|---|---|
 | B1 | **¿Cuál es realmente el "viaje activo Los Santos → Puriscal 25 min"?** | El prompt lo describe así, pero `projects/montana/status.yaml` lo marca `stage: published` con render de 12.6 min (v5 publicado). Las tres opciones pendientes son providencia_v3 (Tarrazú → Providencia de Dota, 11.6 min, no es Puriscal), quepos_2025-06-22 (Tarrazú → Quepos, 11.4 min, no menciona Puriscal), y poas_v3. **Ninguno está a 25 min**. | a) Re-edit montana extendido a 22-25 min (los 71 raw clips dan; el v5 sólo usa 39). b) Renombrar y proponer otro viaje. c) Confirmar que el "single 25 min" es un objetivo a futuro, no algo ya cortado. |
 | B2 | **Conectar YouTube Studio para llenar las métricas "desconocido" de OBJETIVO § 1** | Sin retention real no se puede medir si las mejoras funcionan. Hoy estamos optimizando a ciegas. | Pedir al usuario que conecte la API o exporte el CSV de YouTube Studio (Analytics → Audience → Retention). |
-| B3 | **Aceptar que hoy NO se renderiza minimap ni drone-fake Ken Burns** | Están marcados ✅ en `02_PREFERENCES.md` pero no existen en `render_v3.py`. Hay que decidir: a) implementarlos antes del próximo render, b) bajarlos a "pendiente v3.1" y publicar sin ellos, c) sustituirlos por workflow manual (snapshot Google Maps + insertarlo como clip estático en el timeline). | Por defecto en este plan asumo c (workflow manual, low-cost) hasta que se priorice implementar. |
+| B3 | **Aceptar que hoy NO se renderiza minimap ni drone-fake Ken Burns** | Están marcados ✅ en `PREFERENCES.md` pero no existen en `render_v3.py`. Hay que decidir: a) implementarlos antes del próximo render, b) bajarlos a "pendiente v3.1" y publicar sin ellos, c) sustituirlos por workflow manual (snapshot Google Maps + insertarlo como clip estático en el timeline). | Por defecto en este plan asumo c (workflow manual, low-cost) hasta que se priorice implementar. |
 
 ---
 
@@ -49,7 +49,7 @@ Lo que **descubrí investigando** y no estaba en el prompt:
 
 ## 2. Brecha render_v3 vs 02_PREFERENCES (la oportunidad concreta)
 
-Auditado leyendo `scripts/render_v3.py` línea por línea contra el "✅ aplicar siempre" de `02_PREFERENCES.md`.
+Auditado leyendo `scripts/render_v3.py` línea por línea contra el "✅ aplicar siempre" de `PREFERENCES.md`.
 
 | # | Tier feature | En el doc | En el código | Brecha |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ Numeradas por orden de ejecución. Cada una pisa una causa concreta del audit.
 - Modificar `scripts/generate_youtube_description.py` para que **NO** vuelque los 80 hashtags genéricos. Política nueva: máximo 5 hashtags top relevantes al video específico, todos los demás van fuera (no se publica como hashtag).
 - Quitar el copy-paste de tags `crf230, honda, suzuki, virata` cuando el video es de moto-aventura sin esos vehículos. Generar tags desde `geocode.json` + el tipo de viaje (`tipo: moto-aventura | special`).
 
-**Toca**: `scripts/generate_youtube_description.py`, `docs/09_PUBLISHING_PLAYBOOK.md`.
+**Toca**: `scripts/generate_youtube_description.py`, `docs/editorial/PUBLISHING_PLAYBOOK.md`.
 
 **Métrica de éxito**: Cuando se publique el próximo vlog, retention a los 30s debe ser ≥70% (vs lo que reporte YouTube Studio en los anteriores).
 
@@ -183,7 +183,7 @@ Numeradas por orden de ejecución. Cada una pisa una causa concreta del audit.
 - Modificar `scripts/generate_final_thumbnail.py` para que el texto default sea de **3 palabras grandes** en lugar del actual `<KM> KM EN MOTO`. Ejemplo: `ME CAI`, `NO LOGRAMOS`, `MUCHO MIEDO`.
 - Generar 5 variantes con `generate_thumbnail_variants.py` y dejar que el usuario elija.
 
-**Toca**: `scripts/build_thumb_bestof.py`, `scripts/generate_final_thumbnail.py`, `docs/02_PREFERENCES.md` § Defaults.
+**Toca**: `scripts/build_thumb_bestof.py`, `scripts/generate_final_thumbnail.py`, `docs/PREFERENCES.md` § Defaults.
 
 **Métrica**: CTR thumbnail ≥6% (norte OBJETIVO § 1).
 
@@ -232,7 +232,7 @@ Sin B1 resuelto, asumo conservador que **providencia_v3** es el más cercano a p
 
 ---
 
-## 6. Anexo — correcciones a `docs/02_PREFERENCES.md`
+## 6. Anexo — correcciones a `docs/PREFERENCES.md`
 
 El doc fue ajustado para **reflejar el código real**, no aspiraciones. Las features aspiradas pero no implementadas se bajan a un bloque "Pendiente render v3.1". Las que están vacías por annotation (no por código) quedan ✅ con nota explícita.
 
@@ -248,10 +248,10 @@ Diff conceptual:
 |---|---|---|---|
 | 1 | `projects/montana/work/timeline_v3.json` tiene `output: vlog_v3_Providencia.mp4` (copiado de plantilla, nunca corregido). | `projects/montana/work/timeline_v3.json` línea con `"output"` | Bajo (no es el canonical, v5 publicado lo evita) |
 | 2 | Tags genéricos copy-paste en `generate_youtube_description.py` | `scripts/generate_youtube_description.py` (a inspeccionar) | Medio (afecta SEO en cada publicación) |
-| 3 | `02_PREFERENCES.md` lista #17 Drone-fake Ken Burns como ✅ siempre, pero no existe `zoompan` en render_v3.py | `docs/02_PREFERENCES.md` | Bajo (cubierto por anexo de esta entrega) |
+| 3 | `PREFERENCES.md` lista #17 Drone-fake Ken Burns como ✅ siempre, pero no existe `zoompan` en render_v3.py | `docs/PREFERENCES.md` | Bajo (cubierto por anexo de esta entrega) |
 | 4 | `snap_timeline_to_beats` con tolerance 0.4s sólo snappea 10/29 en providencia | overnight report ya lo marca | Bajo |
 | 5 | `analyze_intensity` no tiene version stamp → cache no invalida | overnight report ya lo marca | Bajo |
-| 6 | Manifest declara `build_route_map` como output de "mapa", pero su output es HTML interactivo, no PNG overlay — no encaja con el #7 Minimap del Tier System | `scripts/manifest.yaml` + `docs/05_TIER_SYSTEM.md` | Bajo (cosmético) |
+| 6 | Manifest declara `build_route_map` como output de "mapa", pero su output es HTML interactivo, no PNG overlay — no encaja con el #7 Minimap del Tier System | `scripts/manifest.yaml` + `docs/editorial/TIER_SYSTEM.md` | Bajo (cosmético) |
 
 ---
 
@@ -260,7 +260,7 @@ Diff conceptual:
 Trabajo de este agente en esta sesión:
 
 - ✅ Creado `docs/PLAN_MEJORAS.md` (este archivo).
-- ✅ Corregido `docs/02_PREFERENCES.md` § Tier improvements + § Defaults SIN preguntar (anexo § 6).
+- ✅ Corregido `docs/PREFERENCES.md` § Tier improvements + § Defaults SIN preguntar (anexo § 6).
 
 NO se modifica:
 - `docs/OBJETIVO.md` (norte, prohibido tocar)

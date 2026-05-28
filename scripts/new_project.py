@@ -19,7 +19,7 @@ Output:
         status.yaml           -> estado (schema v2 con decisions[])
         README.md             -> overview del proyecto
 
-Convención: ver docs/15_MULTI_PROJECT.md y CLAUDE.md §1.
+Convención: ver docs/reference/MULTI_PROJECT.md y CLAUDE.md §1.
 """
 import io
 import re

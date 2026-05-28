@@ -46,22 +46,22 @@ Antes de ejecutar cualquier script, hacé este checklist en orden:
 | 🔴 `docs/OBJETIVO.md` | SIEMPRE antes de decisiones editoriales | Norte del canal: duración, voz tica, hits geográficos, anti-patrones |
 | 🔴 `docs/COMO_HACER_UN_VIDEO.md` (este) | SIEMPRE | Pipeline + decisiones + índices + protocolo |
 | 🔴 `projects/<viaje>/status.yaml` | Al inicio de cada sesión | Estado actual + decisiones tomadas + pendientes |
-| 🟡 `docs/02_PREFERENCES.md` | Antes de render | Defaults técnicos: LUT, fonts, audio LUFS, encoder |
+| 🟡 `docs/PREFERENCES.md` | Antes de render | Defaults técnicos: LUT, fonts, audio LUFS, encoder |
 | 🟡 `docs/MUSIC_CATALOG.md` | Al elegir música | Tracks disponibles por mood, atribuciones |
-| 🟡 `docs/15_MULTI_PROJECT.md` | Si vas a tocar `raw/` o crear viaje nuevo | Patrón hardlinks raw, self-contained |
-| 🟡 `docs/05_TIER_SYSTEM.md` | Al diseñar timeline | 18 mejoras (J-cuts, beat-snap, kinetic typo, etc.) |
-| 🟡 `docs/16_ADRENALINE_SCORING.md` | Al interpretar `score_adrenaline.py` | Metodología del scoring multi-señal |
-| 🟡 `docs/04_TROUBLESHOOTING.md` | Cuando algo falla | Errores conocidos + fix |
+| 🟡 `docs/reference/MULTI_PROJECT.md` | Si vas a tocar `raw/` o crear viaje nuevo | Patrón hardlinks raw, self-contained |
+| 🟡 `docs/editorial/TIER_SYSTEM.md` | Al diseñar timeline | 18 mejoras (J-cuts, beat-snap, kinetic typo, etc.) |
+| 🟡 `docs/reference/ADRENALINE_SCORING.md` | Al interpretar `score_adrenaline.py` | Metodología del scoring multi-señal |
+| 🟡 `docs/TROUBLESHOOTING.md` | Cuando algo falla | Errores conocidos + fix |
 | 🟡 `docs/PULL_QUOTES_GUIDE.md` | Antes de aceptar pull_quotes auto-generados | Criterios para que suenen naturales |
-| ⚪ `docs/07_FILMING_PLAYBOOK.md` | Pre-viaje (no edición) | Shot list / what to film |
-| ⚪ `docs/10_REFERENCE_CREATORS.md` | Cuando inspirarse | Sinewan, Itchy Boots, FortNine |
-| ⚪ `docs/08_BRAND_IDENTITY.md` | Diseño thumbnails / overlays | Voz, tono, paleta |
-| ⚪ `docs/09_PUBLISHING_PLAYBOOK.md` | Antes de subir a YouTube | Títulos, hashtags, timing |
-| ⚪ `docs/11_VIRAL_MOMENTS_CATALOG.md` | Análisis de hooks | Qué momentos virales recurren |
-| ⚪ `docs/13_AI_CAPABILITIES_GAPS.md` | Honest assessment | Qué hace bien la AI vs qué requiere humano |
-| ⚪ `docs/14_QUICKSTART_TUTORIAL.md` | Setup desde cero | Tutorial paso a paso |
-| ⚪ `docs/12_BACKUP_STRATEGY.md` | Pre/post viaje grande | 3-2-1 backup, recovery |
-| ⚪ `docs/00_SETUP.md` | Instalación inicial | Setup del entorno |
+| ⚪ `docs/editorial/FILMING_PLAYBOOK.md` | Pre-viaje (no edición) | Shot list / what to film |
+| ⚪ `docs/editorial/REFERENCE_CREATORS.md` | Cuando inspirarse | Sinewan, Itchy Boots, FortNine |
+| ⚪ `docs/editorial/BRAND_IDENTITY.md` | Diseño thumbnails / overlays | Voz, tono, paleta |
+| ⚪ `docs/editorial/PUBLISHING_PLAYBOOK.md` | Antes de subir a YouTube | Títulos, hashtags, timing |
+| ⚪ `docs/editorial/VIRAL_MOMENTS_CATALOG.md` | Análisis de hooks | Qué momentos virales recurren |
+| ⚪ `docs/meta/AI_CAPABILITIES_GAPS.md` | Honest assessment | Qué hace bien la AI vs qué requiere humano |
+| ⚪ `docs/setup/QUICKSTART_TUTORIAL.md` | Setup desde cero | Tutorial paso a paso |
+| ⚪ `docs/meta/BACKUP_STRATEGY.md` | Pre/post viaje grande | 3-2-1 backup, recovery |
+| ⚪ `docs/setup/SETUP.md` | Instalación inicial | Setup del entorno |
 
 ---
 

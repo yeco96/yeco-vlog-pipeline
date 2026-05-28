@@ -24,11 +24,11 @@ Por orden de prioridad para una AI o humano nuevo:
 |---|---|
 | `COMO_HACER_UN_VIDEO.md` | SIEMPRE — playbook 10 fases + índice scripts |
 | `OBJETIVO.md` | Antes de cualquier decisión editorial |
-| `02_PREFERENCES.md` | Defaults editoriales del canal (narrativo; números en `config/style_profile.yaml`) |
-| `05_TIER_SYSTEM.md` | Al diseñar timeline — catálogo 18 mejoras |
-| `15_MULTI_PROJECT.md` | Al crear viaje nuevo / tocar `raw/` |
-| `16_ADRENALINE_SCORING.md` | Al interpretar `score_adrenaline.py` |
-| `04_TROUBLESHOOTING.md` | Cuando algo falla |
+| `PREFERENCES.md` | Defaults editoriales del canal (narrativo; números en `config/style_profile.yaml`) |
+| `editorial/TIER_SYSTEM.md` | Al diseñar timeline — catálogo 18 mejoras |
+| `reference/MULTI_PROJECT.md` | Al crear viaje nuevo / tocar `raw/` |
+| `reference/ADRENALINE_SCORING.md` | Al interpretar `score_adrenaline.py` |
+| `TROUBLESHOOTING.md` | Cuando algo falla |
 | `MUSIC_CATALOG.md` | Al elegir música — tracks disponibles + mood |
 | `PULL_QUOTES_GUIDE.md` | Al validar pull-quotes auto-generados |
 
@@ -36,26 +36,26 @@ Por orden de prioridad para una AI o humano nuevo:
 
 | Doc | Cuándo leer |
 |---|---|
-| `00_SETUP.md` | Primera instalación: Python, ffmpeg, venv, fonts |
-| `14_QUICKSTART_TUTORIAL.md` | Walkthrough end-to-end del primer video |
+| `setup/SETUP.md` | Primera instalación: Python, ffmpeg, venv, fonts |
+| `setup/QUICKSTART_TUTORIAL.md` | Walkthrough end-to-end del primer video |
 
 ### Editorial / branding (narrativos, no operativos por script)
 
 | Doc | Cuándo leer |
 |---|---|
-| `07_FILMING_PLAYBOOK.md` | Pre-viaje — qué filmar, shot list |
-| `08_BRAND_IDENTITY.md` | Diseño thumbnails / overlays — voz, tono, paleta |
-| `09_PUBLISHING_PLAYBOOK.md` | Antes de subir — títulos, cross-platform, analytics |
-| `10_REFERENCE_CREATORS.md` | Cuando inspirarse — Sinewan, Itchy Boots, FortNine |
-| `11_VIRAL_MOMENTS_CATALOG.md` | Análisis qué viraliza en moto-vlogs |
+| `editorial/FILMING_PLAYBOOK.md` | Pre-viaje — qué filmar, shot list |
+| `editorial/BRAND_IDENTITY.md` | Diseño thumbnails / overlays — voz, tono, paleta |
+| `editorial/PUBLISHING_PLAYBOOK.md` | Antes de subir — títulos, cross-platform, analytics |
+| `editorial/REFERENCE_CREATORS.md` | Cuando inspirarse — Sinewan, Itchy Boots, FortNine |
+| `editorial/VIRAL_MOMENTS_CATALOG.md` | Análisis qué viraliza en moto-vlogs |
 
 ### Meta / contexto (no consultar para tareas operativas)
 
 | Doc | Cuándo leer |
 |---|---|
-| `06_FUTURE_IMPROVEMENTS.md` | Cuando hay tiempo libre — roadmap + research |
-| `12_BACKUP_STRATEGY.md` | Pre/post viaje grande — regla 3-2-1 |
-| `13_AI_CAPABILITIES_GAPS.md` | Honest assessment qué hace AI vs humano |
+| `meta/FUTURE_IMPROVEMENTS.md` | Cuando hay tiempo libre — roadmap + research |
+| `meta/BACKUP_STRATEGY.md` | Pre/post viaje grande — regla 3-2-1 |
+| `meta/AI_CAPABILITIES_GAPS.md` | Honest assessment qué hace AI vs humano |
 | `audits/` | Audits históricos (PLAN_MEJORAS pasados) |
 
 ---

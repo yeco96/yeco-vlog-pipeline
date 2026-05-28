@@ -31,7 +31,7 @@ Características:
 
 ## ⚙️ Tier improvements
 
-Catálogo completo en `05_TIER_SYSTEM.md`. El pipeline actual cubre la mayoría automáticamente:
+Catálogo completo en `editorial/TIER_SYSTEM.md`. El pipeline actual cubre la mayoría automáticamente:
 
 - **Highlight reel intro** — `build_highlight_intro.py` (obligatorio)
 - **Music drops por mood** — `music_scheduler.py` por chapter

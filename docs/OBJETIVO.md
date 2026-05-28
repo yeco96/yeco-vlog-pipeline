@@ -5,7 +5,7 @@ mejora y por qué**. Basado en análisis de los 47 videos publicados del canal
 (2020-03 → 2026-05), no en suposiciones.
 
 Si lo de acá entra en conflicto con otro doc, **este manda**. Para defaults
-técnicos ver `02_PREFERENCES.md`; para referentes ver `10_REFERENCE_CREATORS.md`.
+técnicos ver `PREFERENCES.md`; para referentes ver `editorial/REFERENCE_CREATORS.md`.
 
 ---
 
@@ -95,7 +95,7 @@ lo que tu audiencia fiel premia (engagement 5-8%, vs 1-3% promedio YouTube).
    estos lateralidades quedan **dentro** del vlog principal, no como
    videos separados (para eso están los specials).
 6. **Compañero recurrente Deiby aparece natural.** No se presenta
-   explícito (ver `02_PREFERENCES.md` § Personas recurrentes).
+   explícito (ver `PREFERENCES.md` § Personas recurrentes).
 
 ---
 
@@ -140,7 +140,7 @@ Inspiración, no clonación. Tu esencia tica + casual no se reemplaza.
 | **Lexie Limitless / MagaaaBassMan / Pows Around The World** | Thumbnails con cara + texto grande de 3 palabras, edición moderna | Producción cara |
 | **Yes Theory** | Cold open con tensión, sin logo / sin intro pesada | Drama actuado |
 
-Detalle por referente en `10_REFERENCE_CREATORS.md`.
+Detalle por referente en `editorial/REFERENCE_CREATORS.md`.
 
 ---
 
@@ -149,7 +149,7 @@ Detalle por referente en `10_REFERENCE_CREATORS.md`.
 Estas son las traducciones operativas del norte. Cada una toca un doc o
 script concreto.
 
-1. **Duración default 22-30 min** (era 12-16). Actualizar `02_PREFERENCES.md`
+1. **Duración default 22-30 min** (era 12-16). Actualizar `PREFERENCES.md`
    § Format/Duración y § Estructura típica de timeline.
 2. **Política de specials** — cuando un viaje no es moto-aventura (puro
    hiking, parapente, etc), publicarlo igual pero etiquetado como special.

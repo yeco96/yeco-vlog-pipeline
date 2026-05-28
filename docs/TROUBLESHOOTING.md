@@ -253,7 +253,7 @@ vf = f"transpose=2,transpose=2,scale=1920:1080,lut3d='{lut_path}'"
 ### `gopro-contrib-data-extract.py --fourcc ACCL` revienta con `Object of type XYZ is not JSON serializable`
 **Causa**: bug del contrib extractor — no serializa el tipo XYZ del payload.
 
-**Solución**: NO usar para telemetría. Usar `gopro-to-gpx.py` (GPS solo) o `gopro-to-csv.py`. Para adrenalina, fallback a audio+visual+voz (ver `16_ADRENALINE_SCORING.md`).
+**Solución**: NO usar para telemetría. Usar `gopro-to-gpx.py` (GPS solo) o `gopro-to-csv.py`. Para adrenalina, fallback a audio+visual+voz (ver `reference/ADRENALINE_SCORING.md`).
 
 ### ebur128 metadata lines tienen prefijo `[Parsed_ametadata_X @ ADDR]`
 **Síntoma**: parser que hace `line.startswith("lavfi.r128.S=")` da array vacío.

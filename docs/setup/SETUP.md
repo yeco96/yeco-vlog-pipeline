@@ -194,7 +194,7 @@ ls -lh music/
 - `11_camping_ambient.mp3`
 - `12_regreso_reflective.mp3`
 
-Si faltan, se pueden bajar después con yt-dlp + impersonate flag (ver `04_TROUBLESHOOTING.md`).
+Si faltan, se pueden bajar después con yt-dlp + impersonate flag (ver `TROUBLESHOOTING.md`).
 
 ## 9️⃣ Copiar scripts del seed al working directory
 
@@ -295,7 +295,7 @@ python scripts/new_project.py "mi_primer_viaje"
 
 ## 🆘 Si algo falla en setup
 
-Ver `04_TROUBLESHOOTING.md` para errores conocidos. Top 3 más comunes:
+Ver `TROUBLESHOOTING.md` para errores conocidos. Top 3 más comunes:
 
 1. **`pip install` falla con "file in use"** → Cerrar VSCode/IDE/cualquier app de Python, retry
 2. **ffmpeg path no encontrado** → buscar con `find` (comando arriba) y actualizar `env.sh`

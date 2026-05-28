@@ -122,7 +122,7 @@ En pantalla aparecen frases que dijo Yeco. **No** banners de noticiero.
 - Máximo **1 pull-quote cada ~90 s**. Si el paisaje es épico, **silencio** de
   texto, no banner.
 
-Detalle: ver `docs/02_PREFERENCES.md` y memoria `feedback_pull_quotes.md`.
+Detalle: ver `docs/PREFERENCES.md` y memoria `feedback_pull_quotes.md`.
 
 ---
 
@@ -139,7 +139,7 @@ Detalle: ver `docs/02_PREFERENCES.md` y memoria `feedback_pull_quotes.md`.
 | Voiceover | NO (el usuario no graba VO) |
 | Estructura narrativa | `C+ Documental Itinerario` (Sinewan / Itchy Boots) |
 
-Full detalle en `docs/02_PREFERENCES.md`. **Si cambia algo, actualizar ese doc**.
+Full detalle en `docs/PREFERENCES.md`. **Si cambia algo, actualizar ese doc**.
 
 ---
 
@@ -208,7 +208,7 @@ Orden de operaciones para CUALQUIER tarea no trivial:
 4. Leer `README.md` del viaje activo.
 5. Leer `scripts/manifest.yaml` si vas a correr scripts (declara inputs/outputs).
 6. Leer `docs/OBJETIVO.md` si vas a tomar decisiones editoriales (norte del canal).
-7. Leer `docs/02_PREFERENCES.md` para defaults técnicos.
+7. Leer `docs/PREFERENCES.md` para defaults técnicos.
 8. Confirmar el plan con el usuario antes de cambios destructivos (borrar
    `work/`, re-render full, mover archivos entre proyectos).
 9. Ejecutar, **actualizar `status.yaml`** con la decisión tomada (date, phase,
@@ -220,5 +220,5 @@ Orden de operaciones para CUALQUIER tarea no trivial:
 - 🔴 `docs/COMO_HACER_UN_VIDEO.md` — master playbook (entry point para video)
 - 🔴 `docs/OBJETIVO.md` — norte editorial absoluto del canal
 - 🟡 `README.md` — overview público del repo
-- 🟡 `docs/04_TROUBLESHOOTING.md` — errores conocidos + fix
+- 🟡 `docs/TROUBLESHOOTING.md` — errores conocidos + fix
 - ⚪ Resto de docs/ — referencias profundas (indexadas en COMO_HACER_UN_VIDEO §"Índice de docs")

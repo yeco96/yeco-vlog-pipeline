@@ -1,10 +1,10 @@
 # 14 · Quickstart Tutorial — primer video end-to-end
 
 Walkthrough completo asumiendo que ya tenés:
-- Setup hecho (ver `00_SETUP.md`)
+- Setup hecho (ver `SETUP.md`)
 - Clips GoPro de un viaje en `raw/`
 
-Si NO tenés el setup → leer `00_SETUP.md` primero.
+Si NO tenés el setup → leer `SETUP.md` primero.
 
 ## 🎬 Tutorial: "Mi primer viaje" en 10 pasos
 
@@ -216,9 +216,9 @@ python scripts/cleanup_workspace.py "nombre_viaje_anterior"
 
 ## 🆘 Si algo falla
 
-1. Buscar error en `04_TROUBLESHOOTING.md`
+1. Buscar error en `TROUBLESHOOTING.md`
 2. Verificar el log relevante en `work/`
-3. Confirmar que setup está completo (`00_SETUP.md` checklist)
+3. Confirmar que setup está completo (`SETUP.md` checklist)
 4. Decir a Claude el error específico
 
 ## 🎯 Recomendación final
