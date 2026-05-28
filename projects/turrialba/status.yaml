@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 
 project:
   name: turrialba
@@ -34,6 +34,10 @@ inputs:
   music_tracks_used: []
 
 overrides: []
+
+# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
+# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
+decisions: []
 
 pending:
   - "Decidir formato: convertir GPR → MP4/DNG (GoPro Player, gpr_tools) o re-exportar de cámara"

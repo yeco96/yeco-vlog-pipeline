@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 
 project:
   name: quepos_2025-06-22
@@ -52,6 +52,10 @@ inputs:
   music_tracks_used: []           # llenar al revisar timeline
 
 overrides: []
+
+# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
+# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
+decisions: []
 
 pending:
   - "Revisar mp4 + Shorts en VLC (orientación, audio, pull-quotes)"

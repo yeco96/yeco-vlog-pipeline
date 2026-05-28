@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 
 project:
   name: poas_v3
@@ -55,6 +55,16 @@ inputs:
   music_tracks_used: []
 
 overrides: []
+
+# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
+# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
+decisions:
+  - date: 2026-05-27
+    phase: validation
+    decision: "Re-hacer pull-quotes con criterio natural (sentence case, máx 1/90s)"
+    rationale: "Render actual fue rechazado por banners robóticos en mayúsculas"
+    made_by: human
+    references: ["docs/PULL_QUOTES_GUIDE.md"]
 
 pending:
   - "Llenar clip_annotation.yaml (template en templates/clip_annotation.yaml)"

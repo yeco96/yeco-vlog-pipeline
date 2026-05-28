@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 
 project:
   name: providencia_v3
@@ -52,6 +52,16 @@ inputs:
   music_tracks_used: []           # llenar al revisar timeline_v3_providencia_v3.json
 
 overrides: []
+
+# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
+# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
+decisions:
+  - date: 2026-05-23
+    phase: post_render
+    decision: "Re-transcribir 5 clips críticos con large-v3 word-level"
+    rationale: "Medium colapsó clips >7 min y neutralizó acento tico"
+    made_by: ai
+    references: ["work/transcripts_v3/"]
 
 pending:
   - "Usuario reproduce mp4 + Shorts en VLC y valida orientación/audio/pull-quotes"

@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 
 project:
   name: montana
@@ -62,6 +62,15 @@ inputs:
 
 overrides:
   - "Primer vlog, fuente de la mayoría de defaults del canal — referencia editorial."
+
+# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
+# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
+decisions:
+  - date: 2026-05-23
+    phase: render
+    decision: "Vlog v5 = canonical publicado (v3/v4 quedan como histórico)"
+    rationale: "Tercera iteración aprobada por usuario, subida a YouTube"
+    made_by: human
 
 pending: []
 
