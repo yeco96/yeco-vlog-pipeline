@@ -9,11 +9,19 @@ Royalty-free de Pixabay Music + YouTube (No Copyright) — uso comercial OK.
 music/
 ├── 01_intro_adventure.mp3 .. 12_regreso_reflective.mp3   ← catálogo base (cinematic)
 └── rock/
-    ├── 13_intro_cinematic_tension.mp3   (31s, build-up)
-    ├── 14_funk_sport_motovlog.mp3       (186s, midtempo motovlog)
-    ├── 15_heavy_rock_offroad.mp3        (129s, intense para caídas)
-    └── 16_rock_instrumental_outro.mp3   (110s, cierre)
+    ├── 13_intro_cinematic_tension.mp3   (31s, build-up tenso para cold open)
+    ├── 14_funk_sport_motovlog.mp3       (186s, midtempo motovlog, vibe funk)
+    └── 16_rock_instrumental_outro.mp3   (110s, rock instrumental general-purpose)
 ```
+
+> **NOTA**: el slot `15_*` está vacío — el track original ahí (`15_heavy_rock_offroad.mp3`)
+> se eliminó el 2026-05-28 porque al usuario no le encajó el mood. Próximo
+> track de rock va con `15_`.
+
+> **Para descargar más música**: usar el agente `music-downloader` (global,
+> `~/.claude/agents/music-downloader.md`). Maneja yt-dlp + verificación
+> anti-cover + renombrado + update del catálogo. Solo decile el género y
+> el mood (e.g. "bajame 3 latinos para video con tema costero").
 
 **Géneros futuros** (mismo patrón `music/<genero>/<NN_descripcion>.mp3`):
 - `rock/` — listo ✓
