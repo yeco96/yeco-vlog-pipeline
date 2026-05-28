@@ -1,16 +1,14 @@
 # PLAN_MEJORAS — Cerrar la brecha audit → norte editorial
 
-> 📝 **Nota (2026-05-28)**: el proyecto `montana/` mencionado en este doc
-> fue renombrado a `DeLaMontana_alPacifico/`. Donde leas "montana", el
-> path actual es `projects/DeLaMontana_alPacifico/`.
+> 📝 Cuando este doc menciona `montana/`, el path actual es
+> `projects/DeLaMontana_alPacifico/` (renombrado).
 
-Generado 2026-05-28 a partir del audit de los 47 videos publicados de
-@yecoCR y de la lectura completa de `scripts/render_v3.py` +
-`scripts/manifest.yaml` + las cuatro `projects/<viaje>/` activas.
+Audit basado en los 47 videos publicados de @yecoCR + lectura completa
+de `scripts/render_v3.py` + `scripts/manifest.yaml` + las cuatro
+`projects/<viaje>/` activas.
 
 Norte: `docs/OBJETIVO.md` (no se toca).
-Defaults técnicos: `docs/02_PREFERENCES.md` (corregido hoy — ver § "Anexo:
-correcciones a 02_PREFERENCES").
+Defaults técnicos: `docs/02_PREFERENCES.md`.
 
 ---
 
@@ -211,7 +209,7 @@ Numeradas por orden de ejecución. Cada una pisa una causa concreta del audit.
 
 ## 4. Acción inmediata sobre el viaje activo
 
-Sin B1 resuelto, asumo conservador que **providencia_v3** es el más cercano a publicar (renderizado 2026-05-24, falta validar VLC + extender, no publicado todavía). Si B1 confirma que el "Los Santos → Puriscal" es otro, sustituir el nombre pero el plan se mantiene.
+Sin B1 resuelto, asumo conservador que **providencia_v3** es el más cercano a publicar (renderizado, falta validar VLC + extender, no publicado todavía). Si B1 confirma que el "Los Santos → Puriscal" es otro, sustituir el nombre pero el plan se mantiene.
 
 **Antes de publicar providencia_v3** aplicar en orden:
 
@@ -236,7 +234,7 @@ Sin B1 resuelto, asumo conservador que **providencia_v3** es el más cercano a p
 
 ## 6. Anexo — correcciones a `docs/02_PREFERENCES.md`
 
-Se cambió hoy (2026-05-28) para que el doc **refleje el código real**, no aspiraciones. Las features que están aspiradas pero no existen se bajan a un bloque "Pendiente render v3.1". Las que están vacías por annotation (no por código) quedan ✅ con una nota explícita.
+El doc fue ajustado para **reflejar el código real**, no aspiraciones. Las features aspiradas pero no implementadas se bajan a un bloque "Pendiente render v3.1". Las que están vacías por annotation (no por código) quedan ✅ con nota explícita.
 
 Diff conceptual:
 - § Tier improvements aplicar: separar en 3 sub-listas (`código + data OK`, `código OK pero rellenar annotation`, `pendiente render v3.1`).

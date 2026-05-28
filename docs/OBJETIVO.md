@@ -1,8 +1,8 @@
 # OBJETIVO — Norte editorial del canal @yecoCR
 
 Este doc captura **qué querés lograr con el canal, qué NO se toca, qué se
-mejora y por qué**. Basado en análisis de los 47 videos del canal
-(2020-03 → 2026-05) hecho el 2026-05-28, no en suposiciones.
+mejora y por qué**. Basado en análisis de los 47 videos publicados del canal
+(2020-03 → 2026-05), no en suposiciones.
 
 Si lo de acá entra en conflicto con otro doc, **este manda**. Para defaults
 técnicos ver `02_PREFERENCES.md`; para referentes ver `10_REFERENCE_CREATORS.md`.
@@ -22,10 +22,7 @@ técnicos ver `02_PREFERENCES.md`; para referentes ver `10_REFERENCE_CREATORS.md
 
 ### Duración — guía data-driven (no regla rígida)
 
-El audit del canal (2026-05-28) mostró que 7 de los top-10 hits son >25 min.
-Pero eso es **correlación, no causa**. La causa es: viajes con mucho
-contenido editorial = videos largos = más tiempo de visualización = más
-push del algoritmo.
+7 de los top-10 hits del canal son >25 min. Pero eso es **correlación, no causa**. La causa es: viajes con mucho contenido editorial = videos largos = más tiempo de visualización = más push del algoritmo.
 
 **Regla actualizada**: la duración la decide el **contenido real del
 material**, no un target arbitrario.
@@ -104,7 +101,7 @@ lo que tu audiencia fiel premia (engagement 5-8%, vs 1-3% promedio YouTube).
 
 ## 3. Lo que la data muestra que falla
 
-Identificado en el audit 2026-05-28 sobre los 47 videos publicados.
+Identificado sobre los 47 videos publicados.
 
 | Problema | Evidencia | Costo |
 |---|---|---|
@@ -118,7 +115,7 @@ Identificado en el audit 2026-05-28 sobre los 47 videos publicados.
 
 ---
 
-## 4. Decisiones tomadas (2026-05-28)
+## 4. Decisiones tomadas
 
 | # | Decisión | Razón |
 |---|---|---|

@@ -22,12 +22,6 @@ Características:
 
 Del catálogo de 18 (ver `05_TIER_SYSTEM.md`).
 
-> **Nota (2026-05-28)**: este bloque se corrigió a partir del audit del
-> código real de `scripts/render_v3.py`. Antes todo estaba marcado ✅ sin
-> distinguir si el código realmente lo hacía. Ahora separamos en tres
-> sub-listas honestas. Ver `PLAN_MEJORAS.md` § 2 para el detalle de la
-> brecha y § 8 (M8) para la priorización de implementar lo faltante.
-
 **A · Implementado en render_v3 y aplicar siempre** (el código lo hace, la
 annotation por defecto lo lleva):
 
@@ -107,8 +101,7 @@ Estimaciones y priorización de implementar el bloque C: ver
 | Shorts | 60-90s | 1080x1920 (blur background fit) | CRF 26 |
 | Thumbnail | — | 1920x1080 | JPEG 92% |
 
-> Duración revisada 2026-05-28 a partir del audit del canal: 7 de los top-10
-> hits son >25 min. El "largo cuando hay tema" funciona. Ver `OBJETIVO.md`.
+> Duración objetivo: 7 de los top-10 hits del canal son >25 min — el "largo cuando hay tema" funciona. Ver `OBJETIVO.md`.
 
 ## 🗺️ Datos del canal
 
@@ -178,12 +171,6 @@ comprimiendo cap XV-XVI o eliminándolos. **No forzar a 30 si el material
 no da** — mejor 20 min apretados que 28 con relleno.
 
 ## ✅ Defaults que aplico SIN preguntar
-
-> **Nota (2026-05-28)**: defaults de thumbnail re-alineados con
-> `OBJETIVO.md` § 6.5 ("thumbnail con cara + texto 3 palabras"). El default
-> anterior (16 best-of, #3, "<KM> KM EN MOTO") venía del primer vlog y no
-> matchea el patrón de los referentes (Lexie Limitless, Pows, MagaaaBassMan).
-> Ver `PLAN_MEJORAS.md` M7.
 
 Si el usuario delega, aplico:
 - Thumbnail: extraigo 16 best-of, **priorizo frames con cara detectable +
