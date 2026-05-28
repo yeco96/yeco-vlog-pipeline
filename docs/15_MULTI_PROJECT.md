@@ -64,7 +64,7 @@ Cuando iteres timelines o quemes scratch obsoleto, **no** lo dejes suelto en
 `work/`. Movelo a `work/_archive/<YYYY-MM-DD>_<descripcion>/`:
 
 ```
-projects/montana/work/_archive/
+projects/DeLaMontana_alPacifico/work/_archive/
 ├── 2026-05-23_timeline_drafts/    ← timeline_v2/v4/v5 viejos
 └── 2026-05-23_old_root_scratch/   ← scratch heredado del modelo viejo
 ```

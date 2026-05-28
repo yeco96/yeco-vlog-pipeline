@@ -49,7 +49,7 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 │   │   └── clip_annotation.yaml
 │   ├── quepos_2025-06-22/   # "Entre Más Abajo Más Bonito"
 │   ├── poas_v3/         # Volcán Poás
-│   ├── montana/         # "De La Montaña al Pacífico" (Los Santos → Quepos)
+│   ├── DeLaMontana_alPacifico/   # "De La Montaña al Pacífico" (Los Santos → Quepos)
 │   │   └── work/_archive/<fecha>_<desc>/  # versiones viejas archivadas (timelines, scratch)
 │   └── archive/         # ⚠️ POCs viejos (Remotion, etc.) — gitignored
 ├── reference/           # Assets que SÍ se commitean
@@ -152,7 +152,7 @@ Detalles completos en `docs/COMO_HACER_UN_VIDEO.md` (master playbook).
 
 | Proyecto | Título | Estado |
 |---|---|---|
-| `montana/` | "De La Montaña al Pacífico" (Los Santos → Quepos) | ✅ Publicado en YouTube |
+| `DeLaMontana_alPacifico/` | "De La Montaña al Pacífico" (Los Santos → Quepos) | ✅ Publicado en YouTube |
 | `providencia_v3/` | "Vamos al Cielo" (Providencia de Dota) | Renderizado, pending review |
 | `quepos_2025-06-22/` | "Entre Más Abajo Más Bonito" (Tarrazú → Quepos) | Renderizado, pending review |
 | `poas_v3/` | Volcán Poás | Renderizado, pending review |

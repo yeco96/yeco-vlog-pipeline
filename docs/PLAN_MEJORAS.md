@@ -1,5 +1,9 @@
 # PLAN_MEJORAS — Cerrar la brecha audit → norte editorial
 
+> 📝 **Nota (2026-05-28)**: el proyecto `montana/` mencionado en este doc
+> fue renombrado a `DeLaMontana_alPacifico/`. Donde leas "montana", el
+> path actual es `projects/DeLaMontana_alPacifico/`.
+
 Generado 2026-05-28 a partir del audit de los 47 videos publicados de
 @yecoCR y de la lectura completa de `scripts/render_v3.py` +
 `scripts/manifest.yaml` + las cuatro `projects/<viaje>/` activas.

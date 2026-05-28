@@ -7,7 +7,7 @@ export REFERENCE_DIR="$PROJECT_ROOT/reference"
 # Per-proyecto: RAW_DIR/WORK_DIR/OUTPUT_DIR los exporta cada script desde
 # projects/<viaje>/ — no hay más "scratch raíz" compartido.
 # Helper si querés trabajar contra un viaje específico desde la shell:
-#   export ACTIVE_PROJECT="$PROJECT_ROOT/projects/montana"
+#   export ACTIVE_PROJECT="$PROJECT_ROOT/projects/DeLaMontana_alPacifico"
 #   export RAW_DIR="$ACTIVE_PROJECT/raw"
 #   export WORK_DIR="$ACTIVE_PROJECT/work"
 #   export OUTPUT_DIR="$ACTIVE_PROJECT/output"
