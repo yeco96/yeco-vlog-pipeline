@@ -57,6 +57,7 @@ Lectura en orden recomendado para una AI nueva. Marcado con 🔴 lo crítico, �
 | ⚪ `docs/08_BRAND_IDENTITY.md` | Diseño thumbnails / overlays | Voz, tono, paleta |
 | ⚪ `docs/09_PUBLISHING_PLAYBOOK.md` | Antes de subir a YouTube | Títulos, hashtags, timing |
 | ⚪ `docs/11_VIRAL_MOMENTS_CATALOG.md` | Análisis de hooks | Qué momentos virales recurren |
+| 🟡 `docs/PULL_QUOTES_GUIDE.md` | Antes de aceptar pull_quotes auto-generados | Criterios para que suenen naturales (no banner) — aplica a todo el canal |
 | ⚪ `docs/13_AI_CAPABILITIES_GAPS.md` | Honest assessment | Qué hace bien la AI vs qué requiere humano |
 | ⚪ `docs/14_QUICKSTART_TUTORIAL.md` | Si arrancás desde cero por primera vez | Setup paso a paso |
 | ⚪ `docs/12_BACKUP_STRATEGY.md` | Pre/post viaje grande | 3-2-1 backup, recovery |
@@ -251,18 +252,32 @@ Reglas para evitar overlay overload (validate_pacing lo enforce):
 
 ### E. ¿Cuándo extender duración del timeline?
 
+**No usar target fijo**. Correr siempre primero:
+
+```bash
+python scripts/recommend_duration.py projects/<viaje>
 ```
-¿La duración actual es <22 min? (target OBJETIVO 22-30)
-├── SÍ → ¿Hay material disponible en top scores que no está en cut?
-│         ├── SÍ → propose_timeline_extension.py --target=25
-│         │         + revisar candidatos en *_25min.md
-│         │         + agregar manualmente con narrativa coherente
-│         └── NO → ¿El viaje genuinamente da para más?
-│                  ├── SÍ → re-revisar exclusiones del YAML, hay clips
-│                  │         marcados "baja" que podrían sumar
-│                  └── NO → mantener corto. Mejor 15 min sólido que 25 forzado.
-└── NO → ¿>30 min? Cortar agresivo, mantener narrative
+
+El script computa duración óptima data-driven (picos adr + cinematic + story
++ lugares + multi-dim + climax). Output dice:
+- Recomendación en minutos
+- Comparación vs timeline actual
+- Veredicto (corto / OK / largo / muy rico considerar serie)
+
 ```
+recomendación = X min, actual = Y min
+├── Y < X − 2 → timeline está corto. Agregar clips top-score:
+│               python scripts/propose_timeline_extension.py <proj> --target=X
+│               revisar timeline_v3_proposed_<X>min.md
+├── |Y − X| ≤ 2 → alineado, no tocar
+├── Y > X + 2 → timeline está largo, hay relleno. Revisar EDITORIAL_REVIEW
+│               para clips weak (no en top-30 de ninguna dimensión)
+└── X > 32 → contenido muy rico, considerá serie 2 capítulos
+              (ver docs/OBJETIVO.md § 4.3)
+```
+
+**Anti-pattern**: forzar 22-30 min cuando `recommend_duration` dice 15.
+Genera relleno. Mejor 15 sólidos que 25 con drag.
 
 ### F. ¿Cuándo usar `--no-rnnoise`?
 

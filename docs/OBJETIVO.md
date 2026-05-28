@@ -11,13 +11,54 @@ técnicos ver `02_PREFERENCES.md`; para referentes ver `10_REFERENCE_CREATORS.md
 
 ## 1. Norte editorial
 
-> Vlogs de aventura Costa Rica en moto + exploración, **22-30 min** en
-> formato *documental itinerario*, con micro-conflictos reales narrados en
-> voz tica auténtica. Foco geográfico en **viajes que salen de Los Santos**
-> (el techo de views está afuera de la zona de casa). Calidad sobre
-> frecuencia: **1 vlog largo cada 3-4 semanas** + 1-2 Shorts cortados del
-> mismo viaje. Hiking / parapente / escalada / 4x4 quedan como **specials
-> 1-2 veces al año**, no como contenido regular.
+> Vlogs de aventura Costa Rica en moto + exploración, **duración data-driven
+> según contenido** (idealmente 15-30 min, ver más abajo), en formato
+> *documental itinerario*, con micro-conflictos reales narrados en voz tica
+> auténtica. Foco geográfico en **viajes que salen de Los Santos** (el techo
+> de views está afuera de la zona de casa). Calidad sobre frecuencia: **1
+> vlog largo cada 3-4 semanas** + 1-2 Shorts cortados del mismo viaje.
+> Hiking / parapente / escalada / 4x4 quedan como **specials 1-2 veces al
+> año**, no como contenido regular.
+
+### Duración — guía data-driven (no regla rígida)
+
+El audit del canal (2026-05-28) mostró que 7 de los top-10 hits son >25 min.
+Pero eso es **correlación, no causa**. La causa es: viajes con mucho
+contenido editorial = videos largos = más tiempo de visualización = más
+push del algoritmo.
+
+**Regla actualizada**: la duración la decide el **contenido real del
+material**, no un target arbitrario.
+
+Correr antes de tomar la decisión editorial:
+
+```bash
+python scripts/recommend_duration.py projects/<viaje>
+```
+
+El script computa duración óptima basándose en:
+- Picos adrenaline (cada uno = 18s de impacto)
+- Clips cinematográficos top (paisajes wide, 30s c/u)
+- Clips narrativos (story score ≥40, 45s c/u)
+- Lugares únicos visitados (geocode, 90s c/u)
+- Multi-dim gems (top en ≥2 dimensiones, bonus 30s)
+- Climax presente (+90s)
+- Cap min 8 min, max 40 min, nunca >50% del raw disponible
+
+**Cómo interpretar**:
+- **<12 min recomendado**: el viaje no da para vlog largo. Considerá Short, o
+  combinar con otro viaje. NO forces 25 min con relleno.
+- **12-18 min**: vlog corto-medio. OK para viajes específicos (puro hiking,
+  jornada de un día sin drama).
+- **18-25 min**: sweet spot del canal. La mayoría de los viajes con riqueza
+  editorial normal caen acá.
+- **25-30 min**: viaje rico (caída + cultural moments + paisajes + 3+ lugares).
+- **>30 min**: viaje muy rico. **Considerá serie de 2 capítulos** en lugar de
+  single largo (mantiene retention entre episodios, ver § 2.4).
+
+**Anti-pattern**: NO forzar duración para alcanzar 22-30 si el contenido no
+da. Mejor 15 min sólidos que 28 con relleno. Mejor 35 min ricos partidos en
+serie de 2× que un solo episodio de 35 que cansa.
 
 Métricas norte (objetivos a 12 meses):
 
