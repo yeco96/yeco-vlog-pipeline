@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-05-28T14:00:52.971163",
+  "viaje": "providencia_v3",
+  "threshold_lu": -18.0,
+  "user_flagged": 0,
+  "auto_detected": 3,
+  "skipped_no_data": 0,
+  "clips": [
+    {
+      "clip": "GX013945.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-11.1 > -18.0 · 96% sostenido alto · std_lu=2.4 (extremadamente estable) · dur 449s",
+      "n_signals": 4,
+      "dur_s": 449.45,
+      "metrics": {
+        "mean_lu": -11.12,
+        "std_lu": 2.4,
+        "sustained_high_ratio": 0.963,
+        "samples": 4465
+      }
+    },
+    {
+      "clip": "GX013947.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-12.5 > -18.0 · 100% sostenido alto · std_lu=2.4 (extremadamente estable) · dur 333s",
+      "n_signals": 4,
+      "dur_s": 332.6,
+      "metrics": {
+        "mean_lu": -12.46,
+        "std_lu": 2.42,
+        "sustained_high_ratio": 0.997,
+        "samples": 3296
+      }
+    },
+    {
+      "clip": "GX013949.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.3 > -18.0 · 99% sostenido alto · std_lu=1.8 (extremadamente estable) · dur 528s",
+      "n_signals": 4,
+      "dur_s": 527.56,
+      "metrics": {
+        "mean_lu": -10.32,
+        "std_lu": 1.82,
+        "sustained_high_ratio": 0.987,
+        "samples": 5246
+      }
+    }
+  ]
+}

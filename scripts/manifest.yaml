@@ -253,6 +253,20 @@ scripts:
       - "--dry-run: imprime propuesta sin escribir el YAML"
       - "--force: sobrescribe roles existentes (default: preserva ediciones humanas)"
 
+  detect_risky_audio:
+    one_line: "Flaggea clips con audio sospechoso de música/copyright (loudness sostenido + baja varianza). Sugiere mute_audio. G7 lo respeta."
+    phase: analysis
+    inputs:
+      - "projects/<viaje>/work/intensity/<stem>.json"
+      - "projects/<viaje>/work/inventory.json"
+      - "projects/<viaje>/clip_annotation.yaml (lee mute_audio existentes)"
+    outputs: ["projects/<viaje>/work/risky_audio.json"]
+    depends_on: ["analyze_intensity", "inventory"]
+    duration_estimate: 1
+    flags:
+      - "--threshold-lu N: corte de loudness (default -18, estricto)"
+      - "--force: sobrescribe"
+
   detect_human_moments:
     one_line: "Detecta momentos humanos (risa, reacción paisaje, duda, conversación, cansancio, silencio bonito) que las métricas de adrenaline no capturan"
     phase: analysis

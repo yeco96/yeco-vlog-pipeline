@@ -354,6 +354,72 @@ def check_retention_gates(timeline, events, total_dur, project_dir):
         "fix": "mover climax a 60-75% del video; marcar act:climax o is_payoff:true"
     }
 
+    # G7 — Audio safety (copyright / música nativa)
+    risky_user = set()         # clips el usuario marcó (mute_audio o audio_nota)
+    risky_auto = set()         # clips que detect_risky_audio.py flaggeó
+    risky_reasons = {}         # {clip: reason_str}
+    if project_dir and yaml is not None:
+        ann_path = project_dir / "clip_annotation.yaml"
+        if ann_path.exists():
+            try:
+                ann = yaml.safe_load(ann_path.read_text(encoding="utf-8")) or {}
+                for k, v in (ann.get("clips") or {}).items():
+                    if not isinstance(v, dict):
+                        continue
+                    reasons = []
+                    if v.get("mute_audio"):
+                        reasons.append("mute_audio: true")
+                    an = (v.get("audio_nota") or "").strip()
+                    if an:
+                        reasons.append(an)
+                    if reasons:
+                        for key in (k, k + ".MP4"):
+                            risky_user.add(key)
+                            risky_reasons[key] = "; ".join(reasons)
+            except Exception:
+                pass
+    if project_dir:
+        ra_path = project_dir / "work" / "risky_audio.json"
+        if ra_path.exists():
+            try:
+                ra = json.loads(ra_path.read_text(encoding="utf-8"))
+                for c in ra.get("clips", []):
+                    name = c.get("clip", "")
+                    if c.get("source") == "auto":
+                        risky_auto.add(name)
+                        risky_reasons.setdefault(name, c.get("reason", ""))
+            except Exception:
+                pass
+
+    g7_failures = []   # (clip, reason) — riesgo del usuario sin mutear
+    g7_warnings = []   # (clip, reason) — sugerencia AI no confirmada
+    seen_clip_src = set()
+    for clip in timeline["clips"]:
+        src = clip.get("src", "")
+        if src in seen_clip_src:
+            continue
+        seen_clip_src.add(src)
+        is_muted = bool(clip.get("mute_audio"))
+        if src in risky_user and not is_muted:
+            g7_failures.append((src, risky_reasons.get(src, "riesgo audio")))
+        elif src in risky_auto and not is_muted:
+            g7_warnings.append((src, risky_reasons.get(src, "candidato AI")))
+    g7_pass = not g7_failures
+    if g7_failures:
+        g7_detail = (f"{len(g7_failures)} clip(s) marcados riesgosos en timeline "
+                     f"sin mute_audio: {[c for c, _ in g7_failures[:3]]}")
+    elif g7_warnings:
+        g7_detail = f"{len(g7_warnings)} clip(s) sospechosos por AI (revisar a oído)"
+    else:
+        g7_detail = "sin clips riesgosos sin mutear"
+    gates["G7_audio_safety"] = {
+        "pass": g7_pass,
+        "detail": g7_detail,
+        "fix": "marcar mute_audio: true en timeline (o en clip_annotation y "
+               "regenerar) — o sacar el clip del timeline",
+        "_warnings": g7_warnings,
+    }
+
     # G6 — Cierre breve (último chapter o último beat <60s antes del fin)
     last_chapter_start = max((ch["start"] for ch in timeline.get("chapters", [])
                               if ch.get("start", 0) > 0), default=0)
@@ -377,16 +443,19 @@ def check_retention_gates(timeline, events, total_dur, project_dir):
 def print_retention_report(gates):
     print()
     print("=" * 70)
-    print("RETENTION GATES (factor #1 YouTube)")
+    print("RETENTION GATES (factor #1 YouTube) + AUDIO SAFETY")
     print("=" * 70)
     print()
     failed = []
     for gate_id, g in gates.items():
         mark = "✓ PASS" if g["pass"] else "✗ FAIL"
-        label = gate_id.split("_", 1)[1] if "_" in gate_id else gate_id
         print(f"  {mark}  {gate_id:<22}  {g['detail']}")
         if not g["pass"]:
             failed.append((gate_id, g))
+        # Warnings AI-detectados (G7) — info, no bloquea
+        warns = g.get("_warnings") or []
+        for clip, reason in warns[:5]:
+            print(f"         ⚠️  AI candidato: {clip} — {reason[:55]}")
     if failed:
         print()
         print("  Cómo arreglar:")
