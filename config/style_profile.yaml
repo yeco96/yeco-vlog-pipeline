@@ -14,7 +14,7 @@ descripcion: "Motoaventura Costa Rica · documental itinerario"
 
 # ─── Pacing ─────────────────────────────────────────────────────────
 pacing:
-  gap_threshold_s: 12.0                # propose_pacing_fixes, validate_pacing
+  gap_threshold_s: 9.0                 # bajado de 12.0 el 2026-05-28 por feedback_loop (cliffs comunes en 9 videos del canal)
   dialogue_density_target: 6.0         # eventos/min (5-7 sweet spot adventure)
   road_repetition_max_s: 45            # carretera plana max antes de B-roll
   chapter_length_min_s: 45             # validate_upload_readiness
@@ -22,13 +22,13 @@ pacing:
 
 # ─── Hook (primeros 15s) ────────────────────────────────────────────
 hook:
-  min_score: 70                        # score_hook_strength.py
+  min_score: 80                        # subido de 70 el 2026-05-28 por feedback_loop (hook avg real del canal: 41.7%, todos los videos quedan abajo del threshold)
   window_s: 15
   face_window_s: 5
 
 # ─── Highlight intro / cold open ────────────────────────────────────
 intro:
-  reel_cuts: 6                         # build_highlight_intro.py
+  reel_cuts: 8                         # subido de 6 el 2026-05-28 por feedback_loop (más cortes en intro = más estímulo visual 0-15s)
   reel_duration_per_cut: 1.5           # s
   first_cut_speed: 0.7                 # speed-ramp cinematic
   first_cut_duration: 2.5
