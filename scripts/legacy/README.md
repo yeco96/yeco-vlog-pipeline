@@ -1,29 +1,22 @@
 # scripts/legacy/
 
-Archivos obsoletos preservados como referencia histórica. **No usar en producción.**
+Archivos preservados como **referencia para implementar features futuras**. No usar en producción directa.
 
-| Archivo | Qué era | Por qué está aquí |
-|---|---|---|
-| `render_v5.py` | "Kitchen sink edition" experimental con film grain, SFX timing, music crossfade, ambient track, compand, CRF 20, AAC 256k, chromatic aberration | Sus features útiles fueron **portadas al `render_v3.py` canonical** en el merge de mayo 2026. Ken Burns NO portado porque `zoompan` crashea con `Cannot allocate memory` al 16% con ~40 clips (ver comentario en `render_v5.py:54`). Reimplementar como pre-render por clip + concat antes de habilitar. |
-| `retranscribe_collapsed.py` | Script one-off para re-transcribir 8 clips colapsados de Providencia + Quepos con `large-v3` + `word_timestamps=True` | Útil como **template** de cómo invocar large-v3 sobre clips críticos. La lista de clips es data-specific (mayo 2026). Para uso futuro: copiar y adaptar la lista `CLIPS`. |
-| `overnight_chain.sh` | Cadena overnight one-shot que ejecutó render Providencia v2 + post-render + POAS pipeline completo en una corrida nocturna | Histórico — corrió exitosamente, ya no se reusa porque las cadenas overnight ahora son ad-hoc. |
-| `_*.py` (varios) | Helpers one-shot de migraciones estructurales (mayo 2026): unify scripts, redistribute per-project, reorganize work, refactor scripts, fix refactor bugs, consolidate scripts, flatten seed, move raw/output | Ya ejecutados. Preservados como **documentación de los pasos** del cleanup en caso de necesitar entender qué se movió/cambió. |
+| Archivo | Para qué se preserva |
+|---|---|
+| `render_v5.py` | Reference implementation de features pendientes en `render_v3.py`: **SFX timing** (`adelay+amix` per evento), **music crossfade** entre tracks, **ambient track**, **chromatic aberration**. Cuando se implementen J-cuts reales o xfade entre chapters, ver acá primero. Ken Burns NO portado por bug de memory crash (`zoompan` con ~40 clips → "Cannot allocate memory" al 16%) — ver comentario en `render_v5.py:54`. |
+| `retranscribe_collapsed.py` | Template para re-transcribir clips críticos con `large-v3` + `word_timestamps`. La lista de clips actual es data-specific de mayo 2026 (providencia + quepos) — copiar y adaptar `CLIPS` para nuevos proyectos. Hoy `scripts/whisper_retranscribe_largev3.py --clip=X` hace lo mismo parametrizado, pero esto sirve si querés hardcoded list. |
 
-**Eliminados (truly dead)**:
-- `render_pipeline.py` — primera versión sin LUT, 100% supersedida. No volverá a correr.
-- `whisper_poc.py` — proof of concept de 1 clip, reemplazado por `whisper_batch.py`.
+## Política de esta carpeta
 
-## Por qué no se borra
+- **Mantener solo lo que tiene valor de referencia futuro** (implementación a portar, template, decisión arquitectural documentada).
+- **Borrar one-shots ejecutados** (migraciones, scripts de cleanup que corrieron y no se reusarán). Estos se commitearon en el momento que sirvieron y quedan trazables en `git log`.
+- **Si se porta un feature de acá al render canonical**, agregar nota en este README y borrar el legacy.
 
-1. **Referencia histórica**: documenta decisiones de diseño previas
-2. **Templates**: algunos (como `retranscribe_collapsed.py`) son útiles como base
-3. **Recuperación**: si una feature portada está bugged, podemos comparar con el original
-4. **Tamaño insignificante**: <50KB total
+## Borrado en cleanup 2026-05-28
 
-## Promoción a canonical
+Eliminados porque eran one-shots ya ejecutados (rescuables via `git log` si hace falta):
 
-Si alguna feature de aquí se necesita en producción, portar al script canonical
-en `scripts/` (no editar legacy). Los renders canonicales son:
-
-- **`scripts/render_v3.py`** (= `scripts/render_v3.py` por hardlink) — único render
-  vigente con todas las features mergeadas.
+- `_consolidate_scripts.py`, `_unify_scripts.py`, `_redistribute_per_project.py`, `_reorganize_workdirs.py`, `_refactor_project_scripts.py`, `_fix_refactor_bugs.py`, `_flatten_seed.py`, `_move_raw_output.py` — migraciones estructurales del cleanup de mayo 2026
+- `overnight_chain.sh` — chain runner de una corrida nocturna histórica
+- `render_pipeline.py`, `whisper_poc.py` — versiones obsoletas borradas en sesiones previas

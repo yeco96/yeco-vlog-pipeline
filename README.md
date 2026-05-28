@@ -27,17 +27,17 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 │   ├── build_text_overlays.py
 │   ├── inventory.py, whisper_batch.py, detect_rotation.py, extract_gps_batch.py, ...
 │   ├── new_project.py, orchestrator.py, self_contain_project.py, ...
-│   ├── env.sh, SCRIPTS_CATALOG.md
-│   └── legacy/          # versiones obsoletas (render_v5, render_pipeline, _*.py one-shots)
-├── docs/                # Documentación del pipeline (19 .md numerados + README)
-│   ├── 00_SETUP.md      # instalación del entorno
-│   ├── 01_PIPELINE.md   # workflow paso a paso
-│   ├── 02_PREFERENCES.md
-│   ├── 05_TIER_SYSTEM.md
-│   ├── 15_MULTI_PROJECT.md
-│   ├── 16_ADRENALINE_SCORING.md
-│   ├── MUSIC_CATALOG.md
-│   └── README.md
+│   ├── env.sh
+│   └── legacy/          # referencias preservadas (render_v5 para features futuras, retranscribe_collapsed template)
+├── docs/                # Documentación
+│   ├── COMO_HACER_UN_VIDEO.md   # ← MASTER PLAYBOOK (entry point)
+│   ├── OBJETIVO.md              # norte editorial del canal
+│   ├── 00_SETUP.md              # instalación del entorno
+│   ├── 02_PREFERENCES.md        # defaults técnicos
+│   ├── 05_TIER_SYSTEM.md        # catálogo 18 mejoras
+│   ├── PULL_QUOTES_GUIDE.md     # criterios pull-quotes naturales
+│   ├── MUSIC_CATALOG.md         # tracks disponibles por mood
+│   └── ...                      # ver índice completo en COMO_HACER_UN_VIDEO.md
 ├── templates/           # clip_annotation.yaml, timeline_skeleton.json, ...
 ├── examples/            # annotation_example_*.yaml, build_timeline_*.py
 ├── requirements.txt     # Python deps
@@ -87,7 +87,7 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 python scripts/new_project.py "<nombre_viaje>"
 # 1. Copiar/hardlinkear clips GoPro a raw/
 # 2. Llenar projects/<nombre>/clip_annotation.yaml (template en templates/)
-# 3. Seguir docs/01_PIPELINE.md
+# 3. Seguir docs/COMO_HACER_UN_VIDEO.md (master playbook)
 ```
 
 ### Re-renderizar un viaje existente
@@ -129,7 +129,7 @@ python scripts/build_text_overlays.py lower_third "ARMANDO CESPEDES · ZAPOTAL"
 4. **Render** con ffmpeg filter_complex (vía archivo por límite Windows 32K chars)
 5. **Post-render**: SRT, Shorts vertical, thumbnail, descripción YouTube
 
-Detalles completos en `docs/01_PIPELINE.md`.
+Detalles completos en `docs/COMO_HACER_UN_VIDEO.md` (master playbook).
 
 ## Qué se commitea (y qué no)
 

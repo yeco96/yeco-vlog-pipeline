@@ -64,8 +64,6 @@ Lectura en orden recomendado para una AI nueva. Marcado con 🔴 lo crítico, �
 | ⚪ `docs/06_FUTURE_IMPROVEMENTS.md` | Cuando hay tiempo libre | Roadmap |
 | ⚪ `docs/PLAN_MEJORAS.md` | Cuando se discute roadmap | Plan operativo |
 | ⚪ `docs/00_SETUP.md` | Instalación inicial | Setup del entorno |
-| ⚪ `docs/01_PIPELINE.md` | DEPRECATED | Reemplazado por este doc — eliminar cuando se confirme |
-| ⚪ `docs/03_INPUTS_REQUIRED.md` | DEPRECATED | Cubierto en Fase 4 acá |
 | ⚪ `docs/README.md` | Cuando alguien pregunta "qué es este repo" | Overview general |
 
 ---

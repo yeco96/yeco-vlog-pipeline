@@ -58,8 +58,9 @@ Si la comparten todos, vive en la raíz (`scripts/`, `docs/`, `templates/`,
 
 - **`scripts/`** es la **única** fuente. No existe ya `seed/scripts/` ni hardlinks
   entre carpetas (se aplanaron en commits `8c6e25a` y `de2b39a`).
-- Antes de crear un script nuevo, leé `scripts/SCRIPTS_CATALOG.md` y
-  `scripts/manifest.yaml`. Probablemente ya existe.
+- Antes de crear un script nuevo, leé el índice completo en
+  `docs/COMO_HACER_UN_VIDEO.md` § "Índice de scripts" y `scripts/manifest.yaml`.
+  Probablemente ya existe.
 - **`scripts/legacy/`** = obsoletos. No los uses, no los importes, no los edites.
 - Scripts custom de un viaje van en `projects/<viaje>/scripts/`, NUNCA en
   `scripts/` raíz (los custom tienen `clips=[...]` hardcoded de ese viaje).
