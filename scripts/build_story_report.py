@@ -1,4 +1,13 @@
-r"""Story report editorial — formato obligatorio de 12 secciones.
+r"""Story report editorial — documento PRINCIPAL del viaje (12 secciones).
+
+NO es un resumen rápido. Es la decisión editorial central:
+qué historia se cuenta, con qué hook, qué climax, qué descartar.
+Todo lo que viene después (paper_edit, timeline, render) se construye
+sobre este doc. Hacerlo superficial = video sin alma.
+
+El script corre en ~1s pero el documento requiere lectura + criterio
+editorial — típicamente 20-40 min entre revisar las 12 secciones,
+ajustar la propuesta de la AI y llenar la sección 12 (decisión).
 
 Genera `projects/<viaje>/work/story_report.md` para que el humano apruebe
 QUÉ video se va a contar ANTES de tocar guión, paper edit o timeline JSON.
@@ -866,8 +875,10 @@ def render_md(viaje, ann, inv, transcripts, geocode, adr, intensity_master,
     L = []
     L.append(f"# Story report — {title}")
     L.append("")
-    L.append("> Propuesta editorial para aprobar ANTES de tocar guión / paper edit / timeline.")
-    L.append("> Leé las 12 secciones (~3-5 min). Llená la sección 12 al final con tu decisión.")
+    L.append("> **Documento editorial principal del viaje.** Acá se decide qué video se cuenta.")
+    L.append("> Todo lo que viene después (paper_edit, timeline, render) depende de este doc.")
+    L.append("> Leé las 12 secciones con criterio (típico: 20-40 min). Llená la sección 12 al final con tu decisión.")
+    L.append("> No tratés esto como un resumen rápido — si lo aprobás superficial, el video sale superficial.")
     L.append("")
     L.append(f"**Material**: {total_clips} clips · {fmt_hms(total_dur)} raw  ")
     if places:
@@ -930,7 +941,8 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(md, encoding="utf-8")
     print(f"[OK] {out_path.relative_to(PROJ)} ({len(md):,} chars)")
-    print(f"\nLeé el doc (~3-5 min). Llená la sección 12 y marcá aprobado: true.")
+    print(f"\nEste es el documento editorial principal del viaje.")
+    print(f"Leélo con criterio (típico: 20-40 min). Llená la sección 12 con tu decisión.")
     print(f"Después: python scripts/build_paper_edit.py {args.viaje}")
 
 

@@ -375,7 +375,7 @@ scripts:
       - "--force: sobrescribe si existe"
 
   build_story_report:
-    one_line: "Story report editorial RESUMIDO (top momentos/frases/paisajes, climax cand., descartes, 3 historias A/B/C, 3 títulos). Leer ANTES de timeline."
+    one_line: "DOCUMENTO EDITORIAL PRINCIPAL (12 secciones). Propuesta de historia, hooks, roles, climax, descartes, estructura, títulos, Shorts. Requiere criterio editorial — NO es resumen rápido."
     phase: timeline
     inputs:
       - "projects/<viaje>/work/adrenaline.json"
@@ -385,11 +385,17 @@ scripts:
       - "projects/<viaje>/work/intensity_master.json (opcional)"
       - "projects/<viaje>/clip_annotation.yaml (opcional)"
       - "projects/<viaje>/pretrip_brief.md (opcional)"
+      - "projects/<viaje>/work/vertical_candidates.json (opcional)"
+      - "projects/<viaje>/work/human_moments.json (opcional)"
     outputs: ["projects/<viaje>/work/story_report.md"]
     depends_on: ["score_adrenaline", "inventory", "geocode_route", "whisper_batch"]
-    duration_estimate: 1
+    duration_estimate: 5  # script en 1s. El doc requiere ~20-40 min de lectura+decisión humana.
     flags:
       - "--force: sobrescribe si ya existe"
+    notes: |
+      Este NO es un artefacto rápido. Es la decisión editorial central del viaje.
+      Leer secciones 1-12, llenar sección 12 con criterio, marcar aprobado: true.
+      Después de aprobar: build_paper_edit.py
 
   clip_summary:
     one_line: "RECOMENDADO: genera clip_summary.md narrativo y re-parsea ediciones humanas al YAML (puente legible entre AI y editor)"

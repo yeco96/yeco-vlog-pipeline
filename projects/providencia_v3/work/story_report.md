@@ -1,7 +1,9 @@
 # Story report — providencia_v3
 
-> Propuesta editorial para aprobar ANTES de tocar guión / paper edit / timeline.
-> Leé las 12 secciones (~3-5 min). Llená la sección 12 al final con tu decisión.
+> **Documento editorial principal del viaje.** Acá se decide qué video se cuenta.
+> Todo lo que viene después (paper_edit, timeline, render) depende de este doc.
+> Leé las 12 secciones con criterio (típico: 20-40 min). Llená la sección 12 al final con tu decisión.
+> No tratés esto como un resumen rápido — si lo aprobás superficial, el video sale superficial.
 
 **Material**: 54 clips · 1h 24min raw  
 **Lugares**: Copey, Santa María  
