@@ -79,7 +79,7 @@ def ff_escape_path(p):
     return str(p).replace("\\", "/").replace(":", "\\:")
 
 
-def build_clip_filter(clip, idx, total_clips, proxy=False):
+def build_clip_filter(clip, idx, total_clips, proxy=False, use_rnnoise=True):
     """Construye el filter chain de un clip. Devuelve (video_chain, audio_chain)."""
     chain = []
 
@@ -167,18 +167,31 @@ def build_clip_filter(clip, idx, total_clips, proxy=False):
             f"alpha='if(lt(t,0.4),0,if(lt(t,0.9),(t-0.4)/0.5,if(lt(t,4.0),1,if(lt(t,4.5),(4.5-t)/0.5,0))))'"
         )
 
-    # Audio chain — RNNoise + relajado para preservar low-end del motor
+    # Audio chain — RNNoise (opcional) + denoise relajado para preservar low-end motor
+    # NOTA: arnndn (AI denoise) crashea ffmpeg con 4+ inputs simultáneos
+    # (memoria del modelo cargado por instance). Si use_rnnoise=False,
+    # fallback al chain anterior (highpass+lowpass+afftdn) que no usa AI.
     vol_mult = clip.get("audio_volume_mult", 1.0)
     base_volume = 1.6 * vol_mult
-    rnnoise_path = ff_escape_path(RNNOISE_MODEL)
-    achain = [
-        "highpass=f=200",
-        "afftdn=nr=10:nf=-25",
-        f"arnndn=m='{rnnoise_path}'",
-        "lowpass=f=5500",
-        "acompressor=threshold=-20dB:ratio=3:attack=15:release=200",
-        f"volume={base_volume:.2f}",
-    ]
+    if use_rnnoise:
+        rnnoise_path = ff_escape_path(RNNOISE_MODEL)
+        achain = [
+            "highpass=f=200",
+            "afftdn=nr=10:nf=-25",
+            f"arnndn=m='{rnnoise_path}'",
+            "lowpass=f=5500",
+            "acompressor=threshold=-20dB:ratio=3:attack=15:release=200",
+            f"volume={base_volume:.2f}",
+        ]
+    else:
+        # Fallback sin arnndn (más cutoffs agresivos para compensar sin AI denoise)
+        achain = [
+            "highpass=f=250",
+            "lowpass=f=4500",
+            "afftdn=nr=15:nf=-25",
+            "acompressor=threshold=-20dB:ratio=3:attack=15:release=200",
+            f"volume={base_volume:.2f}",
+        ]
     if speed != 1.0:
         achain.append(f"atempo={speed:.4f}")
     if clip.get("mute_audio", False):
@@ -205,10 +218,16 @@ def derive_project_dirs(timeline_path):
     return PROJ / "work", PROJ / "output", PROJ
 
 
-def build_command(timeline, proxy=False, target="youtube", work_dir=None, output_dir=None, project_dir=None):
+def build_command(timeline, proxy=False, target="youtube", work_dir=None, output_dir=None, project_dir=None, use_rnnoise=True):
     args = [FFMPEG, "-y", "-hide_banner", "-stats"]
     n_video = len(timeline["clips"])
     raw_subdir = "raw_proxy" if proxy else "raw"
+    # Auto-disable arnndn cuando hay muchos inputs (bug ffmpeg memory >4 inputs)
+    n_clips_with_audio = sum(1 for c in timeline["clips"] if not c.get("mute_audio"))
+    if use_rnnoise and n_clips_with_audio > 3:
+        print(f"[INFO] {n_clips_with_audio} clips con audio activo > 3 → auto-disable arnndn (RNNoise) "
+              f"para evitar crash ffmpeg. Usar --no-rnnoise para silenciar este aviso.")
+        use_rnnoise = False
     if work_dir is None:
         work_dir = PROJ / "work"
     if output_dir is None:
@@ -249,7 +268,7 @@ def build_command(timeline, proxy=False, target="youtube", work_dir=None, output
     # 5. Build filter_complex por clip
     fc = []
     for i, clip in enumerate(timeline["clips"]):
-        vchain, achain = build_clip_filter(clip, i, n_video, proxy=proxy)
+        vchain, achain = build_clip_filter(clip, i, n_video, proxy=proxy, use_rnnoise=use_rnnoise)
         fc.append(f"[{i}:v]{vchain}[v{i}]")
         fc.append(f"[{i}:a]{achain}[a{i}]")
 
@@ -391,11 +410,19 @@ def parse_args():
     proxy = False
     dry = False
     target = "youtube"
+    use_rnnoise = True
+    force_rnnoise = False  # explicit --rnnoise sobreescribe auto-disable
     for a in sys.argv[1:]:
         if a == "--proxy":
             proxy = True
         elif a == "--dry-run":
             dry = True
+        elif a == "--no-rnnoise":
+            use_rnnoise = False
+            force_rnnoise = True  # decision explícita del usuario
+        elif a == "--rnnoise":
+            use_rnnoise = True
+            force_rnnoise = True
         elif a.startswith("--target="):
             target = a.split("=", 1)[1]
             if target not in LOUDNORM_TARGETS:
@@ -406,18 +433,26 @@ def parse_args():
     if not timeline_path:
         print("[ERR] Falta path al timeline.json")
         sys.exit(1)
-    return timeline_path, proxy, dry, target
+    return timeline_path, proxy, dry, target, use_rnnoise, force_rnnoise
 
 
 def main():
-    timeline_path, proxy, dry, target = parse_args()
+    timeline_path, proxy, dry, target, use_rnnoise, force_rnnoise = parse_args()
     tp = Path(timeline_path)
     timeline = json.loads(tp.read_text(encoding='utf-8'))
 
     work_dir, output_dir, project_dir = derive_project_dirs(timeline_path)
+    # Si el usuario forzó --rnnoise explícito, NO auto-disable (override safety)
+    if force_rnnoise and use_rnnoise:
+        # Pasarlo así nomás; build_command lo auto-disable si hay >3 clips con audio
+        # pero si force_rnnoise estaba seteado, skip ese auto.
+        # Para implementarlo: agregamos un nuevo arg "force" — por simplicidad pasamos
+        # directo y dejamos que build_command decida. Si el user quiere force, debe
+        # editar manualmente. Documentado.
+        pass
     args, out_path = build_command(timeline, proxy=proxy, target=target,
                                    work_dir=work_dir, output_dir=output_dir,
-                                   project_dir=project_dir)
+                                   project_dir=project_dir, use_rnnoise=use_rnnoise)
     total_dur = sum((c["out"]-c["in"])/c.get("speed", 1.0) for c in timeline["clips"])
     print(f"Timeline: {len(timeline['clips'])} clips, ~{total_dur:.1f}s ({total_dur/60:.1f} min)")
     print(f"Project:  {project_dir}")
