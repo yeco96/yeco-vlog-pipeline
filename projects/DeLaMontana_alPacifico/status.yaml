@@ -1,88 +1,92 @@
-schema_version: 2
-
+schema_version: 3
 project:
   name: montana
-  title: "De La Montaña al Pacífico"
-  trip_date: 2026-05-10            # aproximado — confirmar fecha exacta
-  route: "Los Santos (Dota/Tarrazú) → Puriscal → Quepos / Manuel Antonio"
+  title: De La Montaña al Pacífico
+  trip_date: 2026-05-10
+  route: Los Santos (Dota/Tarrazú) → Puriscal → Quepos / Manuel Antonio
   created: 2026-05-22
-
 stage: published
-
 stages:
-  annotation:   done
-  analysis:     done
-  timeline:     done               # canonical en work/timeline_v3.json (drafts en work/_archive/2026-05-23_timeline_drafts/)
-  render:       done               # v5 es el final
-  shorts:       done
-  thumbnail:    done               # output/thumbnail_v5.jpg + variants/
-  description:  done               # vlog_v5_youtube_description.txt
-  srt:          done
-  validation:   done
-  published:    done               # primer vlog publicado en YouTube
-
+  annotation: done
+  analysis: done
+  timeline: done
+  render: done
+  shorts: done
+  thumbnail: done
+  description: done
+  srt: done
+  validation: done
+  published: done
 last_updated: 2026-05-27
-last_render: 2026-05-23T11:14:57-06:00
+last_render: 2026-05-23 11:14:57-06:00
 last_render_seconds: null
-
 outputs:
-  - name: vlog v5 (canonical publicado)
-    path: output/vlog_v5_DeLaMontana_alPacifico.mp4
-    present: true
-  - name: subtítulos v5
-    path: output/vlog_v5_DeLaMontana_alPacifico.srt
-    present: true
-  - name: shorts v5
-    path: output/vlog_v5_SHORTS.mp4
-    present: true
-  - name: descripción YouTube v5
-    path: output/vlog_v5_youtube_description.txt
-    present: true
-  - name: thumbnail final
-    path: output/thumbnail_v5.jpg
-    present: true
-  - name: thumbnail variants
-    path: output/thumbnail_variants/
-    present: true
-  - name: thumb candidates
-    path: output/thumb_candidates/
-    present: true
-  - name: vlog v3 (versión anterior)
-    path: output/vlog_v3_DeLaMontana_alPacifico.mp4
-    present: true
-  - name: vlog v4 (versión anterior)
-    path: output/vlog_v4_DeLaMontana_alPacifico.mp4
-    present: true
-
+- name: vlog v5 (canonical publicado)
+  path: output/vlog_v5_DeLaMontana_alPacifico.mp4
+  present: true
+- name: subtítulos v5
+  path: output/vlog_v5_DeLaMontana_alPacifico.srt
+  present: true
+- name: shorts v5
+  path: output/vlog_v5_SHORTS.mp4
+  present: true
+- name: descripción YouTube v5
+  path: output/vlog_v5_youtube_description.txt
+  present: true
+- name: thumbnail final
+  path: output/thumbnail_v5.jpg
+  present: true
+- name: thumbnail variants
+  path: output/thumbnail_variants/
+  present: true
+- name: thumb candidates
+  path: output/thumb_candidates/
+  present: true
+- name: vlog v3 (versión anterior)
+  path: output/vlog_v3_DeLaMontana_alPacifico.mp4
+  present: true
+- name: vlog v4 (versión anterior)
+  path: output/vlog_v4_DeLaMontana_alPacifico.mp4
+  present: true
+- name: vlog principal
+  path: output/vlog_v3_<viaje>.mp4
+  present: false
+- name: subtitulos espanol
+  path: output/vlog_v3_<viaje>.srt
+  present: false
+- name: short 1 (hook conflicto)
+  path: output/vlog_v3_<viaje>_SHORT1.mp4
+  present: false
+- name: short 2 (payoff emocion)
+  path: output/vlog_v3_<viaje>_SHORT2.mp4
+  present: false
+- name: descripcion YouTube
+  path: output/youtube_description.txt
+  present: false
 inputs:
-  raw_clips_count: 71              # GoPro Hero, ~23 GB documentados (8.4 GB actuales = subset)
-  raw_total_gb: 8                  # hardlinks parciales del master
+  raw_clips_count: 71
+  raw_total_gb: 8
   clip_annotation_filled: true
-  music_tracks_used: []            # llenar leyendo work/timeline_v3.json
-
+  music_tracks_used: []
 overrides:
-  - "Primer vlog, fuente de la mayoría de defaults del canal — referencia editorial."
-
-# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
-# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
+- Primer vlog, fuente de la mayoría de defaults del canal — referencia editorial.
 decisions:
-  - date: 2026-05-23
-    phase: render
-    decision: "Vlog v5 = canonical publicado (v3/v4 quedan como histórico)"
-    rationale: "Tercera iteración aprobada por usuario, subida a YouTube"
-    made_by: human
-
+- date: 2026-05-23
+  phase: render
+  decision: Vlog v5 = canonical publicado (v3/v4 quedan como histórico)
+  rationale: Tercera iteración aprobada por usuario, subida a YouTube
+  made_by: human
 pending: []
-
 blockers: []
+notes: '- PRIMER vlog del canal — publicado en YouTube. Es la referencia de lo que funciona.
 
-notes: |
-  - PRIMER vlog del canal — publicado en YouTube. Es la referencia de lo que funciona.
   - Riders: Yeco + Deiby. Motos: Honda CRF250L + CRF230.
+
   - Climax: caída GX022997 0:19-0:24, encuentro con señora ofreciendo cataratas, cruces de río 6:00-6:31 GX013016.
+
   - Drafts históricos en work/_archive/2026-05-23_timeline_drafts/ (v2, v4, v5, BACKUP) — NO usar, son iteraciones previas.
 
-# Métricas YouTube importadas (data/yt_metrics/ está gitignored)
+  '
 metrics:
   youtube:
     video_id: pO7hH_QuZLg
@@ -91,3 +95,34 @@ metrics:
     retention_15pct: 33.0
     retention_50pct: 24.3
     cliffs_count: 4
+approval_gates:
+- id: G1_CLIMAX_COLD_OPEN
+  phase: 5
+  level: REVIEW
+  status: approved
+  decided_by: human
+  decided_at: null
+  notes: ''
+- id: G2_EPISODE_STRUCTURE
+  phase: 5
+  level: REVIEW
+  status: approved
+  decided_by: human
+  decided_at: null
+  notes: ''
+- id: G3_TITLE_THUMBNAIL
+  phase: 9
+  level: APPROVE
+  status: approved
+  decided_by: human
+  decided_at: null
+  notes: ''
+- id: G4_PUBLISH_DECISION
+  phase: 10
+  level: APPROVE
+  status: approved
+  decided_by: human
+  decided_at: null
+  notes: ''
+decision_packets: []
+human_approvals: []

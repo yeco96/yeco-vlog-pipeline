@@ -1,7 +1,7 @@
 r"""Audit del decision log: lee decisions[] de todos los status.yaml y
 permite filtrar/agregar/contar.
 
-Por qué importa: `status.yaml.decisions[]` (schema v2) captura toda
+Por qué importa: `status.yaml.decisions[]` (schema v3) captura toda
 decisión editorial con fecha + fase + rationale + made_by. Pero hoy
 no hay query — hay que abrir cada YAML. Este script convierte ese
 log distribuido en algo consultable.

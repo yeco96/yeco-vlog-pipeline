@@ -1,97 +1,152 @@
-# Template de status.yaml por proyecto. Copiar a projects/<viaje>/status.yaml
-# y mantener vigente. Una AI (o vos) deberían poder leer SOLO este archivo y
-# saber inmediatamente en qué etapa está el viaje y qué falta.
+# Template de status.yaml por proyecto.
+# Copiar a projects/<viaje>/status.yaml y mantener vigente.
 #
-# Convención: actualizar al terminar cualquier fase o al cerrar una sesión.
-# `last_updated` es el único campo que SIEMPRE debe estar al día.
+# Objetivo: una AI (o vos) debe poder leer SOLO este archivo y saber
+# en que etapa esta el viaje, que falta, y que decisiones requieren aprobacion.
 #
-# Esquema versionado por si más adelante agregamos campos.
+# Convencion:
+# - actualizar al terminar cualquier fase o al cerrar una sesion
+# - `last_updated` SIEMPRE al dia
+# - no borrar historial de `decisions`, `decision_packets` y `human_approvals`
 
-schema_version: 2
+schema_version: 3
 
-# ─── Identidad del viaje ────────────────────────────────────────────────────
+# --- Identidad del viaje ------------------------------------------------------
 project:
-  name: <slug>                    # ej. providencia_v3, quepos_2025-06-22
-  title: "<Título narrativo>"     # ej. "Vamos al Cielo"
-  trip_date: 2026-MM-DD           # fecha real del viaje
-  route: "<origen> → <destino>"   # ej. "Los Santos → Quepos"
-  created: 2026-MM-DD             # cuándo se bootstrappeó el proyecto
+  name: <slug>                   # ej. providencia_v3, quepos_2025-06-22
+  title: "<Titulo narrativo>"    # ej. "Vamos al Cielo"
+  trip_date: 2026-MM-DD          # fecha real del viaje
+  route: "<origen> -> <destino>" # ej. "Los Santos -> Quepos"
+  created: 2026-MM-DD            # cuando se bootstrappeo el proyecto
 
-# ─── Estado del pipeline ────────────────────────────────────────────────────
-# Stages en orden. Cada uno: not_started | in_progress | done | skipped.
-# `stage` (top-level) es el más avanzado que se completó.
-stage: not_started                # not_started | annotation | analysis | timeline | render | post_render | published
+# --- Estado del pipeline ------------------------------------------------------
+# Stages en orden.
+# `stage` (top-level) es el estado operativo actual, no solo el ultimo completado.
+stage: not_started               # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
 
 stages:
-  annotation:       not_started   # usuario llenó clip_annotation.yaml
-  analysis:         not_started   # inventory, rotation, whisper, gps, geocode, scoring
-  timeline:         not_started   # build_timeline_<viaje>.py generó timeline_v3_<viaje>.json
-  render:           not_started   # render_v3.py terminó vlog principal
-  shorts:           not_started   # Shorts 9:16 listo
-  thumbnail:        not_started   # thumbnail.jpg final + variantes
-  description:      not_started   # youtube_description.txt
-  srt:              not_started   # .srt español
-  validation:       not_started   # validate_render + audio_diagnostics + revisión usuario
-  published:        not_started   # subido a YouTube
+  annotation:       not_started  # usuario lleno clip_annotation.yaml
+  analysis:         not_started  # inventory, rotation, whisper, gps, geocode, scoring
+  timeline:         not_started  # timeline base + refinamiento
+  render:           not_started  # render_v3.py termino vlog principal
+  shorts:           not_started  # Shorts 9:16 listos (minimo 2)
+  thumbnail:        not_started  # thumbnail final
+  description:      not_started  # youtube_description.txt
+  srt:              not_started  # .srt espanol
+  validation:       not_started  # validaciones tecnicas/editoriales
+  published:        not_started  # subido a YouTube
 
-last_updated: 2026-MM-DD          # ÚLTIMA mod a este archivo (no del render)
-last_render: null                 # ISO datetime del último render_v3 ejecutado, o null
-last_render_seconds: null         # duración del último render (para estimar el próximo)
+last_updated: 2026-MM-DD         # ULTIMA mod a este archivo
+last_render: null                # ISO datetime del ultimo render_v3 ejecutado, o null
+last_render_seconds: null        # duracion del ultimo render (para estimar el proximo)
 
-# ─── Outputs esperados vs presentes ─────────────────────────────────────────
-# Lista de archivos que deberían existir cuando el viaje está "done".
-# Marcar `present: true` cuando exista en output/.
+# --- Gates de aprobacion AI <-> humano ---------------------------------------
+# level:
+# - REVIEW: AI recomienda, humano confirma o corrige
+# - APPROVE: humano debe aprobar explicitamente
+approval_gates:
+  - id: G1_CLIMAX_COLD_OPEN
+    phase: 5
+    level: REVIEW
+    status: pending              # pending | approved | rejected
+    decided_by: null             # human | ai | null
+    decided_at: null             # ISO datetime | null
+    notes: ""
+  - id: G2_EPISODE_STRUCTURE
+    phase: 5
+    level: REVIEW
+    status: pending
+    decided_by: null
+    decided_at: null
+    notes: ""
+  - id: G3_TITLE_THUMBNAIL
+    phase: 9
+    level: APPROVE
+    status: pending
+    decided_by: null
+    decided_at: null
+    notes: ""
+  - id: G4_PUBLISH_DECISION
+    phase: 10
+    level: APPROVE
+    status: pending
+    decided_by: null
+    decided_at: null
+    notes: ""
+
+# Propuestas estructuradas que la AI genera para cada gate REVIEW/APPROVE.
+decision_packets:
+  # - gate_id: G1_CLIMAX_COLD_OPEN
+  #   phase: 5
+  #   decision: "Definir climax y estructura de cold open"
+  #   recommended_option: "A"
+  #   alternatives: ["B", "C"]
+  #   evidence:
+  #     - "GX013962 00:01:22-00:01:41 adrenaline=47 transcript='...'"
+  #   impact:
+  #     retention_0_30s: "+8 a +12 puntos estimados"
+  #     narrative_clarity: "alta"
+  #     duration_delta_min: "+0.8"
+  #   risk: "Si se promete demasiado en el cold open puede caer la confianza"
+  #   human_action_required: "approve|change|defer"
+  #   created_by: ai
+  #   created_at: 2026-MM-DDT12:00:00
+
+# Trazabilidad de aprobaciones humanas.
+human_approvals:
+  # - gate_id: G3_TITLE_THUMBNAIL
+  #   approver: "<nombre>"
+  #   decision: approved          # approved | rejected | changed
+  #   notes: "Texto final de titulo aprobado"
+  #   date: 2026-MM-DD
+
+# --- Outputs esperados vs presentes ------------------------------------------
 outputs:
   - name: vlog principal
     path: output/vlog_v3_<viaje>.mp4
     present: false
-  - name: subtítulos español
+  - name: subtitulos espanol
     path: output/vlog_v3_<viaje>.srt
     present: false
-  - name: shorts vertical
-    path: output/vlog_v3_SHORTS.mp4
+  - name: short 1 (hook conflicto)
+    path: output/vlog_v3_<viaje>_SHORT1.mp4
+    present: false
+  - name: short 2 (payoff emocion)
+    path: output/vlog_v3_<viaje>_SHORT2.mp4
     present: false
   - name: thumbnail final
     path: output/thumbnail.jpg
     present: false
-  - name: descripción YouTube
+  - name: descripcion YouTube
     path: output/youtube_description.txt
     present: false
 
-# ─── Inputs críticos ────────────────────────────────────────────────────────
+# --- Inputs criticos ----------------------------------------------------------
 inputs:
-  raw_clips_count: 0              # cuántos MP4 hay en raw/
-  raw_total_gb: 0                 # tamaño total raw/
-  clip_annotation_filled: false   # ¿el usuario llenó clip_annotation.yaml?
-  music_tracks_used: []           # tracks de music/ que usa este timeline
+  raw_clips_count: 0
+  raw_total_gb: 0
+  clip_annotation_filled: false
+  music_tracks_used: []
 
-# ─── Decisiones / overrides editoriales ─────────────────────────────────────
-# Si este viaje rompe algún default de docs/PREFERENCES.md, documentarlo.
-# Ej: "este viaje usó LUT distinto", "narrativa story arc en vez de cronológica".
+# --- Overrides y decisiones editoriales --------------------------------------
+# Si este viaje rompe algun default de docs/PREFERENCES.md, documentarlo.
 overrides: []
 
-# ─── Decisiones tomadas durante producción (cada agente/humano agrega entry) ─
-# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
-# La AI debe AGREGAR entry cada vez que toma una decisión editorial significativa
-# durante una fase del pipeline (per docs/COMO_HACER_UN_VIDEO.md).
-# Ejemplos: marcado climax, music elegida, exclusiones, override default.
+# Decisiones tomadas durante produccion (cada agente/humano agrega entry).
 decisions:
   # - date: 2026-MM-DD
   #   phase: 5
   #   decision: "Climax = GX012989 'cuidado choca'"
-  #   rationale: "Top adrenaline (47 picos) + matches narrative arc (caída)"
-  #   made_by: human
-  #   references: ["docs/OBJETIVO.md", "work/adrenaline.json"]   # opcional
+  #   rationale: "Top adrenaline + coincide con arco narrativo"
+  #   made_by: human              # ai | human
+  #   references: ["docs/OBJETIVO.md", "work/adrenaline.json"]  # opcional
 
-# ─── Pendientes y bloqueadores ──────────────────────────────────────────────
-# Lista corta y vigente. Lo viejo se borra, no se acumula.
+# --- Pendientes y bloqueadores ------------------------------------------------
 pending:
-  - "<qué falta hacer, redactado como acción>"
+  - "<que falta hacer, redactado como accion>"
 
-blockers: []                      # solo si algo está bloqueado (sin music, sin clip X, etc.)
+blockers: []                     # solo si algo esta bloqueado
 
-# ─── Notas libres ───────────────────────────────────────────────────────────
-# Cualquier contexto narrativo o decisión que ayudará a una AI futura.
-# Mantener corto. Lo extenso va a README.md del proyecto.
+# --- Notas libres -------------------------------------------------------------
 notes: |
   -

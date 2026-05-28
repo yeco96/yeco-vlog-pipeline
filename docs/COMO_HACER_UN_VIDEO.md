@@ -35,6 +35,17 @@ Antes de ejecutar cualquier script, hacé este checklist en orden:
 
 7. **Commits**: per `CLAUDE.md` global del usuario, commit per etapa significativa. Mensaje en español, 1-2 líneas, estilo del repo. NUNCA `git push` sin permiso explícito.
 
+### Contrato de decisiones AI-Humano (AI-first)
+
+- `AUTO`: la AI ejecuta sola (análisis, proxies, scoring, drafts, validaciones).
+- `REVIEW`: la AI propone con evidencia; humano confirma o corrige.
+- `APPROVE`: humano aprueba sí o sí (título final, thumbnail final, publicación).
+
+Regla editorial:
+- Cronología real del viaje por defecto.
+- Solo se permite romper cronología en `cold_open` (8-15s) y callback final.
+- Prohibido inventar clímax o pull-quotes sin transcript literal.
+
 ---
 
 ## 📚 Índice de docs — qué leer cuándo
@@ -139,7 +150,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `detect_color_jumps.py` | Detecta jumps de white balance / luminancia / saturación entre clips consecutivos. `--inject-fade` para suavizar |
 | `multi_lut_per_chapter.py` | Plan de LUT secundario por chapter mood. Genera metadata `chapter.lut` (render_v3 aún no consume este campo) |
 | `validate_render.py` | Sanity check del MP4 producido (duración, codec, audio peaks) |
-| `validate_upload_readiness.py` | Checklist pre-upload YouTube. Valida aspect 16:9, loudness, SRT, description, thumbnail, hook present, chapter length. Exit code 4 si bloquea |
+| `validate_upload_readiness.py` | Checklist pre-upload YouTube. Valida aspect 16:9, loudness, SRT, description, thumbnail, hook, chapter length, gates aprobados y mínimo 2 Shorts. Exit code 4 si bloquea |
 | `audio_diagnostics.py` | Spectrograma + loudness analysis del output |
 | `find_upside_down_in_render.py` | Sample frames del render → detecta clips de cabeza ex-post |
 
@@ -189,6 +200,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `summarize_channel.py` | Audit de los videos del canal (yt-dlp metadata) |
 | `pipeline_dashboard.py` | Tabla con estado de todos los viajes. `--filter render`, `--json`, `--verbose` |
 | `query_decisions.py` | Audit del decision log distribuido. `--viaje`, `--phase`, `--made-by`, `--grep`, `--since` |
+| `migrate_status_v2_to_v3.py` | Migra `status.yaml` legacy a schema v3 (gates). Dry-run por default; usar `--write` para persistir |
 | `show_style.py` | Muestra efective `style_profile` (merge global + `projects/<viaje>/style_override.yaml`) |
 | `youtube_metrics_import.py` | Importa CSV de YouTube Studio (retention + overview). Detecta drop-off cliffs. `--link-viaje` asocia al proyecto |
 | `feedback_loop_adjust.py` | Analiza métricas importadas y sugiere ajustes a `config/style_profile.yaml` |
@@ -528,6 +540,14 @@ inputs.clip_annotation_filled: true
 
 ⚠️ Si rehacés #3 (highlight_intro), tenés que re-correr #4-#6 porque los chapters absolutos cambian.
 
+**Gates editoriales obligatorios (AI + humano):**
+- `G1_CLIMAX_COLD_OPEN` (`REVIEW`): definir clímax y cold open.
+- `G2_EPISODE_STRUCTURE` (`REVIEW`): arco cronológico final (acts/chapters).
+- `G3_TITLE_THUMBNAIL` (`APPROVE`): título y thumbnail finales.
+- `G4_PUBLISH_DECISION` (`APPROVE`, Fase 10): publicar/no publicar.
+
+Si un gate `APPROVE` queda pendiente, pasar a `stage: pending_approval`.
+
 ```bash
 # 1. Timeline base desde anotación (YAML → JSON)
 python scripts/clip_annotation_to_timeline.py projects/<viaje> \
@@ -650,7 +670,7 @@ python scripts/compile_bestof_cross_viaje.py --since 2026-01-01
 python scripts/validate_upload_readiness.py <viaje>
 ```
 
-13+ chequeos: aspect, loudness, SRT, description, thumbnail, hook, chapter lengths. Exit code 4 si bloquea — NO subir si da ❌.
+13+ chequeos: aspect, loudness, SRT, description, thumbnail, hook, chapter lengths, gates y Shorts. Exit code 4 si bloquea — NO subir si da `FAIL`.
 
 **Validación humana**:
 - [ ] Watchear video completo en VLC, sin tomas de cabeza, sin gaps muertos
@@ -679,7 +699,7 @@ decisions:
 Esquema completo (ver `templates/status_skeleton.yaml`):
 
 ```yaml
-schema_version: 2
+schema_version: 3
 
 project:
   name: <slug>
@@ -688,7 +708,7 @@ project:
   route: "<origen> → <destino>"
   created: YYYY-MM-DD
 
-stage: not_started|annotation|analysis|timeline|render|post_render|published
+stage: not_started|annotation|analysis|timeline|render|post_render|pending_approval|published
 
 stages:
   annotation: not_started|in_progress|done|skipped
@@ -705,6 +725,27 @@ stages:
 last_updated: YYYY-MM-DD
 last_render: ISO datetime o null
 last_render_seconds: int o null
+
+approval_gates:
+  - id: G1_CLIMAX_COLD_OPEN
+    phase: 5
+    level: REVIEW
+    status: pending|approved|rejected
+  - id: G2_EPISODE_STRUCTURE
+    phase: 5
+    level: REVIEW
+    status: pending|approved|rejected
+  - id: G3_TITLE_THUMBNAIL
+    phase: 9
+    level: APPROVE
+    status: pending|approved|rejected
+  - id: G4_PUBLISH_DECISION
+    phase: 10
+    level: APPROVE
+    status: pending|approved|rejected
+
+decision_packets: []
+human_approvals: []
 
 outputs:
   - name: <descripción humana>
@@ -751,7 +792,7 @@ python scripts/show_style.py [<viaje>] [--section X]
 ## 📊 Dashboard / decision audit
 
 ```bash
-python scripts/pipeline_dashboard.py              # estado de todos los viajes
+python scripts/pipeline_dashboard.py              # estado + outputs + gates de todos los viajes
 python scripts/pipeline_dashboard.py --filter render --verbose
 python scripts/query_decisions.py --viaje <X>     # auditoría decisiones
 python scripts/query_decisions.py --made-by ai    # solo lo que decidió AI
@@ -794,7 +835,10 @@ Cada vez que una AI toca un proyecto, hace esto:
    - stages.<fase>: done|in_progress
    - last_updated: hoy
    - decisions: + entry si tomó decisión editorial
+   - approval_gates: mover status de gate(s) REVIEW/APPROVE según corresponda
+   - decision_packets / human_approvals: registrar evidencia y aprobación
    - outputs: marcar present:true los nuevos
+   - si hay gate APPROVE pendiente: stage = pending_approval
 7. Commit en español, 1-2 líneas, estilo repo:
    ⚠️ Per `CLAUDE.md` regla cero: **NUNCA `git add -A` ni `git add .` literales**.
    Stagear archivo por archivo solo lo que YO toqué en la sesión (la conversación
@@ -852,14 +896,15 @@ Cada vez que una AI toca un proyecto, hace esto:
 
 ## ✅ Checklist pre-upload YouTube
 
-- [ ] `validate_upload_readiness.py` sin ❌
+- [ ] `validate_upload_readiness.py` sin `FAIL`
+- [ ] `approval_gates` G1-G4 en `approved`
 - [ ] Video MP4 watchado completo (sin tomas de cabeza, sin gaps muertos)
 - [ ] SRT revisado (Whisper a veces inventa)
 - [ ] Thumbnail legible al 25% tamaño
 - [ ] Título con micro-conflicto (OBJETIVO), no pipes excesivos
 - [ ] Descripción YouTube con chapters correctos
 - [ ] Hashtags relevantes
-- [ ] Shorts vertical watchado
+- [ ] 2 Shorts del mismo viaje listos y watchados
 - [ ] `status.yaml.stage: published` + URL en notes
 
 ---
@@ -871,7 +916,7 @@ projects/<viaje>/
 ├── clip_annotation.yaml         # input humano (refinado del auto-draft)
 ├── clip_summary.md              # versión narrativa (Fase 4)
 ├── pretrip_brief.md             # brief Fase 0 (si aplica)
-├── status.yaml                  # estado + decisions[] (LEER PRIMERO, schema v2)
+├── status.yaml                  # estado + gates + decisions[] (LEER PRIMERO, schema v3)
 ├── README.md                    # qué es este proyecto
 ├── style_override.yaml          # override de config/style_profile.yaml (creado por new_project.py, todo comentado)
 ├── raw/                         # clips originales (gitignored)
@@ -893,7 +938,8 @@ projects/<viaje>/
 └── output/                      # entregables (gitignored)
     ├── vlog_v3_<nombre>.mp4
     ├── *.srt
-    ├── *_SHORTS.mp4
+    ├── *_SHORT1.mp4
+    ├── *_SHORT2.mp4
     ├── thumbnail_*.jpg
     └── *_description.txt
 ```

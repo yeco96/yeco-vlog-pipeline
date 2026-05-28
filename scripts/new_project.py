@@ -16,7 +16,7 @@ Output:
         output/               -> entregables finales
         scripts/              -> scripts custom de este viaje
         clip_annotation.yaml  -> plantilla a llenar
-        status.yaml           -> estado (schema v2 con decisions[])
+        status.yaml           -> estado (schema v3 con gates + decisions[])
         style_override.yaml   -> overrides al style_profile global (todo comentado)
         README.md             -> overview del proyecto
 

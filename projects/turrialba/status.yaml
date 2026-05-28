@@ -1,55 +1,95 @@
-schema_version: 2
-
+schema_version: 3
 project:
   name: turrialba
-  title: "<sin definir>"
-  trip_date: null                  # confirmar con usuario
-  route: "Turrialba (detalle por confirmar)"
+  title: <sin definir>
+  trip_date: null
+  route: Turrialba (detalle por confirmar)
   created: 2026-05-22
-
-stage: not_started                 # bloqueado por formato GPR
-
+stage: not_started
 stages:
-  annotation:   not_started
-  analysis:     not_started
-  timeline:     not_started
-  render:       not_started
-  shorts:       not_started
-  thumbnail:    not_started
-  description:  not_started
-  srt:          not_started
-  validation:   not_started
-  published:    not_started
-
+  annotation: not_started
+  analysis: not_started
+  timeline: not_started
+  render: not_started
+  shorts: not_started
+  thumbnail: not_started
+  description: not_started
+  srt: not_started
+  validation: not_started
+  published: not_started
 last_updated: 2026-05-27
 last_render: null
 last_render_seconds: null
-
-outputs: []
-
+outputs:
+- name: vlog principal
+  path: output/vlog_v3_<viaje>.mp4
+  present: false
+- name: subtitulos espanol
+  path: output/vlog_v3_<viaje>.srt
+  present: false
+- name: short 1 (hook conflicto)
+  path: output/vlog_v3_<viaje>_SHORT1.mp4
+  present: false
+- name: short 2 (payoff emocion)
+  path: output/vlog_v3_<viaje>_SHORT2.mp4
+  present: false
+- name: thumbnail final
+  path: output/thumbnail.jpg
+  present: false
+- name: descripcion YouTube
+  path: output/youtube_description.txt
+  present: false
 inputs:
-  raw_clips_count: 55              # .GPR + .JPG (formato GoPro Pro RAW)
+  raw_clips_count: 55
   raw_total_gb: 47
   clip_annotation_filled: false
   music_tracks_used: []
-
 overrides: []
-
-# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
-# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
 decisions: []
-
 pending:
-  - "Decidir formato: convertir GPR → MP4/DNG (GoPro Player, gpr_tools) o re-exportar de cámara"
-  - "Confirmar fecha y contexto del viaje a Turrialba con usuario"
-  - "Una vez resuelto el formato, correr inventory + análisis estándar"
-  - "Llenar clip_annotation.yaml"
-
+- 'Decidir formato: convertir GPR → MP4/DNG (GoPro Player, gpr_tools) o re-exportar de cámara'
+- Confirmar fecha y contexto del viaje a Turrialba con usuario
+- Una vez resuelto el formato, correr inventory + análisis estándar
+- Llenar clip_annotation.yaml
 blockers:
-  - "Formato GoPro Pro RAW (.GPR) no soportado nativamente por ffmpeg ni por el pipeline actual"
+- Formato GoPro Pro RAW (.GPR) no soportado nativamente por ffmpeg ni por el pipeline actual
+notes: '- Material recibido pero sin procesar.
 
-notes: |
-  - Material recibido pero sin procesar.
   - Cada clip viene como par GOPRxxxx.GPR + GOPRxxxx.JPG (RAW + thumb companion).
+
   - Alternativas evaluadas: GPR→DNG con gpr_tools open-source, o exportar MP4 desde la cámara.
+
   - El JPG companion sólo sirve como preview (1 frame), no útil para vlog largo.
+
+  '
+approval_gates:
+- id: G1_CLIMAX_COLD_OPEN
+  phase: 5
+  level: REVIEW
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+- id: G2_EPISODE_STRUCTURE
+  phase: 5
+  level: REVIEW
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+- id: G3_TITLE_THUMBNAIL
+  phase: 9
+  level: APPROVE
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+- id: G4_PUBLISH_DECISION
+  phase: 10
+  level: APPROVE
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+decision_packets: []
+human_approvals: []

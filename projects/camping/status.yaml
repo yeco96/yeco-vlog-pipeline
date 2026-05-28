@@ -1,53 +1,91 @@
-schema_version: 2
-
+schema_version: 3
 project:
   name: camping
-  title: "<sin definir>"
-  trip_date: null                  # confirmar con usuario
-  route: "Camping (lugar por confirmar)"
+  title: <sin definir>
+  trip_date: null
+  route: Camping (lugar por confirmar)
   created: 2026-05-22
-
 stage: not_started
-
 stages:
-  annotation:   not_started
-  analysis:     not_started
-  timeline:     not_started
-  render:       not_started
-  shorts:       not_started
-  thumbnail:    not_started
-  description:  not_started
-  srt:          not_started
-  validation:   not_started
-  published:    not_started
-
+  annotation: not_started
+  analysis: not_started
+  timeline: not_started
+  render: not_started
+  shorts: not_started
+  thumbnail: not_started
+  description: not_started
+  srt: not_started
+  validation: not_started
+  published: not_started
 last_updated: 2026-05-27
 last_render: null
 last_render_seconds: null
-
-outputs: []
-
+outputs:
+- name: vlog principal
+  path: output/vlog_v3_<viaje>.mp4
+  present: false
+- name: subtitulos espanol
+  path: output/vlog_v3_<viaje>.srt
+  present: false
+- name: short 1 (hook conflicto)
+  path: output/vlog_v3_<viaje>_SHORT1.mp4
+  present: false
+- name: short 2 (payoff emocion)
+  path: output/vlog_v3_<viaje>_SHORT2.mp4
+  present: false
+- name: thumbnail final
+  path: output/thumbnail.jpg
+  present: false
+- name: descripcion YouTube
+  path: output/youtube_description.txt
+  present: false
 inputs:
-  raw_clips_count: 18              # secuencia GoPro consecutiva (GX01391X-022)
+  raw_clips_count: 18
   raw_total_gb: 2
   clip_annotation_filled: false
   music_tracks_used: []
-
 overrides: []
-
-# Decisiones editoriales tomadas durante producción (AI o humano AGREGAN entries).
-# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
 decisions: []
-
 pending:
-  - "Confirmar ubicación y fecha del camping con el usuario"
-  - "Decidir diseño narrativo: vlog corto independiente o parte de serie"
-  - "Correr análisis básico (inventory, rotation, whisper, GPS) — formato MP4 estándar, sin bloqueos"
-  - "Llenar clip_annotation.yaml"
-  - "Build timeline + render"
-
+- Confirmar ubicación y fecha del camping con el usuario
+- 'Decidir diseño narrativo: vlog corto independiente o parte de serie'
+- Correr análisis básico (inventory, rotation, whisper, GPS) — formato MP4 estándar, sin bloqueos
+- Llenar clip_annotation.yaml
+- Build timeline + render
 blockers: []
+notes: '- Material pequeño (2.3 GB, 18 clips) — bueno para vlog corto o piloto rápido.
 
-notes: |
-  - Material pequeño (2.3 GB, 18 clips) — bueno para vlog corto o piloto rápido.
   - Formato MP4 estándar (no GPR), el pipeline corre directo.
+
+  '
+approval_gates:
+- id: G1_CLIMAX_COLD_OPEN
+  phase: 5
+  level: REVIEW
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+- id: G2_EPISODE_STRUCTURE
+  phase: 5
+  level: REVIEW
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+- id: G3_TITLE_THUMBNAIL
+  phase: 9
+  level: APPROVE
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+- id: G4_PUBLISH_DECISION
+  phase: 10
+  level: APPROVE
+  status: pending
+  decided_by: null
+  decided_at: null
+  notes: ''
+decision_packets: []
+human_approvals: []
