@@ -5,6 +5,28 @@ de acá, vas a romper el pipeline. Lee primero, después actuá.
 
 ---
 
+## 🚨 ANTES DE TODO: leer el playbook maestro
+
+Si la tarea involucra **video** (analizar clips, generar timeline, renderizar,
+post-render, anotaciones, scoring), **leer PRIMERO**:
+
+**👉 [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md)**
+
+Ese doc es la fuente de verdad operativa. Tiene:
+- Protocolo de primera interacción (qué leer en qué orden)
+- Pipeline 10 fases con comandos exactos + ETAs
+- Índice de los 55 scripts (qué hace cada uno, cuándo usarlo)
+- Índice de los 22 docs (qué leer cuándo, priorizado)
+- 7 árboles de decisión creativos (transiciones, música, overlays, climax, etc.)
+- Schema de `status.yaml` con `decisions[]` que la AI debe actualizar
+- Workflow obligatorio (8 pasos por sesión)
+- Troubleshooting de 11 errores reales
+
+Las reglas de este `CLAUDE.md` son **restricciones globales** del proyecto;
+el playbook es **cómo se hace el trabajo**. Ambos aplican siempre.
+
+---
+
 ## 1. Topología del repo (mapa mental)
 
 ```
@@ -175,14 +197,22 @@ Schema: ver `templates/status_skeleton.yaml`.
 Orden de operaciones para CUALQUIER tarea no trivial:
 
 1. Leer este archivo (ya hecho — es automático).
-2. Leer `projects/<viaje>/status.yaml` y `README.md` del viaje activo.
-3. Leer `scripts/manifest.yaml` si vas a correr scripts.
-4. Leer `docs/02_PREFERENCES.md` si vas a tomar decisiones editoriales.
-5. Confirmar el plan con el usuario antes de cambios destructivos (borrar
+2. **Si la tarea involucra video**: leer `docs/COMO_HACER_UN_VIDEO.md` (master playbook).
+3. Leer `projects/<viaje>/status.yaml` para ver en qué fase está + decisiones previas.
+4. Leer `README.md` del viaje activo.
+5. Leer `scripts/manifest.yaml` si vas a correr scripts (declara inputs/outputs).
+6. Leer `docs/OBJETIVO.md` si vas a tomar decisiones editoriales (norte del canal).
+7. Leer `docs/02_PREFERENCES.md` para defaults técnicos.
+8. Confirmar el plan con el usuario antes de cambios destructivos (borrar
    `work/`, re-render full, mover archivos entre proyectos).
-6. Ejecutar, commitear por etapa.
+9. Ejecutar, **actualizar `status.yaml`** con la decisión tomada (date, phase,
+   decision, rationale, made_by), commitear por etapa.
 
 ---
 
-**Más contexto**: `README.md` (público), `docs/01_PIPELINE.md` (workflow
-completo), `docs/04_TROUBLESHOOTING.md` (errores conocidos).
+**Más contexto**:
+- 🔴 `docs/COMO_HACER_UN_VIDEO.md` — master playbook (entry point para video)
+- 🔴 `docs/OBJETIVO.md` — norte editorial absoluto del canal
+- 🟡 `README.md` — overview público del repo
+- 🟡 `docs/04_TROUBLESHOOTING.md` — errores conocidos + fix
+- ⚪ Resto de docs/ — referencias profundas (indexadas en COMO_HACER_UN_VIDEO §"Índice de docs")

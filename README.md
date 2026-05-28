@@ -2,8 +2,17 @@
 
 Repositorio del pipeline de producción de vlogs para el canal de YouTube
 [@yecoCR](https://www.youtube.com/@yecoCR) (motoaventura Costa Rica). Convierte
-clips GoPro crudos en vlogs largos (12-16 min) + Shorts 9:16 + thumbnail + SRT
+clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 + descripción YouTube con capítulos.
+
+## 🚨 Entry point — leer antes de tocar nada
+
+| Si sos... | Leer primero |
+|---|---|
+| 🤖 **Una AI (Claude, agente)** | [`CLAUDE.md`](CLAUDE.md) (se carga automático) → luego [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md) |
+| 👤 **Vos (humano) por primera vez** | [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md) — playbook 10 fases con comandos exactos |
+| 🛠️ **Vos retomando un proyecto** | `projects/<viaje>/status.yaml` — estado + decisiones tomadas |
+| 🎯 **Decisiones editoriales del canal** | [`docs/OBJETIVO.md`](docs/OBJETIVO.md) — norte editorial (manda sobre cualquier otro doc) |
 
 ## Estructura
 
