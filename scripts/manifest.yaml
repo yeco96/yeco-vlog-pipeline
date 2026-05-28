@@ -237,6 +237,22 @@ scripts:
     depends_on: ["analyze_intensity", "whisper_batch", "extract_gps_batch", "inventory"]
     duration_estimate: 5
 
+  propose_clip_roles:
+    one_line: "Pre-clasifica rol_editorial en clip_annotation.yaml (14 roles). El humano solo corrige excepciones, no clasifica todo manualmente."
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/inventory.json"
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/work/geocode.json"
+      - "projects/<viaje>/work/transcripts*/"
+      - "projects/<viaje>/clip_annotation.yaml"
+    outputs: ["projects/<viaje>/clip_annotation.yaml (con rol_editorial por clip)"]
+    depends_on: ["inventory", "score_adrenaline", "geocode_route", "whisper_batch"]
+    duration_estimate: 1
+    flags:
+      - "--dry-run: imprime propuesta sin escribir el YAML"
+      - "--force: sobrescribe roles existentes (default: preserva ediciones humanas)"
+
   detect_human_moments:
     one_line: "Detecta momentos humanos (risa, reacción paisaje, duda, conversación, cansancio, silencio bonito) que las métricas de adrenaline no capturan"
     phase: analysis

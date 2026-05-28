@@ -1,120 +1,163 @@
-# Anotacion clip-por-clip - providencia_2025-07-03
-# Total clips: 54  duracion raw: 84.2 min
-#
-# Por cada clip, llena 'contenido' en 1 linea. Opcional momentos_clave / exclusiones / personas.
-# Ejemplo:
-#   GX013888:
-#     contenido: 'bajada carretera asfalto, Yeco solo, sin dialogo'
-#     momentos_clave: ['1:33 - vista valle', '4:05 - curva cerrada peligrosa']
-#     exclusiones: ['0:30-1:00 - cubri lente sin querer']
-#     personas: ['Yeco']
-
 clips:
-  GX013941:    # 0:26
+  GX013941:
     contenido: ''
-  GX013942:    # 0:23
+    rol_editorial: ruta
+  GX013942:
     contenido: ''
-  GX013943:    # 0:10
+    rol_editorial: ruta
+  GX013943:
     contenido: ''
-  GX013944:    # 0:57
+    rol_editorial: ruta
+  GX013944:
     contenido: ''
-  GX013945:    # 7:29
+    rol_editorial: ruta
+  GX013945:
     contenido: ''
-  GX013946:    # 0:49
+    rol_editorial: ruta
+  GX013946:
     contenido: ''
-  GX013947:    # 5:32
+    rol_editorial: ruta
+  GX013947:
     contenido: ''
-  GX013948:    # 0:36
+    rol_editorial: ruta
+  GX013948:
     contenido: ''
-  GX013949:    # 8:47
+    rol_editorial: ruta
+  GX013949:
     contenido: ''
-  GX013950:    # 0:42
+    rol_editorial: offroad
+  GX013950:
     contenido: ''
-  GX013951:    # 0:40
+    rol_editorial: salida
+  GX013951:
     contenido: ''
-  GX013952:    # 0:37
+    rol_editorial: paisaje_premium
+  GX013952:
     contenido: ''
-  GX013953:    # 0:05
+    rol_editorial: paisaje_premium
+  GX013953:
     contenido: ''
-  GX013954:    # 0:14
+    rol_editorial: ruta
+  GX013954:
     contenido: ''
-  GX013955:    # 0:07
+    rol_editorial: offroad
+  GX013955:
     contenido: ''
-  GX013956:    # 0:05
+    rol_editorial: problema_tecnico
+  GX013956:
     contenido: ''
-  GX013957:    # 0:07
+    rol_editorial: ruta
+  GX013957:
     contenido: ''
-  GX013958:    # 0:05
+    rol_editorial: ruta
+  GX013958:
     contenido: ''
-  GX013959:    # 0:05
+    rol_editorial: ruta
+  GX013959:
     contenido: ''
-  GX013960:    # 0:08
+    rol_editorial: broll
+  GX013960:
     contenido: ''
-  GX013961:    # 4:25
+    rol_editorial: ruta
+  GX013961:
     contenido: ''
-  GX013962:    # 11:48
+    rol_editorial: offroad
+  GX013962:
     contenido: ''
-  GX013963:    # 0:43
+    rol_editorial: climax
+  GX013963:
     contenido: ''
-  GX013964:    # 0:30
+    rol_editorial: paisaje_premium
+  GX013964:
     contenido: ''
-  GX013965:    # 0:14
+    rol_editorial: paisaje_premium
+  GX013965:
     contenido: ''
-  GX013966:    # 0:19
+    rol_editorial: ruta
+  GX013966:
     contenido: ''
-  GX013967:    # 0:40
+    rol_editorial: problema_tecnico
+  GX013967:
     contenido: ''
-  GX013968:    # 1:43
+    rol_editorial: paisaje_premium
+  GX013968:
     contenido: ''
-  GX013969:    # 9:28
+    rol_editorial: offroad
+  GX013969:
     contenido: ''
-  GX013970:    # 10:28
+    rol_editorial: offroad
+  GX013970:
     contenido: ''
-  GX013971:    # 8:14
+    rol_editorial: paisaje_premium
+  GX013971:
     contenido: ''
-  GX013972:    # 0:25
+    rol_editorial: offroad
+  GX013972:
     contenido: ''
-  GX013973:    # 0:52
+    rol_editorial: ruta
+  GX013973:
     contenido: ''
-  GX013974:    # 0:05
+    rol_editorial: offroad
+  GX013974:
     contenido: ''
-  GX013975:    # 0:07
+    rol_editorial: broll
+  GX013975:
     contenido: ''
-  GX013976:    # 0:05
+    rol_editorial: ruta
+  GX013976:
     contenido: ''
-  GX013977:    # 0:06
+    rol_editorial: broll
+  GX013977:
     contenido: ''
-  GX013978:    # 0:31
+    rol_editorial: broll
+  GX013978:
     contenido: ''
-  GX013979:    # 0:19
+    rol_editorial: offroad
+  GX013979:
     contenido: ''
-  GX013980:    # 0:17
+    rol_editorial: offroad
+  GX013980:
     contenido: ''
-  GX013981:    # 0:43
+    rol_editorial: ruta
+  GX013981:
     contenido: ''
-  GX013982:    # 0:26
+    rol_editorial: problema_tecnico
+  GX013982:
     contenido: ''
-  GX013983:    # 0:03
+    rol_editorial: ruta
+  GX013983:
     contenido: ''
-  GX013984:    # 0:07
+    rol_editorial: ruta
+  GX013984:
     contenido: ''
-  GX013985:    # 0:05
+    rol_editorial: broll
+  GX013985:
     contenido: ''
-  GX013986:    # 0:05
+    rol_editorial: broll
+  GX013986:
     contenido: ''
-  GX013987:    # 0:05
+    rol_editorial: ruta
+  GX013987:
     contenido: ''
-  GX013988:    # 0:07
+    rol_editorial: ruta
+  GX013988:
     contenido: ''
-  GX013989:    # 0:05
+    rol_editorial: broll
+  GX013989:
     contenido: ''
-  GX013990:    # 0:07
+    rol_editorial: payoff
+  GX013990:
     contenido: ''
-  GX013991:    # 0:05
+    rol_editorial: broll
+  GX013991:
     contenido: ''
-  GX013992:    # 0:05
+    rol_editorial: ruta
+  GX013992:
     contenido: ''
-  GX013993:    # 0:03
+    rol_editorial: ruta
+  GX013993:
     contenido: ''
-  GX023962:    # 2:04
+    rol_editorial: broll
+  GX023962:
     contenido: ''
+    rol_editorial: momento_humano
