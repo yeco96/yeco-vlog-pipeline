@@ -26,11 +26,11 @@ video/
 
 | # | Doc | Cuándo leer |
 |---|---|---|
+| ★★ | `COMO_HACER_UN_VIDEO.md` | **MASTER PLAYBOOK** — entry point para AI y humanos. Pipeline 10 fases + índice 55 scripts + decision trees + workflow obligatorio |
 | ★ | `OBJETIVO.md` | **Norte editorial del canal** — qué buscamos, esencia, brechas, decisiones |
 | 00 | `00_SETUP.md` | Primera vez — instalar Python, ffmpeg, venv, fonts |
-| 01 | `01_PIPELINE.md` | Workflow paso a paso de un viaje (9 fases) |
 | 02 | `02_PREFERENCES.md` | **Decisiones del canal ya tomadas** — LUT, fonts, audio, narrativa, tier |
-| 03 | `03_INPUTS_REQUIRED.md` | Qué pedirle al usuario por viaje nuevo |
+| — | `PULL_QUOTES_GUIDE.md` | Criterios para pull-quotes naturales (no robóticos) |
 | 04 | `04_TROUBLESHOOTING.md` | Errores reales encontrados en producción + fix |
 | 05 | `05_TIER_SYSTEM.md` | 18 mejoras agrupadas en 3 tiers |
 | 06 | `06_FUTURE_IMPROVEMENTS.md` | Roadmap + investigación 2026 |

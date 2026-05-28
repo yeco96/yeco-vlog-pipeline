@@ -1,6 +1,6 @@
 # 00 · Setup desde cero — instalación completa
 
-Guía paso a paso para instalar TODO desde una Windows en blanco. Si ya tenés el entorno funcionando, podés saltar a `01_PIPELINE.md`.
+Guía paso a paso para instalar TODO desde una Windows en blanco. Si ya tenés el entorno funcionando, podés saltar a `COMO_HACER_UN_VIDEO.md` (master playbook).
 
 ## 🎯 Resultado esperado al terminar este doc
 
@@ -203,7 +203,7 @@ cp -r C:/Users/Usuario/Videos/video/scripts/* C:/Users/Usuario/Videos/video/scri
 
 # Verificar
 ls C:/Users/Usuario/Videos/video/scripts/
-# Deben aparecer 26+ archivos .py + env.sh + SCRIPTS_CATALOG.md
+# Deben aparecer 55+ archivos .py + env.sh (índice completo en COMO_HACER_UN_VIDEO.md)
 ```
 
 ## 🔟 Configurar env.sh (paths)
@@ -286,7 +286,7 @@ Si los 10 checks pasan ✅ → estás listo para producir tu primer video.
 
 ## 🚀 Próximo paso
 
-Ahora vas a `01_PIPELINE.md` para entender el workflow, o directamente:
+Ahora vas a `COMO_HACER_UN_VIDEO.md` (master playbook) para entender el workflow, o directamente:
 
 ```bash
 # Crear primer proyecto
