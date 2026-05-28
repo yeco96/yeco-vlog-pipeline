@@ -196,16 +196,16 @@ Minutado preliminar. El `paper_edit.md` lo refinará después de tu aprobación.
 > No generar `paper_edit.md` ni timeline hasta que esta sección esté llena y aprobada.
 
 ```yaml
-historia: A
-hook: 1
-climax_principal: GX013962
-momentos_obligatorios: [GX013950, GX013969]
-momentos_prohibidos: [GX013943, GX013974]
-titulo_provisional: "Cuidado choca — Providencia en Moto"
-duracion_objetivo_min: 11
-aprobado: true
-aprobado_por: yeco
-fecha: 2026-05-28
+historia: ""                 # A | B | C
+hook: ""                     # 1 | 2 | 3  (del listado arriba)
+climax_principal: ""         # clip name (ej. GX013962)
+momentos_obligatorios: []    # lista de clips que SÍ o SÍ van
+momentos_prohibidos: []      # clips o personas a excluir
+titulo_provisional: ""
+duracion_objetivo_min: 0
+aprobado: false              # poner true cuando esté listo
+aprobado_por: ""
+fecha: ""
 ```
 
 Cuando `aprobado: true`, corré:

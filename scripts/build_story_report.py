@@ -118,6 +118,21 @@ def collect_user_notes(ann):
     return out
 
 
+def collect_user_roles(ann):
+    """Roles editoriales asignados manualmente por el usuario en
+    clip_annotation.yaml.clips[X].rol_editorial. Devuelve {clip: rol}."""
+    out = {}
+    if not ann:
+        return out
+    for k, v in (ann.get("clips") or {}).items():
+        if not isinstance(v, dict):
+            continue
+        r = (v.get("rol_editorial") or "").strip()
+        if r:
+            out[k] = r
+    return out
+
+
 def fmt_clip_time(s):
     s = int(round(s))
     return f"{s//60}:{s%60:02d}"
@@ -525,7 +540,8 @@ def render_section_4(phrases, climaxes, landscapes):
     return L
 
 
-def render_section_5(inv, user_notes, adr_per, geocode, transcripts):
+def render_section_5(inv, user_notes, adr_per, geocode, transcripts,
+                     user_roles=None):
     L = ["## 5. Momentos clave por rol editorial", ""]
     L.append("Clasificación AI (heurística sobre notas + transcript + adrenaline). "
              "Confirmar / corregir manualmente.")
@@ -553,8 +569,11 @@ def render_section_5(inv, user_notes, adr_per, geocode, transcripts):
         place = get_place(name, geocode)
         note = user_notes.get(name) or user_notes.get(stem) or ""
         tx = transcript_text_for(name, transcripts)
-        # Overrides macro antes de heurística local
-        if name == top_clip and adr >= 30:
+        # Prioridad: rol explícito del usuario > macro override > heurística
+        user_role = (user_roles or {}).get(name) or (user_roles or {}).get(stem)
+        if user_role:
+            role = user_role
+        elif name == top_clip and adr >= 30:
             role = "climax"
         elif name == salida_clip and name != top_clip:
             role = "salida"
@@ -825,6 +844,7 @@ def render_md(viaje, ann, inv, transcripts, geocode, adr, intensity_master,
     landscapes = landscapes[:5]
 
     user_notes = collect_user_notes(ann)
+    user_roles = collect_user_roles(ann)
     vertical_cands = vertical_candidates(inv, adr_segments, transcripts,
                                           user_notes, geocode)
     tipo, tono = infer_tipo_tono(adr_segments, phrases, transcripts)
@@ -866,7 +886,8 @@ def render_md(viaje, ann, inv, transcripts, geocode, adr, intensity_master,
                           problem_phrase, wonder_phrase)
     L += render_section_3(phrases, places, climaxes, tipo)
     L += render_section_4(phrases, climaxes, landscapes)
-    L += render_section_5(inv, user_notes, adr_per, geocode, transcripts)
+    L += render_section_5(inv, user_notes, adr_per, geocode, transcripts,
+                          user_roles)
     L += render_section_6(moments, user_notes)
     L += render_section_7(ann, transcripts, user_notes, vertical_cands)
     L += render_section_8(inv, adr_per, transcripts, user_notes)

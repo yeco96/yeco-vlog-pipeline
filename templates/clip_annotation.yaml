@@ -1,6 +1,26 @@
 # Plantilla de anotación clip-por-clip
 # Llenar lo que sea relevante. Mientras más detalle, mejor.
 # Formato YAML — respetar indentación con espacios (no tabs).
+#
+# Taxonomía editorial — usar `rol_editorial:` (uno por clip).
+# Reemplaza el viejo `act:` (que sólo tenía cold_open/intro/climax).
+# El campo `act:` se mantiene compat para render_v3 — si ponés rol_editorial
+# se traduce automático en build_story_report / scripts derivados.
+#
+#   hook              clip que detiene el scroll en los primeros 5s
+#   contexto          ubica al espectador (de dónde, a dónde, cuándo)
+#   salida            arranque del viaje
+#   ruta              avance, transición entre lugares
+#   paisaje_premium   wide largo para respiración / cold-open contemplativo
+#   problema_tecnico  mecánico, ruta cerrada, clima — sube tensión
+#   momento_humano    encuentro con locales, conversación, reacción genuina
+#   humor_caida       risa, caída chistosa, momento espontáneo
+#   offroad           trillo / barro / cruce de río / técnica
+#   climax            el UNO más fuerte del viaje
+#   payoff            llegada / vista que cierra emocional
+#   cierre            outro corto (<60s)
+#   broll             relleno útil, cubre cortes
+#   descarte          no usar / usar mínimo
 
 meta:
   viaje: "Nombre del viaje"
@@ -24,6 +44,7 @@ clips:
   # Ejemplo de clip con narrativa clave
   GX012969:
     contenido: "Intro salida con toma de cara"
+    rol_editorial: "salida"
     timestamps_clave:
       - { in: "0:00", out: "0:15", tag: "intro_real", nota: "primera toma del viaje" }
     importancia: "alta"  # alta / media / baja
@@ -31,6 +52,7 @@ clips:
   # Ejemplo de clip con caída
   GX022997:
     contenido: "LA CAÍDA"
+    rol_editorial: "climax"
     timestamps_clave:
       - { in: "0:19", out: "0:24", tag: "impacto", nota: "momento de la caída" }
       - { in: "0:40", out: "1:00", tag: "deiby_llega", nota: "Deiby viene a ver" }
@@ -41,6 +63,7 @@ clips:
   # Ejemplo de clip con encuentro local
   GX013001:
     contenido: "Conversación con señora local en Zapatón"
+    rol_editorial: "momento_humano"
     timestamps_clave:
       - { in: "1:18", out: "2:00", tag: "saludo_senora" }
       - { in: "2:28", out: "3:15", tag: "ofrece_desayuno" }
