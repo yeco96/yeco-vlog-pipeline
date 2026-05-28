@@ -88,7 +88,34 @@ Resultado quepos (human cut): ✓ pacing limpio pero **falta marcar climax** →
 | `analyze_intensity` no tiene version stamp → cache no invalida si métricas cambian | Bajo | Workaround: `--force` flag |
 | `validate_pacing` road_repetition aún con falsos positivos cuando GPS es muy denso | Bajo | Ajustar threshold ±10% (vs 15% actual) |
 
-## Trabajo hecho (19 commits sobre baseline)
+## Patrón cross-project: el "look" del canal
+
+Calculado promediando visual_metrics de top clips (adr/cin/sto) de providencia y quepos:
+
+| Métrica | Rango típico de top clips |
+|---|---|
+| Brightness | 98–103 (medio iluminados, NI quemados NI oscuros) |
+| Contrast | 55–58 (alto dynamic range pero no extremo) |
+| Sky_ratio | 1.13–1.26 (escenas con cielo dominante, paisajes wide) |
+
+**Lectura**: el canal tiene una "firma visual" consistente — escenas de montaña/carretera abierta con buen cielo, exposición correcta. Coherente con "motoaventura Costa Rica". El score_cinematic captura esto.
+
+Adrenaline ratio cross-project:
+- providencia max=53.9 (caída + "cuidado choca" recurrente)
+- quepos max=34.9 (viaje meditativo sin caída)
+→ el score refleja correctamente la INTENSIDAD relativa de los viajes.
+
+## Pull-quotes auto-generadas (validación score_story regex)
+
+20 pull-quotes auto-extraídas para providencia. Sample que captura voz tica auténtica:
+- `"NO SÉ QUÉ LE ESTÁ PASANDO A LA CÁMARA"` — micro-conflicto técnico
+- `"ALGO LE ESTÁ PASANDO A LA CÁMARA"` — drama orgánico
+- `"BUENO GENTE VAMOS SALIENDO ENTONCES"` — voz natural
+- `"DONDE EMPIEZAN A LLEGAR ESOS PORREROS"` — tica auténtica
+
+Validación: la regex extendida con slang documentado en OBJETIVO captura el tipo de frases que vienen funcionando en el canal.
+
+## Trabajo hecho (24+ commits sobre baseline)
 
 | Categoría | Items |
 |---|---|
@@ -118,13 +145,32 @@ Resultado quepos (human cut): ✓ pacing limpio pero **falta marcar climax** →
 | `OVERNIGHT_REPORT.md` | Este doc (entry point) |
 | `docs/OBJETIVO.md` | Norte editorial del canal (del otro agente) |
 
+## Renders intentados overnight
+
+| Timeline | Modo | Resultado | Tamaño | Output |
+|---|---|---|---|---|
+| `timeline_v3.json` (human, 30 entries) | proxy | ✅ OK | 531MB | `output/vlog_v3_Providencia_proxy.mp4` |
+| `timeline_v3_auto.json` (54 entries) | proxy | ❌ ffmpeg crash a los 49s | 60MB parcial | `output/vlog_v3_untitled_proxy.mp4` |
+| `timeline_v3_auto.json` (35 entries, capped) | proxy | ❌ mismo crash | NO output | — |
+
+**Hipótesis del crash**: en proxy mode los inputs vienen de `raw_proxy/` (LRV-hardlinks). Algún LRV específico puede tener:
+- Sin audio (GoPro LRV ocasional) → arnndn AI denoise crash
+- Codec incompatible con seek de ffmpeg
+- O issue de memory con muchos inputs simultáneos + filter complex pesado
+
+**Próximos pasos sugeridos para resolver**:
+1. Probar render del auto-35 en modo **NO-proxy** (full MP4, ~25-30 min) para descartar LRV issue
+2. Si full funciona → bug es de proxy mode con LRV+arnndn
+3. Si full también falla → bug es de auto-script generando un timeline ineditable (clip específico problemático)
+
 ## Decisiones pendientes del usuario
 
 1. **¿Aceptar el clímax auto-sugerido en quepos (GX013888)?** O marcar otro manualmente.
 2. **¿Extender providencia a 22-30 min?** Si sí, usar `_proposed_25min.json` como base o `_auto.json`.
-3. **¿Qué hacer con `raw/POAS/` (22GB pendiente)?** Es master de poas_v3 o material para poas_v4?
-4. **¿Recuperar data integrity de montana?** Los clips actuales no matchean transcripts del montana original.
-5. **¿Construir `build_review_page.py`?** Ahora que el scoring está validado, el HTML único de review está justificado.
+3. **¿Por qué crashea el render del auto-timeline?** Investigar (full mode primero).
+4. **¿Qué hacer con `raw/POAS/` (22GB pendiente)?** Es master de poas_v3 o material para poas_v4?
+5. **¿Recuperar data integrity de montana?** Los clips actuales no matchean transcripts del montana original.
+6. **¿Construir `build_review_page.py`?** Ahora que el scoring está validado, el HTML único de review está justificado.
 
 ## Veredicto final
 
