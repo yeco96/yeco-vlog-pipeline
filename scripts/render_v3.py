@@ -205,18 +205,24 @@ def derive_project_dirs(timeline_path):
     return PROJ / "work", PROJ / "output", PROJ
 
 
-def build_command(timeline, proxy=False, target="youtube", work_dir=None, output_dir=None):
+def build_command(timeline, proxy=False, target="youtube", work_dir=None, output_dir=None, project_dir=None):
     args = [FFMPEG, "-y", "-hide_banner", "-stats"]
     n_video = len(timeline["clips"])
-    raw_dir = "raw_proxy" if proxy else "raw"
+    raw_subdir = "raw_proxy" if proxy else "raw"
     if work_dir is None:
         work_dir = PROJ / "work"
     if output_dir is None:
         output_dir = PROJ / "output"
 
+    # Determine raw root: prefer per-project raw/ si tiene archivos, fallback a PROJ/raw/
+    if project_dir and (project_dir / raw_subdir).exists() and any((project_dir / raw_subdir).iterdir()):
+        raw_root = project_dir
+    else:
+        raw_root = PROJ
+
     # 1. inputs de video
     for clip in timeline["clips"]:
-        src = str(PROJ / raw_dir / clip["src"])
+        src = str(raw_root / raw_subdir / clip["src"])
         start = clip["in"]
         dur = clip["out"] - clip["in"]
         args.extend(["-noautorotate", "-ss", f"{start}", "-t", f"{dur}", "-i", src])
@@ -410,7 +416,8 @@ def main():
 
     work_dir, output_dir, project_dir = derive_project_dirs(timeline_path)
     args, out_path = build_command(timeline, proxy=proxy, target=target,
-                                   work_dir=work_dir, output_dir=output_dir)
+                                   work_dir=work_dir, output_dir=output_dir,
+                                   project_dir=project_dir)
     total_dur = sum((c["out"]-c["in"])/c.get("speed", 1.0) for c in timeline["clips"])
     print(f"Timeline: {len(timeline['clips'])} clips, ~{total_dur:.1f}s ({total_dur/60:.1f} min)")
     print(f"Project:  {project_dir}")
