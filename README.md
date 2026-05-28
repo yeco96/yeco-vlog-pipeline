@@ -50,7 +50,7 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 │   ├── quepos_2025-06-22/   # "Entre Más Abajo Más Bonito"
 │   ├── poas_v3/         # Volcán Poás
 │   ├── montana/         # "De La Montaña al Pacífico" (Los Santos → Quepos)
-│   │   └── work/_drafts/  # versiones viejas del timeline (v2, v4, v5, BACKUP)
+│   │   └── work/_archive/<fecha>_<desc>/  # versiones viejas archivadas (timelines, scratch)
 │   └── archive/         # ⚠️ POCs viejos (Remotion, etc.) — gitignored
 ├── reference/           # Assets que SÍ se commitean
 │   ├── branding/        # logo del canal

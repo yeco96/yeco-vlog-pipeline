@@ -42,9 +42,19 @@ projects/*/work/*
 !projects/*/work/*.md
 !projects/*/work/.gitkeep
 !projects/*/work/README*
+!projects/*/work/_archive/
+projects/*/work/_archive/*
+!projects/*/work/_archive/*/
+!projects/*/work/_archive/**/*.json
+!projects/*/work/_archive/**/*.md
 projects/*/work/transcripts_master.json
 projects/*/work/transcripts/
 projects/*/work/transcripts_*/
+
+# === EPHEMERAL SCRATCH ===
+# Cualquier _tmp/ en cualquier nivel es scratch ephemeral. NUNCA commitear.
+_tmp/
+**/_tmp/
 
 # === PYTHON ===
 .venv/

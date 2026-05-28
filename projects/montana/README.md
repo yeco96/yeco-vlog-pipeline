@@ -34,8 +34,8 @@ python scripts/auto_reframe_shorts.py projects/montana/output/vlog_v3_*.mp4
 python scripts/generate_thumbnail_variants.py projects/montana/output/vlog_v3_*.mp4
 ```
 
-## Drafts históricos
+## Drafts históricos (archivados)
 
-`work/_drafts/` contiene versiones intermedias del timeline (v2, v4, v5, BACKUP). NO usar — son iteraciones previas que llevaron a `work/timeline_v3.json` final.
+`work/_archive/2026-05-23_timeline_drafts/` contiene versiones intermedias del timeline (v2, v4, v5, BACKUP). NO usar — son iteraciones previas que llevaron a `work/timeline_v3.json` final.
 
-`work/_old_root_scratch/` contiene contact sheets, intensity análisis, transcripts, vidstab demos generados durante producción.
+`work/_archive/2026-05-23_old_root_scratch/` contiene contact sheets, intensity análisis, transcripts y vidstab demos generados durante producción cuando todavía existía el modelo de scratch raíz compartido. Incluye material que pertenecía a otros viajes (intensity_quepos, intensity_providencia, poas_thumb_candidates) y quedó barrido aquí al separar projects/. Política: candidato a borrado >30 días con `archive_project.py --prune-old`.

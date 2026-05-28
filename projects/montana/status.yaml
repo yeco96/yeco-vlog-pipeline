@@ -12,7 +12,7 @@ stage: published
 stages:
   annotation:   done
   analysis:     done
-  timeline:     done               # canonical en work/timeline_v3.json (drafts en work/_drafts/)
+  timeline:     done               # canonical en work/timeline_v3.json (drafts en work/_archive/2026-05-23_timeline_drafts/)
   render:       done               # v5 es el final
   shorts:       done
   thumbnail:    done               # output/thumbnail_v5.jpg + variants/
@@ -80,4 +80,4 @@ notes: |
   - PRIMER vlog del canal — publicado en YouTube. Es la referencia de lo que funciona.
   - Riders: Yeco + Deiby. Motos: Honda CRF250L + CRF230.
   - Climax: caída GX022997 0:19-0:24, encuentro con señora ofreciendo cataratas, cruces de río 6:00-6:31 GX013016.
-  - Drafts históricos en work/_drafts/ (v2, v4, v5, BACKUP) — NO usar, son iteraciones previas.
+  - Drafts históricos en work/_archive/2026-05-23_timeline_drafts/ (v2, v4, v5, BACKUP) — NO usar, son iteraciones previas.
