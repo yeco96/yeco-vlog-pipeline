@@ -1,25 +1,25 @@
 # Manifest machine-readable de scripts/ — pipeline vlog @yecoCR
 #
 # Propósito: que una AI (o un humano) pueda validar pre-condiciones antes de
-# correr un script, sin parsear prosa de SCRIPTS_CATALOG.md. Permite responder:
+# correr un script. Permite responder:
 #
 #   - "¿qué tengo que correr antes de render_v3?" → leer depends_on transitivo
 #   - "¿este script ya corrió?" → chequear si todos los outputs existen
 #   - "¿qué fase del pipeline es esta?" → leer phase
 #
 # Convenciones de paths:
-#   - Relativos a la raíz del repo (`C:\Users\Usuario\Videos\video\`)
-#   - `raw/` y `work/` sin prefijo = del viaje ACTIVO (scratch raíz)
-#   - `projects/<viaje>/raw/` etc. = un viaje específico
-#   - `<placeholder>` = el script lo recibe por argv/argparse
-#   - `*.MP4` = glob
+#   - Relativos a `projects/<viaje>/` salvo indicado lo contrario.
+#   - `raw/`, `work/`, `output/` sin prefijo = del proyecto (= `projects/<viaje>/raw/`, etc.)
+#   - `reference/`, `music/`, `sfx/`, `scripts/` = raíz del repo (compartidos).
+#   - `<placeholder>` = el script lo recibe por argv/argparse.
+#   - `*.MP4` = glob.
 #
 # Phases (orden típico):
 #   setup → analysis → assets → timeline → render → post_render → utility (orthogonal)
 #
 # Si modificás un script y cambia su contrato (inputs/outputs/deps), actualizá
-# este archivo. SCRIPTS_CATALOG.md es la versión humana; este es la fuente
-# machine-readable.
+# este archivo. La versión humana del índice vive en
+# `docs/COMO_HACER_UN_VIDEO.md §"Índice de scripts"`.
 
 version: 1
 generated_from: scripts/*.py reading (2026-05-27)
