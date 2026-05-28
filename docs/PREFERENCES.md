@@ -63,7 +63,19 @@ Decisiones editoriales (no cambian):
 - **Color título**: blanco + borde negro (legible sobre cualquier paisaje)
 - **Color accent**: amarillo `#FFD500` (stats, números, énfasis)
 
-Multi-LUT por chapter mood disponible vía `multi_lut_per_chapter.py` (plan, render_v3 aún no consume el campo `chapter.lut`).
+Multi-LUT por chapter mood — **pendiente render v3.1, NO usar todavía**. Estado real (audit 2026-05-28):
+
+- `multi_lut_per_chapter.py` genera el plan + emite `chapter.lut` en el timeline,
+  pero el render no consume ese campo.
+- Las 4 LUT secundarias (`desaturated_cool`, `warm_sunset_boost`, `muted_warm`,
+  `cool_teal`) están marcadas `TODO descargar` en el script — los `.cube` files
+  **no existen** en `reference/luts/`.
+- Ningún timeline activo tiene `chapter.lut` poblado.
+
+Para implementarlo de verdad hay que: (a) descargar/crear las 4 LUTs, (b) extender
+`render_v3.py` para parsear `chapter.lut` por capítulo + intercalarlas en el
+filter_complex. Estimación 6-8 h. Mientras tanto sólo se usa el LUT primario
+Orange & Teal del canal.
 
 ## 🎵 Música
 
