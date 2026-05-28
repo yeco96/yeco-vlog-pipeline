@@ -237,6 +237,22 @@ scripts:
     depends_on: ["analyze_intensity", "whisper_batch", "extract_gps_batch", "inventory"]
     duration_estimate: 5
 
+  mark_vertical_candidates:
+    one_line: "Marca candidatos Shorts/Reels durante análisis (no opt-in tardío). Detecta caída/río/barro/trillo/problema/paisaje/entrevista/reacción/llegada"
+    phase: analysis
+    inputs:
+      - "projects/<viaje>/work/inventory.json"
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/work/geocode.json"
+      - "projects/<viaje>/work/transcripts*/"
+      - "projects/<viaje>/clip_annotation.yaml (opcional)"
+    outputs: ["projects/<viaje>/work/vertical_candidates.json"]
+    depends_on: ["inventory", "score_adrenaline", "whisper_batch"]
+    duration_estimate: 1
+    flags:
+      - "--limit N: cantidad máxima (default 15)"
+      - "--force: sobrescribe"
+
   # ─── assets ─────────────────────────────────────────────────────────────
   download_music_v3:
     one_line: "Baja tracks royalty-free de Pixabay Music por mood"
