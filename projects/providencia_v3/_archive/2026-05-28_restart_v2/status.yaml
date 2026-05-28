@@ -1,0 +1,199 @@
+schema_version: 3
+project:
+  name: providencia_v3
+  title: Vamos al Cielo
+  trip_date: 2026-05-19
+  route: Tarrazú → Providencia de Dota
+  created: 2026-05-22
+stage: post_render
+stages:
+  annotation: in_progress
+  analysis: done
+  timeline: done
+  render: done
+  shorts: done
+  thumbnail: done
+  description: done
+  srt: done
+  validation: in_progress
+  published: not_started
+last_updated: '2026-05-28'
+last_render: 2026-05-24 07:44:31-06:00
+last_render_seconds: null
+outputs:
+- name: vlog principal
+  path: output/providencia_v3.mp4
+  present: true
+- name: subtitulos espanol
+  path: output/providencia_v3.srt
+  present: true
+- name: short 1 (hook conflicto)
+  path: output/providencia_v3_SHORTS.mp4
+  present: true
+- name: short 2 (payoff emocion)
+  path: output/providencia_v3_SHORT_landscape.mp4
+  present: true
+- name: thumbnail final
+  path: output/thumbnail_providencia_v3.jpg
+  present: true
+- name: descripcion YouTube
+  path: output/providencia_v3_description.txt
+  present: true
+inputs:
+  raw_clips_count: 54
+  raw_total_gb: 29
+  clip_annotation_filled: false
+  music_tracks_used: []
+overrides: []
+decisions:
+- date: 2026-05-23
+  phase: post_render
+  decision: Re-transcribir 5 clips críticos con large-v3 word-level
+  rationale: Medium colapsó clips >7 min y neutralizó acento tico
+  made_by: ai
+  references:
+  - work/transcripts_v3/
+- date: '2026-05-28'
+  phase: 5
+  decision: Se preparan decision_packets G1 y G2 con evidencia (scores, pacing, transcript) para aprobacion humana
+  rationale: Habilitar aprobacion rapida sin abrir multiples archivos y evitar publicar con gates vacios.
+  made_by: ai
+  references:
+  - work/EDITORIAL_REVIEW.md
+  - work/TIMELINES_COMPARISON.md
+  - work/adrenaline.json
+  - work/cinematic.json
+  - work/story.json
+- date: '2026-05-28'
+  phase: 5
+  decision: Usuario aprueba G1=A y G2=A
+  rationale: Priorizar hook de conflicto real y estructura cronologica con payoff en rango sano.
+  made_by: human
+  references:
+  - status.yaml/decision_packets
+- date: '2026-05-28'
+  phase: 9
+  decision: Usuario aprueba G3=A (titulo + thumbnail)
+  rationale: Mantener packaging actual para pasar a decision final de publicacion.
+  made_by: human
+  references:
+  - status.yaml/approval_gates
+- date: '2026-05-28'
+  phase: 10
+  decision: Usuario decide NO_PUBLICAR por ahora
+  rationale: Hay otras prioridades y falta validacion final de contenido.
+  made_by: human
+  references:
+  - status.yaml/approval_gates
+pending:
+- Revalidar contenido completo y reabrir G4 cuando se retome publicacion
+- Usuario reproduce mp4 + Shorts en VLC y valida orientación/audio/pull-quotes
+- Usuario llena clip_annotation.yaml con micro-resumen por clip
+- Cross-referenciar anotación con transcripts_v3/ → posibles patches al timeline
+- Decidir si vale re-render (>2 cambios sustanciales) o subir como está
+- Publicar en YouTube
+blockers: []
+notes: '- Vlog renderizado el 2026-05-24, NO subido a YouTube todavía.
+
+  - Master visual index: work/INDEX_all_clips.jpg.
+
+  - Top adrenalina: work/adrenaline.json.
+
+  - Re-edición rápida: editar work/timeline_v3_*.json y re-render con render_v3.py.
+
+  '
+approval_gates:
+- id: G1_CLIMAX_COLD_OPEN
+  phase: 5
+  level: REVIEW
+  status: approved
+  decided_by: human
+  decided_at: '2026-05-28T12:18:01'
+  notes: 'Aprobado por usuario: opcion A'
+- id: G2_EPISODE_STRUCTURE
+  phase: 5
+  level: REVIEW
+  status: approved
+  decided_by: human
+  decided_at: '2026-05-28T12:18:01'
+  notes: 'Aprobado por usuario: opcion A'
+- id: G3_TITLE_THUMBNAIL
+  phase: 9
+  level: APPROVE
+  status: approved
+  decided_by: human
+  decided_at: '2026-05-28T12:19:07'
+  notes: 'Aprobado por usuario: opcion A'
+- id: G4_PUBLISH_DECISION
+  phase: 10
+  level: APPROVE
+  status: rejected
+  decided_by: human
+  decided_at: '2026-05-28T12:19:56'
+  notes: 'No publicar por ahora: otras prioridades + validacion de contenido pendiente.'
+decision_packets:
+- gate_id: G1_CLIMAX_COLD_OPEN
+  phase: 5
+  decision: Definir cold open final y confirmar climax del episodio
+  recommended_option: 'A: cold open desde conflicto real GX013962 564-589 ("cuidado choca") y mantener climax en GX013962
+    555-595 + 600-618'
+  alternatives:
+  - 'B: mantener cold open actual GX013971 325-345 ("CAMINO DE LASTRE Y TRILLO") y climax actual'
+  - 'C: cold open documental GX013969 1-20 (Armando Cespedes, Zapotal) y mantener climax en GX013962'
+  evidence:
+  - score_hook_strength.py providencia_v3 => 51/100 (debil) con cold open actual
+  - 'adrenaline top GX013962: start=569 score=53.9, start=583 score=52.0, hint="cuidado choca"'
+  - 'transcript GX013962 564-589: "nos vemos aqui todos" + "cuidado choca"'
+  - 'validate_pacing timeline_v3.json: payoff en 73%-78% (rango sano 55-85%)'
+  - 'comparativo multi-dim: GX013962 ADR=157.5 CIN=178.8 STO=55.5'
+  impact:
+    retention_0_30s: 'A: +10 a +15 pts estimados vs hook actual (51)'
+    narrative_clarity: 'A: alta (promesa de conflicto real + payoff consistente)'
+    duration_delta_min: '0.0'
+  risk: Spoiler temprano del conflicto si se muestra demasiado; mitigar con teaser parcial (2-3s) y corte antes de resolucion.
+  human_action_required: approve|change|defer
+  created_by: ai
+  created_at: '2026-05-28T12:15:44'
+- gate_id: G2_EPISODE_STRUCTURE
+  phase: 5
+  decision: Definir estructura cronologica final del episodio (single corto vs extension)
+  recommended_option: 'A: usar timeline_v3.json como spine (payoff 73-78% valido) y extender a 14-16 min con inserts antes
+    del climax (GX013963, GX013964, GX013967, GX013969[350-380])'
+  alternatives:
+  - 'B: usar timeline_v3_providencia_v3.json (13.8 min) y reordenar climax, hoy queda temprano (43-46%)'
+  - 'C: usar timeline_v3_proposed_25min.json (14.8 min) como draft largo, limpiando acts/chapters y moviendo payoff (hoy 32-35%)'
+  evidence:
+  - recommend_duration.py => sugerida 40:00; timeline actual 11:33 queda ~28 min corto
+  - validate_pacing timeline_v3.json => payoff 73% y 78% (OK)
+  - validate_pacing timeline_v3_providencia_v3.json => payoff 43% y 46% (temprano)
+  - validate_pacing timeline_v3_proposed_25min.json => payoff 32% y 35% (muy temprano)
+  - 'TIMELINES_COMPARISON.md: v3=11.6m, providencia_v3=13.8m, proposed_25=14.8m; todas con 8 chapters'
+  impact:
+    retention_0_30s: 'A: neutro/positivo (mantiene hook con G1 y mejora continuidad sin fatiga)'
+    narrative_clarity: 'A: alta (cronologia limpia + climax en ventana correcta)'
+    duration_delta_min: +2.5 a +4.5 min estimados
+  risk: Si los inserts se pasan de duracion sin beats de transicion, pueden introducir tramos lentos.
+  human_action_required: approve|change|defer
+  created_by: ai
+  created_at: '2026-05-28T12:15:44'
+human_approvals:
+- gate_id: G1_CLIMAX_COLD_OPEN
+  approver: Usuario
+  decision: approved
+  notes: Aprobada opcion A
+  date: '2026-05-28'
+- gate_id: G2_EPISODE_STRUCTURE
+  approver: Usuario
+  decision: approved
+  notes: Aprobada opcion A
+  date: '2026-05-28'
+- gate_id: G3_TITLE_THUMBNAIL
+  approver: Usuario
+  decision: approved
+  notes: Aprobada opcion A
+  date: '2026-05-28'
+- gate_id: G4_PUBLISH_DECISION
+  approver: Usuario
+  decision: rejected
+  notes: No publicar por ahora; priorizar otras tareas y validar contenido despues.
+  date: '2026-05-28'
