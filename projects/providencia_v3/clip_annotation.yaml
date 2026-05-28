@@ -112,10 +112,11 @@ clips:
     importancia: "alta"
 
   GX013969:
-    contenido: "Volvemos a la ruta. En 5:53 inicia el offroad y el barro de verdad."
+    contenido: "Volvemos a la ruta. En 0:15-0:24 sale el mecanico local Armando Cespedes (Zapotal) que ayudo con la llanta — usar como pull-quote. En 5:53 inicia el offroad y el barro de verdad."
     rol_editorial: "offroad"
     importancia: "alta"
     timestamps_clave:
+      - { in: "0:15", out: "0:24", tag: "armando_cespedes_zapotal", nota: "honrar al local con pull-quote 'ARMANDO CESPEDES · ZAPOTAL'" }
       - { in: "5:53", out: "end", tag: "inicio_barro_real", nota: "punto donde el offroad sube de tono" }
 
   GX013970:
