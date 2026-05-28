@@ -1,133 +1,101 @@
 # docs/ — índice de documentación del pipeline @yecoCR
 
-Documentación del pipeline de producción de vlogs largos para
-[@yecoCR](https://www.youtube.com/@yecoCR). Para reglas operativas que la AI
-debe respetar, ver `../CLAUDE.md` (carga automática). Para overview público
-del repo, ver `../README.md`.
+Documentación del pipeline de producción de vlogs para
+[@yecoCR](https://www.youtube.com/@yecoCR).
 
-## Layout del repo (resumen)
+**Reglas operativas para la AI**: `../CLAUDE.md` (carga automática).
+**Overview público del repo**: `../README.md`.
 
-El repo está aplanado (no hay `seed/`). La fuente única de scripts vive en
-`scripts/` raíz; cada viaje es self-contained en `projects/<viaje>/`.
+## 🎯 Empezá ACÁ
 
-```
-video/
-├── CLAUDE.md             ← reglas AI (auto-load por sesión)
-├── README.md             ← overview público
-├── docs/                 ← este folder
-├── scripts/              ← ÚNICA fuente de scripts compartidos
-├── templates/            ← clip_annotation.yaml, timeline_skeleton.json, status_skeleton.yaml
-├── examples/             ← anotaciones + build_timeline reales
-├── reference/            ← LUT, fonts, branding, rnnoise (commiteado)
-└── projects/<viaje>/     ← un viaje self-contained (raw/work/output/scripts/status.yaml)
-```
+Por orden de prioridad para una AI o humano nuevo:
 
-## Índice de docs
+1. 🔴 **`COMO_HACER_UN_VIDEO.md`** — master playbook (entry point obligatorio)
+2. 🔴 **`OBJETIVO.md`** — norte editorial del canal (manda sobre todo)
+3. 🔴 **`projects/<viaje>/status.yaml`** — estado del viaje activo
 
-| # | Doc | Cuándo leer |
-|---|---|---|
-| ★★ | `COMO_HACER_UN_VIDEO.md` | **MASTER PLAYBOOK** — entry point para AI y humanos. Pipeline 10 fases + índice 55 scripts + decision trees + workflow obligatorio |
-| ★ | `OBJETIVO.md` | **Norte editorial del canal** — qué buscamos, esencia, brechas, decisiones |
-| 00 | `00_SETUP.md` | Primera vez — instalar Python, ffmpeg, venv, fonts |
-| 02 | `02_PREFERENCES.md` | **Decisiones del canal ya tomadas** — LUT, fonts, audio, narrativa, tier |
-| — | `PULL_QUOTES_GUIDE.md` | Criterios para pull-quotes naturales (no robóticos) |
-| 04 | `04_TROUBLESHOOTING.md` | Errores reales encontrados en producción + fix |
-| 05 | `05_TIER_SYSTEM.md` | 18 mejoras agrupadas en 3 tiers |
-| 06 | `06_FUTURE_IMPROVEMENTS.md` | Roadmap + investigación 2026 |
-| 07 | `07_FILMING_PLAYBOOK.md` | Pre/on/post-trip checklist + shot list |
-| 08 | `08_BRAND_IDENTITY.md` | Voice, tone, colores, branding |
-| 09 | `09_PUBLISHING_PLAYBOOK.md` | Titles, hashtags, cross-platform, analytics |
-| 10 | `10_REFERENCE_CREATORS.md` | Sinewan, Itchy Boots, FortNine — qué imitar |
-| 11 | `11_VIRAL_MOMENTS_CATALOG.md` | Qué tipos de momentos viralizan |
-| 12 | `12_BACKUP_STRATEGY.md` | Regla 3-2-1 + recovery |
-| 13 | `13_AI_CAPABILITIES_GAPS.md` | Honest assessment + scripts compensatorios |
-| 14 | `14_QUICKSTART_TUTORIAL.md` | Walkthrough end-to-end con un viaje ejemplo |
-| 15 | `15_MULTI_PROJECT.md` | Patrón hardlinks + `projects/<viaje>/` |
-| 16 | `16_ADRENALINE_SCORING.md` | Scoring multi-señal sin telemetría GoPro |
-| — | `MUSIC_CATALOG.md` | Tracks Pixabay descargados y su mood |
+---
 
-## Workflow para un viaje nuevo
+## 📚 Índice categorizado
 
-```bash
-# 1. Bootstrap del viaje (crea projects/<nombre>/ con README, status.yaml, etc.)
-python scripts/new_project.py "<nombre_viaje>"
+### Operativos del pipeline (consultar cuando se trabaja con video)
 
-# 2. Hardlinkear clips GoPro a projects/<nombre>/raw/
-#    (usar Python os.link — NO mklink desde bash, falla silente)
+| Doc | Cuándo leer |
+|---|---|
+| `COMO_HACER_UN_VIDEO.md` | SIEMPRE — playbook 10 fases + índice scripts |
+| `OBJETIVO.md` | Antes de cualquier decisión editorial |
+| `02_PREFERENCES.md` | Defaults editoriales del canal (narrativo; números en `config/style_profile.yaml`) |
+| `05_TIER_SYSTEM.md` | Al diseñar timeline — catálogo 18 mejoras |
+| `15_MULTI_PROJECT.md` | Al crear viaje nuevo / tocar `raw/` |
+| `16_ADRENALINE_SCORING.md` | Al interpretar `score_adrenaline.py` |
+| `04_TROUBLESHOOTING.md` | Cuando algo falla |
+| `MUSIC_CATALOG.md` | Al elegir música — tracks disponibles + mood |
+| `PULL_QUOTES_GUIDE.md` | Al validar pull-quotes auto-generados |
 
-# 3. Llenar la anotación humana clip-por-clip
-cp templates/clip_annotation.yaml projects/<nombre>/clip_annotation.yaml
-# editar...
+### Setup / onboarding
 
-# 4. Decirle a la AI:
-#    "Aplica el pipeline para el viaje <nombre>. Anotación lista. Defaults canal."
-```
+| Doc | Cuándo leer |
+|---|---|
+| `00_SETUP.md` | Primera instalación: Python, ffmpeg, venv, fonts |
+| `14_QUICKSTART_TUTORIAL.md` | Walkthrough end-to-end del primer video |
 
-La AI entonces:
+### Editorial / branding (narrativos, no operativos por script)
 
-1. Lee `CLAUDE.md` + `docs/02_PREFERENCES.md` + `projects/<nombre>/clip_annotation.yaml`.
-2. Corre análisis: `python scripts/orchestrator.py --stage analysis --project <nombre>` (~1 hr CPU).
-3. Revisa outputs (rotación, transcripts, GPS, geocode, scoring).
-4. Decide qué clips re-transcribir con large-v3.
-5. Cross-referencia anotación ↔ transcripts → quotes literales.
-6. Escribe `projects/<nombre>/scripts/build_timeline_<nombre>.py` custom.
-7. Genera `projects/<nombre>/work/timeline_v3_<nombre>.json`.
-8. Renderiza: `python scripts/render_v3.py projects/<nombre>/work/timeline_v3_<nombre>.json`.
-9. Post-render: SRT, thumb, descripción YouTube, Shorts vertical.
-10. Actualiza `projects/<nombre>/status.yaml`.
+| Doc | Cuándo leer |
+|---|---|
+| `07_FILMING_PLAYBOOK.md` | Pre-viaje — qué filmar, shot list |
+| `08_BRAND_IDENTITY.md` | Diseño thumbnails / overlays — voz, tono, paleta |
+| `09_PUBLISHING_PLAYBOOK.md` | Antes de subir — títulos, cross-platform, analytics |
+| `10_REFERENCE_CREATORS.md` | Cuando inspirarse — Sinewan, Itchy Boots, FortNine |
+| `11_VIRAL_MOMENTS_CATALOG.md` | Análisis qué viraliza en moto-vlogs |
 
-## Re-editar un vlog ya renderizado
+### Meta / contexto (no consultar para tareas operativas)
 
-Cada `projects/<viaje>/` tiene todo lo necesario. Para cambiar el corte:
+| Doc | Cuándo leer |
+|---|---|
+| `06_FUTURE_IMPROVEMENTS.md` | Cuando hay tiempo libre — roadmap + research |
+| `12_BACKUP_STRATEGY.md` | Pre/post viaje grande — regla 3-2-1 |
+| `13_AI_CAPABILITIES_GAPS.md` | Honest assessment qué hace AI vs humano |
+| `audits/` | Audits históricos (PLAN_MEJORAS pasados) |
+
+---
+
+## 🔧 Configuración técnica
+
+Los **valores numéricos** (loudness, sidechain, gap thresholds, hook score, fonts, etc.) viven en `../config/style_profile.yaml` (SSOT). Ver con:
 
 ```bash
-# 1. Editar el timeline
-$EDITOR projects/<viaje>/work/timeline_v3_<viaje>.json
-
-# 2. Verificar hardlinks vigentes en projects/<viaje>/raw/
-ls projects/<viaje>/raw/ | head
-
-# 3. Re-renderizar
-python scripts/render_v3.py projects/<viaje>/work/timeline_v3_<viaje>.json
-
-# 4. Re-correr post-render del viaje
-python projects/<viaje>/scripts/post_render_<viaje>.py
+python ../scripts/show_style.py                    # todo
+python ../scripts/show_style.py --section audio    # una sección
+python ../scripts/show_style.py <viaje>            # con override per-viaje
 ```
 
-## Outputs estándar por viaje
+Los docs explican el **por qué editorial**. Si algún número aparece en un doc y también en `style_profile.yaml`, el .yaml manda.
 
-En `projects/<viaje>/output/`:
+---
 
-- `vlog_v3_<NOMBRE>.mp4` (12-16 min, 1080p, ~1.5-2 GB)
-- `vlog_v3_<NOMBRE>.srt` (subtítulos español)
-- `vlog_v3_SHORTS.mp4` (60-90 s vertical, ~50 MB)
-- `thumbnail.jpg` (1920×1080 con branding)
-- `youtube_description.txt` (capítulos + atribuciones + hashtags)
-- `thumb_candidates/` (148 frames para iterar)
-- `thumbnail_variants/` (5 thumbs alternativos)
+## 🔄 Workflow para un viaje nuevo
 
-## Tiempos típicos por viaje
+Ver `COMO_HACER_UN_VIDEO.md` § "Pipeline detallado — 10 fases".
 
-| Fase | Quién | Tiempo |
-|---|---|---|
-| Anotación clips | Usuario | 15-30 min |
-| Confirmar defaults | Usuario | 2-5 min |
-| Análisis automático | CPU | 1-1.5 hr |
-| Render full + Shorts + thumb | CPU | 40-60 min |
-| **Wall-clock total** | — | **~3-4 hrs** |
-| **Atención humana** | — | **~30-45 min** |
+Resumen:
+1. `python scripts/new_project.py <viaje>` + hardlink clips a `projects/<viaje>/raw/`
+2. `python scripts/pretrip_brief.py <viaje>` (Fase 0)
+3. Pipeline análisis (~60-90 min CPU sin atención)
+4. Anotación humana vía `clip_summary.py` (~15-30 min)
+5. Timeline + highlight reel + música + SFX (auto)
+6. Render full
+7. Post-render (SRT, thumbnail, description, Shorts)
+8. `validate_upload_readiness.py` + validación humana
 
-## Cómo invocar a la AI
+**Tiempo total**: ~3-5 hrs wall-clock · ~1.5-2 hrs atención humana.
 
-```
-"Aplica el pipeline para el viaje <nombre>. Anotación en
-projects/<nombre>/clip_annotation.yaml. Sigue defaults guardados."
-```
+---
 
-O específico:
+## 📊 Dashboard de viajes
 
-```
-"Sólo corre la fase de análisis sobre projects/<nombre>/raw/"
-"Ya tengo timeline_v3.json — ejecutá el render"
-"Hay un bug en el render — consulta docs/04_TROUBLESHOOTING.md"
+```bash
+python scripts/pipeline_dashboard.py              # todos los viajes
+python scripts/pipeline_dashboard.py --verbose
+python scripts/query_decisions.py --viaje <X>     # audit decisiones
 ```
