@@ -308,8 +308,11 @@ def check_retention_gates(timeline, events, total_dur, project_dir):
     }
 
     # G4 — No >30s carretera seguida (run sin variación)
-    # Heurística: secuencia de clips sin overlay/title/quote/stats/chapter/sfx
-    # cuya suma de duración >30s
+    # Considera como variación: title/timestamp/stats/pull_quote/speed_change EN el clip,
+    # o cualquier SFX/chapter/music_chg event GLOBAL que caiga en el rango temporal del clip.
+    # (eventos non-clip: el script collect_events los conoce; antes G4 los ignoraba.)
+    variation_event_types = {"sfx", "chapter", "music_chg", "title", "quote", "stats", "timestamp"}
+    var_events_sorted = sorted([(t, typ) for (t, typ, _) in events if typ in variation_event_types])
     t_abs = 0.0
     run_start = 0.0
     run_dur = 0.0
@@ -318,7 +321,13 @@ def check_retention_gates(timeline, events, total_dur, project_dir):
     for clip in timeline["clips"]:
         clip_dur = (clip["out"] - clip["in"]) / clip.get("speed", 1.0)
         has_var = any(clip.get(k, "").strip() for k in ("title", "timestamp", "stats", "pull_quote"))
-        if has_var or clip.get("speed", 1.0) != 1.0:
+        has_ken_burns = bool(clip.get("ken_burns"))   # zoom lento mantiene la atención
+        # Check global events landing inside this clip's time window
+        has_global_event = any(
+            t_abs <= t < t_abs + clip_dur
+            for (t, _) in var_events_sorted
+        )
+        if has_var or has_global_event or has_ken_burns or clip.get("speed", 1.0) != 1.0:
             if run_dur > longest_road_run:
                 longest_road_run = run_dur
                 longest_at = run_start
@@ -420,16 +429,19 @@ def check_retention_gates(timeline, events, total_dur, project_dir):
         "_warnings": g7_warnings,
     }
 
-    # G6 — Cierre breve (último chapter o último beat <60s antes del fin)
-    last_chapter_start = max((ch["start"] for ch in timeline.get("chapters", [])
-                              if ch.get("start", 0) > 0), default=0)
-    closing_len = total_dur - last_chapter_start if last_chapter_start > 0 else None
-    if closing_len is None:
-        # Fallback: medir desde el último cut significativo
-        last_overlay_t = max((e[0] for e in events
-                              if e[1] in ("title", "quote", "stats", "chapter")),
-                             default=0)
-        closing_len = total_dur - last_overlay_t if last_overlay_t > 0 else total_dur
+    # G6 — Cierre breve (último anchor <60s antes del fin)
+    # Anchors: chapter start, pull_quote, title, SFX significativo (impact, no chapter_end whoosh).
+    # Antes solo miraba chapter starts; ahora considera todos los eventos que
+    # "anclan" la atención del espectador hacia el final.
+    chapter_starts = [ch["start"] for ch in timeline.get("chapters", [])
+                      if ch.get("start", 0) > 0]
+    anchor_events_t = [e[0] for e in events
+                       if e[1] in ("title", "quote", "stats", "chapter")]
+    # SFX impacts cuentan; whoosh de chapter_end no (suele estar al inicio del cierre).
+    sfx_impact_t = [e[0] for e in events
+                    if e[1] == "sfx" and "impact" in (e[2] or "").lower()]
+    last_anchor = max(chapter_starts + anchor_events_t + sfx_impact_t + [0])
+    closing_len = total_dur - last_anchor if last_anchor > 0 else total_dur
     g6_pass = closing_len <= 60.0
     gates["G6_cierre_60s"] = {
         "pass": g6_pass,

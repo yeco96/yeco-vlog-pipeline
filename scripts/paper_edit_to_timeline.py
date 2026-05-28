@@ -137,6 +137,9 @@ def build_timeline(data: dict, title: str) -> dict:
             print(f"[INFO] Ultimo chapter end ajustado: {chapters[-1].get('end')} -> {total}")
             chapters[-1]["end"] = total
 
+    # render_v3.py espera output como STRING (nombre del .mp4),
+    # no como dict de config (fps/width se manejan internamente).
+    safe = "".join(c if c.isalnum() else "_" for c in title.lower()).strip("_")
     return {
         "version": "v3",
         "title": title,
@@ -145,13 +148,7 @@ def build_timeline(data: dict, title: str) -> dict:
         "music_tracks": [],  # music_scheduler los completa
         "chapters": chapters,
         "clips": clips,
-        "output": {
-            "filename": f"vlog_v3_{title.lower().replace(' ', '_')}.mp4",
-            "fps": 30,
-            "width": 1920,
-            "height": 1080,
-            "crf": 23,
-        },
+        "output": f"vlog_v3_{safe}.mp4",
     }
 
 
