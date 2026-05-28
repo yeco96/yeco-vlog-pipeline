@@ -140,19 +140,18 @@ python scripts/generate_youtube_description.py
 
 ### Paso 11 (opcional): Shorts vertical
 ```bash
-# 1. Construir timeline mini (60-70s)
-notepad scripts/build_shorts_timeline.py  # editar clips
-python scripts/build_shorts_timeline.py
-# Output: work/timeline_v3_shorts.json
+# 1. Construir timeline reducido (30-60s, genérico — lee adrenaline.json del viaje)
+python scripts/build_reels_timeline.py projects/<viaje>
+# Output: projects/<viaje>/work/timeline_reels.json
 
 # 2. Render horizontal
-python scripts/render_v3.py work/timeline_v3_shorts.json
+python scripts/render_v3.py projects/<viaje>/work/timeline_reels.json --target=shorts
 
-# 3. Convertir a vertical 9:16
-python scripts/convert_to_shorts.py output/vlog_v3_SHORTS.mp4
+# 3. Convertir a vertical 9:16 (motion-tracking, mejor que blur)
+python scripts/auto_reframe_shorts.py projects/<viaje>/output/<reels_output>.mp4
 
 # 4. (Opcional) Quemar subtítulos para autoplay sin sonido
-python scripts/burn_subtitles_shorts.py output/vlog_v3_SHORTS_vertical.mp4 output/vlog_v3_DeLaMontana_alPacifico.srt
+python scripts/burn_subtitles_shorts.py <vertical>.mp4 projects/<viaje>/output/<srt>.srt
 ```
 
 ### Paso 12: Validación final

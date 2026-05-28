@@ -153,8 +153,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `generate_final_thumbnail.py` | Thumbnail final con branding canal |
 | `auto_reframe_shorts.py` | Vertical 9:16 inteligente: cv2 tracker sigue motion centroid |
 | `convert_to_shorts.py` | Vertical 9:16 con blur background (alternativa más simple) |
-| `build_shorts_timeline.py` | Timeline reducido para Shorts (60-90s de los mejores) |
-| `build_reels_timeline.py` | Timeline para Instagram Reels (30-60s, hook 0.5-1s, cortes 1.5-2s, repeat climax al final) |
+| `build_reels_timeline.py` | Timeline para YouTube Shorts / Instagram Reels (30-60s, hook 0.5-1s, cortes 1.5-2s, repeat climax al final). Reemplaza al ex-`build_shorts_timeline.py` (movido a `legacy/`, era hardcodeado a un viaje específico) |
 | `build_tiktok_timeline.py` | Timeline para TikTok (15-30s, cortes 1.0-1.5s, speed 1.2x en hook, placeholder `music_trending_TBD.mp3`) |
 | `compile_bestof_cross_viaje.py` | Best-of: top adrenaline cross-viaje. Diversidad max-per-viaje. Hardlinks raws en `projects/_bestof_<fecha>/raw/` |
 | `burn_subtitles_shorts.py` | Hardcode subtítulos en Shorts vertical |
