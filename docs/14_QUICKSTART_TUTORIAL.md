@@ -19,7 +19,7 @@ Si el número es 0 → mover clips a `raw/`.
 
 ### Paso 2: Crear anotación clip-por-clip (10-20 min de TU tiempo)
 ```bash
-cp seed/templates/clip_annotation.yaml clip_annotation.yaml
+cp templates/clip_annotation.yaml clip_annotation.yaml
 # Abrir con tu editor favorito
 notepad clip_annotation.yaml  # o code, sublime, etc
 ```
@@ -32,7 +32,7 @@ Para cada clip importante (no necesitas todos), llenar:
 
 **Tip**: copiá ejemplo real para estilo:
 ```bash
-cp seed/examples/annotation_example_los_santos_quepos.yaml mi_ejemplo.yaml
+cp examples/annotation_example_los_santos_quepos.yaml mi_ejemplo.yaml
 # Léelo y usá como referencia
 ```
 
@@ -101,7 +101,7 @@ Aquí es donde Claude se involucra activamente:
    > "Construí el timeline_v3 para este viaje basado en mi clip_annotation.yaml + cross_reference output"
 
 2. Claude escribe `scripts/build_timeline_v3.py` custom para tu viaje:
-   - Usa ejemplo: `seed/examples/build_timeline_los_santos_quepos.py`
+   - Usa ejemplo: `examples/build_timeline_los_santos_quepos.py`
    - Adapta clips, timestamps, pull-quotes a TU material
 
 3. Ejecutar:

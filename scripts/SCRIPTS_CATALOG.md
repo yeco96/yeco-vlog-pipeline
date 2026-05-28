@@ -67,8 +67,8 @@ Estos son **plantillas** que se editan a mano por proyecto:
 
 - **`build_timeline_v3.py`** (no copiado al seed — es código custom por viaje)
   - Cada viaje tiene su propio `build_timeline_v3.py` con clips, in/out, pull-quotes, etc.
-  - Skeleton para empezar: `seed/templates/timeline_skeleton.json`
-  - Ejemplo real: ver `seed/examples/annotation_example_los_santos_quepos.yaml` y el `build_timeline_v3.py` que se hizo basado en él.
+  - Skeleton para empezar: `templates/timeline_skeleton.json`
+  - Ejemplo real: ver `examples/annotation_example_los_santos_quepos.yaml` y el `build_timeline_v3.py` que se hizo basado en él.
 
 ## ⚙️ Scripts NO incluidos (obsoletos / POC)
 

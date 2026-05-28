@@ -94,7 +94,7 @@ Lista para revisar 24-48h antes de cada viaje. Llenar `[ ]` mientras lo verifica
 
 ## 🎬 Mental preparation (creator mode)
 
-- [ ] Revisé `seed/07_FILMING_PLAYBOOK.md` (shot list)
+- [ ] Revisé `docs/07_FILMING_PLAYBOOK.md` (shot list)
 - [ ] Definí 3-5 momentos que quiero capturar
 - [ ] Definí qué quiero contar / narrativa del viaje
 - [ ] Si voy con Deiby: alineamos sobre qué grabar

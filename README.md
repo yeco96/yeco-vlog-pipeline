@@ -20,17 +20,18 @@ clips GoPro crudos en vlogs largos (12-16 min) + Shorts 9:16 + thumbnail + SRT
 │   ├── new_project.py, orchestrator.py, self_contain_project.py, ...
 │   ├── env.sh, SCRIPTS_CATALOG.md
 │   └── legacy/          # versiones obsoletas (render_v5, render_pipeline, _*.py one-shots)
-├── seed/                # Documentación + templates + examples (sin scripts)
+├── docs/                # Documentación del pipeline (19 .md numerados + README)
 │   ├── 00_SETUP.md      # instalación del entorno
 │   ├── 01_PIPELINE.md   # workflow paso a paso
 │   ├── 02_PREFERENCES.md
 │   ├── 05_TIER_SYSTEM.md
 │   ├── 15_MULTI_PROJECT.md
 │   ├── 16_ADRENALINE_SCORING.md
-│   ├── README.md
-│   ├── templates/       # clip_annotation.yaml, timeline_skeleton.json, ...
-│   ├── examples/        # annotation_example_*.yaml, build_timeline_*.py
-│   └── requirements.txt
+│   ├── MUSIC_CATALOG.md
+│   └── README.md
+├── templates/           # clip_annotation.yaml, timeline_skeleton.json, ...
+├── examples/            # annotation_example_*.yaml, build_timeline_*.py
+├── requirements.txt     # Python deps
 ├── projects/            # Un directorio self-contained por viaje
 │   ├── providencia_v3/  # "Vamos al Cielo" - Providencia de Dota
 │   │   ├── scripts/     # scripts per-proyecto (build_timeline, post_render, ...)
@@ -76,8 +77,8 @@ clips GoPro crudos en vlogs largos (12-16 min) + Shorts 9:16 + thumbnail + SRT
 ```bash
 python scripts/new_project.py "<nombre_viaje>"
 # 1. Copiar/hardlinkear clips GoPro a raw/
-# 2. Llenar projects/<nombre>/clip_annotation.yaml (template en seed/templates/)
-# 3. Seguir seed/01_PIPELINE.md
+# 2. Llenar projects/<nombre>/clip_annotation.yaml (template en templates/)
+# 3. Seguir docs/01_PIPELINE.md
 ```
 
 ### Re-renderizar un viaje existente
@@ -119,7 +120,7 @@ python scripts/build_text_overlays.py lower_third "ARMANDO CESPEDES · ZAPOTAL"
 4. **Render** con ffmpeg filter_complex (vía archivo por límite Windows 32K chars)
 5. **Post-render**: SRT, Shorts vertical, thumbnail, descripción YouTube
 
-Detalles completos en `seed/01_PIPELINE.md`.
+Detalles completos en `docs/01_PIPELINE.md`.
 
 ## Qué se commitea (y qué no)
 
@@ -156,7 +157,7 @@ Cada viaje vive **self-contained** en `projects/<viaje>/`:
 - `projects/<viaje>/clip_annotation.yaml` — anotación humana clip-por-clip
 
 Los clips raw se **hardlinkean** del directorio raíz `raw/` (cero costo de disco,
-mismo inode). Patrón documentado en `seed/15_MULTI_PROJECT.md`.
+mismo inode). Patrón documentado en `docs/15_MULTI_PROJECT.md`.
 
 Los scripts compartidos (render, whisper, inventory, etc.) viven en `scripts/`
 como **única fuente**. Per-project scripts usan paths relativos a su propio
@@ -165,12 +166,12 @@ como **única fuente**. Per-project scripts usan paths relativos a su propio
 ## Sistema de mejoras Tier
 
 18 técnicas probadas para vlogs moto agrupadas en 3 tiers (quick wins → polish
-→ big swings). Detalles en `seed/05_TIER_SYSTEM.md`.
+→ big swings). Detalles en `docs/05_TIER_SYSTEM.md`.
 
 ## Contribuir
 
 Repo personal de pipeline de producción. Las decisiones del canal (LUT, fonts,
-audio targets, narrativa) están en `seed/02_PREFERENCES.md`.
+audio targets, narrativa) están en `docs/02_PREFERENCES.md`.
 
 ---
 

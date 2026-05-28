@@ -51,7 +51,7 @@ Proyecto creado: {datetime.now().strftime("%Y-%m-%d %H:%M")}
 ### Fase 1 — Insumos
 - [ ] Copiar clips GoPro raw a `raw/`
 - [ ] Llenar `clip_annotation.yaml` con anotación clip-por-clip
-- [ ] Confirmar uso de preferencias estándar (`../../seed/02_PREFERENCES.md`)
+- [ ] Confirmar uso de preferencias estándar (`../../docs/02_PREFERENCES.md`)
 
 ### Fase 2-4 — Análisis (automático)
 - [ ] `inventory.py` → `work/inventory.json`

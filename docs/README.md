@@ -103,7 +103,7 @@ mkdir C:/Users/Usuario/Videos/video/raw C:/Users/Usuario/Videos/video/work C:/Us
 # 3. Copiar clips nuevos a raw/
 
 # 4. Llenar anotaciones (copiar template):
-cp seed/templates/clip_annotation.yaml clip_annotation.yaml
+cp templates/clip_annotation.yaml clip_annotation.yaml
 # Editar con tu info
 
 # 5. Decirle a Claude:
