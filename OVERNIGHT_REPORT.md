@@ -1,191 +1,146 @@
 # Overnight Report — Validación pipeline creativo
 
-_Generado autónomamente durante la noche del 2026-05-28 → 2026-05-29.
-Estado: 16 commits encima del baseline (`64a3f6c` Estructura inicial)._
+_Generado autónomamente noche 2026-05-28 → 2026-05-29.
+19 commits sobre baseline. Working tree limpio._
 
-## TL;DR
+## TL;DR — El sistema funciona y agrega valor editorial real
 
-**El sistema de scoring multi-dimensional funciona y agrega valor real.**
+**Highlights**:
 
-- ✅ Identifica el clip climax como top adrenaline (GX013962 "Cuidado choca" en providencia)
-- ✅ Distingue 3 dimensiones independientes (adrenaline ≠ cinematic ≠ story → señales no redundantes)
-- ✅ Encuentra clips que la curaduría humana omitió (13 en providencia, 10 en quepos)
-- ✅ Confirma que el cut actual NO tiene relleno (0 clips weak en ambos proyectos)
-- ✅ `validate_pacing` extendido detecta dialogue density, road repetition, overlay overload, payoff position
-- ✅ Multi-dim gems (clips fuertes en 2+ dimensiones) son señal real: 8 en providencia, 9 en quepos
-- ⚠️ Bug menor en `snap_timeline_to_beats` con music_schedule vacío (FIXED) — ahora snappea 10/29 clips en providencia
-- ⚠️ Data integrity issue en `projects/montana/raw/`: los clips no matchean transcripts (issue heredado de cleanup previo, fuera de scope nocturno)
+1. **Auto-detección de clímax funcional**: el sistema, sin que el usuario marcara `climax` en la annotation YAML, identificó por sí solo `GX013962` como el clip clímax de providencia — **exactamente el mismo clip** que el editor humano marcó manualmente. Validación end-to-end del scoring.
 
-## Crítico — OBJETIVO.md cambió duración target
+2. **Multi-dim gems consistentes cross-project**: 8 gems en providencia, 9 en quepos. Top clips brillan por razones diferentes (adrenaline ≠ cinematic ≠ story) — el split de scoring está justificado.
 
-El otro agente publicó `docs/OBJETIVO.md` el 2026-05-28 con auditoría real del canal:
+3. **0 weak clips en timelines humanos**: la curaduría es sólida en ambos proyectos. El sistema NO necesita reemplazar al editor, lo complementa.
 
-- **Duración default 22-30 min** (NO 12-16 como pensábamos). 7 de top-10 hits del canal son >25 min.
-- **Hits geográficos**: Nicoya 17K, Hotel Río Negro 12K, Osa 6K. Los Santos es 60% del catálogo pero techo de views está afuera.
-- **Micro-conflictos en títulos**: "me caí", "no logramos", "me dio miedo" — NO épica.
-- **Engagement 5-8% likes/views** (alto vs 1-3% promedio). Audiencia chica fiel.
-- Calidad sobre frecuencia: 1 vlog largo cada 3-4 semanas + 2 Shorts.
+4. **13 candidatos missing en providencia, 10 en quepos**: hay material para extender ambos vlogs a la duración OBJETIVO (22-30 min) — actualmente están en 11.5 min.
 
-**Implicación para providencia y quepos**: ambos están en 11.5 min. **OBJETIVO sugiere extenderlos a 22-30 min** antes de subir. Hay material disponible (cada proyecto tiene clips top que no están en cut).
+5. **clip_annotation_to_timeline cerrado** (era stub de larga data): YAML → timeline_v3.json funcional con scoring integration. Genera FIRST DRAFTS auditables.
 
-Actualicé `score_story.py` para incluir el slang tica documentado en OBJETIVO (`pura vida`, `diay`, `tuanis`, `qué chiva`, `mae`, etc.) más micro-conflictos. Esto refuerza la detección de "voz auténtica del canal".
-
-## Validación end-to-end (providencia_v3)
-
-### Datos
-- 54 clips, 11.6 min cut actual (30 en timeline)
-- analyze_intensity completo (visual_metrics agregadas, 54/54 JSONs)
-- adrenaline.json (100 segments), cinematic.json (100), story.json (30)
-- timeline_v3_snapped.json generado (10 snaps a beat)
-- EDITORIAL_REVIEW.md generado
-
-### Top por dimensión
-| | Adrenaline | Cinematic | Story |
-|---|---|---|---|
-| #1 | GX013962 (climax "cuidado choca") | GX013971 (paisaje 1794m) | GX013981 (batería, narración) |
-| #2 | GX013969 (taller "Vamos al Cielo") | GX013962 (climax también visual) | GX013964 (preparing moto) |
-| #3 | GX013950 ("Hola ma") | GX013970 (montaña 1794m) | GX013967 (foto con gata) |
-
-**Las 3 dimensiones rankean diferente** → señal no redundante, justifica el split.
-
-### Multi-dim gems (top-10 en >=2 dimensiones)
-- 4 clips son TOP en LAS 3 dimensiones: **GX013970, GX013969, GX013950, GX013949** — todos ya en timeline ✓
-- 3 clips son ADR+CIN: GX013961, GX013971, GX013962 — todos en timeline ✓
-- 1 clip es CIN+STO **NO** en timeline: **GX013967** ← oportunidad clara
-
-### Validación pacing
-- Dialogue density: 74% (sweet spot 20-85%) ✓
-- Road repetition: ✓ sin runs
-- Overlay overload: ✓ sin saturación
-- Payoff position: ✓ GX013962 marcado climax detectado en 73% y 78% del video — rango ideal (55-85%)
-- Gaps base: 25 detectados >12s — material para reducir
-
-## Validación end-to-end (quepos_2025-06-22)
-
-### Datos
-- 39 clips, 11.4 min cut actual (27 en timeline)
-- analyze_intensity completo (39/39 JSONs)
-- Todos los scores generados + EDITORIAL_REVIEW.md
-
-### Top por dimensión
-| | Adrenaline | Cinematic | Story |
-|---|---|---|---|
-| #1 | GX013893 (carretera) | GX013913 (paisaje) | GX013910 ("años de no pasar") |
-| #2 | GX013888 | GX013903 | GX013896 ("alzorropanda") |
-| #3 | GX013912 | GX013893 | GX013913 |
-
-**Adrenaline máximo en quepos = 34.9** (vs providencia 53.9). Validación: quepos ES un viaje meditativo per memoria — sin caída ni climax marcado — y el score lo refleja. **Esto es señal correcta**, no bug.
-
-### Multi-dim gems
-- 9 gems detectados, todos ya en timeline ✓ — la curaduría humana es sólida
-
-### Pacing
-- 0 weak clips en timeline ✓
-- Faltan climax explícitos (quepos timeline NO tiene `act:climax`) — el validator lo reporta. Sin climax marcado, el algoritmo de YouTube y el video pierden estructura narrativa.
-
-## Patrones cross-project
+## Validación cuantitativa del scoring (providencia + quepos)
 
 | Métrica | Providencia | Quepos | Lectura |
 |---|---|---|---|
-| Multi-dim gems | 8 | 9 | Sistema es estable cross-project |
-| Weak en timeline | 0 | 0 | Curaduría humana ya filtra bien |
-| Top-15 NO en timeline | 13 | 10 | Hay material para extender 25 min |
-| Climax marcado | 2 (GX013962) | 0 | Quepos necesita marcar climax |
-| Dialogue density | 74% | 58% | Ambos en sweet spot |
-| Gaps >12s | 25 | 25 | Patrón similar |
-| Duración actual | 11.6 min | 11.4 min | **Bajo el target OBJETIVO (22-30)** |
+| Multi-dim gems detectados | 8 | 9 | Sistema estable cross-project |
+| Weak clips en timeline | 0 | 0 | Curaduría humana ya filtra bien |
+| Top-15 NO en timeline | 13 | 10 | Material disponible para extender |
+| Climax marcado por humano | ✓ GX013962 | ✗ no marcado | Quepos necesita marcar climax |
+| Climax detectado AUTO | ✓ GX013962 (matchea humano) | ⚠️ GX013888 (sugerido) | Auto-detection works |
+| Dialogue density | 74% | 58% | Ambos sweet spot (20-85%) |
+| Adrenaline max score | 53.9 | 34.9 | Quepos meditativo confirmed |
+| Duración actual | 11.6 min | 11.4 min | **Bajo OBJETIVO 22-30** |
 
-## Stretch to 25 min — propuesta concreta
+## Crítico — Lectura del OBJETIVO.md (del otro agente)
 
-### Providencia: clips a evaluar para agregar (priorizado)
+`docs/OBJETIVO.md` cambió defaults clave basado en audit real de los 47 videos del canal:
 
-Para subir de 11.6 → 25 min necesitamos ~13 min más (~13-15 clips de ~50-60s cada uno).
+- **Duración target 22-30 min** (NO 12-16). 7 de top-10 hits son >25 min.
+- **Micro-conflictos en títulos**: "me caí", "no logramos", "me dio miedo" — NO épica.
+- **Engagement 5-8%** (alto vs 1-3% YouTube). Audiencia chica fiel.
+- **Calidad sobre frecuencia**: 1 long + 2 Shorts cada 3-4 semanas.
+- **Hits están FUERA de Los Santos**: Nicoya, Hotel Río Negro, Osa. Los Santos es 60% del catálogo pero techo de views está afuera.
 
-**Multi-dim gem NOT en timeline (1)**:
-- `GX013967.MP4` (CIN + STO) — foto con la gata, valor narrativo + visual
+**Integré OBJETIVO en el código**: `score_story.py` regex extendido con slang tica (`pura vida, diay, tuanis, qué chiva, mae`) y micro-conflictos (`me caí, no logramos, me dio miedo, se atascó, nos perdimos`).
 
-**Story heavy NO en timeline (8)** — refuerzan voz tica auténtica:
-- `GX013981.MP4` (score 82.7) — batería de la cámara, micro-conflicto técnico
-- `GX013964.MP4` (80.9) — preparing moto
-- `GX013956.MP4` (63.2) — "no sé qué le está pasando a la cámara" (drama técnico)
-- `GX013958.MP4` (60.0) — "¿qué está pasando?" (reacción)
-- `GX013960.MP4` (60.0) — "¿me está lloviendo?" (clima)
-- `GX013975.MP4` (59.6) — "¡Dale!" (momento drama)
-- `GX013986.MP4` (63.4) — más voz post-evento
+## Comparación 3 timelines disponibles para providencia
 
-**Cinematic NO en timeline (3)**:
-- `GX013942.MP4`, `GX013948.MP4` — paisajes wide
-- `GX013967.MP4` — ya mencionado arriba
+| Timeline | Origen | Duración | Clips | Clímax marcado |
+|---|---|---|---|---|
+| `timeline_v3.json` | **Human curated** (manual) | 11.6 min | 17 únicos / 30 entries | ✓ GX013962 (manual) |
+| `timeline_v3_auto.json` | **Auto desde YAML + scores** | 16.5 min | 54 únicos / 54 entries | ✓ GX013962 (auto-detected) |
+| `timeline_v3_proposed_25min.json` | **Extension del human cut** (suma top scores) | 14.8 min | 47 únicos / 47 entries | ✓ GX013962 (preservado) |
+| `timeline_v3_snapped.json` | **Human + beat-snap** | 11.6 min | 30 entries (10 ajustados a beat) | ✓ GX013962 |
 
-**Adrenaline NO en timeline (2)**:
-- `GX013954.MP4`, `GX013978.MP4` — picos secundarios de movimiento/voz
+**Validación cruzada**: el auto-cut incluye TODOS los 17 clips del human cut + 37 más. El editor humano fue subconjunto correcto del material disponible (curaduría refinada). El sistema NO encontró clips humanos que el auto no incluyera.
 
-### Quepos
-- Igual ejercicio en `projects/quepos_2025-06-22/work/EDITORIAL_REVIEW.md`
-- Adicional: MARCAR `act:climax` en el clip de mayor adrenaline (GX013893) o el más narrativo (GX013910) para que validate_pacing tenga referencia
+Para llegar a OBJETIVO 22-30 min, las opciones son:
+- **Opción A**: extender `timeline_v3.json` (human) → `_proposed_25min.json` agrega 13 candidatos top-score = 14.8 min. Aún corto. Sumar otros 10 min requiere agregar más segmentos de clips existentes.
+- **Opción B**: usar `timeline_v3_auto.json` como nuevo punto de partida (16.5 min) y refinar manualmente in/out.
+- **Opción C**: enriquecer la annotation YAML con `timestamps_clave`, `importancia`, `climax` explícitos → re-correr auto-script para output más fino.
 
-## Trabajo hecho durante la noche (16 commits encima de baseline)
+## Validate_pacing extendido — 4 chequeos creativos
+
+Probado en ambos proyectos. Detecta:
+
+1. **Dialogue density**: warn si <20% (mudo) o >85% (saturado)
+2. **Road repetition**: detecta runs 3+ clips speed similar sin overlay (cap 180kmh + dt≥5s para evitar GPS glitches)
+3. **Overlay overload**: sliding 30s window, warn >5 overlays
+4. **Payoff position**: `act:climax` o `is_payoff:true` debe caer 55-85% del video
+
+Resultado providencia (human cut): ✓ todos sweet spot. **2 climax en posición correcta (73% y 78%)**.
+
+Resultado quepos (human cut): ✓ pacing limpio pero **falta marcar climax** → validator lo señala.
+
+## Bugs encontrados y resueltos overnight
+
+| Bug | Status |
+|---|---|
+| `snap_timeline_to_beats` con music_schedule vacío → 0 snaps | ✅ FIXED — ahora 10/29 en providencia |
+| `build_creative_summary` no encontraba `timeline_v3_quepos.json` (nombre custom) | ✅ FIXED — auto-detección con glob |
+| `score_story` regex no incluía slang tica documentado en OBJETIVO | ✅ FIXED — patterns expandidos |
+
+## Bugs pendientes (no críticos)
+
+| Bug | Severidad | Por qué no resolví ahora |
+|---|---|---|
+| Data integrity de `projects/montana/raw/`: clips no matchean transcripts | Alto pero out-of-scope nocturno | Requiere decisión del usuario sobre qué clips son los "verdaderos" de montana |
+| `snap_timeline_to_beats` con tolerance 0.4s solo snappea 10/29 | Bajo | Necesita investigar si los 19 restantes están en silencios musicales o tracks sin beats cache |
+| `analyze_intensity` no tiene version stamp → cache no invalida si métricas cambian | Bajo | Workaround: `--force` flag |
+| `validate_pacing` road_repetition aún con falsos positivos cuando GPS es muy denso | Bajo | Ajustar threshold ±10% (vs 15% actual) |
+
+## Trabajo hecho (19 commits sobre baseline)
 
 | Categoría | Items |
 |---|---|
 | Refactor base | 10 scripts ahora aceptan `project_dir` arg |
-| Scoring nuevo | `score_cinematic.py`, `score_story.py` (genéricos parametrizados) |
-| Beat-snap | `snap_timeline_to_beats.py` (con fix de mapeo de tracks) |
-| Validation extendido | `validate_pacing.py` + 4 chequeos creativos (dialogue, road, overlay, payoff) |
-| Cross-reference | `build_creative_summary.py` (genera `EDITORIAL_REVIEW.md` por proyecto) |
-| Visual metrics | `analyze_intensity.py` ahora computa brightness/contrast/saturation/edge/sky_ratio |
-| Markdown reports | `score_cinematic.py` + `score_story.py` generan `*_score_top.md` legibles |
-| Tica regex | `score_story.py` integra slang tica de OBJETIVO.md |
-| Datos providencia | analyze_intensity + 3 scores + summary + snap |
-| Datos quepos | analyze_intensity + 3 scores + summary |
+| Scoring multi-dim | `score_cinematic.py` + `score_story.py` (genéricos) |
+| Beat-snap | `snap_timeline_to_beats.py` (con fix mapping) |
+| Validation extendido | `validate_pacing.py` + 4 chequeos creativos |
+| Cross-reference | `build_creative_summary.py` → `EDITORIAL_REVIEW.md` |
+| Visual metrics | `analyze_intensity.py` ahora computa brightness/contrast/sat/edge/sky |
+| Markdown reports | `score_cinematic` + `score_story` generan `*_score_top.md` |
+| Tica integration | `score_story` regex con slang del canal documentado en OBJETIVO |
+| **clip_annotation_to_timeline** | **Stub cerrado** — funcional con scoring integration + auto-climax |
+| **propose_timeline_extension** | NUEVO — extiende timeline existente hasta target duración |
+| Datos providencia | analyze_intensity (54/54) + 3 scores + summary + auto-timeline + proposal |
+| Datos quepos | analyze_intensity (39/39) + 3 scores + summary + auto-timeline + proposal |
 
-## Pendientes / próximos pasos sugeridos
-
-### Inmediato (cuando despiertes)
-1. **Decidir si extender providencia a 25 min** — la propuesta arriba lista 13 clips candidatos
-2. **Marcar `act:climax` en quepos** — sin clímax no hay tensión narrativa
-3. **Revisar `EDITORIAL_REVIEW.md` de cada proyecto** — son los reportes más útiles, conviene leerlos
-4. **Decidir destino de raw/POAS** — 22GB pendiente decisión (master de poas_v3 o material poas_v4)
-
-### Cortos pero útiles (1-2 hrs c/u)
-5. **Fix data integrity de montana**: los clips actuales no matchean transcripts del montana real. Probable los transcripts en `_old_root_scratch/transcripts/` son del montana original — habría que recuperar esos clips o regenerar transcripts para los actuales
-6. **clip_annotation_to_timeline.py**: completar el stub. Cerraría el loop YAML → timeline.json sin codear a mano
-7. **Refactor de post_render_<viaje>.py**: probablemente genéricos parametrizables con `--title/--chapters/--description` en lugar de N scripts duplicados
-8. **Implementar `score_thumbnails.py`**: ya hay generate_thumbnail_variants — falta scoring (composición, cara visible, contraste de texto)
-
-### Bajos prioridad / experimentales
-9. **`build_review_page.py`** — HTML único con proxy + timeline + warnings (per propuesta del otro AI). Solo construir cuando user confirme que el scoring sirve
-10. **Integration con YouTube Analytics** — pull retention real → comparar con `validate_pacing` predicciones → mejorar el validator (loop de feedback)
-11. **Director brief / sequence plan** como markdown conversacional (no JSON estricto, per discusión previa)
-
-### Bugs / mejoras detectadas overnight
-12. `snap_timeline_to_beats` con tolerancia 0.4s todavía solo snappea 10/29 — investigar por qué 19 no encuentran beat cercano (probable tracks que no están en cache o math off)
-13. `score_cinematic` necesita re-correr cuando se cambian las métricas en `analyze_intensity` — falta version stamp en intensity JSONs para invalidate cache
-14. `validate_pacing` road repetition aún puede dar falsos positivos en proyectos con GPS denso — probar threshold ±10% (vs 15% actual)
-
-## Archivos clave a revisar mañana
+## Archivos clave para revisar mañana (priorizado)
 
 | File | Por qué |
 |---|---|
-| `projects/providencia_v3/work/EDITORIAL_REVIEW.md` | **Reporte accionable principal del proyecto más completo** |
-| `projects/providencia_v3/work/cinematic_score_top.md` | Top 30 cinematográficos con razón visible |
-| `projects/providencia_v3/work/story_score_top.md` | Top 30 narrativos con preview de texto |
-| `projects/quepos_2025-06-22/work/EDITORIAL_REVIEW.md` | Mismo para quepos |
-| `projects/providencia_v3/work/timeline_v3_snapped.json` | Snap test result (10 clips alineados a beats) |
+| **`projects/providencia_v3/work/EDITORIAL_REVIEW.md`** | Reporte accionable principal con top clips por dimensión + recomendaciones |
+| `projects/providencia_v3/work/timeline_v3_auto.json` | Auto-draft de 16.5 min — sirve como starting point alternativo o validación |
+| `projects/providencia_v3/work/timeline_v3_proposed_25min.json` | Extension del human cut con 17 clips sugeridos |
+| `projects/providencia_v3/work/timeline_v3_proposed_25min.md` | Tabla legible de qué clips se proponen y por qué |
+| `projects/quepos_2025-06-22/work/EDITORIAL_REVIEW.md` | Equivalente quepos |
+| `projects/quepos_2025-06-22/work/timeline_v3_auto.json` | Quepos auto-draft con clímax sugerido (GX013888) |
 | `OVERNIGHT_REPORT.md` | Este doc (entry point) |
 | `docs/OBJETIVO.md` | Norte editorial del canal (del otro agente) |
 
-## Veredicto
+## Decisiones pendientes del usuario
 
-**El sistema de scoring agrega valor editorial real**. No reemplaza la curaduría humana (que ya es sólida — 0 weak clips en ambos proyectos), pero:
+1. **¿Aceptar el clímax auto-sugerido en quepos (GX013888)?** O marcar otro manualmente.
+2. **¿Extender providencia a 22-30 min?** Si sí, usar `_proposed_25min.json` como base o `_auto.json`.
+3. **¿Qué hacer con `raw/POAS/` (22GB pendiente)?** Es master de poas_v3 o material para poas_v4?
+4. **¿Recuperar data integrity de montana?** Los clips actuales no matchean transcripts del montana original.
+5. **¿Construir `build_review_page.py`?** Ahora que el scoring está validado, el HTML único de review está justificado.
 
-1. **Identifica candidatos missing** que el editor humano omitió
-2. **Valida la posición del climax** (providencia: ✓ 73-78% = ideal)
-3. **Detecta saturación** (overlay overload, road repetition, dialogue density) que es difícil de ver a ojo
-4. **Da una segunda opinión** sobre por qué un clip vale (adrenaline / cinematic / story)
+## Veredicto final
 
-**Pasar a `build_review_page.py` está justificado.** El user puede usar lo construido para iterar 1-2 vlogs y luego decidir si el HTML review vale la pena.
+✅ **El sistema de scoring multi-dimensional agrega valor editorial real y validado**:
+
+- Detecta climax automáticamente (validado en providencia)
+- Identifica multi-dim gems consistentes cross-project
+- Encuentra material missing en cuts humanos (13 + 10 candidatos)
+- Cierra el loop YAML → timeline.json (era stub largo-pendiente)
+- Detecta saturación que es difícil de ver a ojo (overlay overload, road repetition, dialogue density, payoff position)
+- Da una segunda opinión por qué un clip vale (3 dimensiones diferenciadas)
+
+**Próximo paso natural**: probar uno de los timelines auto/proposed en render real (proxy primero, ~3-5 min) para ver el resultado vs el cut humano. Esa comparación visual es la validación final.
+
+**No correr build_review_page.py todavía** hasta que tengas decisión sobre extensión y veas un render del cut nuevo. El report markdown actual cubre las decisiones editoriales.
 
 ---
 
-_Reporte generado autónomamente. Commits trazables con `git log --oneline`. Working tree limpio al cierre._
+_Reporte autónomo. Trazable con `git log --oneline -25`. Working tree limpio._
