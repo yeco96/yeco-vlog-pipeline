@@ -10,7 +10,6 @@ Uso:
 import sys, os, subprocess, io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-PROJ_ROOT = os.environ.get("VLOG_PROJECT_ROOT", r"C:\Users\Usuario\Videos\video")
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 
 def main():

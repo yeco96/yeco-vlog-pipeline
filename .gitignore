@@ -82,6 +82,18 @@ build/
 # === ARCHIVE (experimentos viejos) ===
 projects/archive/
 
+# === ARCHIVE per-project: solo docs editoriales, NO bulk ===
+# Cuando se hace restart, lo viejo se mueve a projects/<viaje>/_archive/<fecha>_<motivo>/
+# Mantenemos en git los .md/.yaml/.json (story_report, paper_edit, timelines, status).
+# Bloqueamos bulk regenerable (transcripts/whisper, GPX por clip, contact sheets, intensity).
+projects/*/_archive/**/transcripts/
+projects/*/_archive/**/transcripts_*/
+projects/*/_archive/**/gpx/
+projects/*/_archive/**/intensity/
+projects/*/_archive/**/clip_sheets/
+projects/*/_archive/**/*.jpg
+projects/*/_archive/**/*.png
+
 # === OS ===
 .DS_Store
 Thumbs.db

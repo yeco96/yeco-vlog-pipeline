@@ -12,12 +12,24 @@ Uso:
     python validate_render.py path/to/vlog.mp4
 """
 import os, sys, json, subprocess, io
+from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 import cv2
 import numpy as np
 
-PROJ_ROOT = os.environ.get("VLOG_PROJECT_ROOT", r"C:\Users\Usuario\Videos\video")
-WORK_DIR = os.path.join(PROJ_ROOT, "work")
+REPO_ROOT = Path(r"C:\Users\Usuario\Videos\video")
+
+def _derive_work_dir(mp4_path: str) -> str:
+    """Deriva projects/<viaje>/work desde un mp4 dentro de projects/<viaje>/output/.
+    Fallback: legacy work/ en repo root."""
+    p = Path(mp4_path).resolve()
+    for parent in p.parents:
+        if parent.parent.name == "projects" and (parent / "work").exists():
+            return str(parent / "work")
+    return str(REPO_ROOT / "work")
+
+# Inicializado en main() cuando ya conocemos el path del mp4
+WORK_DIR = str(REPO_ROOT / "work")
 
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 FFPROBE = FFMPEG.replace("ffmpeg.exe", "ffprobe.exe")
@@ -94,6 +106,10 @@ def main():
     if not os.path.exists(path):
         print(f"[ERR] No existe: {path}")
         sys.exit(1)
+
+    global WORK_DIR
+    WORK_DIR = _derive_work_dir(path)
+    os.makedirs(WORK_DIR, exist_ok=True)
 
     print(f"Validando: {path}")
     dur = get_duration(path)

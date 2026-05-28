@@ -18,11 +18,17 @@ Lee:
   - work/rotation.json (de detect_rotation.py)
   - work/orientation_cv.json (de detect_orientation_cv.py)
 """
-import os, sys, json, io
+import os, sys, json, io, argparse
+from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-PROJ_ROOT = os.environ.get("VLOG_PROJECT_ROOT", r"C:\Users\Usuario\Videos\video")
-WORK = os.path.join(PROJ_ROOT, "work")
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ),
+                 help="Path al proyecto (default: repo root, legacy)")
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+WORK = str(PROJECT_DIR / "work")
 
 rot_meta_path = os.path.join(WORK, "rotation.json")
 rot_cv_path = os.path.join(WORK, "orientation_cv.json")
