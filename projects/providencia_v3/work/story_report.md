@@ -1,115 +1,214 @@
 # Story report — providencia_v3
 
-> Resumen editorial para decidir QUÉ video se va a contar **antes** de tocar el timeline.
-> Leer en 2-3 min. Después elegí historia + hook + climax abajo y corré `build_paper_edit.py`.
+> Propuesta editorial para aprobar ANTES de tocar guión / paper edit / timeline.
+> Leé las 12 secciones (~3-5 min). Llená la sección 12 al final con tu decisión.
 
-**Material**: 54 clips · 1h 24min raw
-**Lugares detectados**: Copey, Santa María
-**Brief editorial**: ver `pretrip_brief.md` (existe)
-
----
-
-## Top 10 momentos candidatos
-
-Picos detectados automáticamente (movimiento + audio + voz). El humano confirma.
-
-1. **GX013962.MP4 @ 9:29**  score 54 — "cuidado choca"
-2. **GX013962.MP4 @ 9:43**  score 52 — "cuidado choca"
-3. **GX013962.MP4 @ 9:34**  score 50 — "cuidado choca"
-4. **GX013962.MP4 @ 3:56**  score 48 — "si son chiquiticas se batalla en puta por lo que se hace"
-5. **GX013950.MP4 @ 0:23**  score 39 — "La Jeep está mau. Uy! Uy!"
-6. **GX013969.MP4 @ 1:02**  score 39 — "Sí, sí, pero voy a ver"
-7. **GX013961.MP4 @ 1:03**  score 38
-8. **GX013962.MP4 @ 4:25**  score 38 — "y si se descarga la batería, yo ando uno de bici"
-9. **GX013969.MP4 @ 1:35**  score 38 — "Sí, sí, pero voy a ver"
-10. **GX013969.MP4 @ 8:06**  score 37 — "Muy bien, muy bien"
-
-## Top 5 frases (literales del transcript)
-
-Para pull-quotes en pantalla. Minúsculas, puntuación viva, máx 1 cada ~90s.
-
-1. _"lleno siempre de piedras, demasiadas piedras, no se que lo harán pero"_  (GX013949 @ 5:00)
-2. _"para allá vamos, vamos varias motos y si no se que mas contarles"_  (GX013941 @ 0:16)
-3. _"Bueno gente, no se que contarles la verdad, hace mucho no grabo videos"_  (GX013947 @ 0:15)
-4. _"que si no se pone el cinturón no lo deja pasar de 20."_  (GX013950 @ 0:35)
-5. _"No sé qué le está pasando a la cámara, se me está quedando pegada"_  (GX013956 @ 0:01)
-
-## Top 5 paisajes
-
-Wide premium para respiración visual / cierre / cold open contemplativo.
-
-1. **GX013962.MP4**  (Copey)  · 709s
-2. **GX013970.MP4**  (Santa María)  · 629s
-3. **GX013969.MP4**  (Copey)  · 569s
-4. **GX013949.MP4**  (?)  · 528s
-5. **GX013971.MP4**  (?)  · 495s
-
-## Posibles climax
-
-2-3 candidatos a momento más fuerte del video. Elegí UNO en la decisión editorial abajo.
-
-1. **GX013962.MP4 @ 9:29**  score 54 — "cuidado choca"
-2. **GX013950.MP4 @ 0:23**  score 39 — "La Jeep está mau. Uy! Uy!"
-3. **GX013969.MP4 @ 1:02**  score 39 — "Sí, sí, pero voy a ver"
-
-## Descartes recomendados
-
-Sugerencia AI — confirmá. Bajan duración total sin perder historia.
-
-- GX013942.MP4 (24s) — medio sin contenido detectado
-- GX013943.MP4 (10s) — corto, sin pico, sin voz
-- GX013948.MP4 (37s) — medio sin contenido detectado
-- GX013952.MP4 (37s) — medio sin contenido detectado
-- GX013959.MP4 (6s) — corto, sin pico, sin voz
-- GX013972.MP4 (25s) — medio sin contenido detectado
-- GX013974.MP4 (6s) — corto, sin pico, sin voz
-- GX013976.MP4 (6s) — corto, sin pico, sin voz
+**Material**: 54 clips · 1h 24min raw  
+**Lugares**: Copey, Santa María  
+**Notas del usuario por clip**: 0/54  _(notas vacías — el reporte usa señales automáticas; agregá notas para afinar la sección 5)_
 
 ---
 
-## Propuestas de historia (elegí UNA)
+## 1. Resumen del video
 
-### A — Aventura con tensión  ⭐ encaja con el material
+- **Ruta / destino principal:** Copey → Santa María
+- **Tipo de video:** aventura / offroad
+- **Tono recomendado:** tenso con momentos de adrenalina
+- **Duración sugerida:** 11 min
+- **Promesa del video:** "y si se descarga la batería, yo ando uno de bici" (GX013962 @ 4:25)
+- **Payoff final:** llegada visual / cierre con `GX023962.MP4` (Copey)
 
-Hay un momento que estuvo a punto de salir mal. La historia se construye alrededor de esa tensión y la resolución.
+## 2. Historia recomendada
 
-**Hook tentativo**: "lleno siempre de piedras, demasiadas piedras, no se que lo harán pero"  (GX013949 @ 5:00)
+> Salimos hacia Santa María pasando por Copey.
+> Lo que arranca tranquilo se complica a mitad de camino.
+> Aparece un momento que cambia el viaje: "y si se descarga la batería, yo ando uno de bici".
+> El pico llega en `GX013962.MP4` con "cuidado choca".
+> El cierre vuelve a la calma — llegada o reflexión breve, sin alargar.
 
-### B — Ruta contemplativa
+## 3. Propuestas de enfoque
 
-Paisaje y atmósfera son el protagonista. Pocos textos, música, silencios con vista. Tono Sinewan.
+### Opción A — Aventura principal
 
-**Hook tentativo**: (usar plano wide del mejor paisaje sin frase)
+- **Idea:** seguir la aventura completa de la ruta como flow continuo, sin foco en un solo problema.
+- **Hook:** "y si se descarga la batería, yo ando uno de bici" (GX013962 @ 4:25)
+- **Climax:** `GX013962.MP4` @ 9:29
+- **Por qué funciona:** mantiene la atención si hay buena variedad de paisaje + acción.
 
-### C — Itinerario por etapas
+### Opción B — Problema / reto
 
-Cronológico estilo Itchy Boots: Copey → Santa María. Cada lugar es un capítulo. Mezcla micro-conflictos + encuentros + paisajes.
+- **Idea:** estructurar el video alrededor del problema (mecánico / clima / ruta) y su resolución.
+- **Hook:** "y si se descarga la batería, yo ando uno de bici" (GX013962 @ 4:25)
+- **Climax:** `GX013962.MP4` @ 9:29 (momento crítico)
+- **Por qué funciona:** estructura clásica problema → tensión → resolución; alta retención en YouTube.
 
-**Hook tentativo**: (abrir con vista del punto de salida + voz de Yeco diciendo destino)
+### Opción C — Ruta escénica / documental
 
-## 3 títulos candidatos
+- **Idea:** tono Sinewan / documental tranquilo, dejando el paisaje y la ruta ser protagonistas.
+- **Hook:** wide premium sin voz, sólo ambiente
+- **Climax:** llegada al lugar visualmente más fuerte de la ruta (Santa María)
+- **Por qué funciona:** alineado con el norte editorial @yecoCR; mejor afín a la audiencia que busca paisaje y atmósfera.
 
-(versión rápida — para más opciones: `python scripts/suggest_titles.py <viaje>`)
+**Recomendación AI**: Opción **A** (basado en la densidad y tipo de momentos detectados). Vos decidís.
 
-1. Santa María — En Moto Hasta el Final
-2. De Copey a Santa María en Moto
-3. Ruta Escondida a Santa María
+## 4. Hooks propuestos
 
-**Thumbnail idea**: frame del mejor paisaje + texto corto (3-5 palabras) que prometa lo del título. Reusar `generate_thumbnail_variants.py`.
+### Hook 1 — Acción
 
----
+- **Clip:** `GX013962.MP4`
+- **Timecode:** 9:29
+- **Qué se ve:** pico de adrenaline (score 54). Frase: 'cuidado choca'
+- **Frase sugerida o texto en pantalla:** "cuidado choca" (literal del clip)
 
-## Decisión editorial (llená esto y guardá el archivo)
+### Hook 2 — Problema
+
+- **Clip:** `GX013962`
+- **Timecode:** 4:25
+- **Qué se ve:** mención del problema (mecánico / clima / ruta).
+- **Frase sugerida o texto en pantalla:** "y si se descarga la batería, yo ando uno de bici"
+
+### Hook 3 — Paisaje / destino
+
+- **Clip:** `GX013962.MP4`
+- **Timecode:** 0:00 (primeros segundos del wide)
+- **Qué se ve:** Copey — wide premium, 709s disponibles.
+- **Frase sugerida o texto en pantalla:** "camino a Copey" (sentence case)
+
+## 5. Momentos clave por rol editorial
+
+Clasificación AI (heurística sobre notas + transcript + adrenaline). Confirmar / corregir manualmente.
+
+| Rol editorial | Clip / timecode | Descripción | Prioridad |
+|---|---|---|---|
+| **Hook** | _(sin candidato claro)_ | — | — |
+| **Contexto** | _(sin candidato claro)_ | — | — |
+| **Salida** | `GX013950.MP4` 0:00 | Copey | Media |
+| **Ruta / avance** | `GX013947.MP4` 0:00 | Esto es parte del camino, que bonito, no conocía yo aquí Est | Media |
+|  | `GX013941.MP4` 0:00 | hoy vamos para providencia de dota, zona 7 y 27 este viajaci | Baja |
+|  | `GX013942.MP4` 0:00 |  | Baja |
+| **Paisaje premium** | `GX013970.MP4` 0:00 | Santa María | Media |
+|  | `GX013951.MP4` 0:00 | Copey | Media |
+|  | `GX013952.MP4` 0:00 | Copey | Media |
+| **Problema técnico** | `GX013955.MP4` 0:00 | Copey | Media |
+|  | `GX013966.MP4` 0:00 | Copey | Media |
+|  | `GX013981.MP4` 0:00 | Copey | Media |
+| **Momento humano** | `GX023962.MP4` 0:00 | Copey | Media |
+| **Humor / caída** | _(sin candidato claro)_ | — | — |
+| **Offroad fuerte** | `GX013969.MP4` 0:00 | Copey | Media |
+|  | `GX013961.MP4` 0:00 | Copey | Media |
+|  | `GX013979.MP4` 0:00 | Copey | Media |
+| **Climax** | `GX013962.MP4` 0:00 | Copey | Alta |
+| **Payoff** | `GX013989.MP4` 0:00 | Copey | Media |
+| **Cierre** | _(sin candidato claro)_ | — | — |
+| **B-roll útil** | `GX013959.MP4` 0:00 | Copey | Media |
+|  | `GX013974.MP4` 0:00 | Copey | Media |
+|  | `GX013976.MP4` 0:00 | Copey | Media |
+| **Descartar o usar poco** | _(sin candidato claro)_ | — | — |
+
+## 6. Top momentos recomendados
+
+| # | Clip | Timecode | Momento | Motivo para usarlo |
+|---|---|---|---|---|
+| 1 | `GX013962.MP4` | 9:29 | cuidado choca | adrenaline score 54 |
+| 2 | `GX013962.MP4` | 9:43 | cuidado choca | adrenaline score 52 |
+| 3 | `GX013962.MP4` | 9:34 | cuidado choca | adrenaline score 50 |
+| 4 | `GX013962.MP4` | 3:56 | si son chiquiticas se batalla en puta por lo que se hace | adrenaline score 48 |
+| 5 | `GX013950.MP4` | 0:23 | La Jeep está mau. Uy! Uy! | adrenaline score 39 |
+| 6 | `GX013969.MP4` | 1:02 | Sí, sí, pero voy a ver | adrenaline score 39 |
+| 7 | `GX013961.MP4` | 1:03 | (pico de movimiento + audio) | adrenaline score 38 |
+| 8 | `GX013962.MP4` | 4:25 | y si se descarga la batería, yo ando uno de bici | adrenaline score 38 |
+| 9 | `GX013969.MP4` | 1:35 | Sí, sí, pero voy a ver | adrenaline score 38 |
+| 10 | `GX013969.MP4` | 8:06 | Muy bien, muy bien | adrenaline score 37 |
+
+Prioriza: caídas · barro · trillos · cruces de río · problemas mecánicos · conversaciones naturales · paisajes fuertes · momentos con emoción real · llegada.
+
+## 7. Momentos que requieren mi aprobación
+
+_(sin dudas editoriales detectadas — confirmar al revisar)_
+
+## 8. Clips recomendados para descartar o usar mínimo
+
+| Clip | Razón |
+|---|---|
+| `GX013942.MP4` | duración media sin contenido detectado |
+| `GX013943.MP4` | duración media sin contenido detectado |
+| `GX013948.MP4` | duración media sin contenido detectado |
+| `GX013952.MP4` | duración media sin contenido detectado |
+| `GX013959.MP4` | corto, sin pico, sin voz |
+| `GX013972.MP4` | duración media sin contenido detectado |
+| `GX013974.MP4` | corto, sin pico, sin voz |
+| `GX013976.MP4` | corto, sin pico, sin voz |
+| `GX013977.MP4` | corto, sin pico, sin voz |
+| `GX013980.MP4` | duración media sin contenido detectado |
+| `GX013982.MP4` | duración media sin contenido detectado |
+| `GX013984.MP4` | corto, sin pico, sin voz |
+
+## 9. Estructura narrativa propuesta
+
+Minutado preliminar. El `paper_edit.md` lo refinará después de tu aprobación.
+
+| Tiempo aprox. | Sección | Clips sugeridos | Objetivo |
+|---|---|---|---|
+| 00:00–00:16 | Cold open | `GX013962.MP4` | enganchar |
+| 00:16–00:49 | Contexto | (primer cronológico) | explicar ruta |
+| 00:49–01:58 | Salida | (primer cronológico) | iniciar viaje |
+| 01:58–03:57 | Desarrollo | (varios) | avanzar ruta |
+| 03:57–05:56 | Primer problema / tensión | (build-up) | subir interés |
+| 05:56–07:41 | Offroad / aventura fuerte | (varios) | climax parcial |
+| 07:41–09:21 | Climax principal | `GX013962.MP4` | mejor momento |
+| 09:21–11:00 | Payoff / cierre | `Santa María` (destino) | cerrar con satisfacción |
+
+## 10. Títulos y thumbnails provisionales
+
+### Título 1
+
+- **Título:** Santa María — En Moto Hasta el Final
+- **Thumbnail idea:** wide premium de la ruta hacia Santa María, texto amarillo arriba
+- **Texto corto en thumbnail:** SANTA MARÍA
+
+### Título 2
+
+- **Título:** De Copey a Santa María en Moto
+- **Thumbnail idea:** cara de Yeco + horizonte detrás, contraste alto
+- **Texto corto en thumbnail:** RUTA REAL
+
+### Título 3
+
+- **Título:** "cuidado choca" — Lo que Pasó en Santa María
+- **Thumbnail idea:** frame del momento clave + Yeco al borde del cuadro
+- **Texto corto en thumbnail:** CASI...
+
+## 11. Candidatos para Shorts
+
+| Clip | Timecode | Tipo de short | Motivo |
+|---|---|---|---|
+| `GX013951.MP4` | 00:00 | paisaje espectacular | wide largo en Copey |
+| `GX013955.MP4` | 00:00 | problema técnico | mención mecánica / falla |
+| `GX013962.MP4` | 00:00 | reacción / tensión | pico adrenaline con frase tensa |
+| `GX013963.MP4` | 00:00 | paisaje espectacular | wide largo en Copey |
+| `GX013966.MP4` | 00:00 | problema técnico | mención mecánica / falla |
+| `GX013967.MP4` | 00:00 | paisaje espectacular | wide largo en Copey |
+| `GX013969.MP4` | 00:00 | problema técnico | mención mecánica / falla |
+| `GX013971.MP4` | 00:00 | problema técnico | mención mecánica / falla |
+
+## 12. Decisión que necesito aprobar
+
+> No generar `paper_edit.md` ni timeline hasta que esta sección esté llena y aprobada.
 
 ```yaml
-historia: A   # A | B | C
-hook: "..."   # frase o descripción visual del primer corte
-climax: GX0XXXXX   # nombre del clip elegido como climax
-titulo_provisional: "..."
-duracion_objetivo_min: 10   # 8-14 típico
-descartes_confirmados: []   # lista de clips a excluir, copia de arriba
-notas: |
-  Cualquier ajuste / matiz que la AI no pudo detectar
+historia: A
+hook: 1
+climax_principal: GX013962
+momentos_obligatorios: [GX013950, GX013969]
+momentos_prohibidos: [GX013943, GX013974]
+titulo_provisional: "Cuidado choca — Providencia en Moto"
+duracion_objetivo_min: 11
+aprobado: true
+aprobado_por: yeco
+fecha: 2026-05-28
 ```
 
-Siguiente paso: `python scripts/build_paper_edit.py providencia_v3`
+Cuando `aprobado: true`, corré:
+```bash
+python scripts/build_paper_edit.py <viaje>
+```

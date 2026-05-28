@@ -1,29 +1,31 @@
-r"""Story report: vista editorial resumida del material ANTES del timeline.
+r"""Story report editorial — formato obligatorio de 12 secciones.
 
-Por qué importa: la AI no debe saltar directo a `clip_annotation` clip-por-clip
-y después al JSON. El humano necesita primero una lectura corta (1 página) de
-qué hay en el viaje — top momentos, top frases, paisajes, climax candidatos,
-descartes recomendados — y 2-3 propuestas de historia para elegir una.
+Genera `projects/<viaje>/work/story_report.md` para que el humano apruebe
+QUÉ video se va a contar ANTES de tocar guión, paper edit o timeline JSON.
 
-Es el insumo para el `paper_edit.md` y para todas las decisiones de Fase 4-5.
+Toma como input las notas del usuario (clip_annotation.yaml.clips[X].contenido)
++ señales automáticas (adrenaline, transcripts, geocode, intensity) y las
+convierte en una propuesta editorial limpia.
 
-Pensado para LEER en 2-3 minutos, NO para dump técnico. Si querés todo el
-detalle, ya existe `clip_summary.md`. Este doc es resumen editorial.
-
-Inputs (todos opcionales — usa lo que haya):
-  - work/adrenaline.json       (top_segments con score, clip, hint)
-  - work/inventory.json        (clips + creation_time + duration)
-  - work/geocode.json          (place per clip)
-  - work/transcripts*/         (frases literales)
-  - work/intensity_master.json (densidad de motion+audio)
-  - clip_annotation.yaml       (meta, climax, datos_viaje si existe)
-  - pretrip_brief.md           (intent editorial si existe)
-
-Output: projects/<viaje>/work/story_report.md
+Secciones del reporte (todas obligatorias):
+  1.  Resumen del video           (ruta, tipo, tono, duración, promesa, payoff)
+  2.  Historia recomendada        (5-8 líneas — la AI elige UNA y la justifica)
+  3.  Propuestas de enfoque       (A acción / B problema / C ruta escénica)
+  4.  Hooks propuestos            (3 opciones: acción / problema / paisaje)
+  5.  Momentos clave por rol      (tabla de taxonomía editorial)
+  6.  Top 10 momentos
+  7.  Momentos que requieren mi aprobación  (dudas editoriales)
+  8.  Clips para descartar / usar mínimo
+  9.  Estructura narrativa propuesta  (minutado preliminar)
+  10. Títulos + thumbnails        (3 combinaciones)
+  11. Candidatos para Shorts
+  12. Decisión que necesito aprobar (bloque YAML al final)
 
 Uso:
   python scripts/build_story_report.py <viaje>
-  python scripts/build_story_report.py <viaje> --force   # sobrescribe
+  python scripts/build_story_report.py <viaje> --force
+
+Después: editar el doc, llenar Sección 12 (decisión), correr build_paper_edit.py
 """
 import sys, io, json, argparse, re
 from pathlib import Path
@@ -39,18 +41,25 @@ except ImportError:
 
 PROJ = Path(__file__).resolve().parent.parent
 
-# Triggers para detectar valores narrativos en transcripts
-TENSION_WORDS = {"cuidado", "chocá", "choca", "se me", "casi", "no se",
+# Triggers narrativos
+TENSION_WORDS = {"cuidado", "chocá", "choca", "se me", "casi", "no se que",
                  "peligroso", "peligro", "mierda", "puta", "se cayó",
-                 "caída", "diay", "qué susto"}
+                 "caída", "qué susto", "se jode", "se descarga"}
 WONDER_WORDS = {"qué bonito", "qué chiva", "mirá", "tremendo", "wow",
                 "increíble", "espectacular", "qué lugar", "qué vista"}
-HUMOR_WORDS = {"jaja", "jajaja", "ay no", "pura vida", "mae", "qué cosa"}
+HUMOR_WORDS = {"jaja", "jajaja", "ay no", "pura vida", "mae"}
 QUESTION_WORDS = {"vamos a ver", "llegaremos", "se podrá", "será que",
-                  "dónde", "cómo será", "¿"}
+                  "dónde", "cómo será"}
+PROBLEM_WORDS = {"llanta", "batería", "se quedó", "se apagó", "lluvia",
+                 "barro", "se atascó", "se pinchó", "se nos paró",
+                 "mecánico", "taller", "reparar"}
+HUMAN_WORDS = {"señora", "señor", "muchachos", "gracias", "muchas gracias",
+               "buenas", "saludos", "pura vida"}
 
 
-def load_json(p: Path):
+# ─── loaders ────────────────────────────────────────────────────────────────
+
+def load_json(p):
     if not p.exists():
         return None
     try:
@@ -59,7 +68,7 @@ def load_json(p: Path):
         return None
 
 
-def load_yaml(p: Path):
+def load_yaml(p):
     if yaml is None or not p.exists():
         return None
     try:
@@ -78,22 +87,7 @@ def parse_dt(s):
         return None
 
 
-def fmt_clip_time(s):
-    s = int(round(s))
-    return f"{s//60}:{s%60:02d}"
-
-
-def fmt_hms(seconds):
-    if not seconds:
-        return "?"
-    h = int(seconds // 3600)
-    m = int((seconds % 3600) // 60)
-    s = int(seconds % 60)
-    return f"{h}h {m:02d}min" if h else f"{m}min {s:02d}s"
-
-
 def load_transcripts(pdir):
-    """Devuelve {clip_stem: transcript_data} preferiendo v3 sobre base."""
     out = {}
     for sub in ("transcripts_v3", "transcripts"):
         d = pdir / "work" / sub
@@ -109,37 +103,59 @@ def load_transcripts(pdir):
     return out
 
 
+def collect_user_notes(ann):
+    """Notas del usuario por clip desde clip_annotation.yaml. Devuelve
+    {clip_name_o_stem: contenido_str}. Solo entradas con texto real."""
+    out = {}
+    if not ann:
+        return out
+    for k, v in (ann.get("clips") or {}).items():
+        if not isinstance(v, dict):
+            continue
+        c = (v.get("contenido") or v.get("content") or "").strip()
+        if c:
+            out[k] = c
+    return out
+
+
+def fmt_clip_time(s):
+    s = int(round(s))
+    return f"{s//60}:{s%60:02d}"
+
+
+def fmt_hms(seconds):
+    if not seconds:
+        return "?"
+    h = int(seconds // 3600)
+    m = int((seconds % 3600) // 60)
+    s = int(seconds % 60)
+    return f"{h}h {m:02d}min" if h else f"{m}min {s:02d}s"
+
+
+# ─── señales editoriales ────────────────────────────────────────────────────
+
 def score_phrase(text):
-    """Heurística simple: marca frases con valor narrativo (tensión, asombro,
-    humor, pregunta). Score 0-100 — no para ranking fino, solo para filtrar
-    ruido de carretera."""
     t = (text or "").lower()
     score = 0
-    for w in TENSION_WORDS:
-        if w in t:
-            score += 30
-            break
-    for w in WONDER_WORDS:
-        if w in t:
-            score += 25
-            break
-    for w in HUMOR_WORDS:
-        if w in t:
-            score += 20
-            break
-    for w in QUESTION_WORDS:
-        if w in t:
-            score += 15
-            break
-    # Frase corta y directa (5-15 palabras) suma — más editable que párrafos
+    if any(w in t for w in TENSION_WORDS):
+        score += 30
+    if any(w in t for w in WONDER_WORDS):
+        score += 25
+    if any(w in t for w in HUMOR_WORDS):
+        score += 20
+    if any(w in t for w in QUESTION_WORDS):
+        score += 15
+    if any(w in t for w in PROBLEM_WORDS):
+        score += 25
+    if any(w in t for w in HUMAN_WORDS):
+        score += 15
     words = t.split()
     if 4 <= len(words) <= 18:
         score += 10
     return min(100, score)
 
 
-def top_phrases(transcripts, limit=5):
-    """Devuelve [{clip, t, text, score}] top-N por score narrativo."""
+def top_phrases(transcripts, limit=10):
     cands = []
     for stem, tr in transcripts.items():
         for seg in tr.get("segments", []):
@@ -150,369 +166,714 @@ def top_phrases(transcripts, limit=5):
             if sc < 25:
                 continue
             cands.append({
-                "clip": stem,
-                "t": seg.get("start", 0),
-                "text": text,
-                "score": sc,
+                "clip": stem, "t": seg.get("start", 0),
+                "text": text, "score": sc,
             })
-    # Dedupe textos casi iguales
-    seen = set()
-    deduped = []
+    seen, out = set(), []
     for c in sorted(cands, key=lambda x: -x["score"]):
         key = re.sub(r"\s+", " ", c["text"].lower())[:40]
         if key in seen:
             continue
         seen.add(key)
-        deduped.append(c)
-        if len(deduped) >= limit:
-            break
-    return deduped
-
-
-def top_moments(adr_segments, limit=10):
-    """Top adrenaline segments deduplicando ventana temporal por clip."""
-    if not adr_segments:
-        return []
-    # Si hay varios segments en el mismo clip cerca, quedarse con el mayor
-    by_clip_window = {}
-    for s in adr_segments:
-        clip = s.get("clip")
-        start = s.get("start_s", 0)
-        bucket = (clip, start // 10)  # bucket de 10s
-        prev = by_clip_window.get(bucket)
-        if prev is None or s.get("score", 0) > prev.get("score", 0):
-            by_clip_window[bucket] = s
-    deduped = sorted(by_clip_window.values(), key=lambda s: -s.get("score", 0))
-    return deduped[:limit]
-
-
-def top_landscapes(inv, intensity_master, geocode, limit=5):
-    """Paisajes premium: clips con baja intensidad media (no movimiento),
-    duración razonable (>20s, soporta ver), y geocode con place real (no '?').
-    Heurística — ni perfecta ni necesaria, suficiente para que el humano elija.
-    """
-    if not inv:
-        return []
-    intensity_per_clip = {}
-    if intensity_master:
-        # intensity_master: {clip: {mean_motion, mean_audio, ...}} o {clips:[...]}
-        clips_im = intensity_master.get("clips") if isinstance(intensity_master, dict) else None
-        if isinstance(clips_im, dict):
-            for k, v in clips_im.items():
-                if isinstance(v, dict):
-                    intensity_per_clip[k] = v.get("mean_motion") or v.get("mean_score") or 0
-    cands = []
-    for c in inv.get("clips", []):
-        name = c.get("name", "")
-        stem = name.rsplit(".", 1)[0]
-        dur = c.get("duration_s", 0)
-        if dur < 20:
-            continue
-        place = (geocode.get(stem) or geocode.get(name) or {}).get("place") if geocode else None
-        if place in (None, "?", ""):
-            place = None
-        mean_int = intensity_per_clip.get(name) or intensity_per_clip.get(stem) or 0
-        # Score paisaje = duración (pesa más si el clip es largo, ergo wide
-        # estática contemplativa) menos intensidad
-        score = dur - mean_int * 0.5
-        if place:
-            score += 20  # geocode resuelto = ubicación nombrable
-        cands.append({"clip": name, "place": place or "?", "dur": dur, "score": score})
-    cands.sort(key=lambda x: -x["score"])
-    return cands[:limit]
-
-
-def discard_candidates(inv, adr_segments, transcripts, limit=8):
-    """Sugiere clips probables descarte: cortos sin contenido, sin transcript
-    relevante, sin pico adrenaline. Solo SUGERENCIAS — el humano confirma."""
-    if not inv:
-        return []
-    scores_by_clip = defaultdict(float)
-    for s in adr_segments or []:
-        scores_by_clip[s.get("clip")] = max(scores_by_clip[s.get("clip")], s.get("score", 0))
-    cands = []
-    for c in inv.get("clips", []):
-        name = c.get("name", "")
-        stem = name.rsplit(".", 1)[0]
-        dur = c.get("duration_s", 0)
-        adr = scores_by_clip.get(name, 0)
-        tr = transcripts.get(stem)
-        has_speech = bool(tr and any((seg.get("text") or "").strip()
-                                     for seg in tr.get("segments", [])))
-        # Descarte si: corto + sin adrenalina + sin voz
-        if dur < 12 and adr < 15 and not has_speech:
-            cands.append({"clip": name, "dur": dur, "reason": "corto, sin pico, sin voz"})
-        elif 12 <= dur < 40 and adr < 10 and not has_speech:
-            cands.append({"clip": name, "dur": dur, "reason": "medio sin contenido detectado"})
-    return cands[:limit]
-
-
-def climax_candidates(adr_segments, top=3):
-    """2-3 candidatos a climax: top adrenaline por clip distinto."""
-    if not adr_segments:
-        return []
-    seen_clips = set()
-    out = []
-    for s in sorted(adr_segments, key=lambda x: -x.get("score", 0)):
-        clip = s.get("clip")
-        if clip in seen_clips:
-            continue
-        seen_clips.add(clip)
-        out.append(s)
-        if len(out) >= top:
+        out.append(c)
+        if len(out) >= limit:
             break
     return out
 
 
-def propose_stories(adr_segments, transcripts, geocode, brief_text, top_phrases_list):
-    """3 propuestas de historia A/B/C con hook tentativo.
+def top_moments(adr_segments, limit=10):
+    if not adr_segments:
+        return []
+    by_bucket = {}
+    for s in adr_segments:
+        bucket = (s.get("clip"), s.get("start_s", 0) // 10)
+        prev = by_bucket.get(bucket)
+        if prev is None or s.get("score", 0) > prev.get("score", 0):
+            by_bucket[bucket] = s
+    return sorted(by_bucket.values(), key=lambda s: -s.get("score", 0))[:limit]
 
-    No es magia — la AI hace una lectura simple del material:
-      A. Tensión/aventura  → si hay picos altos + frases de tensión
-      B. Paisaje/contempla → si hay geocode rico + clips largos
-      C. Ruta/itinerario   → cronológico, varios lugares
 
-    Cada una sugiere hook (frase literal del transcript si existe).
-    """
-    has_tension = any(score_phrase(p["text"]) >= 30
-                      and any(w in p["text"].lower() for w in TENSION_WORDS)
-                      for p in top_phrases_list)
-    has_wonder = any(any(w in p["text"].lower() for w in WONDER_WORDS)
-                     for p in top_phrases_list)
-    has_question = any(any(w in p["text"].lower() for w in QUESTION_WORDS)
-                       for p in top_phrases_list)
-
-    places = []
-    if geocode:
-        seen = set()
-        for k, v in geocode.items():
-            place = (v or {}).get("place")
-            if place and place != "?" and place not in seen:
-                places.append(place)
-                seen.add(place)
-
-    def pick_hook(predicate):
-        for p in top_phrases_list:
-            if predicate(p["text"].lower()):
-                return f'"{p["text"].strip()}"  ({p["clip"]} @ {fmt_clip_time(p["t"])})'
+def get_place(name, geocode):
+    if not geocode:
         return None
-
-    stories = []
-    # A. Tensión
-    hook_a = pick_hook(lambda t: any(w in t for w in TENSION_WORDS))
-    if not hook_a and has_question:
-        hook_a = pick_hook(lambda t: any(w in t for w in QUESTION_WORDS))
-    stories.append({
-        "label": "A — Aventura con tensión",
-        "logline": "Hay un momento que estuvo a punto de salir mal. La historia se construye "
-                   "alrededor de esa tensión y la resolución.",
-        "hook": hook_a or "(falta una frase con tensión clara en transcript)",
-        "fits_well": has_tension,
-    })
-    # B. Contemplativo
-    hook_b = pick_hook(lambda t: any(w in t for w in WONDER_WORDS))
-    stories.append({
-        "label": "B — Ruta contemplativa",
-        "logline": "Paisaje y atmósfera son el protagonista. Pocos textos, música, "
-                   "silencios con vista. Tono Sinewan.",
-        "hook": hook_b or "(usar plano wide del mejor paisaje sin frase)",
-        "fits_well": has_wonder and len(places) >= 2,
-    })
-    # C. Itinerario
-    if places:
-        route = " → ".join(places[:3])
-    else:
-        route = "(definir ruta — geocode incompleto)"
-    stories.append({
-        "label": "C — Itinerario por etapas",
-        "logline": f"Cronológico estilo Itchy Boots: {route}. Cada lugar es un capítulo. "
-                   "Mezcla micro-conflictos + encuentros + paisajes.",
-        "hook": pick_hook(lambda t: any(w in t for w in QUESTION_WORDS))
-                or "(abrir con vista del punto de salida + voz de Yeco diciendo destino)",
-        "fits_well": len(places) >= 3,
-    })
-    return stories
+    stem = name.replace(".MP4", "")
+    info = geocode.get(stem) or geocode.get(name) or {}
+    p = info.get("place")
+    return None if p in (None, "?", "") else p
 
 
-def propose_titles_basic(meta, places, climax_desc):
-    """3 títulos sencillos. Si querés más, hay `suggest_titles.py`.
+def adrenaline_by_clip(adr):
+    out = {}
+    for s in (adr or {}).get("top_segments", []):
+        c = s.get("clip")
+        out[c] = max(out.get(c, 0), s.get("score", 0))
+    return out
 
-    Mantenemos esto LIGERO para no duplicar — sólo 3 propuestas básicas
-    para arrancar la conversación editorial.
+
+def chronological(inv):
+    if not inv:
+        return []
+    items = []
+    for c in inv.get("clips", []):
+        ct = parse_dt(c.get("creation_time"))
+        items.append((ct or datetime.max, c))
+    items.sort(key=lambda x: x[0])
+    return items
+
+
+def transcript_text_for(name, transcripts):
+    """Concatena texto del transcript del clip."""
+    stem = name.replace(".MP4", "")
+    tr = transcripts.get(stem)
+    if not tr:
+        return ""
+    return " ".join((seg.get("text") or "").strip() for seg in tr.get("segments", []))
+
+
+def classify_role(clip_name, dur, adr_max, place, user_note, transcript_txt):
+    """Asigna un rol editorial a un clip. Heurística simple — el humano corrige.
+    Roles: hook, contexto, salida, ruta, paisaje_premium, problema_tecnico,
+    momento_humano, humor_caida, offroad, climax, payoff, cierre, broll, descarte.
     """
+    note = (user_note or "").lower()
+    tx = (transcript_txt or "").lower()
+    combined = note + " " + tx
+
+    # Pistas explícitas del usuario primero
+    if any(w in note for w in ("caída", "caida", "se cayó", "se cae")):
+        return "humor_caida"
+    if any(w in note for w in ("entrevista", "encuentro", "señora", "señor", "conversación")):
+        return "momento_humano"
+    if any(w in note for w in ("paisaje", "vista", "mirador", "wide")):
+        return "paisaje_premium"
+    if any(w in note for w in ("salida", "inicio", "arrancamos")):
+        return "salida"
+    if any(w in note for w in ("llegada", "final", "destino")):
+        return "payoff"
+    if any(w in note for w in ("trillo", "barro", "lastre", "rio", "río", "offroad")):
+        return "offroad"
+    if any(w in note for w in ("descartar", "no usar", "malo", "borrar")):
+        return "descarte"
+
+    # Heurística sobre señales
+    if adr_max >= 45:
+        if any(w in combined for w in PROBLEM_WORDS):
+            return "problema_tecnico"
+        return "climax"
+    if adr_max >= 30:
+        return "offroad"
+    if any(w in tx for w in HUMAN_WORDS):
+        return "momento_humano"
+    if any(w in tx for w in PROBLEM_WORDS):
+        return "problema_tecnico"
+    if dur >= 30 and place:
+        return "paisaje_premium"
+    if dur >= 20:
+        return "ruta"
+    if dur < 8 and not tx:
+        return "broll"
+    return "ruta"
+
+
+def is_discardable(dur, adr_max, has_speech, user_note):
+    if user_note and any(w in user_note.lower() for w in ("descartar", "no usar", "malo")):
+        return ("explicito_usuario", "el usuario marcó descartar")
+    if dur < 10 and adr_max < 15 and not has_speech:
+        return ("corto_vacio", "corto, sin pico, sin voz")
+    if 10 <= dur < 40 and adr_max < 8 and not has_speech and not user_note:
+        return ("medio_vacio", "duración media sin contenido detectado")
+    return None
+
+
+def vertical_candidates(inv, adr_segments, transcripts, user_notes, geocode,
+                        limit=8):
+    """Clips marcables como Shorts/Reels. Detecta reacción fuerte, paisaje
+    espectacular, frase graciosa, problema, llegada."""
+    if not inv:
+        return []
+    adr_per = adrenaline_by_clip({"top_segments": adr_segments})
+    out = []
+    for c in inv.get("clips", []):
+        name = c.get("name", "")
+        stem = name.rsplit(".", 1)[0]
+        dur = c.get("duration_s", 0)
+        adr = adr_per.get(name, 0)
+        note = user_notes.get(name) or user_notes.get(stem) or ""
+        tx = transcript_text_for(name, transcripts)
+        place = get_place(name, geocode)
+
+        kind, reason = None, None
+        if adr >= 40 and any(w in (tx + " " + note).lower() for w in TENSION_WORDS):
+            kind, reason = "reacción / tensión", "pico adrenaline con frase tensa"
+        elif any(w in (tx + " " + note).lower() for w in PROBLEM_WORDS):
+            kind, reason = "problema técnico", "mención mecánica / falla"
+        elif any(w in (tx + " " + note).lower() for w in HUMAN_WORDS):
+            kind, reason = "encuentro humano", "saludo / conversación"
+        elif dur >= 40 and place and adr < 20:
+            kind, reason = "paisaje espectacular", f"wide largo en {place}"
+        elif any(w in (tx + " " + note).lower() for w in HUMOR_WORDS):
+            kind, reason = "humor / risa", "risa o expresión espontánea"
+        if kind:
+            out.append({
+                "clip": name, "t": "00:00", "kind": kind, "reason": reason,
+            })
+    return out[:limit]
+
+
+# ─── infer macro signals ────────────────────────────────────────────────────
+
+def infer_tipo_tono(adr_segments, phrases, transcripts):
+    has_tension = any(any(w in p["text"].lower() for w in TENSION_WORDS)
+                      for p in phrases)
+    has_problem = any(any(w in p["text"].lower() for w in PROBLEM_WORDS)
+                      for p in phrases)
+    has_wonder = any(any(w in p["text"].lower() for w in WONDER_WORDS)
+                     for p in phrases)
+    high_adr = sum(1 for s in adr_segments if s.get("score", 0) >= 40)
+
+    if has_tension and high_adr >= 3:
+        return "aventura / offroad", "tenso con momentos de adrenalina"
+    if has_problem:
+        return "ruta con problemas", "documental con micro-conflictos"
+    if has_wonder:
+        return "ruta escénica", "relajado y exploratorio"
+    if high_adr >= 5:
+        return "offroad fuerte", "épico"
+    return "mixto", "documental relajado"
+
+
+def best_phrase_for_kind(phrases, kind):
+    """kind: 'tension', 'problem', 'wonder', 'human', 'question'."""
+    pools = {
+        "tension": TENSION_WORDS, "problem": PROBLEM_WORDS,
+        "wonder": WONDER_WORDS, "human": HUMAN_WORDS,
+        "question": QUESTION_WORDS,
+    }
+    pool = pools.get(kind, set())
+    for p in phrases:
+        if any(w in p["text"].lower() for w in pool):
+            return p
+    return None
+
+
+# ─── render del .md ─────────────────────────────────────────────────────────
+
+def render_section_1(places, tipo, tono, dur_min, hook_phrase, payoff_clip,
+                     payoff_place):
+    L = ["## 1. Resumen del video", ""]
+    ruta = " → ".join(places[:5]) if places else "(geocode incompleto — ver pretrip_brief)"
+    L.append(f"- **Ruta / destino principal:** {ruta}")
+    L.append(f"- **Tipo de video:** {tipo}")
+    L.append(f"- **Tono recomendado:** {tono}")
+    L.append(f"- **Duración sugerida:** {dur_min} min")
+    if hook_phrase:
+        L.append(f'- **Promesa del video:** "{hook_phrase["text"].strip()}" '
+                 f'({hook_phrase["clip"]} @ {fmt_clip_time(hook_phrase["t"])})')
+    else:
+        L.append("- **Promesa del video:** (TBD — falta frase clave en transcript)")
+    if payoff_clip:
+        L.append(f"- **Payoff final:** llegada visual / cierre con `{payoff_clip}`"
+                 + (f" ({payoff_place})" if payoff_place else ""))
+    else:
+        L.append("- **Payoff final:** (TBD)")
+    L.append("")
+    return L
+
+
+def render_section_2(tipo, tono, places, climax_clip, climax_hint, problem_phrase,
+                     wonder_phrase):
+    L = ["## 2. Historia recomendada", ""]
+    parts = []
+    if places:
+        parts.append(f"Salimos hacia {places[-1]} pasando por "
+                     f"{', '.join(places[:-1]) if len(places) > 1 else 'la ruta de salida'}.")
+    else:
+        parts.append("Arrancamos el viaje con la energía típica de salida.")
+    if "relajado" in tono or "escénic" in tipo:
+        parts.append("El ritmo es contemplativo, dejando que el paisaje cuente la historia.")
+    else:
+        parts.append("Lo que arranca tranquilo se complica a mitad de camino.")
+    if problem_phrase:
+        parts.append(f'Aparece un momento que cambia el viaje: "{problem_phrase["text"].strip()}".')
+    if climax_hint:
+        parts.append(f'El pico llega en `{climax_clip}` con "{climax_hint}".')
+    elif climax_clip:
+        parts.append(f"El pico llega en `{climax_clip}`, el momento que define el viaje.")
+    if wonder_phrase:
+        parts.append(f'Después baja la energía con el paisaje: "{wonder_phrase["text"].strip()}".')
+    parts.append("El cierre vuelve a la calma — llegada o reflexión breve, sin alargar.")
+    for line in parts[:8]:
+        L.append("> " + line)
+    L.append("")
+    return L
+
+
+def render_section_3(phrases, places, climaxes, tipo):
+    L = ["## 3. Propuestas de enfoque", ""]
+
+    # A. Aventura principal
+    L.append("### Opción A — Aventura principal")
+    L.append("")
+    a_climax = climaxes[0] if climaxes else None
+    a_hook = best_phrase_for_kind(phrases, "tension") or best_phrase_for_kind(phrases, "wonder")
+    L.append(f"- **Idea:** seguir la aventura completa de la ruta como flow continuo, "
+             f"sin foco en un solo problema.")
+    if a_hook:
+        L.append(f'- **Hook:** "{a_hook["text"].strip()}" ({a_hook["clip"]} @ {fmt_clip_time(a_hook["t"])})')
+    else:
+        L.append("- **Hook:** wide de salida + voz diciendo el destino")
+    if a_climax:
+        L.append(f"- **Climax:** `{a_climax['clip']}` @ {fmt_clip_time(a_climax['start_s'])}")
+    L.append("- **Por qué funciona:** mantiene la atención si hay buena variedad de paisaje + acción.")
+    L.append("")
+
+    # B. Problema / reto
+    L.append("### Opción B — Problema / reto")
+    L.append("")
+    b_hook = best_phrase_for_kind(phrases, "problem") or best_phrase_for_kind(phrases, "tension")
+    b_climax = next((c for c in climaxes if any(w in (c.get("transcript_hint") or "").lower()
+                                                for w in PROBLEM_WORDS)), None) or (climaxes[0] if climaxes else None)
+    L.append("- **Idea:** estructurar el video alrededor del problema (mecánico / clima / ruta) "
+             "y su resolución.")
+    if b_hook:
+        L.append(f'- **Hook:** "{b_hook["text"].strip()}" ({b_hook["clip"]} @ {fmt_clip_time(b_hook["t"])})')
+    else:
+        L.append("- **Hook:** primer aviso del problema (mecánico, ruta cerrada, lluvia)")
+    if b_climax:
+        L.append(f"- **Climax:** `{b_climax['clip']}` @ {fmt_clip_time(b_climax['start_s'])} "
+                 "(momento crítico)")
+    L.append("- **Por qué funciona:** estructura clásica problema → tensión → resolución; "
+             "alta retención en YouTube.")
+    L.append("")
+
+    # C. Ruta escénica / documental
+    L.append("### Opción C — Ruta escénica / documental")
+    L.append("")
+    c_hook = best_phrase_for_kind(phrases, "wonder") or best_phrase_for_kind(phrases, "question")
+    L.append("- **Idea:** tono Sinewan / documental tranquilo, dejando el paisaje y la ruta "
+             "ser protagonistas.")
+    if c_hook:
+        L.append(f'- **Hook:** "{c_hook["text"].strip()}" ({c_hook["clip"]} @ {fmt_clip_time(c_hook["t"])})')
+    else:
+        L.append("- **Hook:** wide premium sin voz, sólo ambiente")
+    if places and len(places) >= 2:
+        L.append(f"- **Climax:** llegada al lugar visualmente más fuerte de la ruta ({places[-1]})")
+    elif climaxes:
+        L.append(f"- **Climax:** `{climaxes[0]['clip']}` (mejor wide del viaje)")
+    L.append("- **Por qué funciona:** alineado con el norte editorial @yecoCR; mejor afín a la audiencia "
+             "que busca paisaje y atmósfera.")
+    L.append("")
+
+    # Recomendación
+    if "aventura" in tipo or "offroad" in tipo:
+        rec = "A"
+    elif "problema" in tipo:
+        rec = "B"
+    else:
+        rec = "C"
+    L.append(f"**Recomendación AI**: Opción **{rec}** (basado en la densidad y tipo de momentos "
+             "detectados). Vos decidís.")
+    L.append("")
+    return L
+
+
+def render_section_4(phrases, climaxes, landscapes):
+    L = ["## 4. Hooks propuestos", ""]
+
+    # Hook 1 Acción
+    L.append("### Hook 1 — Acción")
+    L.append("")
+    if climaxes:
+        c = climaxes[0]
+        hint = (c.get("transcript_hint") or "").strip()
+        L.append(f"- **Clip:** `{c['clip']}`")
+        L.append(f"- **Timecode:** {fmt_clip_time(c.get('start_s', 0))}")
+        L.append(f"- **Qué se ve:** pico de adrenaline (score {c.get('score', 0):.0f}). "
+                 f"{'Frase: ' + repr(hint) if hint else 'Acción visual del momento.'}")
+        L.append(f"- **Frase sugerida o texto en pantalla:** \"{hint or '...'}\""
+                 + (" (literal del clip)" if hint else " (definir)"))
+    else:
+        L.append("- _(sin candidato — no hay picos de adrenaline)_")
+    L.append("")
+
+    # Hook 2 Problema
+    L.append("### Hook 2 — Problema")
+    L.append("")
+    pp = best_phrase_for_kind(phrases, "problem")
+    if pp:
+        L.append(f"- **Clip:** `{pp['clip']}`")
+        L.append(f"- **Timecode:** {fmt_clip_time(pp['t'])}")
+        L.append(f"- **Qué se ve:** mención del problema (mecánico / clima / ruta).")
+        L.append(f"- **Frase sugerida o texto en pantalla:** \"{pp['text'].strip()}\"")
+    else:
+        L.append("- _(no detecté frase con problema en el transcript)_")
+    L.append("")
+
+    # Hook 3 Paisaje
+    L.append("### Hook 3 — Paisaje / destino")
+    L.append("")
+    if landscapes:
+        ls = landscapes[0]
+        L.append(f"- **Clip:** `{ls['clip']}`")
+        L.append(f"- **Timecode:** 0:00 (primeros segundos del wide)")
+        L.append(f"- **Qué se ve:** {ls['place']} — wide premium, {ls['dur']:.0f}s disponibles.")
+        L.append(f"- **Frase sugerida o texto en pantalla:** "
+                 f"\"camino a {ls['place']}\" (sentence case)")
+    else:
+        L.append("- _(no se identificaron paisajes premium claros)_")
+    L.append("")
+    return L
+
+
+def render_section_5(inv, user_notes, adr_per, geocode, transcripts):
+    L = ["## 5. Momentos clave por rol editorial", ""]
+    L.append("Clasificación AI (heurística sobre notas + transcript + adrenaline). "
+             "Confirmar / corregir manualmente.")
+    L.append("")
+    L.append("| Rol editorial | Clip / timecode | Descripción | Prioridad |")
+    L.append("|---|---|---|---|")
+
+    chrono = chronological(inv)
+    # Top adrenaline clip = climax canónico (override de heurísticas locales)
+    top_clip = max(adr_per, key=adr_per.get) if adr_per else None
+    # Primer y último cronológicos (con place) = salida y cierre/payoff candidatos
+    chrono_with_place = [(ct, c) for ct, c in chrono
+                         if get_place(c.get("name", ""), geocode)]
+    salida_clip = chrono_with_place[0][1]["name"] if chrono_with_place else (
+        chrono[0][1]["name"] if chrono else None)
+    cierre_clip = chrono_with_place[-1][1]["name"] if chrono_with_place else (
+        chrono[-1][1]["name"] if chrono else None)
+
+    by_role = defaultdict(list)
+    for _, c in chrono:
+        name = c.get("name", "")
+        stem = name.rsplit(".", 1)[0]
+        dur = c.get("duration_s", 0)
+        adr = adr_per.get(name, 0)
+        place = get_place(name, geocode)
+        note = user_notes.get(name) or user_notes.get(stem) or ""
+        tx = transcript_text_for(name, transcripts)
+        # Overrides macro antes de heurística local
+        if name == top_clip and adr >= 30:
+            role = "climax"
+        elif name == salida_clip and name != top_clip:
+            role = "salida"
+        elif name == cierre_clip and name not in (top_clip, salida_clip):
+            role = "payoff"
+        else:
+            role = classify_role(name, dur, adr, place, note, tx)
+        desc = note or (place or "")
+        if not desc and tx:
+            desc = tx.strip()[:60] + ("…" if len(tx) > 60 else "")
+        prioridad = "Alta" if adr >= 40 or note else ("Media" if adr >= 20 or place else "Baja")
+        by_role[role].append((name, desc, prioridad, adr))
+
+    # Orden semántico de roles (no alfabético)
+    role_order = ["hook", "contexto", "salida", "ruta", "paisaje_premium",
+                  "problema_tecnico", "momento_humano", "humor_caida",
+                  "offroad", "climax", "payoff", "cierre", "broll", "descarte"]
+    role_labels = {
+        "hook": "Hook", "contexto": "Contexto", "salida": "Salida",
+        "ruta": "Ruta / avance", "paisaje_premium": "Paisaje premium",
+        "problema_tecnico": "Problema técnico", "momento_humano": "Momento humano",
+        "humor_caida": "Humor / caída", "offroad": "Offroad fuerte",
+        "climax": "Climax", "payoff": "Payoff", "cierre": "Cierre",
+        "broll": "B-roll útil", "descarte": "Descartar o usar poco",
+    }
+    for role in role_order:
+        items = sorted(by_role.get(role, []), key=lambda x: -x[3])[:3]
+        if not items:
+            L.append(f"| **{role_labels[role]}** | _(sin candidato claro)_ | — | — |")
+            continue
+        for i, (name, desc, prio, _) in enumerate(items):
+            label = f"**{role_labels[role]}**" if i == 0 else ""
+            d = (desc or "")[:60]
+            L.append(f"| {label} | `{name}` 0:00 | {d} | {prio} |")
+    L.append("")
+    return L
+
+
+def render_section_6(moments, user_notes):
+    L = ["## 6. Top momentos recomendados", ""]
+    L.append("| # | Clip | Timecode | Momento | Motivo para usarlo |")
+    L.append("|---|---|---|---|---|")
+    for i, m in enumerate(moments, 1):
+        clip = m.get("clip", "?")
+        stem = clip.replace(".MP4", "")
+        t = fmt_clip_time(m.get("start_s", 0))
+        hint = (m.get("transcript_hint") or "").strip()
+        score = m.get("score", 0)
+        note = user_notes.get(clip) or user_notes.get(stem) or ""
+        momento = hint or note or "(pico de movimiento + audio)"
+        motivo = f"adrenaline score {score:.0f}"
+        if note:
+            motivo += f" + nota del usuario"
+        L.append(f"| {i} | `{clip}` | {t} | {momento[:60]} | {motivo} |")
+    L.append("")
+    L.append("Prioriza: caídas · barro · trillos · cruces de río · problemas mecánicos · "
+             "conversaciones naturales · paisajes fuertes · momentos con emoción real · llegada.")
+    L.append("")
+    return L
+
+
+def render_section_7(ann, transcripts, user_notes, vertical_cands):
+    L = ["## 7. Momentos que requieren mi aprobación", ""]
+    dudas = []
+    # Caídas
+    for k, n in user_notes.items():
+        if any(w in n.lower() for w in ("caída", "caida", "se cayó")):
+            dudas.append(f"¿La caída en `{k}` va completa o solo el momento divertido?")
+            break
+    # Música nativa
+    for k, v in (ann or {}).get("clips", {}).items():
+        if isinstance(v, dict) and v.get("mute_audio"):
+            dudas.append(f"`{k}` tiene audio nativo (posible copyright). ¿Mutear y poner música encima?")
+    # Privacidad
+    priv = ((ann or {}).get("privacidad") or {})
+    if priv.get("no_mostrar_personas"):
+        for persona in priv["no_mostrar_personas"]:
+            dudas.append(f"Persona '{persona}' marcada como NO mostrar — confirmar exclusión total.")
+    # Conversación humana
+    for v in vertical_cands:
+        if v["kind"] == "encuentro humano":
+            dudas.append(f"`{v['clip']}` tiene encuentro humano. ¿Va como escena central o se recorta?")
+            break
+    # Promociones
+    for n in user_notes.values():
+        if any(w in n.lower() for w in ("taller", "promoción", "patrocinio")):
+            dudas.append("Hay mención de taller/promoción. ¿Va completa, resumida o se descarta?")
+            break
+    if not dudas:
+        L.append("_(sin dudas editoriales detectadas — confirmar al revisar)_")
+    else:
+        for d in dudas[:10]:
+            L.append(f"- {d}")
+    L.append("")
+    return L
+
+
+def render_section_8(inv, adr_per, transcripts, user_notes):
+    L = ["## 8. Clips recomendados para descartar o usar mínimo", ""]
+    L.append("| Clip | Razón |")
+    L.append("|---|---|")
+    rows = []
+    for _, c in chronological(inv):
+        name = c.get("name", "")
+        stem = name.rsplit(".", 1)[0]
+        dur = c.get("duration_s", 0)
+        adr = adr_per.get(name, 0)
+        note = user_notes.get(name) or user_notes.get(stem) or ""
+        tx = transcript_text_for(name, transcripts)
+        has_speech = bool(tx.strip())
+        verdict = is_discardable(dur, adr, has_speech, note)
+        if verdict:
+            _, reason = verdict
+            rows.append((name, reason))
+    if not rows:
+        L.append("| _(ninguno detectado)_ | — |")
+    else:
+        for name, reason in rows[:12]:
+            L.append(f"| `{name}` | {reason} |")
+    L.append("")
+    return L
+
+
+def render_section_9(historia_rec, climax_clip, places, dur_min):
+    L = ["## 9. Estructura narrativa propuesta", ""]
+    L.append("Minutado preliminar. El `paper_edit.md` lo refinará después de tu aprobación.")
+    L.append("")
+    L.append("| Tiempo aprox. | Sección | Clips sugeridos | Objetivo |")
+    L.append("|---|---|---|---|")
+    dur_s = dur_min * 60
+    def at(p):
+        s = int(dur_s * p)
+        return f"{s//60:02d}:{s%60:02d}"
+    salida_clip = "(primer cronológico)"
+    paisaje_clip = "(primer paisaje premium)"
+    climax_str = f"`{climax_clip}`" if climax_clip else "(climax candidato)"
+    cierre_clip = f"`{places[-1]}` (destino)" if places else "(último cronológico)"
+    L.append(f"| 00:00–{at(0.025)} | Cold open | {climax_str} | enganchar |")
+    L.append(f"| {at(0.025)}–{at(0.075)} | Contexto | {salida_clip} | explicar ruta |")
+    L.append(f"| {at(0.075)}–{at(0.18)} | Salida | {salida_clip} | iniciar viaje |")
+    L.append(f"| {at(0.18)}–{at(0.36)} | Desarrollo | (varios) | avanzar ruta |")
+    L.append(f"| {at(0.36)}–{at(0.54)} | Primer problema / tensión | (build-up) | subir interés |")
+    L.append(f"| {at(0.54)}–{at(0.70)} | Offroad / aventura fuerte | (varios) | climax parcial |")
+    L.append(f"| {at(0.70)}–{at(0.85)} | Climax principal | {climax_str} | mejor momento |")
+    L.append(f"| {at(0.85)}–{at(1.0)} | Payoff / cierre | {cierre_clip} | cerrar con satisfacción |")
+    L.append("")
+    return L
+
+
+def render_section_10(places, climax_hint):
+    L = ["## 10. Títulos y thumbnails provisionales", ""]
     lugar = places[-1] if places else "Costa Rica"
     inicio = places[0] if places else ""
-    titles = []
-    titles.append(f"{lugar} — En Moto Hasta el Final")
+
+    def block(n, title, thumb_idea, thumb_text):
+        L.append(f"### Título {n}")
+        L.append("")
+        L.append(f"- **Título:** {title}")
+        L.append(f"- **Thumbnail idea:** {thumb_idea}")
+        L.append(f"- **Texto corto en thumbnail:** {thumb_text}")
+        L.append("")
+
+    t1 = f"{lugar} — En Moto Hasta el Final"
     if inicio and inicio != lugar:
-        titles.append(f"De {inicio} a {lugar} en Moto")
+        t2 = f"De {inicio} a {lugar} en Moto"
     else:
-        titles.append(f"Camino a {lugar} — Costa Rica Off-Road")
-    if climax_desc:
-        titles.append(f"{climax_desc[:50]} — No Sabíamos lo que Venía")
+        t2 = f"Camino a {lugar} | Costa Rica Off-Road"
+    if climax_hint:
+        t3 = f"\"{climax_hint[:30]}\" — Lo que Pasó en {lugar}"
     else:
-        titles.append(f"Ruta Escondida a {lugar}")
-    return titles
+        t3 = f"Ruta Escondida a {lugar} 🌄"
+    block(1, t1, f"wide premium de la ruta hacia {lugar}, texto amarillo arriba", lugar.upper())
+    block(2, t2, "cara de Yeco + horizonte detrás, contraste alto", "RUTA REAL")
+    block(3, t3, "frame del momento clave + Yeco al borde del cuadro", "CASI...")
+    return L
+
+
+def render_section_11(vertical_cands):
+    L = ["## 11. Candidatos para Shorts", ""]
+    if not vertical_cands:
+        L.append("_(no se detectaron candidatos claros — revisar manualmente clips wide/reacción)_")
+        L.append("")
+        return L
+    L.append("| Clip | Timecode | Tipo de short | Motivo |")
+    L.append("|---|---|---|---|")
+    for v in vertical_cands:
+        L.append(f"| `{v['clip']}` | {v.get('t', '00:00')} | {v['kind']} | {v['reason']} |")
+    L.append("")
+    return L
+
+
+def render_section_12():
+    L = ["## 12. Decisión que necesito aprobar", ""]
+    L.append("> No generar `paper_edit.md` ni timeline hasta que esta sección esté llena y aprobada.")
+    L.append("")
+    L.append("```yaml")
+    L.append("historia: \"\"                 # A | B | C")
+    L.append("hook: \"\"                     # 1 | 2 | 3  (del listado arriba)")
+    L.append("climax_principal: \"\"         # clip name (ej. GX013962)")
+    L.append("momentos_obligatorios: []    # lista de clips que SÍ o SÍ van")
+    L.append("momentos_prohibidos: []      # clips o personas a excluir")
+    L.append("titulo_provisional: \"\"")
+    L.append("duracion_objetivo_min: 0")
+    L.append("aprobado: false              # poner true cuando esté listo")
+    L.append("aprobado_por: \"\"")
+    L.append("fecha: \"\"")
+    L.append("```")
+    L.append("")
+    L.append("Cuando `aprobado: true`, corré:")
+    L.append("```bash")
+    L.append("python scripts/build_paper_edit.py <viaje>")
+    L.append("```")
+    L.append("")
+    return L
 
 
 def render_md(viaje, ann, inv, transcripts, geocode, adr, intensity_master,
               brief_text):
-    """Arma el .md final. Estilo: corto, escaneable, sin volcar datos crudos."""
     meta = (ann or {}).get("meta", {}) or {}
-    datos = (ann or {}).get("datos_viaje", {}) or {}
     title = meta.get("viaje") or viaje
     total_clips = len(inv.get("clips", [])) if inv else 0
     total_dur = sum(c.get("duration_s", 0) for c in (inv or {}).get("clips", []))
 
     adr_segments = (adr or {}).get("top_segments", [])
-    phrases = top_phrases(transcripts, limit=5)
+    adr_per = adrenaline_by_clip(adr)
+    phrases = top_phrases(transcripts, limit=10)
     moments = top_moments(adr_segments, limit=10)
-    landscapes = top_landscapes(inv, intensity_master, geocode, limit=5)
-    discards = discard_candidates(inv, adr_segments, transcripts, limit=8)
-    climaxes = climax_candidates(adr_segments, top=3)
+    climaxes_raw = sorted(adr_segments, key=lambda s: -s.get("score", 0))
+    seen, climaxes = set(), []
+    for s in climaxes_raw:
+        if s.get("clip") in seen:
+            continue
+        seen.add(s.get("clip"))
+        climaxes.append(s)
+        if len(climaxes) >= 3:
+            break
 
     places = []
     if geocode:
-        seen = set()
+        seen_p = set()
         for k, v in geocode.items():
             place = (v or {}).get("place")
-            if place and place != "?" and place not in seen:
+            if place and place != "?" and place not in seen_p:
                 places.append(place)
-                seen.add(place)
+                seen_p.add(place)
 
-    stories = propose_stories(adr_segments, transcripts, geocode, brief_text, phrases)
-    climax_desc = (ann or {}).get("climax", {}).get("descripcion", "")
-    titles = propose_titles_basic(meta, places, climax_desc)
+    # Landscapes para hooks
+    landscapes = []
+    intensity_per_clip = {}
+    if intensity_master and isinstance(intensity_master, dict):
+        clips_im = intensity_master.get("clips")
+        if isinstance(clips_im, dict):
+            for k, v in clips_im.items():
+                if isinstance(v, dict):
+                    intensity_per_clip[k] = v.get("mean_motion") or v.get("mean_score") or 0
+    for c in (inv or {}).get("clips", []):
+        name = c.get("name", "")
+        dur = c.get("duration_s", 0)
+        if dur < 20:
+            continue
+        place = get_place(name, geocode)
+        if not place:
+            continue
+        mean_int = intensity_per_clip.get(name, 0)
+        landscapes.append({"clip": name, "place": place, "dur": dur,
+                           "score": dur - mean_int * 0.5})
+    landscapes.sort(key=lambda x: -x["score"])
+    landscapes = landscapes[:5]
+
+    user_notes = collect_user_notes(ann)
+    vertical_cands = vertical_candidates(inv, adr_segments, transcripts,
+                                          user_notes, geocode)
+    tipo, tono = infer_tipo_tono(adr_segments, phrases, transcripts)
+    hook_phrase = best_phrase_for_kind(phrases, "wonder") or \
+                  best_phrase_for_kind(phrases, "question") or \
+                  (phrases[0] if phrases else None)
+    problem_phrase = best_phrase_for_kind(phrases, "problem")
+    wonder_phrase = best_phrase_for_kind(phrases, "wonder")
+    climax_clip = climaxes[0]["clip"] if climaxes else None
+    climax_hint = (climaxes[0].get("transcript_hint") or "").strip() if climaxes else ""
+    payoff_clip = landscapes[-1]["clip"] if landscapes else None
+    payoff_place = landscapes[-1]["place"] if landscapes else None
+    # Estimar duración objetivo
+    if total_dur > 0:
+        dur_min = max(8, min(18, round(total_dur / 60 / 8)))
+    else:
+        dur_min = 10
 
     L = []
     L.append(f"# Story report — {title}")
     L.append("")
-    L.append("> Resumen editorial para decidir QUÉ video se va a contar **antes** de tocar el timeline.")
-    L.append("> Leer en 2-3 min. Después elegí historia + hook + climax abajo y corré `build_paper_edit.py`.")
+    L.append("> Propuesta editorial para aprobar ANTES de tocar guión / paper edit / timeline.")
+    L.append("> Leé las 12 secciones (~3-5 min). Llená la sección 12 al final con tu decisión.")
     L.append("")
-    L.append(f"**Material**: {total_clips} clips · {fmt_hms(total_dur)} raw")
+    L.append(f"**Material**: {total_clips} clips · {fmt_hms(total_dur)} raw  ")
     if places:
-        L.append(f"**Lugares detectados**: {', '.join(places[:6])}{' …' if len(places)>6 else ''}")
-    if brief_text:
-        L.append(f"**Brief editorial**: ver `pretrip_brief.md` (existe)")
+        L.append(f"**Lugares**: {', '.join(places[:6])}{' …' if len(places)>6 else ''}  ")
+    notes_count = sum(1 for v in user_notes.values() if v.strip())
+    L.append(f"**Notas del usuario por clip**: {notes_count}/{total_clips}"
+             + ("  _(notas vacías — el reporte usa señales automáticas; agregá notas para "
+                "afinar la sección 5)_" if notes_count == 0 else ""))
     L.append("")
     L.append("---")
     L.append("")
 
-    # Top momentos
-    L.append("## Top 10 momentos candidatos")
-    L.append("")
-    if moments:
-        L.append("Picos detectados automáticamente (movimiento + audio + voz). El humano confirma.")
-        L.append("")
-        for i, m in enumerate(moments, 1):
-            clip = m.get("clip", "?")
-            t = fmt_clip_time(m.get("start_s", 0))
-            score = m.get("score", 0)
-            hint = (m.get("transcript_hint") or "").strip()
-            hint_str = f' — "{hint}"' if hint else ""
-            L.append(f"{i}. **{clip} @ {t}**  score {score:.0f}{hint_str}")
-    else:
-        L.append("_(sin adrenaline.json — correr `score_adrenaline.py` antes)_")
-    L.append("")
-
-    # Top frases
-    L.append("## Top 5 frases (literales del transcript)")
-    L.append("")
-    if phrases:
-        L.append("Para pull-quotes en pantalla. Minúsculas, puntuación viva, máx 1 cada ~90s.")
-        L.append("")
-        for i, p in enumerate(phrases, 1):
-            L.append(f"{i}. _\"{p['text'].strip()}\"_  ({p['clip']} @ {fmt_clip_time(p['t'])})")
-    else:
-        L.append("_(sin transcripts o sin frases con suficiente valor narrativo)_")
-    L.append("")
-
-    # Top paisajes
-    L.append("## Top 5 paisajes")
-    L.append("")
-    if landscapes:
-        L.append("Wide premium para respiración visual / cierre / cold open contemplativo.")
-        L.append("")
-        for i, c in enumerate(landscapes, 1):
-            L.append(f"{i}. **{c['clip']}**  ({c['place']})  · {c['dur']:.0f}s")
-    else:
-        L.append("_(no se pudieron identificar — falta inventory/geocode/intensity)_")
-    L.append("")
-
-    # Climax candidatos
-    L.append("## Posibles climax")
-    L.append("")
-    if climaxes:
-        L.append("2-3 candidatos a momento más fuerte del video. Elegí UNO en la decisión editorial abajo.")
-        L.append("")
-        for i, c in enumerate(climaxes, 1):
-            clip = c.get("clip", "?")
-            t = fmt_clip_time(c.get("start_s", 0))
-            score = c.get("score", 0)
-            hint = (c.get("transcript_hint") or "").strip()
-            hint_str = f' — "{hint}"' if hint else ""
-            L.append(f"{i}. **{clip} @ {t}**  score {score:.0f}{hint_str}")
-    else:
-        L.append("_(sin adrenaline data)_")
-    L.append("")
-
-    # Descartes
-    L.append("## Descartes recomendados")
-    L.append("")
-    if discards:
-        L.append("Sugerencia AI — confirmá. Bajan duración total sin perder historia.")
-        L.append("")
-        for d in discards:
-            L.append(f"- {d['clip']} ({d['dur']:.0f}s) — {d['reason']}")
-    else:
-        L.append("_(no se detectaron clips claramente descartables)_")
-    L.append("")
-
-    # Historias
-    L.append("---")
-    L.append("")
-    L.append("## Propuestas de historia (elegí UNA)")
-    L.append("")
-    for s in stories:
-        marker = "  ⭐ encaja con el material" if s["fits_well"] else ""
-        L.append(f"### {s['label']}{marker}")
-        L.append("")
-        L.append(s["logline"])
-        L.append("")
-        L.append(f"**Hook tentativo**: {s['hook']}")
-        L.append("")
-
-    # Títulos
-    L.append("## 3 títulos candidatos")
-    L.append("")
-    L.append("(versión rápida — para más opciones: `python scripts/suggest_titles.py <viaje>`)")
-    L.append("")
-    for i, t in enumerate(titles, 1):
-        L.append(f"{i}. {t}")
-    L.append("")
-    L.append("**Thumbnail idea**: frame del mejor paisaje + texto corto (3-5 palabras) "
-             "que prometa lo del título. Reusar `generate_thumbnail_variants.py`.")
-    L.append("")
-
-    # Decisión editorial
-    L.append("---")
-    L.append("")
-    L.append("## Decisión editorial (llená esto y guardá el archivo)")
-    L.append("")
-    L.append("```yaml")
-    L.append("historia: A   # A | B | C")
-    L.append("hook: \"...\"   # frase o descripción visual del primer corte")
-    L.append("climax: GX0XXXXX   # nombre del clip elegido como climax")
-    L.append("titulo_provisional: \"...\"")
-    L.append("duracion_objetivo_min: 10   # 8-14 típico")
-    L.append("descartes_confirmados: []   # lista de clips a excluir, copia de arriba")
-    L.append("notas: |")
-    L.append("  Cualquier ajuste / matiz que la AI no pudo detectar")
-    L.append("```")
-    L.append("")
-    L.append("Siguiente paso: `python scripts/build_paper_edit.py " + viaje + "`")
-    L.append("")
+    L += render_section_1(places, tipo, tono, dur_min, hook_phrase, payoff_clip,
+                          payoff_place)
+    L += render_section_2(tipo, tono, places, climax_clip, climax_hint,
+                          problem_phrase, wonder_phrase)
+    L += render_section_3(phrases, places, climaxes, tipo)
+    L += render_section_4(phrases, climaxes, landscapes)
+    L += render_section_5(inv, user_notes, adr_per, geocode, transcripts)
+    L += render_section_6(moments, user_notes)
+    L += render_section_7(ann, transcripts, user_notes, vertical_cands)
+    L += render_section_8(inv, adr_per, transcripts, user_notes)
+    L += render_section_9(None, climax_clip, places, dur_min)
+    L += render_section_10(places, climax_hint)
+    L += render_section_11(vertical_cands)
+    L += render_section_12()
 
     return "\n".join(L)
 
@@ -520,8 +881,7 @@ def render_md(viaje, ann, inv, transcripts, geocode, adr, intensity_master,
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("viaje")
-    ap.add_argument("--force", action="store_true",
-                    help="Sobrescribe story_report.md si existe")
+    ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
     pdir = PROJ / "projects" / args.viaje
@@ -549,8 +909,8 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(md, encoding="utf-8")
     print(f"[OK] {out_path.relative_to(PROJ)} ({len(md):,} chars)")
-    print(f"\nLeé el doc, llená el bloque 'Decisión editorial' al final, después:")
-    print(f"  python scripts/build_paper_edit.py {args.viaje}")
+    print(f"\nLeé el doc (~3-5 min). Llená la sección 12 y marcá aprobado: true.")
+    print(f"Después: python scripts/build_paper_edit.py {args.viaje}")
 
 
 if __name__ == "__main__":
