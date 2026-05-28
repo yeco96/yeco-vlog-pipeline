@@ -1,180 +1,132 @@
-# 🌱 SEED — Vlog Moto @yecoCR
+# docs/ — índice de documentación del pipeline @yecoCR
 
-Plantilla **self-contained** para producir vlogs largos del canal **@yecoCR** desde clips GoPro crudos. Basado en el pipeline validado en "De La Montaña al Pacífico" (mayo 2026).
+Documentación del pipeline de producción de vlogs largos para
+[@yecoCR](https://www.youtube.com/@yecoCR). Para reglas operativas que la AI
+debe respetar, ver `../CLAUDE.md` (carga automática). Para overview público
+del repo, ver `../README.md`.
 
-## ✅ Estado de completitud
+## Layout del repo (resumen)
 
-| Componente | Status |
-|---|---|
-| Documentación (6 md) | ✅ Completa |
-| Scripts (22 .py + env.sh) | ✅ Incluidos |
-| Templates (yaml + json + md) | ✅ Incluidos |
-| Bootstrap (new_project.py) | ✅ Funcional |
-| Orquestador (orchestrator.py) | ✅ Funcional |
-| Ejemplo real | ✅ Anotación de Los Santos→Quepos |
-| Música/fonts/LUT/logo | ⚠️ **Compartidos** en `../music/`, `../reference/` (NO duplicados en seed) |
-| Multi-project (paths parametrizados) | ❌ Pendiente — single-project por ahora |
-| YAML → timeline.json auto | ❌ Pendiente — yo lo escribo a mano por viaje |
-
-## 📋 Estructura
+El repo está aplanado (no hay `seed/`). La fuente única de scripts vive en
+`scripts/` raíz; cada viaje es self-contained en `projects/<viaje>/`.
 
 ```
-seed/
-├── README.md                       ← entry point (este archivo)
-├── 00_SETUP.md                     ← instalación completa desde cero
-├── 01_PIPELINE.md                  ← workflow paso a paso (9 fases)
-├── 02_PREFERENCES.md               ← defaults del canal yeco
-├── 03_INPUTS_REQUIRED.md           ← qué pedir al usuario
-├── 04_TROUBLESHOOTING.md           ← errores conocidos + soluciones
-├── 05_TIER_SYSTEM.md               ← catálogo de 18 mejoras
-├── 06_FUTURE_IMPROVEMENTS.md       ← roadmap + research 2026
-├── 07_FILMING_PLAYBOOK.md          ← pre/on/post-trip checklists + shot list
-├── 08_BRAND_IDENTITY.md            ← voice, tone, colors, branding
-├── 09_PUBLISHING_PLAYBOOK.md       ← titles, hashtags, cross-platform, analytics
-├── 10_REFERENCE_CREATORS.md        ← Sinewan, Itchy Boots, FortNine — qué robar
-├── 11_VIRAL_MOMENTS_CATALOG.md     ← qué tipos de momentos viralizan
-├── 12_BACKUP_STRATEGY.md           ← 3-2-1 backup rule + recovery
-├── 13_AI_CAPABILITIES_GAPS.md      ← honest assessment + scripts compensatorios
-├── templates/
-│   ├── clip_annotation.yaml        ← plantilla anotación clips
-│   ├── timeline_skeleton.json      ← skeleton timeline editable
-│   └── youtube_description.md      ← plantilla descripción YT
-├── scripts/                         ← TODOS los 22 scripts copiados
-│   ├── SCRIPTS_CATALOG.md          ← catálogo + descripción de cada uno
-│   ├── orchestrator.py             ← runner del pipeline en orden
-│   ├── new_project.py              ← bootstrap nuevo viaje
-│   ├── env.sh                      ← env helpers
-│   ├── inventory.py
-│   ├── detect_rotation.py
-│   ├── detect_orientation_cv.py
-│   ├── build_contact_sheet.py
-│   ├── whisper_batch.py
-│   ├── whisper_retranscribe_largev3.py
-│   ├── extract_gps_batch.py
-│   ├── geocode_route.py
-│   ├── build_route_map.py
-│   ├── build_script.py
-│   ├── cross_reference_transcripts.py
-│   ├── build_thumb_gallery.py
-│   ├── build_thumb_bestof.py
-│   ├── generate_srt.py
-│   ├── generate_thumbnail_variants.py
-│   ├── generate_final_thumbnail.py
-│   ├── generate_youtube_description.py
-│   ├── download_music_v3.py
-│   ├── render_v3.py                ← el render principal
-│   └── extract_samples.py
-└── examples/
-    └── annotation_example_los_santos_quepos.yaml  ← ejemplo REAL
+video/
+├── CLAUDE.md             ← reglas AI (auto-load por sesión)
+├── README.md             ← overview público
+├── docs/                 ← este folder
+├── scripts/              ← ÚNICA fuente de scripts compartidos
+├── templates/            ← clip_annotation.yaml, timeline_skeleton.json, status_skeleton.yaml
+├── examples/             ← anotaciones + build_timeline reales
+├── reference/            ← LUT, fonts, branding, rnnoise (commiteado)
+└── projects/<viaje>/     ← un viaje self-contained (raw/work/output/scripts/status.yaml)
 ```
 
-## 🚀 Setup (desde cero)
+## Índice de docs
 
-Si NO tenés el entorno instalado, leer **`00_SETUP.md`** primero. Te guía paso a paso.
+| # | Doc | Cuándo leer |
+|---|---|---|
+| 00 | `00_SETUP.md` | Primera vez — instalar Python, ffmpeg, venv, fonts |
+| 01 | `01_PIPELINE.md` | Workflow paso a paso de un viaje (9 fases) |
+| 02 | `02_PREFERENCES.md` | **Decisiones del canal ya tomadas** — LUT, fonts, audio, narrativa, tier |
+| 03 | `03_INPUTS_REQUIRED.md` | Qué pedirle al usuario por viaje nuevo |
+| 04 | `04_TROUBLESHOOTING.md` | Errores reales encontrados en producción + fix |
+| 05 | `05_TIER_SYSTEM.md` | 18 mejoras agrupadas en 3 tiers |
+| 06 | `06_FUTURE_IMPROVEMENTS.md` | Roadmap + investigación 2026 |
+| 07 | `07_FILMING_PLAYBOOK.md` | Pre/on/post-trip checklist + shot list |
+| 08 | `08_BRAND_IDENTITY.md` | Voice, tone, colores, branding |
+| 09 | `09_PUBLISHING_PLAYBOOK.md` | Titles, hashtags, cross-platform, analytics |
+| 10 | `10_REFERENCE_CREATORS.md` | Sinewan, Itchy Boots, FortNine — qué imitar |
+| 11 | `11_VIRAL_MOMENTS_CATALOG.md` | Qué tipos de momentos viralizan |
+| 12 | `12_BACKUP_STRATEGY.md` | Regla 3-2-1 + recovery |
+| 13 | `13_AI_CAPABILITIES_GAPS.md` | Honest assessment + scripts compensatorios |
+| 14 | `14_QUICKSTART_TUTORIAL.md` | Walkthrough end-to-end con un viaje ejemplo |
+| 15 | `15_MULTI_PROJECT.md` | Patrón hardlinks + `projects/<viaje>/` |
+| 16 | `16_ADRENALINE_SCORING.md` | Scoring multi-señal sin telemetría GoPro |
+| — | `MUSIC_CATALOG.md` | Tracks Pixabay descargados y su mood |
 
-O para setup automático:
-```bash
-python scripts/setup_environment.py
-```
-
-Instala Python deps, baja fonts, baja logo del canal, baja música base, copia scripts del seed al working dir, verifica todo. ~15-20 min.
-
-### Requisitos mínimos pre-instalación
-- Windows 10/11
-- Python 3.10+ (`winget install Python.Python.3.12`)
-- ffmpeg (`winget install Gyan.FFmpeg`)
-- yt-dlp (`winget install yt-dlp.yt-dlp`)
-
-El script `setup_environment.py` verifica que estos 3 existan y maneja el resto.
-
-## 🎬 Workflow para nuevo viaje (single-project)
-
-**⚠️ Importante**: por ahora el sistema asume UN viaje activo a la vez en `C:\Users\Usuario\Videos\video\`. Para empezar uno nuevo:
+## Workflow para un viaje nuevo
 
 ```bash
-# 1. Backup del viaje anterior (manual)
-mv C:/Users/Usuario/Videos/video/raw      C:/Users/Usuario/Videos/video/projects/<viaje_anterior>/raw
-mv C:/Users/Usuario/Videos/video/work     C:/Users/Usuario/Videos/video/projects/<viaje_anterior>/work
-mv C:/Users/Usuario/Videos/video/output   C:/Users/Usuario/Videos/video/projects/<viaje_anterior>/output
+# 1. Bootstrap del viaje (crea projects/<nombre>/ con README, status.yaml, etc.)
+python scripts/new_project.py "<nombre_viaje>"
 
-# 2. Crear estructura nueva
-mkdir C:/Users/Usuario/Videos/video/raw C:/Users/Usuario/Videos/video/work C:/Users/Usuario/Videos/video/output
+# 2. Hardlinkear clips GoPro a projects/<nombre>/raw/
+#    (usar Python os.link — NO mklink desde bash, falla silente)
 
-# 3. Copiar clips nuevos a raw/
+# 3. Llenar la anotación humana clip-por-clip
+cp templates/clip_annotation.yaml projects/<nombre>/clip_annotation.yaml
+# editar...
 
-# 4. Llenar anotaciones (copiar template):
-cp templates/clip_annotation.yaml clip_annotation.yaml
-# Editar con tu info
-
-# 5. Decirle a Claude:
-#    "Aplica el pipeline del seed. Anotaciones en clip_annotation.yaml. Viaje: <nombre>"
+# 4. Decirle a la AI:
+#    "Aplica el pipeline para el viaje <nombre>. Anotación lista. Defaults canal."
 ```
 
-**Yo (Claude) entonces**:
-1. Leo `02_PREFERENCES.md` para saber tus defaults
-2. Leo tu `clip_annotation.yaml`
-3. Corro `python scripts/orchestrator.py --stage analysis` (~1 hr CPU)
-4. Reviso outputs, valido orientación
-5. Decido qué clips re-transcribir con large-v3
-6. Cross-referencia tu anotación con transcripts → quotes exactas
-7. Escribo `build_timeline_v3.py` custom para este viaje
-8. Genero `timeline_v3.json` + ejecuto `render_v3.py`
-9. Genero SRT, thumbnail, description, Shorts vertical
-10. Te entrego los 5 outputs estándar
+La AI entonces:
 
-## 📦 Outputs estándar por viaje
+1. Lee `CLAUDE.md` + `docs/02_PREFERENCES.md` + `projects/<nombre>/clip_annotation.yaml`.
+2. Corre análisis: `python scripts/orchestrator.py --stage analysis --project <nombre>` (~1 hr CPU).
+3. Revisa outputs (rotación, transcripts, GPS, geocode, scoring).
+4. Decide qué clips re-transcribir con large-v3.
+5. Cross-referencia anotación ↔ transcripts → quotes literales.
+6. Escribe `projects/<nombre>/scripts/build_timeline_<nombre>.py` custom.
+7. Genera `projects/<nombre>/work/timeline_v3_<nombre>.json`.
+8. Renderiza: `python scripts/render_v3.py projects/<nombre>/work/timeline_v3_<nombre>.json`.
+9. Post-render: SRT, thumb, descripción YouTube, Shorts vertical.
+10. Actualiza `projects/<nombre>/status.yaml`.
 
-En `output/`:
+## Re-editar un vlog ya renderizado
+
+Cada `projects/<viaje>/` tiene todo lo necesario. Para cambiar el corte:
+
+```bash
+# 1. Editar el timeline
+$EDITOR projects/<viaje>/work/timeline_v3_<viaje>.json
+
+# 2. Verificar hardlinks vigentes en projects/<viaje>/raw/
+ls projects/<viaje>/raw/ | head
+
+# 3. Re-renderizar
+python scripts/render_v3.py projects/<viaje>/work/timeline_v3_<viaje>.json
+
+# 4. Re-correr post-render del viaje
+python projects/<viaje>/scripts/post_render_<viaje>.py
+```
+
+## Outputs estándar por viaje
+
+En `projects/<viaje>/output/`:
+
 - `vlog_v3_<NOMBRE>.mp4` (12-16 min, 1080p, ~1.5-2 GB)
 - `vlog_v3_<NOMBRE>.srt` (subtítulos español)
-- `vlog_v3_SHORTS.mp4` (60-90s, 1080x1920 vertical, ~50 MB)
-- `thumbnail.jpg` (1920x1080 con branding canal)
+- `vlog_v3_SHORTS.mp4` (60-90 s vertical, ~50 MB)
+- `thumbnail.jpg` (1920×1080 con branding)
 - `youtube_description.txt` (capítulos + atribuciones + hashtags)
 - `thumb_candidates/` (148 frames para iterar)
 - `thumbnail_variants/` (5 thumbs alternativos)
 
-## ⏱️ Tiempos típicos
+## Tiempos típicos por viaje
 
 | Fase | Quién | Tiempo |
 |---|---|---|
-| Anotación clips | Tú | 15-30 min |
-| Decisiones confirmar defaults | Tú | 2-5 min |
+| Anotación clips | Usuario | 15-30 min |
+| Confirmar defaults | Usuario | 2-5 min |
 | Análisis automático | CPU | 1-1.5 hr |
 | Render full + Shorts + thumb | CPU | 40-60 min |
 | **Wall-clock total** | — | **~3-4 hrs** |
-| **Tu atención humana** | — | **~30-45 min** |
+| **Atención humana** | — | **~30-45 min** |
 
-## 📚 Por dónde empezar a leer
-
-1. **`README.md`** (este) — overview
-2. **`02_PREFERENCES.md`** — entender qué ya está decidido
-3. **`03_INPUTS_REQUIRED.md`** — qué necesitamos cada viaje
-4. **`01_PIPELINE.md`** — workflow completo si querés profundizar
-5. **`examples/annotation_example_los_santos_quepos.yaml`** — ejemplo real
-6. **`06_FUTURE_IMPROVEMENTS.md`** — qué mejoras vienen / qué investigar
-
-## 🛠️ Si querés explorar mejoras
-
-Ver `06_FUTURE_IMPROVEMENTS.md` para roadmap. Las top 3 prioridades:
-1. **YAML → timeline.json automático** (eliminar mi paso manual)
-2. **Multi-project support real** (paths parametrizados)
-3. **Film grain + chromatic aberration** (look más cinematográfico)
-
-## 🆘 Si algo falla
-
-Ver **`04_TROUBLESHOOTING.md`** — incluye los errores reales encontrados en producción y cómo resolverlos. Cubre rotación, Whisper, ffmpeg, Python venv, Pillow, yt-dlp, geocoding, audio mastering.
-
-## 🤖 Cómo invocarme
+## Cómo invocar a la AI
 
 ```
-"Aplica el pipeline del seed para el viaje <nombre>.
-Anotaciones están en clip_annotation.yaml.
-Sigue preferencias guardadas."
+"Aplica el pipeline para el viaje <nombre>. Anotación en
+projects/<nombre>/clip_annotation.yaml. Sigue defaults guardados."
 ```
 
 O específico:
+
 ```
-"Sólo corre la fase de análisis del seed sobre los clips que están en raw/"
-"Ya tengo timeline_v3.json hecho, ejecuta el render"
-"Hay un bug en el render — consulta 04_TROUBLESHOOTING.md"
+"Sólo corre la fase de análisis sobre projects/<nombre>/raw/"
+"Ya tengo timeline_v3.json — ejecutá el render"
+"Hay un bug en el render — consulta docs/04_TROUBLESHOOTING.md"
 ```

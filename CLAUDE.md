@@ -1,0 +1,188 @@
+# CLAUDE.md — Reglas del proyecto vlog moto @yecoCR
+
+Este archivo se carga automáticamente en cada sesión. Si rompés alguna regla
+de acá, vas a romper el pipeline. Lee primero, después actuá.
+
+---
+
+## 1. Topología del repo (mapa mental)
+
+```
+video/
+├── scripts/          ← ÚNICA fuente de scripts compartidos. NO duplicar en otro lado.
+├── docs/             ← 19 .md numerados. 00_SETUP → 16_ADRENALINE_SCORING.
+├── templates/        ← clip_annotation.yaml, timeline_skeleton.json, voiceover, etc.
+├── examples/         ← Anotaciones y build_timeline reales de referencia.
+├── reference/        ← LUT, fonts, branding, rnnoise. SE commitea (chico).
+├── projects/<viaje>/ ← UN viaje self-contained:
+│   ├── raw/          ← hardlinks a clips originales (cero costo de disco)
+│   ├── work/         ← JSONs (timeline, inventory, gps, geocode) + intermedios
+│   ├── output/       ← entregables (mp4, srt, shorts, thumb, desc)
+│   ├── scripts/      ← scripts CUSTOM de este viaje (build_timeline_X, post_render_X)
+│   ├── clip_annotation.yaml
+│   ├── README.md
+│   └── status.yaml   ← machine-readable: stage, last_render, pending outputs
+├── raw/ work/ output/ music/ sfx/  ← scratch del viaje ACTIVO (gitignored)
+└── .venv/            ← Python 3.12
+```
+
+**Regla cero**: si una cosa pertenece a UN viaje, vive en `projects/<viaje>/`.
+Si la comparten todos, vive en la raíz (`scripts/`, `docs/`, `templates/`,
+`reference/`, `music/`, `sfx/`).
+
+---
+
+## 2. Scripts: una sola copia, nunca duplicar
+
+- **`scripts/`** es la **única** fuente. No existe ya `seed/scripts/` ni hardlinks
+  entre carpetas (se aplanaron en commits `8c6e25a` y `de2b39a`).
+- Antes de crear un script nuevo, leé `scripts/SCRIPTS_CATALOG.md` y
+  `scripts/manifest.yaml`. Probablemente ya existe.
+- **`scripts/legacy/`** = obsoletos. No los uses, no los importes, no los edites.
+- Scripts custom de un viaje van en `projects/<viaje>/scripts/`, NUNCA en
+  `scripts/` raíz (los custom tienen `clips=[...]` hardcoded de ese viaje).
+- Si tenés que parametrizar un script para reusarlo entre viajes, movelo a
+  `scripts/` y que tome `--project <viaje>` como flag.
+
+---
+
+## 3. Raw clips: hardlinks, no copias
+
+GoPro raw pesa 25-50 GB por viaje. NO se copian, se **hardlinkean** desde
+`raw/` raíz a `projects/<viaje>/raw/`. Mismo inode, cero costo.
+
+```python
+import os
+os.link(src, dst)   # NO usar mklink desde bash — falla silente en Windows
+```
+
+`scripts/self_contain_project.py <viaje>` lo hace en bloque.
+
+**Gotcha hardlink + Edit**: editar un archivo hardlinkeado con la tool `Edit`
+o `Write` rompe el inode (tool escribe a temp + rename → nuevo inode). Para
+clips de video esto es irrelevante (no se editan), pero si alguna vez
+hardlinkeás un script, después del edit re-linkealo.
+
+---
+
+## 4. Render: `render_v3.py` es el único canonical
+
+```bash
+python scripts/render_v3.py projects/<viaje>/work/timeline_v3_<viaje>.json
+```
+
+- `render_v5.py`, `render_pipeline.py` → **legacy/**. No usar.
+- Preview rápido: `--proxy` (usa `raw_proxy/` 480p, skip LUT/grain).
+- Loudnorm target: `--target=youtube` (default) o `--target=shorts`.
+- Filter complex va por archivo (`filter_complex.txt`) por límite Windows 32K chars.
+
+Pre-requisito: **`build_proxies.py`** preferir LRV nativos GoPro antes de
+encodear (commit `e1809dd`).
+
+---
+
+## 5. Pull-quotes: NO robóticos
+
+En pantalla aparecen frases que dijo Yeco. **No** banners de noticiero.
+
+- **Literal del transcript** (`transcripts_v3/` o re-transcribir con large-v3).
+  No parafrasear, no inventar.
+- **Minúsculas / sentence case** con puntuación viva (`¡!`, `…`, `,`).
+- MAYÚSCULAS **solo 1-2 veces** en todo el video (reveal pico).
+- Acento tico: "qué chiva", "diay", "mae", "pura vida". Whisper los neutraliza
+  — verificar de oído los clips clave.
+- Máximo **1 pull-quote cada ~90 s**. Si el paisaje es épico, **silencio** de
+  texto, no banner.
+
+Detalle: ver `docs/02_PREFERENCES.md` y memoria `feedback_pull_quotes.md`.
+
+---
+
+## 6. Defaults del canal (no preguntar)
+
+| Cosa | Valor |
+|---|---|
+| LUT | `reference/luts/yecoCR_Orange_and_teal.cube` |
+| Fonts | Bebas Neue (título), Anton (subtítulo) |
+| Color título | Blanco + borde negro |
+| Acento | Amarillo `#FFD500` |
+| Format | 1080p H264 CRF 23-24, AAC |
+| Loudness | -16 LUFS YouTube · -14 Shorts |
+| Voiceover | NO (el usuario no graba VO) |
+| Estructura narrativa | `C+ Documental Itinerario` (Sinewan / Itchy Boots) |
+
+Full detalle en `docs/02_PREFERENCES.md`. **Si cambia algo, actualizar ese doc**.
+
+---
+
+## 7. Qué se commitea y qué NO
+
+Ver `.gitignore` para reglas exactas. Resumen:
+
+✅ Commit: scripts, docs, templates, reference (fonts/LUT/branding/rnnoise),
+   timeline JSONs por viaje, `clip_annotation.yaml`, `.srt` finales, READMEs,
+   `status.yaml`.
+
+❌ Gitignore: `raw/`, `raw_proxy/`, `output/`, `music/`, `sfx/`, transcripts
+   masivos, contact sheets, `.venv/`, `__pycache__/`, `node_modules/`,
+   `projects/archive/`, secrets.
+
+**Auto-commit por etapa** (regla global del usuario):
+- Solo stagear archivos que YO toqué (la conversación es la fuente, no
+  `git status -A`).
+- `git status` solo para CONFIRMAR que no se cuela nada ajeno.
+- Mensaje 1-2 líneas en español, estilo del repo.
+- Trailer `Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>`.
+- NUNCA `--no-verify`, NUNCA `git push` sin autorización.
+
+---
+
+## 8. Estado de cada viaje: leer `status.yaml`
+
+Cada `projects/<viaje>/status.yaml` dice en qué etapa está, qué falta, último
+render. Antes de proponer algo, leelo. Antes de cerrar trabajo, actualizalo.
+
+Schema: ver `templates/status_skeleton.yaml`.
+
+---
+
+## 9. Antes de correr análisis pesado
+
+`whisper_batch.py`, `extract_gps_batch.py`, `analyze_intensity.py` toman
+~30-60 min cada uno. Antes de re-correrlos:
+
+1. Revisar si ya existe el output (`work/transcripts/`, `work/gps_track.json`).
+2. Si existe, reusar. Si está incompleto, correr solo lo que falta.
+3. `scripts/manifest.yaml` declara inputs/outputs — usalo para validar.
+
+---
+
+## 10. Stack y rutas (no buscar cada vez)
+
+- `ffmpeg` / `ffprobe`: bundle `yt-dlp.FFmpeg` (master con libzimg).
+- `yt-dlp`: winget `yt-dlp.yt-dlp`.
+- Python venv: `.venv/` (Python 3.12, faster-whisper, scenedetect, librosa,
+  Pillow, folium).
+- Activar venv (bash): `source .venv/Scripts/activate`.
+- Helper de env: `source scripts/env.sh` exporta `FFMPEG`, `FFPROBE`, `YTDLP`,
+  `RAW_DIR`, `WORK_DIR`, etc.
+- Hardware: Intel UHD iGPU. Render CPU x264. **No** asumir CUDA/NVENC.
+
+---
+
+## 11. Cuando te pidan algo
+
+Orden de operaciones para CUALQUIER tarea no trivial:
+
+1. Leer este archivo (ya hecho — es automático).
+2. Leer `projects/<viaje>/status.yaml` y `README.md` del viaje activo.
+3. Leer `scripts/manifest.yaml` si vas a correr scripts.
+4. Leer `docs/02_PREFERENCES.md` si vas a tomar decisiones editoriales.
+5. Confirmar el plan con el usuario antes de cambios destructivos (borrar
+   `work/`, re-render full, mover archivos entre proyectos).
+6. Ejecutar, commitear por etapa.
+
+---
+
+**Más contexto**: `README.md` (público), `docs/01_PIPELINE.md` (workflow
+completo), `docs/04_TROUBLESHOOTING.md` (errores conocidos).

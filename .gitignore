@@ -20,7 +20,7 @@
 *.ogg
 *.opus
 
-# === HEAVY DIRECTORIES ===
+# === HEAVY DIRECTORIES (defensivo: si scripts viejos crean dirs en ROOT) ===
 raw/
 raw_proxy/
 output/
@@ -33,22 +33,9 @@ projects/*/raw/
 projects/*/raw_proxy/
 projects/*/output/
 
-# === work/ — WHITELIST: gitignore TODO excepto JSONs y READMEs pequeños ===
-# Justificación: work/ tiene cientos de subdirs (transcripts, frames, thumbs, gpx,
-# intensity, render_samples, strips, vidstab, etc.) — más simple ignorar todo y
-# permitir solo los JSONs (timelines, inventory, gps, geocode) y READMEs.
-work/*
-!work/*.json
-!work/*.md
-!work/.gitkeep
-!work/README*
-
-# Aún así, JSONs muy grandes (transcripts colapsados) — excluir
-work/transcripts_master.json
-work/transcripts/
-work/transcripts_v3/
-work/transcripts_*/
-
+# === PER-PROJECT WORK: whitelist solo JSONs/MDs pequeños ===
+# Excluye transcripts masivos, contact sheets, frames, intensity dirs, filter_complex auto-gen.
+# Permite timelines, inventory, gps, geocode, adrenaline, intensity_master, READMEs.
 projects/*/work/*
 !projects/*/work/*.json
 !projects/*/work/*.md
@@ -56,7 +43,6 @@ projects/*/work/*
 !projects/*/work/README*
 projects/*/work/transcripts_master.json
 projects/*/work/transcripts/
-projects/*/work/transcripts_v3/
 projects/*/work/transcripts_*/
 
 # === PYTHON ===
@@ -72,7 +58,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# === NODE / JS (cualquier subdir: POCs Remotion, web apps, etc.) ===
+# === NODE / JS (POCs Remotion, web apps, etc.) ===
 node_modules/
 dist/
 build/
@@ -82,7 +68,7 @@ build/
 .parcel-cache/
 .cache/
 
-# === ARCHIVE (experimentos viejos, no se commitea) ===
+# === ARCHIVE (experimentos viejos) ===
 projects/archive/
 
 # === OS ===
@@ -111,8 +97,6 @@ $RECYCLE.BIN/
 
 # === LOGS ===
 *.log
-work/*.log
-projects/*/work/*.log
 
 # === SECRETS ===
 .env
@@ -129,8 +113,7 @@ chapters*.txt
 # === CLAUDE LOCAL SESSION DATA ===
 .claude/
 
-# === Allow specific things back in ===
-# Reference assets son OK aunque sean binarios (fonts SIL OFL, LUT propio, rnnoise model open source)
+# === Allow-list: assets binarios que SÍ se commitean ===
 !reference/fonts/*.ttf
 !reference/fonts/*.otf
 !reference/luts/*.cube
@@ -139,7 +122,5 @@ chapters*.txt
 !reference/branding/*.png
 !reference/rnnoise/*.rnnn
 
-# Subtitle files (.srt) viven con su MP4 → si MP4 está ignorado, srt también
-# pero los srt finales SÍ los queremos commitear como referencia/transcripción
+# Subtitles (.srt) finales de cada proyecto
 !projects/*/output/*.srt
-!output/*.srt
