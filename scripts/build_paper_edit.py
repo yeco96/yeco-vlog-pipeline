@@ -481,11 +481,80 @@ def render_md(viaje, decision, ann, inv, adr, geocode, chrono, story_md):
     L.append("fecha: \"\"")
     L.append("```")
     L.append("")
-    L.append("Cuando esté `approved: true`, podés correr `clip_annotation_to_timeline.py` "
-             "(o el script de timeline custom del viaje).")
+    L.append("Cuando esté `approved: true`, corré:")
+    L.append("```bash")
+    L.append("python scripts/paper_edit_to_timeline.py <viaje>")
+    L.append("```")
+    L.append("(lee el bloque YAML de abajo y genera `work/timeline_v3.json`)")
+    L.append("")
+
+    # YAML estructurado para paper_edit_to_timeline.py
+    L.append("---")
+    L.append("")
+    L.append("## Beats estructurados (auto-procesable)")
+    L.append("")
+    L.append("> Bloque YAML que `paper_edit_to_timeline.py` parsea.")
+    L.append("> **Hay que llenar `in` y `out`** (segundos absolutos en el clip fuente).")
+    L.append("> Mirar `clip_annotation.yaml > clips.GXNNN.timestamps_clave` para los")
+    L.append("> timecodes exactos. Editá libremente — esto es la fuente de verdad para el timeline.")
+    L.append("")
+    L.append("```yaml beats")
+    L.append("beats:")
+    for i, b in enumerate(beats, 1):
+        clip = b.get("clip") or "TODO.MP4"
+        if clip == "—":
+            clip = "TODO.MP4"
+        if not clip.endswith(".MP4"):
+            clip = clip + ".MP4"
+        rol = _infer_rol(b.get("label", ""))
+        L.append(f"  - n: {i}")
+        L.append(f"    src: {clip}")
+        L.append(f"    in: 0           # TODO segundos en el clip fuente")
+        L.append(f"    out: 10         # TODO segundos en el clip fuente")
+        L.append(f"    rol: {rol}")
+        note = (b.get("desc") or b.get("label") or "").replace('"', "'")
+        L.append(f"    note: \"{note}\"")
+    L.append("chapters:")
+    L.append("  # TODO: ajustar limites segun los beats finales (start/end en segundos del timeline)")
+    L.append("  - title: \"Cold open\"")
+    L.append("    start: 0")
+    L.append("    end: 30")
+    L.append("  - title: \"Desarrollo\"")
+    L.append("    start: 30")
+    L.append(f"    end: {int(dur_target * 0.55)}")
+    L.append("  - title: \"Climax\"")
+    L.append(f"    start: {int(dur_target * 0.55)}")
+    L.append(f"    end: {int(dur_target * 0.85)}")
+    L.append("  - title: \"Cierre\"")
+    L.append(f"    start: {int(dur_target * 0.85)}")
+    L.append(f"    end: {dur_target}")
+    L.append("```")
     L.append("")
 
     return "\n".join(L)
+
+
+_ROL_KEYWORDS = [
+    ("climax",          ["climax", "el pico", "mejor momento"]),
+    ("hook",            ["hook", "cold open", "teaser"]),
+    ("payoff",          ["payoff", "llegada", "destino", "anchor"]),
+    ("cierre",          ["cierre", "outro", "fin"]),
+    ("paisaje_premium", ["paisaje", "mirador", "wide", "respiro"]),
+    ("salida",          ["salida", "rollout", "partida"]),
+    ("contexto",        ["contexto", "title", "promesa", "grupo"]),
+    ("problema_tecnico",["problema", "tecnico", "falla", "mecanic"]),
+    ("momento_humano",  ["humano", "encuentro", "conversaci", "taller", "almuerzo", "gracias"]),
+    ("offroad",         ["offroad", "trillo", "barro", "lastre", "cruce", "rio"]),
+    ("humor_caida",     ["caida", "humor"]),
+]
+
+def _infer_rol(label: str) -> str:
+    """Mapea el label del beat (ej 'Climax / mejor momento') a un rol_editorial."""
+    s = (label or "").lower()
+    for rol, kws in _ROL_KEYWORDS:
+        if any(k in s for k in kws):
+            return rol
+    return "ruta"
 
 
 def main():

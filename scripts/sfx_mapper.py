@@ -38,9 +38,12 @@ def load_timeline(viaje: str, override: Path = None) -> tuple[Path, dict]:
     if override:
         p = override
     else:
+        arg_path = Path(viaje)
+        pdir = arg_path.resolve() if arg_path.is_dir() else (PROJ / "projects" / viaje)
+        slug = pdir.name
         candidates = [
-            PROJ / "projects" / viaje / "work" / f"timeline_v3_{viaje}.json",
-            PROJ / "projects" / viaje / "work" / "timeline_v3.json",
+            pdir / "work" / f"timeline_v3_{slug}.json",
+            pdir / "work" / "timeline_v3.json",
         ]
         p = next((c for c in candidates if c.exists()), None)
     if not p or not p.exists():
@@ -52,7 +55,7 @@ def load_timeline(viaje: str, override: Path = None) -> tuple[Path, dict]:
 
 
 def load_adrenaline(viaje: str) -> list:
-    p = PROJ / "projects" / viaje / "work" / "adrenaline.json"
+    p = (Path(viaje).resolve() if Path(viaje).is_dir() else (PROJ / "projects" / viaje)) / "work" / "adrenaline.json"
     if not p.exists():
         print(f"[WARN] No hay adrenaline.json — solo whoosh+ding (sin impacts).")
         return []

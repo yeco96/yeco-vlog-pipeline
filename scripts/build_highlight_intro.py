@@ -71,8 +71,10 @@ def load_yaml(p: Path):
 def find_timeline(viaje: str, override: Path = None):
     if override:
         return override
-    pdir = PROJ / "projects" / viaje
-    for name in [f"timeline_v3_{viaje}.json", "timeline_v3.json"]:
+    arg_path = Path(viaje)
+    pdir = arg_path.resolve() if arg_path.is_dir() else (PROJ / "projects" / viaje)
+    slug = pdir.name
+    for name in [f"timeline_v3_{slug}.json", "timeline_v3.json"]:
         p = pdir / "work" / name
         if p.exists():
             return p
