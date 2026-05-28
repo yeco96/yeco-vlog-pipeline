@@ -1,234 +1,290 @@
-# Anotacion clip-por-clip — providencia_v3
-# Base humana volcada de las notas del usuario (sesion 2026-05-28).
-# rol_editorial preliminar; Fase 6 (propose_clip_roles.py) lo re-clasifica
-# preservando ediciones humanas.
-
 meta:
-  viaje: "Rutas Abandonadas en Providencia de Dota"
-  ruta: "Los Santos -> camino alterno Dota/Copey -> Copey de Dota -> ruta lastre Copey -> Providencia de Dota -> regreso"
+  viaje: Rutas Abandonadas en Providencia de Dota
+  ruta: Los Santos -> camino alterno Dota/Copey -> Copey de Dota -> ruta lastre Copey -> Providencia de Dota -> regreso
   dias: 1
-  km_estimados: null            # se llena con gps_track.json
-  personas: ["Yeco", "Tobias", "grupo (motos + cuadraciclo + mula + carros)"]
-  fecha_inicio: "2025-07-03"
-  fecha_fin: "2025-07-04"        # ultimo clip 2025-07-04 00:14 UTC = madrugada local
+  km_estimados: null
+  personas:
+  - Yeco
+  - Tobias
+  - grupo (motos + cuadraciclo + mula + carros)
+  fecha_inicio: '2025-07-03'
+  fecha_fin: '2025-07-04'
   highlights:
-    - "Llanta estallada de Tobias -> busqueda -> taller del pueblo -> cambio de neumatico (GX013962 -> GX013967)"
-    - "Trillo angosto + 3 caidas propias (GX013970 4:35-4:38 y 4:50, GX013971 5:27)"
-    - "Decision grupal de devolverse: el cuadraciclo no pasaba el trillo (GX013971)"
-    - "Lluvia y barro entrando (GX013969 5:53, GX013972 0:09)"
-    - "Catarata y poza en Providencia (GX013985)"
-    - "Problemas tecnicos GoPro documentados (GX013955, GX013956, GX013986)"
-
+  - Llanta estallada de Tobias -> busqueda -> taller del pueblo -> cambio de neumatico (GX013962 -> GX013967)
+  - Trillo angosto + 3 caidas propias (GX013970 4:35-4:38 y 4:50, GX013971 5:27)
+  - 'Decision grupal de devolverse: el cuadraciclo no pasaba el trillo (GX013971)'
+  - Lluvia y barro entrando (GX013969 5:53, GX013972 0:09)
+  - Catarata y poza en Providencia (GX013985)
+  - Problemas tecnicos GoPro documentados (GX013955, GX013956, GX013986)
 clips:
-
   GX013941:
-    contenido: "Intro del vlog"
-    rol_editorial: "contexto"
-    importancia: "alta"
-
+    contenido: Intro del vlog
+    rol_editorial: contexto
+    importancia: alta
   GX013944:
-    contenido: "Salida del viaje"
-    rol_editorial: "salida"
-    importancia: "alta"
-
+    contenido: Salida del viaje
+    rol_editorial: salida
+    importancia: alta
   GX013945:
-    contenido: "Carretera (asfalto)"
-    rol_editorial: "ruta"
-
+    contenido: Carretera (asfalto)
+    rol_editorial: ruta
   GX013946:
-    contenido: "Inicio del lastre — camino alterno de Dota a Copey"
-    rol_editorial: "offroad"
-
+    contenido: Inicio del lastre — camino alterno de Dota a Copey
+    rol_editorial: offroad
   GX013947:
-    contenido: "Salida del camino alterno y llegada a Copey de Dota"
-    rol_editorial: "ruta"
-
+    contenido: Salida del camino alterno y llegada a Copey de Dota
+    rol_editorial: ruta
   GX013949:
-    contenido: "Inicio del lastre de nuevo — camino de Copey a Providencia"
-    rol_editorial: "offroad"
-    importancia: "media"
-
+    contenido: Inicio del lastre de nuevo — camino de Copey a Providencia
+    rol_editorial: offroad
+    importancia: media
   GX013950:
-    contenido: "Mirador"
-    rol_editorial: "paisaje_premium"
-    importancia: "alta"
-
+    contenido: Mirador
+    rol_editorial: paisaje_premium
+    importancia: alta
   GX013951:
-    contenido: "Mirador (continuacion)"
-    rol_editorial: "paisaje_premium"
-    importancia: "alta"
-
+    contenido: Mirador (continuacion)
+    rol_editorial: paisaje_premium
+    importancia: alta
   GX013952:
-    contenido: "Parte de las motos, mulas y carros del ride — el grupo completo"
-    rol_editorial: "contexto"
-    importancia: "alta"
-
+    contenido: Parte de las motos, mulas y carros del ride — el grupo completo
+    rol_editorial: contexto
+    importancia: alta
   GX013953:
-    contenido: "Mas ruta"
-    rol_editorial: "ruta"
-
+    contenido: Mas ruta
+    rol_editorial: ruta
   GX013955:
-    contenido: "Problemas tecnicos de la GoPro"
-    rol_editorial: "problema_tecnico"
-    audio_nota: "Posible material para narrativa meta (la camara falla)"
-
+    contenido: Problemas tecnicos de la GoPro
+    rol_editorial: problema_tecnico
+    audio_nota: Posible material para narrativa meta (la camara falla)
   GX013956:
-    contenido: "Problemas tecnicos de la GoPro (cont)"
-    rol_editorial: "problema_tecnico"
-
+    contenido: Problemas tecnicos de la GoPro (cont)
+    rol_editorial: problema_tecnico
   GX013960:
-    contenido: "Llegada a un bar/cantina/restaurante en el centro de Providencia de Dota"
-    rol_editorial: "payoff"
-    importancia: "alta"
-
+    contenido: Llegada a un bar/cantina/restaurante en el centro de Providencia de Dota
+    rol_editorial: payoff
+    importancia: alta
   GX013962:
-    contenido: "Se estallo Tobias y se quedo atras. Me devolvi a buscarlo y lo encontre, pero pierde aire de nuevo. Buscamos un taller en el pueblo."
-    rol_editorial: "climax"
-    importancia: "critica"
-    personas_visibles: ["Yeco", "Tobias"]
-    # Continua en GX023962 (chapter 2 nativo GoPro, mismo evento sin corte real)
-
+    contenido: Se estallo Tobias y se quedo atras. Me devolvi a buscarlo y lo encontre, pero pierde aire de nuevo. Buscamos
+      un taller en el pueblo.
+    rol_editorial: climax
+    importancia: critica
+    personas_visibles:
+    - Yeco
+    - Tobias
   GX023962:
-    contenido: "Continuacion natural de GX013962 (chapter 2 GoPro). Mismo evento llanta estallada de Tobias."
-    rol_editorial: "climax"
-    importancia: "critica"
-
+    contenido: Continuacion natural de GX013962 (chapter 2 GoPro). Mismo evento llanta estallada de Tobias.
+    rol_editorial: climax
+    importancia: critica
   GX013963:
-    contenido: "Los companeros de ruta y yo estamos cambiando el neumatico de la llanta en el taller"
-    rol_editorial: "momento_humano"
-    importancia: "alta"
-    personas_visibles: ["Yeco", "Tobias", "companeros", "mecanico local"]
-
+    contenido: Los companeros de ruta y yo estamos cambiando el neumatico de la llanta en el taller
+    rol_editorial: momento_humano
+    importancia: alta
+    personas_visibles:
+    - Yeco
+    - Tobias
+    - companeros
+    - mecanico local
   GX013966:
-    contenido: "Promocion del taller y agradecimiento a quien nos ayudo"
-    rol_editorial: "momento_humano"
-    importancia: "alta"
-    personas_visibles: ["mecanico local"]
-    privacidad: "OK — Yeco quiere mencionar al taller"
-
+    contenido: Promocion del taller y agradecimiento a quien nos ayudo
+    rol_editorial: momento_humano
+    importancia: alta
+    personas_visibles:
+    - mecanico local
+    privacidad: OK — Yeco quiere mencionar al taller
   GX013967:
-    contenido: "Promocion del taller y agradecimiento (cont)"
-    rol_editorial: "momento_humano"
-    importancia: "alta"
-
+    contenido: Promocion del taller y agradecimiento (cont)
+    rol_editorial: momento_humano
+    importancia: alta
   GX013969:
-    contenido: "Volvemos a la ruta. En 0:15-0:24 sale el mecanico local Armando Cespedes (Zapotal) que ayudo con la llanta — usar como pull-quote. En 5:53 inicia el offroad y el barro de verdad."
-    rol_editorial: "offroad"
-    importancia: "alta"
+    contenido: Volvemos a la ruta. En 0:15-0:24 sale el mecanico local Armando Cespedes (Zapotal) que ayudo con la llanta
+      — usar como pull-quote. En 5:53 inicia el offroad y el barro de verdad.
+    rol_editorial: offroad
+    importancia: alta
     timestamps_clave:
-      - { in: "0:15", out: "0:24", tag: "armando_cespedes_zapotal", nota: "honrar al local con pull-quote 'ARMANDO CESPEDES · ZAPOTAL'" }
-      - { in: "5:53", out: "end", tag: "inicio_barro_real", nota: "punto donde el offroad sube de tono" }
-
+    - in: 0:15
+      out: 0:24
+      tag: armando_cespedes_zapotal
+      nota: honrar al local con pull-quote 'ARMANDO CESPEDES · ZAPOTAL'
+    - in: '5:53'
+      out: end
+      tag: inicio_barro_real
+      nota: punto donde el offroad sube de tono
   GX013970:
-    contenido: "Entro a un trillo con el cuadra y yo. Parte dificil y entretenida. Dos caidas propias. Al final habia una parte dificil para el cuadraciclo."
-    rol_editorial: "offroad"
-    importancia: "critica"
+    contenido: Entro a un trillo con el cuadra y yo. Parte dificil y entretenida. Dos caidas propias. Al final habia una parte
+      dificil para el cuadraciclo.
+    rol_editorial: offroad
+    importancia: critica
     timestamps_clave:
-      - { in: "3:56", out: "4:35", tag: "inicio_trillo", nota: "el trillo de verdad arranca aca" }
-      - { in: "4:35", out: "4:38", tag: "caida_1", nota: "primera caida propia" }
-      - { in: "4:50", out: "4:55", tag: "caida_2_moto_piso", nota: "la moto cae al piso" }
-      - { in: "4:55", out: "5:05", tag: "levanto_moto", nota: "levanto la moto" }
-      - { in: "5:05", out: "end", tag: "mas_trillo", nota: "seguimos mas trillo; al final parte dificil para el cuadra" }
-
+    - in: '3:56'
+      out: '4:35'
+      tag: inicio_trillo
+      nota: el trillo de verdad arranca aca
+    - in: '4:35'
+      out: '4:38'
+      tag: caida_1
+      nota: primera caida propia
+    - in: '4:50'
+      out: '4:55'
+      tag: caida_2_moto_piso
+      nota: la moto cae al piso
+    - in: '4:55'
+      out: '5:05'
+      tag: levanto_moto
+      nota: levanto la moto
+    - in: '5:05'
+      out: end
+      tag: mas_trillo
+      nota: seguimos mas trillo; al final parte dificil para el cuadra
   GX013971:
-    contenido: "Sigo solo para ver si vale la pena cruzar el cuadra. Verifico a pie. Devuelvo a avisar al companero. Caigo de nuevo (sin gracia pero vale mostrarlo). Volvemos al grupo."
-    rol_editorial: "humor_caida"
-    importancia: "critica"
+    contenido: Sigo solo para ver si vale la pena cruzar el cuadra. Verifico a pie. Devuelvo a avisar al companero. Caigo
+      de nuevo (sin gracia pero vale mostrarlo). Volvemos al grupo.
+    rol_editorial: humor_caida
+    importancia: critica
     timestamps_clave:
-      - { in: "0:46", out: "1:37", tag: "verifico_a_pie", nota: "llego y veo que el cuadra no pasa por el ancho" }
-      - { in: "1:37", out: "2:13", tag: "devuelvo_avisar", nota: "me devuelvo a avisar al companero" }
-      - { in: "2:13", out: "2:30", tag: "le_digo_no_batalle", nota: "que esta feo, que no batalle" }
-      - { in: "5:27", out: "5:35", tag: "caida_3_sin_gracia", nota: "me caigo de nuevo, sin gracia pero vale mostrarlo" }
-      - { in: "6:53", out: "end", tag: "regreso_al_grupo", nota: "llegamos de vuelta a donde estaban todos" }
-
+    - in: 0:46
+      out: '1:37'
+      tag: verifico_a_pie
+      nota: llego y veo que el cuadra no pasa por el ancho
+    - in: '1:37'
+      out: '2:13'
+      tag: devuelvo_avisar
+      nota: me devuelvo a avisar al companero
+    - in: '2:13'
+      out: '2:30'
+      tag: le_digo_no_batalle
+      nota: que esta feo, que no batalle
+    - in: '5:27'
+      out: '5:35'
+      tag: caida_3_sin_gracia
+      nota: me caigo de nuevo, sin gracia pero vale mostrarlo
+    - in: '6:53'
+      out: end
+      tag: regreso_al_grupo
+      nota: llegamos de vuelta a donde estaban todos
   GX013972:
-    contenido: "Barro y lluvia visibles desde 0:09"
-    rol_editorial: "offroad"
+    contenido: Barro y lluvia visibles desde 0:09
+    rol_editorial: offroad
     timestamps_clave:
-      - { in: "0:09", out: "end", tag: "barro_lluvia", nota: "se ve el barro y la lluvia cayendo" }
-
+    - in: 0:09
+      out: end
+      tag: barro_lluvia
+      nota: se ve el barro y la lluvia cayendo
   GX013973:
-    contenido: "Mas ruta. Voy detras de un companero a partir de 0:08"
-    rol_editorial: "ruta"
+    contenido: Mas ruta. Voy detras de un companero a partir de 0:08
+    rol_editorial: ruta
     timestamps_clave:
-      - { in: "0:08", out: "end", tag: "detras_companero", nota: "voy siguiendo a un companero" }
-
+    - in: 0:08
+      out: end
+      tag: detras_companero
+      nota: voy siguiendo a un companero
   GX013978:
-    contenido: "Salen dos motos pegadas en 0:07"
-    rol_editorial: "ruta"
+    contenido: Salen dos motos pegadas en 0:07
+    rol_editorial: ruta
     timestamps_clave:
-      - { in: "0:07", out: "0:15", tag: "dos_motos_pegadas", nota: "transicion visual util" }
-
+    - in: 0:07
+      out: 0:15
+      tag: dos_motos_pegadas
+      nota: transicion visual util
   GX013979:
-    contenido: "Cuadraciclo derrapando en 0:04"
-    rol_editorial: "offroad"
+    contenido: Cuadraciclo derrapando en 0:04
+    rol_editorial: offroad
     timestamps_clave:
-      - { in: "0:04", out: "0:12", tag: "cuadra_derrapa", nota: "momento de accion del cuadra" }
-
+    - in: 0:04
+      out: 0:12
+      tag: cuadra_derrapa
+      nota: momento de accion del cuadra
   GX013980:
-    contenido: "Otra moto y la mula del grupo"
-    rol_editorial: "contexto"
-
+    contenido: Otra moto y la mula del grupo
+    rol_editorial: contexto
   GX013981:
-    contenido: "Vamos de camino a otro lugar (transicion entre puntos del viaje)"
-    rol_editorial: "ruta"
-
+    contenido: Vamos de camino a otro lugar (transicion entre puntos del viaje)
+    rol_editorial: ruta
   GX013985:
-    contenido: "Tomas de una catarata y una poza en Providencia de Dota"
-    rol_editorial: "paisaje_premium"
-    importancia: "alta"
-
+    contenido: Tomas de una catarata y una poza en Providencia de Dota
+    rol_editorial: paisaje_premium
+    importancia: alta
   GX013986:
-    contenido: "Yo explico al cuadro que tengo problemas con la camara"
-    rol_editorial: "problema_tecnico"
-    importancia: "media"
-    audio_nota: "Posible momento meta-narrativo, voz directa a camara"
-
+    contenido: Yo explico al cuadro que tengo problemas con la camara
+    rol_editorial: problema_tecnico
+    importancia: media
+    audio_nota: Posible momento meta-narrativo, voz directa a camara
   GX013990:
-    contenido: "Tomas del lugar donde almorzamos"
-    rol_editorial: "momento_humano"
-    importancia: "alta"
-
+    contenido: Tomas del lugar donde almorzamos
+    rol_editorial: momento_humano
+    importancia: alta
   GX013992:
-    contenido: "Salida del regreso"
-    rol_editorial: "cierre"
-    importancia: "alta"
-
+    contenido: Salida del regreso
+    rol_editorial: cierre
+    importancia: alta
   GX013993:
-    contenido: "Fin del viaje"
-    rol_editorial: "cierre"
-    importancia: "alta"
-
-# === MOMENTO CLIMAX DEL VIAJE (preliminar) ===
-# A confirmar en Fase 4 story_report con base en scores. Dos candidatos:
-# 1. Arco Tobias (problema -> taller -> agradecimiento) — emocional, documental
-# 2. Trillo + 3 caidas + decision devolverse — visceral, aventura
+    contenido: Fin del viaje
+    rol_editorial: cierre
+    importancia: alta
+  GX013942:
+    rol_editorial: ruta
+  GX013943:
+    rol_editorial: ruta
+  GX013948:
+    rol_editorial: ruta
+  GX013954:
+    rol_editorial: offroad
+  GX013957:
+    rol_editorial: ruta
+  GX013958:
+    rol_editorial: ruta
+  GX013959:
+    rol_editorial: broll
+  GX013961:
+    rol_editorial: offroad
+  GX013964:
+    rol_editorial: paisaje_premium
+  GX013965:
+    rol_editorial: ruta
+  GX013968:
+    rol_editorial: offroad
+  GX013974:
+    rol_editorial: broll
+  GX013975:
+    rol_editorial: ruta
+  GX013976:
+    rol_editorial: broll
+  GX013977:
+    rol_editorial: broll
+  GX013982:
+    rol_editorial: ruta
+  GX013983:
+    rol_editorial: ruta
+  GX013984:
+    rol_editorial: broll
+  GX013987:
+    rol_editorial: ruta
+  GX013988:
+    rol_editorial: broll
+  GX013989:
+    rol_editorial: payoff
+  GX013991:
+    rol_editorial: ruta
 climax:
   candidato_a:
-    clip: "GX013962"
-    descripcion: "Se estallo Tobias — arco completo con resolucion en taller"
+    clip: GX013962
+    descripcion: Se estallo Tobias — arco completo con resolucion en taller
     usar_en_cold_open: true
   candidato_b:
-    clip: "GX013970"
-    timestamp: "4:50"
-    descripcion: "La moto cae al piso en el trillo"
+    clip: GX013970
+    timestamp: '4:50'
+    descripcion: La moto cae al piso en el trillo
     usar_en_cold_open: true
-
-# === RESTRICCIONES PRIVACIDAD ===
 privacidad:
-  no_mostrar_personas: []       # ninguna restriccion segun el usuario
+  no_mostrar_personas: []
   no_mostrar_clips: []
-
-# === DATOS DEL VIAJE PARA OVERLAYS ===
 datos_viaje:
-  km_real: null                 # gps_track.json lo calcula
+  km_real: null
   msnm_inicio: null
   msnm_minimo: null
   msnm_total_bajado: null
-  caidas: 3                     # 2 en GX013970 + 1 en GX013971
-  encuentros_memorables: 1      # mecanico del taller en Providencia
-  tipo_terreno: "mezcla asfalto + lastre + trillo offroad con barro y lluvia"
-
-# === MUSICA ===
+  caidas: 3
+  encuentros_memorables: 1
+  tipo_terreno: mezcla asfalto + lastre + trillo offroad con barro y lluvia
 musica:
   usar_default: true

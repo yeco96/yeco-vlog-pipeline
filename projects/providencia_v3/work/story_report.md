@@ -206,16 +206,24 @@ Minutado preliminar. El `paper_edit.md` lo refinará después de tu aprobación.
 > No generar `paper_edit.md` ni timeline hasta que esta sección esté llena y aprobada.
 
 ```yaml
-historia: ""                 # A | B | C
-hook: ""                     # 1 | 2 | 3  (del listado arriba)
-climax_principal: ""         # clip name (ej. GX013962)
-momentos_obligatorios: []    # lista de clips que SÍ o SÍ van
-momentos_prohibidos: []      # clips o personas a excluir
-titulo_provisional: ""
-duracion_objetivo_min: 0
-aprobado: false              # poner true cuando esté listo
-aprobado_por: ""
-fecha: ""
+historia: B                  # problema / reto: dos arcos (Tobias + trillo) con tension y resolucion
+hook: 1                      # accion "uy, uy, uy, hay un padron ahi" (GX013971 @ 2:37) — visceral
+climax_principal: GX013971   # trillo angosto + 3 caidas + decision de devolverse
+momentos_obligatorios:
+  - GX013969                 # taller / pull-quote ARMANDO CESPEDES · ZAPOTAL (0:15-0:24) + inicio barro (5:53)
+  - GX013966                 # promocion del taller y agradecimiento
+  - GX013967                 # gracias al mecanico
+  - GX013970                 # trillo inicio (3:56) + 2 caidas (4:35-4:38, 4:50)
+  - GX013971                 # tercera caida (5:27) + decision devolverse (6:53)
+  - GX013985                 # catarata y poza en Providencia
+  - GX013962                 # estallido de Tobias (arco mecanico, conecta al taller)
+  - GX023962                 # chapter 2 nativo del 3962
+momentos_prohibidos: []      # sin restricciones; usuario autoriza mostrar todo
+titulo_provisional: "Rutas Abandonadas en Providencia de Dota"
+duracion_objetivo_min: 13    # rango 12-14
+aprobado: true
+aprobado_por: "Yeco"
+fecha: "2026-05-28"
 ```
 
 Cuando `aprobado: true`, corré:

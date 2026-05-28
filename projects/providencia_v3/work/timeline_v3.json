@@ -1,0 +1,477 @@
+{
+  "version": "v3",
+  "title": "Rutas Abandonadas en Providencia de Dota",
+  "_built_from": "work/paper_edit.md (bloque yaml beats)",
+  "_built_by": "scripts/paper_edit_to_timeline.py",
+  "music_tracks": [
+    "05_main_alive.mp3",
+    "01_intro_adventure.mp3",
+    "04_midtempo_background.mp3"
+  ],
+  "chapters": [
+    {
+      "title": "Cold open",
+      "start": 0,
+      "end": 33
+    },
+    {
+      "title": "La salida",
+      "start": 33,
+      "end": 100
+    },
+    {
+      "title": "Hacia Providencia",
+      "start": 100,
+      "end": 233
+    },
+    {
+      "title": "El estallido",
+      "start": 233,
+      "end": 397
+    },
+    {
+      "title": "El trillo",
+      "start": 397,
+      "end": 617
+    },
+    {
+      "title": "Volvemos",
+      "start": 617,
+      "end": 782
+    }
+  ],
+  "clips": [
+    {
+      "src": "GX013971.MP4",
+      "in": 157.0,
+      "out": 160.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "cold open: 'uy uy uy hay un padron ahi' (teaser sin contexto, 3s)"
+    },
+    {
+      "src": "GX013950.MP4",
+      "in": 0.0,
+      "out": 8.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "title susurrado sobre wide del mirador",
+      "pull_quote": "rutas abandonadas en providencia de dota",
+      "quote_start": 0.5,
+      "quote_end": 4.5,
+      "ken_burns": true
+    },
+    {
+      "src": "GX013941.MP4",
+      "in": 0.0,
+      "out": 10.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "intro: a donde va, con quien",
+      "ken_burns": true
+    },
+    {
+      "src": "GX013944.MP4",
+      "in": 0.0,
+      "out": 12.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "salida",
+      "rol_editorial": "salida",
+      "note": "salida del viaje, voz suave plantando la duda 'hasta donde vamos a empujar'",
+      "ken_burns": true
+    },
+    {
+      "src": "GX013952.MP4",
+      "in": 0.0,
+      "out": 37.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "el grupo completo: motos, mulas, cuadraciclo, carros — establecer el ride"
+    },
+    {
+      "src": "GX013945.MP4",
+      "in": 0.0,
+      "out": 30.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "carretera tranquila antes de la complicacion",
+      "ken_burns": true
+    },
+    {
+      "src": "GX013946.MP4",
+      "in": 0.0,
+      "out": 22.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "primer lastre — camino alterno Dota-Copey"
+    },
+    {
+      "src": "GX013947.MP4",
+      "in": 0.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "llegada a Copey — 'que bonito, no conocia yo aqui'",
+      "pull_quote": "que bonito, no conocía yo aquí",
+      "quote_start": 5.0,
+      "quote_end": 9.0,
+      "ken_burns": true
+    },
+    {
+      "src": "GX013950.MP4",
+      "in": 8.0,
+      "out": 30.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "mirador wide — Ken Burns lento, musica respira",
+      "ken_burns": true
+    },
+    {
+      "src": "GX013951.MP4",
+      "in": 0.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "mirador continuacion — cambio de luz"
+    },
+    {
+      "src": "GX013949.MP4",
+      "in": 0.0,
+      "out": 30.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "segundo lastre, complejidad sube"
+    },
+    {
+      "src": "GX013960.MP4",
+      "in": 0.0,
+      "out": 9.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "bar/cantina centro Providencia — anchor de lugar"
+    },
+    {
+      "src": "GX013962.MP4",
+      "in": 560.0,
+      "out": 600.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "note": "estallido Tobias: picos 'cuidado choca' + 'la llanta no se jode' — tension entra",
+      "pull_quote": "cuidado choca",
+      "quote_start": 9.0,
+      "quote_end": 13.0,
+      "ken_burns": true
+    },
+    {
+      "src": "GX023962.MP4",
+      "in": 20.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "note": "chapter 2 GoPro: busqueda del taller, 'amigo que tal por alla'"
+    },
+    {
+      "src": "GX013963.MP4",
+      "in": 0.0,
+      "out": 45.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "el grupo cambiando neumatico — cooperacion"
+    },
+    {
+      "src": "GX013969.MP4",
+      "in": 15.0,
+      "out": 24.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "pull-quote MAYUSCULA reveal del local",
+      "pull_quote": "ARMANDO CÉSPEDES · ZAPOTAL",
+      "quote_start": 1.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX013966.MP4",
+      "in": 0.0,
+      "out": 15.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "gracias al mecanico, taller la manda"
+    },
+    {
+      "src": "GX013967.MP4",
+      "in": 28.0,
+      "out": 43.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "agradecimiento sincero (cierre arco mecanico)"
+    },
+    {
+      "src": "GX013969.MP4",
+      "in": 353.0,
+      "out": 383.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "vuelta a la ruta: 5:53 inicia el barro de verdad"
+    },
+    {
+      "src": "GX013972.MP4",
+      "in": 9.0,
+      "out": 29.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "barro y lluvia visibles — complicacion climatica"
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 236.0,
+      "out": 300.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "inicio del trillo 3:56-5:00 — 'parte dificil y entretenida'",
+      "ken_burns": true
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 275.0,
+      "out": 278.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "humor_caida",
+      "rol_editorial": "humor_caida",
+      "note": "primera caida propia (4:35-4:38)"
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 290.0,
+      "out": 305.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "humor_caida",
+      "rol_editorial": "humor_caida",
+      "note": "segunda caida: moto al piso (4:50) + levanto (4:55)",
+      "ken_burns": true
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 46.0,
+      "out": 97.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Yeco a pie, evalua el trillo: 'el cuadra no pasa por el ancho'",
+      "ken_burns": true
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 133.0,
+      "out": 150.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "decision grupal: 'que esta feo, que no batalle'"
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 320.0,
+      "out": 340.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "note": "CLIMAX: tercera caida sin gracia (5:27) — pico del video"
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 413.0,
+      "out": 440.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "llegamos de vuelta a donde estaban todos — cierre arco trillo"
+    },
+    {
+      "src": "GX013979.MP4",
+      "in": 4.0,
+      "out": 14.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "cuadraciclo derrapando — energia del grupo bajando del trillo"
+    },
+    {
+      "src": "GX013978.MP4",
+      "in": 7.0,
+      "out": 15.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "transicion: dos motos pegadas"
+    },
+    {
+      "src": "GX013985.MP4",
+      "in": 0.0,
+      "out": 55.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "catarata y poza — paisaje paga la frustracion del trillo"
+    },
+    {
+      "src": "GX013990.MP4",
+      "in": 0.0,
+      "out": 45.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "almuerzo del grupo — resolucion emocional calida"
+    },
+    {
+      "src": "GX013992.MP4",
+      "in": 0.0,
+      "out": 15.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "volver a la moto — cierre cronologico"
+    },
+    {
+      "src": "GX013993.MP4",
+      "in": 0.0,
+      "out": 5.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "ultima toma, outro corto"
+    }
+  ],
+  "output": {
+    "filename": "vlog_v3_rutas_abandonadas_en_providencia_de_dota.mp4",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 23
+  },
+  "music_schedule": [
+    {
+      "end": 33,
+      "volume": 0.28
+    },
+    {
+      "end": 100,
+      "volume": 0.22
+    },
+    {
+      "end": 233,
+      "volume": 0.28
+    },
+    {
+      "end": 397,
+      "volume": 0.28
+    },
+    {
+      "end": 617,
+      "volume": 0.3
+    },
+    {
+      "end": 782,
+      "volume": 0.28
+    }
+  ],
+  "sfx": [
+    {
+      "src": "impact_1.mp3",
+      "at": 0.0,
+      "volume": 0.7
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 32.83,
+      "volume": 0.55
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 99.73,
+      "volume": 0.55
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 232.55,
+      "volume": 0.55
+    },
+    {
+      "src": "impact_1.mp3",
+      "at": 242.0,
+      "volume": 0.7
+    },
+    {
+      "src": "impact_1.mp3",
+      "at": 255.98,
+      "volume": 0.7
+    },
+    {
+      "src": "impact_1.mp3",
+      "at": 259.97,
+      "volume": 0.7
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 396.86,
+      "volume": 0.55
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 616.6,
+      "volume": 0.55
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "version": 3,
+  "title": "Rutas Abandonadas en Providencia de Dota",
+  "_auto_generated_from": "clip_annotation.yaml",
+  "_auto_generated_note": "PRIMER DRAFT — requiere revisión humana de in/out, music_schedule, chapters, pull_quotes, climax flag, narrative ordering.",
+  "music_tracks": [
+    "01_intro_adventure.mp3",
+    "04_midtempo_background.mp3",
+    "06_epic_adventure.mp3",
+    "12_regreso_reflective.mp3"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "end": 144.6,
+      "title": "Intro"
+    },
+    {
+      "start": 144.6,
+      "end": 289.3,
+      "title": "Salida"
+    },
+    {
+      "start": 289.3,
+      "end": 433.9,
+      "title": "Carretera"
+    },
+    {
+      "start": 433.9,
+      "end": 578.5,
+      "title": "El Encuentro"
+    },
+    {
+      "start": 578.5,
+      "end": 723.1,
+      "title": "Trail"
+    },
+    {
+      "start": 723.1,
+      "end": 867.8,
+      "title": "Climax"
+    },
+    {
+      "start": 867.8,
+      "end": 1012.4,
+      "title": "Cambio de Plan"
+    },
+    {
+      "start": 1012.4,
+      "end": 1157.0,
+      "title": "Pura Vida"
+    }
+  ],
+  "clips": [
+    {
+      "src": "GX013941.MP4",
+      "in": 0,
+      "out": 20,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Intro del vlog (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "Este viajacito recreativo, hay una ruta lastre, un pueblito bonito",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013942.MP4",
+      "in": 0,
+      "out": 21,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013943.MP4",
+      "in": 0,
+      "out": 10.11,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013944.MP4",
+      "in": 0,
+      "out": 30,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Salida del viaje (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "Vamos saliendo entonces",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013945.MP4",
+      "in": 6,
+      "out": 36,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Carretera (asfalto) (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013946.MP4",
+      "in": 0,
+      "out": 49.88,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Inicio del lastre — camino alterno de Dota a Copey",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013947.MP4",
+      "in": 299,
+      "out": 329,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Salida del camino alterno y llegada a Copey de Dota (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "Donde empiezan a llegar esos porreros",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013948.MP4",
+      "in": 16,
+      "out": 36.97,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013949.MP4",
+      "in": 503,
+      "out": 527.56,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Inicio del lastre de nuevo — camino de Copey a Providencia (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "Ahí es donde Chacón metido, la vuelta donde estaba Chacón",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013950.MP4",
+      "in": 0,
+      "out": 27,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Mirador (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "La gente vamos saliendo entonces",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013951.MP4",
+      "in": 0,
+      "out": 40.94,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Mirador (continuacion)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013952.MP4",
+      "in": 0,
+      "out": 37.04,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Parte de las motos, mulas y carros del ride — el grupo completo",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013953.MP4",
+      "in": 0,
+      "out": 5.94,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Mas ruta",
+      "act": "interlude",
+      "pull_quote": "Bueno de ahi vamos, vamos saliendo",
+      "quote_start": 2.0,
+      "quote_end": 4.94
+    },
+    {
+      "src": "GX013954.MP4",
+      "in": 0,
+      "out": 14.95,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico ADR)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013955.MP4",
+      "in": 0,
+      "out": 7.94,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Problemas tecnicos de la GoPro",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013956.MP4",
+      "in": 0,
+      "out": 5.67,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Problemas tecnicos de la GoPro (cont)",
+      "act": "interlude",
+      "pull_quote": "No sé qué le está pasando a la cámara, se me está quedando pegada",
+      "quote_start": 2.0,
+      "quote_end": 4.67
+    },
+    {
+      "src": "GX013957.MP4",
+      "in": 0,
+      "out": 7.94,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "Algo le está pasando a la cámara",
+      "quote_start": 2.0,
+      "quote_end": 6.94
+    },
+    {
+      "src": "GX013958.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013959.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013960.MP4",
+      "in": 0,
+      "out": 8.91,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Llegada a un bar/cantina/restaurante en el centro de Providencia de Dota",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013962.MP4",
+      "in": 413,
+      "out": 443,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Se estallo Tobias y se quedo atras. Me devolvi a buscarlo y lo encontre, pero pierde aire de nuevo. Buscamos un taller en el pueblo. (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013967.MP4",
+      "in": 28,
+      "out": 40.47,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Promocion del taller y agradecimiento (cont) (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013969.MP4",
+      "in": 15.0,
+      "out": 24.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "honrar al local con pull-quote 'ARMANDO CESPEDES · ZAPOTAL'",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013969.MP4",
+      "in": 353.0,
+      "out": 383.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "punto donde el offroad sube de tono",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 236.0,
+      "out": 275.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "el trillo de verdad arranca aca",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 275.0,
+      "out": 278.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "primera caida propia",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 290.0,
+      "out": 295.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "la moto cae al piso",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 295.0,
+      "out": 305.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "levanto la moto",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 305.0,
+      "out": 335.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "seguimos mas trillo; al final parte dificil para el cuadra",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 46.0,
+      "out": 97.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "llego y veo que el cuadra no pasa por el ancho",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 97.0,
+      "out": 133.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "me devuelvo a avisar al companero",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 133.0,
+      "out": 150.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "que esta feo, que no batalle",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "Hay un padrón como como aquí a esa hoja donde hay que subir, sí cerrado",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 327.0,
+      "out": 335.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "me caigo de nuevo, sin gracia pero vale mostrarlo",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 413.0,
+      "out": 443.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "llegamos de vuelta a donde estaban todos",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX023962.MP4",
+      "in": 92,
+      "out": 122,
+      "rotate180": true,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "Continuacion natural de GX013962 (chapter 2 GoPro). Mismo evento llanta estallada de Tobias. (auto: ventana alrededor pico ADR)",
+      "act": "key_moment",
+      "pull_quote": "Chiquitique igual mas, es que lo que no ando aqui es pequeño",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    }
+  ],
+  "output": "vlog_v3_rutas_abandonadas_en_providencia_de_dota.mp4",
+  "_capped_to_max_clips": 35,
+  "_original_clip_count": 63
+}

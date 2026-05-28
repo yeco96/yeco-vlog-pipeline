@@ -7,11 +7,11 @@ project:
   route: "Los Santos -> Copey de Dota -> Providencia de Dota -> regreso"
   created: 2026-05-28
 
-stage: brief
+stage: timeline
 
 stages:
   annotation:       in_progress    # base humana volcada; pendiente Fase 6 merge AI
-  analysis:         not_started
+  analysis:         done
   timeline:         not_started
   render:           not_started
   shorts:           not_started
@@ -36,17 +36,17 @@ approval_gates:
   - id: G1_CLIMAX_COLD_OPEN
     phase: 5
     level: REVIEW
-    status: pending
-    decided_by: null
-    decided_at: null
-    notes: ""
+    status: approved
+    decided_by: human
+    decided_at: '2026-05-28'
+    notes: "Climax = GX013971 (trillo + caida). Cold open = hook 1 'uy uy uy hay un padron ahi' (GX013971 @ 2:37). Spoiler parcial del trillo, payoff cuando aparece la caida real en el climax."
   - id: G2_EPISODE_STRUCTURE
     phase: 5
     level: REVIEW
-    status: pending
-    decided_by: null
-    decided_at: null
-    notes: ""
+    status: approved
+    decided_by: human
+    decided_at: '2026-05-28'
+    notes: "Historia B (problema/reto). 2 arcos: mecanico (Tobias -> taller -> Armando Cespedes) + trillo (offroad -> 3 caidas -> devolverse). Duracion 13 min."
   - id: G3_TITLE_THUMBNAIL
     phase: 9
     level: APPROVE
@@ -63,7 +63,17 @@ approval_gates:
     notes: ""
 
 decision_packets: []
-human_approvals: []
+human_approvals:
+  - gate_id: G1_CLIMAX_COLD_OPEN
+    approver: Yeco
+    decision: approved
+    notes: "climax = GX013971; cold open = hook 1"
+    date: '2026-05-28'
+  - gate_id: G2_EPISODE_STRUCTURE
+    approver: Yeco
+    decision: approved
+    notes: "historia B, 13 min, momentos obligatorios = Armando + 3 caidas + catarata + Tobias"
+    date: '2026-05-28'
 
 outputs:
   - name: vlog principal
@@ -110,6 +120,21 @@ decisions:
     made_by: human
     references:
       - pretrip_brief.md
+  - date: 2026-05-28
+    phase: 3
+    decision: "Bug fix durable: 4 scripts (orientation_combine + 3) migrados de VLOG_PROJECT_ROOT env var a patron PROJECT_DIR/argparse + 21 scripts (mark_vertical, story_report, etc.) ahora aceptan slug O path completo."
+    rationale: "Migracion del repo a projects/<viaje>/ no se completo uniformemente; rompia Fase 3 al pasar el path como arg."
+    made_by: ai
+    references:
+      - scripts/orientation_combine.py
+      - scripts/build_story_report.py
+  - date: 2026-05-28
+    phase: 4
+    decision: "Aprobada historia B (problema/reto), hook 1 (uy uy uy del trillo), climax GX013971 (trillo + caida). Obligatorios: taller Armando + 3 caidas + catarata + estallido Tobias. Sin prohibidos. Duracion 13 min."
+    rationale: "Dos arcos completos (mecanico + trillo) sostienen estructura clasica tension -> resolucion. Hook visceral preferido sobre frase del mecanico."
+    made_by: human
+    references:
+      - work/story_report.md
 
 pending:
   - "Correr Fase 3 (analisis ampliado) en background ~60-90 min"
