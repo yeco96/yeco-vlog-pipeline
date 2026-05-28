@@ -76,11 +76,28 @@ def get_creation_order(clip_name, inventory):
     return clip_name
 
 
-def expand_clip_segments(clip_name, info, inventory):
+def find_score_peak(clip_name, adr_segs, cin_segs):
+    """Busca pico de score en adrenaline/cinematic. Devuelve (t_peak, score, kind) o None."""
+    picks = []
+    for seg in adr_segs:
+        if seg["clip"] == clip_name:
+            picks.append((seg["start_s"], seg["score"], "ADR"))
+    for seg in cin_segs:
+        if seg["clip"] == clip_name:
+            picks.append((seg["start_s"], seg["score"], "CIN"))
+    if not picks:
+        return None
+    picks.sort(key=lambda p: -p[1])
+    return picks[0]
+
+
+def expand_clip_segments(clip_name, info, inventory, score_peak=None):
     """Para un clip anotado, expande a [(in, out, tag)] respetando exclusiones.
 
     Si tiene timestamps_clave: una entry por cada uno, en su rango.
-    Si no: usa el clip entero (recortado al medio si >60s).
+    Si no:
+      - Si tenemos score_peak (de adr/cin), usar ventana alrededor del pico
+      - Si no, usar middle 60s
     Aplica exclusiones (skip ranges).
     """
     duration = get_duration(clip_name, inventory)
@@ -123,19 +140,30 @@ def expand_clip_segments(clip_name, info, inventory):
                 "nota": ts.get("nota", info.get("contenido", "")),
             })
     else:
-        # Sin timestamps_clave: usar clip entero o middle 60s
-        if duration <= 60:
+        # Sin timestamps_clave: priorizar pico de score si existe, sino middle 60s
+        if score_peak:
+            t_peak, _, peak_kind = score_peak
+            # Ventana de 25-30s centrada en pico
+            in_s = max(0, t_peak - 10)
+            out_s = min(duration, t_peak + 20)
+            tag = f"score_peak_{peak_kind.lower()}"
+            nota = info.get("contenido", "") + f" (auto: ventana alrededor pico {peak_kind})"
+        elif duration <= 60:
             in_s, out_s = 0, duration
+            tag = "full_clip"
+            nota = info.get("contenido", "")
         else:
             mid = duration / 2
             in_s, out_s = max(0, mid - 30), min(duration, mid + 30)
+            tag = "clip_middle"
+            nota = info.get("contenido", "")
         # Si todo el rango está excluido, skip
         if not is_in_exclude(in_s, out_s):
             segments.append({
                 "in": round(in_s, 2),
                 "out": round(out_s, 2),
-                "tag": "general",
-                "nota": info.get("contenido", ""),
+                "tag": tag,
+                "nota": nota,
             })
 
     return segments
@@ -176,6 +204,36 @@ def build_timeline(annot, inventory, orient, work_dir, music_tracks_default):
     climax_info = annot.get("climax", {})
     privacidad = annot.get("privacidad", {}) or {}
     no_show_clips = set(privacidad.get("no_mostrar_clips", []) or [])
+
+    # Cargar scores si existen — para inteligenciar in/out cuando no hay timestamps_clave
+    # y para detectar clips que merecen act:key_moment automáticamente
+    adr_segs = []
+    cin_segs = []
+    sto_top_clips = set()
+    if work_dir:
+        for name, target in [("adrenaline.json", "adr"), ("cinematic.json", "cin"), ("story.json", "sto")]:
+            p = work_dir / name
+            if not p.exists():
+                continue
+            try:
+                d = json.loads(p.read_text(encoding='utf-8'))
+                if target == "adr":
+                    adr_segs = d.get("top_segments", [])
+                elif target == "cin":
+                    cin_segs = d.get("top_segments", [])
+                elif target == "sto":
+                    sto_top_clips = {c["clip"] for c in d.get("top_clips", [])[:15]}
+            except Exception:
+                pass
+    # Auto-clímax: si annot.climax.clip vacío y hay adrenaline data, sugerir el top adr clip
+    auto_climax_clip = None
+    if not (climax_info and climax_info.get("clip")) and adr_segs:
+        # Top clip por suma de scores
+        clip_scores = defaultdict(float)
+        for s in adr_segs:
+            clip_scores[s["clip"]] += s["score"]
+        if clip_scores:
+            auto_climax_clip = max(clip_scores, key=clip_scores.get)
 
     # 1. Cold open desde climax (si pidió)
     timeline_clips = []
@@ -220,11 +278,19 @@ def build_timeline(annot, inventory, orient, work_dir, music_tracks_default):
     annotated_clips.sort(key=lambda x: get_creation_order(x[0], inventory))
 
     # 3. Por cada clip, expandir a segmentos
+    # Marcar clips top de cualquier score para upgrade automático de act
+    adr_top10 = sorted({s["clip"] for s in adr_segs[:30]})  # set de clip names en top adrenaline
+    cin_top10 = sorted({s["clip"] for s in cin_segs[:30]})
+
     for clip_norm, info in annotated_clips:
-        segments = expand_clip_segments(clip_norm, info, inventory)
+        score_peak = find_score_peak(clip_norm, adr_segs, cin_segs)
+        segments = expand_clip_segments(clip_norm, info, inventory, score_peak=score_peak)
         rot = orient.get(clip_norm, {}).get("final_flip", False)
-        is_climax = (clip_norm == climax_clip_norm)
+        is_climax = (clip_norm == climax_clip_norm) or (clip_norm == auto_climax_clip and not climax_clip_norm)
         is_critical = (info.get("importancia") == "critica")
+        # Multi-dim signal: si está en top de >=2 dimensiones, marcar key_moment
+        score_dims = sum([clip_norm in adr_top10, clip_norm in cin_top10, clip_norm in sto_top_clips])
+        is_multi_dim = score_dims >= 2
 
         for seg in segments:
             entry = {
@@ -238,8 +304,13 @@ def build_timeline(annot, inventory, orient, work_dir, music_tracks_default):
             }
             if is_climax:
                 entry["act"] = "climax"
-            elif is_critical:
+                if clip_norm == auto_climax_clip:
+                    entry["_auto_climax_suggestion"] = True
+                    entry["note"] += " [AUTO-SUGGESTED climax desde top adrenaline]"
+            elif is_critical or is_multi_dim:
                 entry["act"] = "key_moment"
+                if is_multi_dim:
+                    entry["_multi_dim_dims"] = score_dims
             else:
                 entry["act"] = "interlude"
             # Mute audio si pidió

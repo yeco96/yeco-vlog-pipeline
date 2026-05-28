@@ -12,42 +12,42 @@
   "chapters": [
     {
       "start": 0.0,
-      "end": 180.9,
+      "end": 123.5,
       "title": "Intro"
     },
     {
-      "start": 180.9,
-      "end": 361.7,
+      "start": 123.5,
+      "end": 246.9,
       "title": "Salida"
     },
     {
-      "start": 361.7,
-      "end": 542.6,
+      "start": 246.9,
+      "end": 370.4,
       "title": "Carretera"
     },
     {
-      "start": 542.6,
-      "end": 723.4,
+      "start": 370.4,
+      "end": 493.9,
       "title": "El Encuentro"
     },
     {
-      "start": 723.4,
-      "end": 904.3,
+      "start": 493.9,
+      "end": 617.3,
       "title": "Trail"
     },
     {
-      "start": 904.3,
-      "end": 1085.2,
+      "start": 617.3,
+      "end": 740.8,
       "title": "Climax"
     },
     {
-      "start": 1085.2,
-      "end": 1266.0,
+      "start": 740.8,
+      "end": 864.3,
       "title": "Cambio de Plan"
     },
     {
-      "start": 1266.0,
-      "end": 1446.9,
+      "start": 864.3,
+      "end": 987.7,
       "title": "Pura Vida"
     }
   ],
@@ -55,11 +55,11 @@
     {
       "src": "GX013941.MP4",
       "in": 0,
-      "out": 26.23,
+      "out": 20,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico CIN)",
       "act": "interlude",
       "pull_quote": "ESTE VIAJACITO RECREATIVO, HAY UNA RUTA LASTRE, UN PUEBLITO BONITO",
       "quote_start": 2.0,
@@ -68,11 +68,11 @@
     {
       "src": "GX013942.MP4",
       "in": 0,
-      "out": 23.56,
+      "out": 21,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico CIN)",
       "act": "interlude"
     },
     {
@@ -88,11 +88,11 @@
     {
       "src": "GX013944.MP4",
       "in": 0,
-      "out": 57.66,
+      "out": 30,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico CIN)",
       "act": "interlude",
       "pull_quote": "VAMOS SALIENDO ENTONCES",
       "quote_start": 2.0,
@@ -100,12 +100,12 @@
     },
     {
       "src": "GX013945.MP4",
-      "in": 194.72,
-      "out": 254.72,
+      "in": 6,
+      "out": 36,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico CIN)",
       "act": "interlude"
     },
     {
@@ -120,44 +120,53 @@
     },
     {
       "src": "GX013947.MP4",
-      "in": 136.3,
-      "out": 196.3,
+      "in": 299,
+      "out": 329,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "DONDE EMPIEZAN A LLEGAR ESOS PORREROS",
+      "quote_start": 2.0,
+      "quote_end": 7.0
     },
     {
       "src": "GX013948.MP4",
-      "in": 0,
+      "in": 16,
       "out": 36.97,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico CIN)",
       "act": "interlude"
     },
     {
       "src": "GX013949.MP4",
-      "in": 233.78,
-      "out": 293.78,
+      "in": 503,
+      "out": 527.56,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "LA VUELTA, ESTABA CHACÓN",
+      "quote_start": 2.0,
+      "quote_end": 7.0
     },
     {
       "src": "GX013950.MP4",
       "in": 0,
-      "out": 42.98,
+      "out": 27,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude",
-      "pull_quote": "QUE SI NO SE PONE EL CINTURÓN NO LO DEJA PASAR DE 20",
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 3,
+      "pull_quote": "BUENO GENTE VAMOS SALIENDO ENTONCES",
       "quote_start": 2.0,
       "quote_end": 7.0
     },
@@ -201,7 +210,7 @@
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico ADR)",
       "act": "interlude"
     },
     {
@@ -272,34 +281,36 @@
     },
     {
       "src": "GX013961.MP4",
-      "in": 102.72,
-      "out": 162.72,
+      "in": 53,
+      "out": 83,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
     },
     {
       "src": "GX013962.MP4",
-      "in": 324.36,
-      "out": 384.36,
+      "in": 413,
+      "out": 443,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
+      "note": " (auto: ventana alrededor pico CIN) [AUTO-SUGGESTED climax desde top adrenaline]",
+      "act": "climax",
+      "_auto_climax_suggestion": true
     },
     {
       "src": "GX023962.MP4",
-      "in": 32.38,
-      "out": 92.38,
+      "in": 92,
+      "out": 122,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico ADR)",
       "act": "interlude",
-      "pull_quote": "DÉJAME ABRIRME LAS LLANTAS TODOS, POR AQUELLO QUE LLOVIERA MUY DURO",
+      "pull_quote": "CHIQUITIQUE IGUAL MAMI, ES QUE LO QUE NO ES NADA ES QUE ES PEQUEÑO",
       "quote_start": 2.0,
       "quote_end": 7.0
     },
@@ -357,56 +368,62 @@
     },
     {
       "src": "GX013967.MP4",
-      "in": 0,
+      "in": 28,
       "out": 40.47,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude",
-      "pull_quote": "AHI SI? BUENO FOTO DE CON LA GATA QUE LA MONTRÓ A MOTO",
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "ESO ES LO QUE LE HACE FALTA HACER EN LA CASA",
       "quote_start": 2.0,
       "quote_end": 7.0
     },
     {
       "src": "GX013968.MP4",
-      "in": 21.5,
-      "out": 81.5,
+      "in": 65,
+      "out": 95,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico ADR)",
       "act": "interlude"
     },
     {
       "src": "GX013969.MP4",
-      "in": 254.4,
-      "out": 314.4,
+      "in": 53,
+      "out": 83,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
     },
     {
       "src": "GX013970.MP4",
-      "in": 284.43,
-      "out": 344.43,
+      "in": 279,
+      "out": 309,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
     },
     {
       "src": "GX013971.MP4",
-      "in": 217.38,
-      "out": 277.38,
+      "in": 478,
+      "out": 494.76,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "TENGO QUE BATALLAR, YA ES UN BARRANCO DEL TAMAÑO ESE",
+      "quote_start": 2.0,
+      "quote_end": 7.0
     },
     {
       "src": "GX013972.MP4",
@@ -420,12 +437,12 @@
     },
     {
       "src": "GX013973.MP4",
-      "in": 0,
-      "out": 52.05,
+      "in": 21,
+      "out": 51,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico ADR)",
       "act": "interlude"
     },
     {
@@ -470,22 +487,22 @@
     },
     {
       "src": "GX013978.MP4",
-      "in": 0,
+      "in": 18,
       "out": 31.0,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico ADR)",
       "act": "interlude"
     },
     {
       "src": "GX013979.MP4",
-      "in": 0,
+      "in": 4,
       "out": 19.95,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
-      "note": "",
+      "note": " (auto: ventana alrededor pico ADR)",
       "act": "interlude"
     },
     {

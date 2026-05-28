@@ -1,0 +1,507 @@
+{
+  "version": 3,
+  "title": "Untitled",
+  "_auto_generated_from": "clip_annotation.yaml",
+  "_auto_generated_note": "PRIMER DRAFT — requiere revisión humana de in/out, music_schedule, chapters, pull_quotes, climax flag, narrative ordering.",
+  "music_tracks": [
+    "01_intro_adventure.mp3",
+    "04_midtempo_background.mp3",
+    "06_epic_adventure.mp3",
+    "12_regreso_reflective.mp3"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "end": 109.9,
+      "title": "Intro"
+    },
+    {
+      "start": 109.9,
+      "end": 219.8,
+      "title": "Salida"
+    },
+    {
+      "start": 219.8,
+      "end": 329.8,
+      "title": "Carretera"
+    },
+    {
+      "start": 329.8,
+      "end": 439.7,
+      "title": "El Encuentro"
+    },
+    {
+      "start": 439.7,
+      "end": 549.6,
+      "title": "Trail"
+    },
+    {
+      "start": 549.6,
+      "end": 659.5,
+      "title": "Climax"
+    },
+    {
+      "start": 659.5,
+      "end": 769.4,
+      "title": "Cambio de Plan"
+    },
+    {
+      "start": 769.4,
+      "end": 879.4,
+      "title": "Pura Vida"
+    }
+  ],
+  "clips": [
+    {
+      "src": "GX013878.MP4",
+      "in": 0,
+      "out": 21,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013879.MP4",
+      "in": 0,
+      "out": 22,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013880.MP4",
+      "in": 0,
+      "out": 21,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "BUENO EL CAMINO, BUENO EL CLIMA ESTÁ BASTANTE OSCURO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013881.MP4",
+      "in": 0,
+      "out": 21,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013882.MP4",
+      "in": 0,
+      "out": 24,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "NO SE SI ESTÁ DESNUDACIÓN O LINADO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013883.MP4",
+      "in": 0,
+      "out": 12.65,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "¡MUY BIEN, MUY BIEN",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013884.MP4",
+      "in": 10,
+      "out": 40,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico ADR)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013885.MP4",
+      "in": 20,
+      "out": 37.6,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico ADR)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013886.MP4",
+      "in": 15.76,
+      "out": 75.76,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "SIEMPRE HE ANDADO EN MOTO, PERO ES LA PRIMERA VEZ QUE ANDO EN MOTO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013887.MP4",
+      "in": 0,
+      "out": 37.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013888.MP4",
+      "in": 405,
+      "out": 435,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN) [AUTO-SUGGESTED climax desde top adrenaline]",
+      "act": "climax",
+      "_auto_climax_suggestion": true
+    },
+    {
+      "src": "GX013889.MP4",
+      "in": 78,
+      "out": 108,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 3
+    },
+    {
+      "src": "GX013890.MP4",
+      "in": 195,
+      "out": 205.67,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013891.MP4",
+      "in": 0,
+      "out": 26,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "BUENO, PARADA ESTRATÉGICA, COMER MANZANAS DE AGUA",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013892.MP4",
+      "in": 80,
+      "out": 110,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "ENTONCES, DIGAMOS, USTED VIENE PASANDO AQUÍ Y EL AGUA CAE COMO EN MEDIA CALLE",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013893.MP4",
+      "in": 259,
+      "out": 276.01,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013894.MP4",
+      "in": 9,
+      "out": 37.2,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "ESTA ZONA YA HAY MUCHAS CABAÑAS Y CASAS DE EXTRANJEROS",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013895.MP4",
+      "in": 63,
+      "out": 82.55,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013896.MP4",
+      "in": 0,
+      "out": 20.65,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico ADR)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "BUENO LLEGAMOS AQUÍ A ALZORROPANDA DE AQUÍ PARA ALLÁ TODO ES ASFALTO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013897.MP4",
+      "in": 0,
+      "out": 10.51,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "NO SÉ SI SE LOGRA VER, PERO ES UN AVIÓN AUTORIZANDO. BUENO, UN AVIONETA",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013898.MP4",
+      "in": 0,
+      "out": 18.95,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "SIEMPRE ES BONITO VENIR AQUÍ, COSA QUE ME GUSTA MÁS QUE ESTO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013899.MP4",
+      "in": 0,
+      "out": 7.91,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013900.MP4",
+      "in": 0,
+      "out": 5.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013901.MP4",
+      "in": 0,
+      "out": 7.91,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013902.MP4",
+      "in": 0,
+      "out": 7.91,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013903.MP4",
+      "in": 231,
+      "out": 245.38,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013904.MP4",
+      "in": 0,
+      "out": 18.62,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013905.MP4",
+      "in": 0,
+      "out": 24.72,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "EN MEDIA CARRETERA, PUES BUENO, AQUÍ NOS DESVIAMOS, NOS VAMOS POR ARRIBA YA",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013906.MP4",
+      "in": 0,
+      "out": 18.49,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013907.MP4",
+      "in": 0,
+      "out": 29.0,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "EMPEZAMOS A SUBIR, SON LAS 10 EN PUNTO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013908.MP4",
+      "in": 1,
+      "out": 31,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude",
+      "pull_quote": "AH BUENO, ESTABA BIEN",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013909.MP4",
+      "in": 120,
+      "out": 150,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 3,
+      "pull_quote": "OK, VAMOS PARA SAN ISIDRO ENTONCES. SAN ISIDRO DE TARRAZU",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013910.MP4",
+      "in": 0,
+      "out": 31.1,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013911.MP4",
+      "in": 8,
+      "out": 38,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2,
+      "pull_quote": "PERO MOTERO EL CAMINO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013912.MP4",
+      "in": 190,
+      "out": 205.81,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013913.MP4",
+      "in": 83,
+      "out": 113,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "key_moment",
+      "_multi_dim_dims": 2
+    },
+    {
+      "src": "GX013914.MP4",
+      "in": 23,
+      "out": 53,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": " (auto: ventana alrededor pico CIN)",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013915.MP4",
+      "in": 0,
+      "out": 14.88,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "EL PISTO NUNCA DEFRAUDA CON ESO, ESTÁ FRÍO FRÍO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013916.MP4",
+      "in": 0,
+      "out": 23.92,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    }
+  ],
+  "output": "vlog_v3_untitled.mp4"
+}
