@@ -32,7 +32,7 @@ Para cada clip importante (no necesitas todos), llenar:
 
 **Tip**: copiá ejemplo real para estilo:
 ```bash
-cp examples/annotation_example_los_santos_quepos.yaml mi_ejemplo.yaml
+cp examples/annotation_example_montana.yaml mi_ejemplo.yaml
 # Léelo y usá como referencia
 ```
 
@@ -101,7 +101,7 @@ Aquí es donde Claude se involucra activamente:
    > "Construí el timeline_v3 para este viaje basado en mi clip_annotation.yaml + cross_reference output"
 
 2. Claude escribe `scripts/build_timeline_v3.py` custom para tu viaje:
-   - Usa ejemplo: `examples/build_timeline_los_santos_quepos.py`
+   - Usa ejemplo: `examples/build_timeline_montana.py`
    - Adapta clips, timestamps, pull-quotes a TU material
 
 3. Ejecutar:

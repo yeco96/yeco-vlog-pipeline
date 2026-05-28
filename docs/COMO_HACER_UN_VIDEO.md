@@ -440,7 +440,7 @@ Cada campo auto-llenado lleva `_auto: true`. El humano:
 5. Define `privacidad.no_mostrar_clips`
 6. Quita el `_auto: true` de los que validó
 
-Si el draft no es bueno, el humano puede partir de `templates/clip_annotation.yaml` en blanco o `examples/annotation_example_los_santos_quepos.yaml`.
+Si el draft no es bueno, el humano puede partir de `templates/clip_annotation.yaml` en blanco o `examples/annotation_example_montana.yaml`.
 
 **Mínimo crítico que el humano DEBE proveer aunque sea**:
 - `meta.viaje` (afecta nombre del output)
