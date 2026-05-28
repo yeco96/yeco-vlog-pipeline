@@ -286,6 +286,39 @@ scripts:
     depends_on: []
     duration_estimate: 10
 
+  build_reels_timeline:
+    one_line: "Sprint 4: timeline para Instagram Reels (30-60s, hook 0.5-1s, repeat climax al final)"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/clip_annotation.yaml"
+    outputs: ["projects/<viaje>/work/timeline_reels_<viaje>.json"]
+    depends_on: ["score_adrenaline"]
+    duration_estimate: 1
+
+  build_tiktok_timeline:
+    one_line: "Sprint 4: timeline para TikTok (15-30s, cortes 1.0-1.5s, placeholder trending sound)"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/clip_annotation.yaml"
+    outputs: ["projects/<viaje>/work/timeline_tiktok_<viaje>.json"]
+    depends_on: ["score_adrenaline"]
+    duration_estimate: 1
+
+  compile_bestof_cross_viaje:
+    one_line: "Sprint 4: best-of compilation top adrenaline cross-viaje (anual reel / showreel sponsors)"
+    phase: utility
+    inputs: ["projects/*/work/adrenaline.json", "projects/*/raw/*.MP4"]
+    outputs: ["projects/_bestof_<fecha>/work/timeline.json", "projects/_bestof_<fecha>/raw/<viaje>__<clip>"]
+    depends_on: ["score_adrenaline"]
+    duration_estimate: 2
+    flags:
+      - "--cuts N: total cortes (default 30)"
+      - "--threshold N: min score (default 35)"
+      - "--max-per-viaje N: diversidad (default 4)"
+      - "--name <slug>: nombre custom (default _bestof_YYYY-MM-DD)"
+
   convert_to_shorts:
     one_line: "16:9 → 9:16 con técnica de fondo blureado"
     phase: assets

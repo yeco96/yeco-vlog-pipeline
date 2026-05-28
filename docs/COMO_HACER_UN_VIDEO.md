@@ -158,6 +158,9 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `convert_to_shorts.py` | Vertical 9:16 con blur background (legacy) |
 | `auto_reframe_shorts.py` | Vertical inteligente: cv2 tracker sigue motion centroid (mejor que blur) |
 | `build_shorts_timeline.py` | Timeline reducido para Shorts (60-90s de los mejores) |
+| `build_reels_timeline.py` | **Sprint 4**: timeline para Instagram Reels (30-60s sweet spot). Hook 0.5-1s, cortes 1.5-2s, repeat climax al final. Render `render_v3 --target=shorts` + `auto_reframe_shorts` |
+| `build_tiktok_timeline.py` | **Sprint 4**: timeline para TikTok (15-30s). Cortes 1.0-1.5s con speed 1.2x en hook. Placeholder `music_trending_TBD.mp3` — humano descarga trending del día |
+| `compile_bestof_cross_viaje.py` | **Sprint 4**: top adrenaline de TODOS los proyectos. Diversidad max-per-viaje. Hardlinks raws en `projects/_bestof_<fecha>/raw/`. Útil para anual reel / showreel sponsors |
 | `burn_subtitles_shorts.py` | Hardcode subtítulos en Shorts vertical |
 | `generate_youtube_description.py` | Descripción YouTube con chapters mm:ss + hashtags + atribuciones |
 | `build_text_overlays.py` | PNG sequences kinetic typography (lower_third / title_kinetic / pull_quote) |
