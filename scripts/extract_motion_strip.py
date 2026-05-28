@@ -10,9 +10,14 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 import cv2
 import numpy as np
 
-PROJ_ROOT = os.environ.get("VLOG_PROJECT_ROOT", r"C:\Users\Usuario\Videos\video")
-RAW_DIR = os.path.join(PROJ_ROOT, "raw")
-WORK_DIR = os.path.join(PROJ_ROOT, "work")
+import argparse
+from pathlib import Path
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", help="Path al proyecto (projects/<viaje>)")
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+WORK_DIR = str(PROJECT_DIR / "work")
 STRIP_DIR = os.path.join(WORK_DIR, "strips")
 os.makedirs(STRIP_DIR, exist_ok=True)
 

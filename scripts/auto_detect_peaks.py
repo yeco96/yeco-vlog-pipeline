@@ -25,9 +25,14 @@ except ImportError:
     print("[ERR] Falta librosa. Instalar: pip install librosa")
     sys.exit(1)
 
-PROJ_ROOT = os.environ.get("VLOG_PROJECT_ROOT", r"C:\Users\Usuario\Videos\video")
-RAW_DIR = os.path.join(PROJ_ROOT, "raw")
-WORK_DIR = os.path.join(PROJ_ROOT, "work")
+import argparse
+from pathlib import Path
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", help="Path al proyecto (projects/<viaje>)")
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+WORK_DIR = str(PROJECT_DIR / "work")
 OUT = os.path.join(WORK_DIR, "peak_moments.json")
 
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"

@@ -21,9 +21,14 @@ except ImportError:
     print("[ERR] Falta scenedetect. Instalar: pip install scenedetect[opencv]")
     sys.exit(1)
 
-PROJ_ROOT = os.environ.get("VLOG_PROJECT_ROOT", r"C:\Users\Usuario\Videos\video")
-RAW_DIR = os.path.join(PROJ_ROOT, "raw")
-WORK_DIR = os.path.join(PROJ_ROOT, "work")
+import argparse
+from pathlib import Path
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", help="Path al proyecto (projects/<viaje>)")
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+WORK_DIR = str(PROJECT_DIR / "work")
 OUT_DIR = os.path.join(WORK_DIR, "scenes")
 os.makedirs(OUT_DIR, exist_ok=True)
 

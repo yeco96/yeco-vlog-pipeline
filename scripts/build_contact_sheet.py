@@ -1,11 +1,20 @@
 """Genera contact sheet con todos los thumbnails para validar orientacion.
-Cada thumb: si CV dice upside-down, ya se muestra rotado 180 (asi se ve como va a quedar)."""
-import os, sys, json, io
+Cada thumb: si CV dice upside-down, ya se muestra rotado 180 (asi se ve como va a quedar).
+
+Uso:
+  python scripts/build_contact_sheet.py projects/<viaje>
+"""
+import os, sys, json, io, argparse
+from pathlib import Path
 import cv2, numpy as np
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-FRAMES_DIR = r"C:\Users\Usuario\Videos\video\work\orient_frames"
-RAW_DIR    = r"C:\Users\Usuario\Videos\video\raw"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", help="Path al proyecto (projects/<viaje>)")
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+FRAMES_DIR = str(PROJECT_DIR / "work" / "orient_frames")
+RAW_DIR    = str(PROJECT_DIR / "raw")
 
 # Cargar resultados CV (recomputar votos a partir de los samples ya extraidos)
 def detect_from_frame(img):
@@ -61,7 +70,7 @@ for idx, (name, img, is_up, votes) in enumerate(items):
     cv2.putText(sheet, label, (x+PAD+4, y+TH+PAD+20), cv2.FONT_HERSHEY_SIMPLEX,
                 0.5, color, 1, cv2.LINE_AA)
 
-out = r"C:\Users\Usuario\Videos\video\work\contact_sheet_orientation.jpg"
+out = str(PROJECT_DIR / "work" / "contact_sheet_orientation.jpg")
 cv2.imwrite(out, sheet, [int(cv2.IMWRITE_JPEG_QUALITY), 85])
 print(f"Contact sheet: {out}  ({sheet.shape[1]}x{sheet.shape[0]})")
 print(f"{len(items)} clips | {sum(1 for _,_,u,_ in items if u)} predichos como FLIP, {sum(1 for _,_,u,_ in items if not u)} OK")
