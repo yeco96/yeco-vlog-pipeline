@@ -188,6 +188,8 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `archive_project.py` | Mover proyecto cerrado a archive/ |
 | `cleanup_workspace.py` | Limpia work/ root, mantiene per-project |
 | `summarize_channel.py` | Audit de los videos del canal (yt-dlp metadata) |
+| `youtube_metrics_import.py` | **Sprint 5**: importa CSV de YouTube Studio (audience retention + overview, sin OAuth). Detecta drop-off cliffs. `--link-viaje` asocia al proyecto |
+| `feedback_loop_adjust.py` | **Sprint 5**: analiza métricas importadas y sugiere ajustes a `config/style_profile.yaml` (hook score min, reel cuts, gap threshold). NO auto-aplica |
 | `setup_environment.py` | Setup deps + fonts + LUT (una sola vez) |
 | `pipeline_dashboard.py` | **Sprint 3**: tabla con estado de TODOS los viajes (lee projects/*/status.yaml) — stage % outputs decisions last_update. `--filter render`, `--json`, `--verbose` |
 | `query_decisions.py` | **Sprint 3**: audit del decision log distribuido. Filtros: `--viaje`, `--phase`, `--made-by ai\|human`, `--grep <text>`, `--since YYYY-MM-DD`. Reporta agrupado por viaje + stats por fase/autor |
@@ -753,6 +755,27 @@ python scripts/pipeline_dashboard.py --filter render --verbose
 python scripts/query_decisions.py --viaje <X>     # auditoría decisiones
 python scripts/query_decisions.py --made-by ai    # solo lo que decidió AI
 ```
+
+---
+
+## 🔁 Feedback loop YouTube (Sprint 5)
+
+Cierra el ciclo: data de videos publicados → ajustes al `style_profile`.
+
+```bash
+# 1. Exportar CSV desde YouTube Studio > Analytics > tu video
+#    Audience retention → ··· menu → Export → CSV
+# 2. Mover a data/yt_metrics/raw/<video_id>_retention.csv
+# 3. Importar
+python scripts/youtube_metrics_import.py <video_id> --link-viaje <viaje>
+
+# 4. Después de tener 3+ videos importados:
+python scripts/feedback_loop_adjust.py --write-report
+# Sugiere ajustes a hook.min_score, intro.reel_cuts, pacing.gap_threshold_s
+# basado en patrones de drop-off observados.
+```
+
+`data/yt_metrics/` está gitignored (métricas privadas del canal).
 
 ---
 

@@ -724,6 +724,32 @@ scripts:
     depends_on: []
     duration_estimate: 1
 
+  youtube_metrics_import:
+    one_line: "Sprint 5: importa CSV YouTube Studio (retention + overview, sin OAuth). Detecta drop-off cliffs"
+    phase: utility
+    inputs:
+      - "data/yt_metrics/raw/<video_id>_retention.csv (export de YouTube Studio)"
+      - "data/yt_metrics/raw/<video_id>_overview.csv (opcional)"
+    outputs:
+      - "data/yt_metrics/<video_id>.json"
+      - "projects/<viaje>/status.yaml (con --link-viaje, agrega metrics.youtube)"
+    depends_on: []
+    duration_estimate: 1
+    flags:
+      - "--link-viaje <slug>: asocia métricas al proyecto"
+      - "--list-pending: lista CSVs sin procesar"
+
+  feedback_loop_adjust:
+    one_line: "Sprint 5: analiza métricas y sugiere ajustes a style_profile.yaml. NO auto-aplica"
+    phase: utility
+    inputs: ["data/yt_metrics/*.json"]
+    outputs: ["stdout (reporte) | data/yt_metrics/recommendations_<fecha>.md (con --write-report)"]
+    depends_on: ["youtube_metrics_import"]
+    duration_estimate: 1
+    flags:
+      - "--last N: solo últimos N videos"
+      - "--write-report: guarda reporte .md"
+
   suggest_titles:
     one_line: "5 propuestas de título estilo @yecoCR aprendiendo de hits del canal + clip_annotation"
     phase: utility

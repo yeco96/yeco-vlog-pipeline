@@ -121,6 +121,9 @@ credentials*.json
 filter_complex*.txt
 chapters*.txt
 
+# === YOUTUBE METRICS (privado del canal — no commitear) ===
+data/yt_metrics/
+
 # === CLAUDE: commitear settings.json (permisos del proyecto), ignorar el resto ===
 .claude/*
 !.claude/settings.json
