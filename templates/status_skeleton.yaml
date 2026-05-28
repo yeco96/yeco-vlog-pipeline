@@ -45,12 +45,19 @@ last_render_seconds: null        # duracion del ultimo render (para estimar el p
 # - REVIEW: AI recomienda, humano confirma o corrige
 # - APPROVE: humano debe aprobar explicitamente
 approval_gates:
-  - id: G1_CLIMAX_COLD_OPEN
+  - id: G0_FIRST_90S
     phase: 5
     level: REVIEW
     status: pending              # pending | approved | rejected
     decided_by: null             # human | ai | null
     decided_at: null             # ISO datetime | null
+    notes: ""                    # OPENING_90S_PRO: hook score >= min, sin CTA <60s, cold open <= cap, title temprano
+  - id: G1_CLIMAX_COLD_OPEN
+    phase: 5
+    level: REVIEW
+    status: pending
+    decided_by: null
+    decided_at: null
     notes: ""
   - id: G2_EPISODE_STRUCTURE
     phase: 5

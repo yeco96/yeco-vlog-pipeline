@@ -140,6 +140,52 @@ duration:
   shorts_target_s: 60
   shorts_max_s: 90
 
+# ─── Apertura 0-90s — OPENING_90S_PRO ───────────────────────────────
+# Receta editorial completa en docs/OBJETIVO.md § "Formato de apertura".
+# La AI valida estos checks vía validate_upload_readiness.py.
+opening_90s:
+  # 5 segmentos. Los marcados required=false se saltean si el viaje no
+  # los justifica (ej. viaje sin brand intro establecido aún).
+  segments:
+    cold_open:
+      start_s: 0
+      end_s: 20
+      required: true
+      content: "Micro-conflicto real del episodio (3-5 cortes top adrenaline)"
+      script: "build_highlight_intro.py"
+    narrative_promise:
+      start_s: 20
+      end_s: 30
+      required: true
+      content: "Promesa narrativa: qué pasó hoy y por qué importa. Overlay título o voz."
+    brand_intro:
+      start_s: 30
+      end_s: 33
+      required: false                    # opt-in, NO default
+      max_duration_s: 3
+      content: "Título grande emerge sobre plano en movimiento. Sin logo de >3s."
+    talking_head:
+      start_s: 33
+      end_s: 70
+      required: true
+      content: "Yeco a cámara o voz: ruta, compañeros, objetivo, riesgo real"
+    chronological_start:
+      start_s: 70
+      end_s: 90
+      required: true
+      content: "Arranca la cronología estricta del viaje"
+  # Reglas duras (validate_upload_readiness emite ❌ si se rompen)
+  hard_rules:
+    no_branding_over_s: 4                # logo/brand motion no >4s
+    no_cta_before_s: 60                  # "suscribite"/"like" prohibido <60s
+    no_recap_over_s: 12                  # si es serie, recap del cap previo <12s
+    cold_open_must_have_payoff: true     # si abre con caída, debe verse después
+  # Gate G0_FIRST_90S (warn por defecto; block opcional)
+  gate:
+    enabled: true
+    blocks_publish: false                # warn fuerte, no bloquea aún
+    min_hook_score: 70                   # de score_hook_strength.py
+
 # ─── YouTube description / SEO ──────────────────────────────────────
 youtube:
   hashtags_min: 4

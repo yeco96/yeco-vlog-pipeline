@@ -152,7 +152,63 @@ Detalle por referente en `editorial/REFERENCE_CREATORS.md`.
 
 ---
 
-## 6. Implicancias prácticas (qué cambiar en el pipeline)
+## 6. Formato de apertura — OPENING_90S_PRO
+
+Estándar editorial para los primeros 90 segundos de cada vlog. Surge de
+auditar la caída de retención del § 3 (Cold open largo en videos nuevos:
+"trailer Netflix" castigado) y combinar lo que funciona en Charly
+(historia primero) + Itchy Boots (objetivo del episodio claro en 30s).
+
+Los 5 segmentos son **rango**, no rígidos. Lo que no se puede mover son
+las **reglas duras**.
+
+### Estructura por segmento
+
+| # | Tiempo | Segmento | Contenido | Required |
+|---|---|---|---|---|
+| 1 | 0–20s | Cold open | Micro-conflicto real del episodio (3-5 cortes top adrenaline). Sin contexto largo. Ya implementado por `build_highlight_intro.py` | ✅ |
+| 2 | 20–30s | Promesa narrativa | Una frase clara: "qué pasó hoy y por qué importa". Overlay título o voz del rider | ✅ |
+| 3 | 30–33s | Brand intro | Título grande emerge sobre plano en movimiento. **Máximo 3s.** Opt-in mientras no haya identidad de motion graphics establecida | ❌ opcional |
+| 4 | 33–70s | Talking head | Yeco a cámara o voz crudo: ruta, compañeros, objetivo del día, riesgo real | ✅ |
+| 5 | 70–90s | Cronología arranca | Primer evento real del viaje en orden estricto cronológico | ✅ |
+
+### Reglas duras (NO negociables)
+
+1. **Brand intro ≤4s.** Si tenés motion del logo, no más de 4s antes de devolver acción.
+2. **CTA prohibido antes de 60s.** Nada de "suscribite", "dale like", "comentá" en el primer minuto. Te castiga retención.
+3. **Recap ≤12s** si el video es capítulo 2+ de una serie. Más recap mata retención nueva.
+4. **Cold open debe tener payoff** en el episodio. Si abrís con caída, esa caída se ve después en su contexto. Sino es trampa al espectador.
+5. **Cronología estricta después de 90s.** El cold open es la única licencia de mostrar-fuera-de-orden. El resto va lineal.
+
+### Por qué este formato y no "trailer Netflix"
+
+El audit del canal (§ 3) mostró que los videos 2025+ que abren con
+trailer cinematográfico de 50+s pierden -46 puntos de retención entre
+5s y 90s. Los videos 2021 (mejor retención) mostraban título a los 2-7s.
+En YouTube no hay suscripción cautiva — si no enganchás en los primeros
+segundos, te van.
+
+### Implementación
+
+| Componente | Lugar |
+|---|---|
+| Defaults numéricos (timings, gates) | `config/style_profile.yaml § opening_90s` |
+| Receta operativa paso a paso | `COMO_HACER_UN_VIDEO.md § Fase 5b` |
+| Validación automática | `scripts/validate_upload_readiness.py` (warn fuerte si no pasa) |
+| Override per-viaje | `templates/style_override.yaml` § "OPENING_90S overrides" |
+
+### Excepciones legítimas
+
+- **Viaje contemplativo sin picos** (estilo poas): `--cuts 3` en
+  highlight_intro + `min_hook_score: 60` en override
+- **Capítulo 2+ de serie**: permitir `no_recap_over_s: 15`
+- **Viaje con sponsor real**: activar `brand_intro.required: true`
+
+Cualquier excepción debe documentarse en `status.yaml.overrides` con razón.
+
+---
+
+## 7. Implicancias prácticas (qué cambiar en el pipeline)
 
 Estas son las traducciones operativas del norte. Cada una toca un doc o
 script concreto.
@@ -176,7 +232,7 @@ script concreto.
 
 ---
 
-## 7. Qué falta para cerrar el norte
+## 8. Qué falta para cerrar el norte
 
 - Conectar YouTube Studio para llenar las métricas "desconocido" en § 1.
 - Auditar la edición real de 3 hits (Hotel Río Negro 2025, Nicoya 2024,

@@ -235,10 +235,13 @@ Cuando una AI tiene que elegir, seguir estos árboles. Si la decisión no cae en
 ```
 ¿Cambio de capítulo / acto?
 ├── SÍ → xfade 1s (timeline: chapter boundary)
+│         OPT-IN: timeline.xfade_chapters: true + xfade_chapters_duration_s: 1.0
+│         render_v3 agrupa clips por chapter, concat per-chapter + xfade boundary.
+│         Comprime tiempo total en (n_chapters-1) × xfade_dur.
 └── NO → ¿Es momento dramático que necesita respiro?
          ├── SÍ → cut directo + black fade 0.3s
          └── NO → ¿Hay voz que continúa?
-                  ├── SÍ → J-cut (audio del siguiente entra 0.3s antes)
+                  ├── SÍ → J-cut (audio del siguiente entra 0.3s antes — TODO render_v3)
                   └── NO → cut simple
 ```
 
@@ -595,6 +598,33 @@ decisions:
     rationale: "<top adrenaline / matches narrative arc / etc>"
     made_by: human
 ```
+
+### Fase 5b — Pulido de apertura (OPENING_90S_PRO)
+
+Los primeros 90 segundos deciden retención. Estándar editorial completo
+en `OBJETIVO.md § 6`. Cadena fija a correr **siempre** post-Fase 5:
+
+```bash
+python scripts/build_highlight_intro.py <viaje> --cuts 8 --cut-duration 1.2 --write --force
+python scripts/auto_populate_overlays.py projects/<viaje>/work/timeline_v3_<viaje>.json
+python scripts/music_scheduler.py <viaje> --write --force
+python scripts/sfx_mapper.py <viaje> --write --force --impact-threshold 45
+python scripts/snap_sfx_to_beats.py <viaje> --write --max-snap 0.25
+python scripts/assign_ambient_track.py <viaje> --write --force
+python scripts/score_hook_strength.py <viaje> --verbose
+python scripts/validate_upload_readiness.py <viaje>
+```
+
+`score_hook_strength` debe dar ≥70. Si <70, iterá el highlight intro
+(cambiar `--cuts` o picar otro adrenaline threshold) hasta que enganche.
+
+Validaciones 0-90s automáticas en `validate_upload_readiness.py`:
+- ✅ Cold open (highlight_intro) presente 0-20s
+- ✅ Title overlay temprano (≤33s)
+- ⚠️ CTA "suscribite/like" NO debe aparecer en SRT antes de 60s
+- ⚠️ Hook score ≥ `style_profile.opening_90s.gate.min_hook_score`
+
+Si pasa todo + hook ≥70 → gate G0_FIRST_90S = done en `status.yaml`.
 
 ### Fase 6 — Validar pacing (10 seg)
 

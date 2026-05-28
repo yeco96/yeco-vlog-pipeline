@@ -324,6 +324,86 @@ def main():
     else:
         results.append(check("Timeline existe", False, "no encontrado"))
 
+    # --- OPENING_90S_PRO checks ----------------------------------------------
+    # Estándar editorial completo en docs/OBJETIVO.md § 6.
+    # Defaults en config/style_profile.yaml § opening_90s.
+    opening_cfg = sp.get("opening_90s") if 'sp' in dir() else load_style_profile().get("opening_90s") or {}
+    if opening_cfg:
+        gate_cfg = opening_cfg.get("gate") or {}
+        rules = opening_cfg.get("hard_rules") or {}
+        gate_blocks = gate_cfg.get("blocks_publish", False)
+
+        # 1) CTA prohibido antes de N segundos (parse SRT)
+        no_cta_before_s = rules.get("no_cta_before_s", 60)
+        srt_files_check = list((pdir / "output").glob("*.srt")) if (pdir / "output").exists() else []
+        if srt_files_check:
+            srt_text = srt_files_check[0].read_text(encoding="utf-8", errors="ignore")
+            cta_violation = None
+            # Parse bloques: "HH:MM:SS,mmm --> HH:MM:SS,mmm\ntext"
+            blocks = re.split(r"\n\s*\n", srt_text.strip())
+            for blk in blocks:
+                m = re.search(r"(\d{2}):(\d{2}):(\d{2}),", blk)
+                if not m:
+                    continue
+                t_start = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+                if t_start >= no_cta_before_s:
+                    break
+                # Buscar CTA en el texto del bloque
+                if re.search(r"suscr[íi]b|d[aá]le like|comenta(?:r|los)|sub[ei]rse al canal", blk, re.I):
+                    cta_violation = t_start
+                    break
+            if cta_violation is not None:
+                results.append(check(
+                    f"Sin CTA en primeros {no_cta_before_s}s",
+                    False if gate_blocks else "warn",
+                    f"CTA detectado a {cta_violation}s en SRT"
+                ))
+            else:
+                results.append(check(f"Sin CTA en primeros {no_cta_before_s}s", True, ""))
+
+        # 2) Hook strength gate (corre score_hook_strength como subprocess)
+        min_hook = gate_cfg.get("min_hook_score", 70)
+        try:
+            r = subprocess.run(
+                [sys.executable, str(PROJ / "scripts" / "score_hook_strength.py"), args.viaje],
+                capture_output=True, text=True, timeout=30, encoding="utf-8"
+            )
+            m = re.search(r"Hook strength:\s+(\d+)/100", r.stdout)
+            if m:
+                hook_score = int(m.group(1))
+                ok_hook = hook_score >= min_hook
+                results.append(check(
+                    f"Hook strength >= {min_hook}",
+                    True if ok_hook else ("warn" if not gate_blocks else False),
+                    f"score {hook_score}/100"
+                ))
+            else:
+                results.append(check(f"Hook strength >= {min_hook}", "warn", "no se pudo medir"))
+        except Exception as e:
+            results.append(check(f"Hook strength >= {min_hook}", "warn", f"error: {e}"))
+
+        # 3) Brand intro respeta max_duration_s (si activado)
+        brand_cfg = (opening_cfg.get("segments") or {}).get("brand_intro") or {}
+        if brand_cfg.get("required") and tl_path:
+            max_brand_s = brand_cfg.get("max_duration_s", 3)
+            brand_clips = [c for c in tl.get("clips", []) if c.get("act") == "brand_intro"]
+            if brand_clips:
+                brand_dur = sum(
+                    max(float(c.get("out", 0)) - float(c.get("in", 0)), 0.0) / float(c.get("speed", 1) or 1)
+                    for c in brand_clips
+                )
+                ok_brand = brand_dur <= max_brand_s
+                results.append(check(
+                    f"Brand intro <= {max_brand_s}s",
+                    True if ok_brand else False,
+                    f"{brand_dur:.1f}s (cap {max_brand_s}s)"
+                ))
+            else:
+                results.append(check(
+                    f"Brand intro requerido", "warn",
+                    "ningun clip con act=brand_intro (override pide required=true)"
+                ))
+
     # --- SRT ------------------------------------------------------------------
     srt_files = list((pdir / "output").glob("*.srt")) if (pdir / "output").exists() else []
     if srt_files:

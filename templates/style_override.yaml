@@ -51,3 +51,15 @@ schema_version: 1
 #   bilingual_mix: false
 
 # canal_descripcion: "Special — Cerro Chirripó hike"   # solo para specials
+
+# ─── Apertura 0-90s — OPENING_90S_PRO overrides ─────────────────────
+
+# opening_90s:
+#   segments:
+#     brand_intro:
+#       required: true              # activar brand intro (cuando exista motion)
+#       max_duration_s: 4
+#   hard_rules:
+#     no_recap_over_s: 15           # si es serie cap 2+, permitir recap más largo
+#   gate:
+#     min_hook_score: 60            # bar más bajo (viaje sin picos adrenalina)
