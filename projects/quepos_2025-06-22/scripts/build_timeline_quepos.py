@@ -8,7 +8,17 @@ Target ~12-13 min, 1080p H264 CRF 23.
 import json
 from pathlib import Path
 
-OUT = Path(r"C:\Users\Usuario\Videos\video\work\timeline_v3_quepos.json")
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
+
+OUT = WORK / "timeline_v3_quepos.json"
 
 clips = [
     # ============ COLD OPEN (0:00-0:25) ============

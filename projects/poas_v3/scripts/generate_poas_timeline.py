@@ -13,7 +13,6 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 PROJ = Path(r"C:\Users\Usuario\Videos\video")
 POAS_DIR = PROJ / "projects" / "poas_2022-02-20"
-WORK = PROJ / "work"
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 LUT_RAW = PROJ / "reference" / "luts" / "yecoCR_Orange_and_teal.cube"
 
@@ -26,6 +25,16 @@ REMOTION_DIR.mkdir(exist_ok=True)
 
 LUT_REL_DST = REMOTION_DIR / "public" / "data" / "lut.cube"
 import shutil
+
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
 if not LUT_REL_DST.exists():
     shutil.copy2(LUT_RAW, LUT_REL_DST)
 LUT_FOR_FFMPEG = "projects/poas_v2_remotion/public/data/lut.cube"  # relative from cwd

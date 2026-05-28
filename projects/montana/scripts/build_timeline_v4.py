@@ -7,7 +7,13 @@
 """
 import json
 from pathlib import Path
-WORK = Path(r"C:\Users\Usuario\Videos\video\work")
+
+# === PATH BOILERPLATE (self-contained project) ===
+HERE = Path(__file__).resolve().parent          # projects/montana/scripts/
+PROJECT_DIR = HERE.parent                        # projects/montana/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
 orient = json.loads((WORK/"orientation_final.json").read_text(encoding='utf-8'))
 
 def rot(name, override=None):

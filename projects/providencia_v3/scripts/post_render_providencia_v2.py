@@ -12,6 +12,16 @@ from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 from PIL import Image, ImageDraw, ImageFont
 
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
+
 PROJ = Path(__file__).resolve().parent.parent
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 FONT_TITLE = PROJ / "reference" / "fonts" / "BebasNeue-Regular.ttf"
@@ -20,7 +30,6 @@ FONT_BADGE = PROJ / "reference" / "fonts" / "Anton-Regular.ttf"
 V2_DIR = PROJ / "projects" / "providencia_v2_remotion"
 VLOG = V2_DIR / "output" / "providencia_v2.mp4"
 OUT = V2_DIR / "output"
-WORK = PROJ / "work"
 TR = WORK / "transcripts"
 TR_V3 = WORK / "transcripts_v3"
 

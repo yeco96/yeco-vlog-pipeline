@@ -7,6 +7,16 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 import subprocess
 
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
+
 PROJ = Path(r"C:\Users\Usuario\Videos\video")
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 
@@ -47,7 +57,7 @@ def main(vlog_path=None, t_sec=None):
         vlog_path = PROJ / "raw" / "GX012994.MP4"
         t_sec = t_sec or 12
 
-    work = PROJ / "work" / "thumb_work"
+    work = WORK / "thumb_work"
     work.mkdir(exist_ok=True)
     frame_path = work / "frame.jpg"
     # Frame del vlog renderizado: a los 600s tenemos paisaje con palmera Quepos

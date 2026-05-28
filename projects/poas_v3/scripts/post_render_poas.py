@@ -4,6 +4,15 @@ from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 from PIL import Image, ImageDraw, ImageFont
 
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
 PROJ = Path(__file__).resolve().parent.parent
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 FONT_TITLE = PROJ / "reference" / "fonts" / "BebasNeue-Regular.ttf"
@@ -12,7 +21,6 @@ FONT_BADGE = PROJ / "reference" / "fonts" / "Anton-Regular.ttf"
 V2_DIR = PROJ / "projects" / "poas_v2_remotion"
 VLOG = V2_DIR / "output" / "poas_v2.mp4"
 OUT = V2_DIR / "output"
-WORK = PROJ / "work"
 TR = WORK / "transcripts"
 
 
@@ -162,6 +170,7 @@ def main():
     seg_ts = (V2_DIR / "src" / "segments.ts").read_text(encoding='utf-8')
     # naive parsing: each { id: ... , duration_s: ... }
     import re
+
     segments = []
     pattern = re.compile(r"\{\s*id:\s*'([^']+)',\s*duration_s:\s*(\d+)(?:,\s*chapter_title:\s*'([^']+)')?")
     for m in pattern.finditer(seg_ts):

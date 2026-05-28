@@ -10,13 +10,21 @@ from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 from PIL import Image, ImageDraw, ImageFont
 
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
+
 PROJ = Path(r"C:\Users\Usuario\Videos\video")
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 LUT_PATH = PROJ / "reference" / "luts" / "yecoCR_Orange_and_teal.cube"
 FONT_TITLE = PROJ / "reference" / "fonts" / "BebasNeue-Regular.ttf"
 FONT_BADGE = PROJ / "reference" / "fonts" / "Anton-Regular.ttf"
-
-WORK = PROJ / "work"
 OUT  = PROJ / "output"
 VLOG = OUT / "vlog_v3_Quepos.mp4"
 

@@ -19,8 +19,13 @@ from pathlib import Path
 from collections import defaultdict
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-WORK = Path(r"C:\Users\Usuario\Videos\video\work")
-RAW  = Path(r"C:\Users\Usuario\Videos\video\raw")
+# === PATH BOILERPLATE (self-contained project) ===
+HERE = Path(__file__).resolve().parent          # projects/montana/scripts/
+PROJECT_DIR = HERE.parent                        # projects/montana/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+RAW = Path(r"C:\Users\Usuario\Videos\video\raw")  # active raw/ at repo root (hardlinks)
 
 def load(p): return json.loads((WORK/p).read_text(encoding='utf-8')) if (WORK/p).exists() else None
 

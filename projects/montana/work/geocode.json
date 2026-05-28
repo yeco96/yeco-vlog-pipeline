@@ -1,429 +1,1108 @@
 {
-  "GX012968": {
-    "lat": 9.6219794,
-    "lon": -83.831602,
-    "place": "San Isidro",
-    "admin": "",
-    "display": "San Isidro, El Guarco, Cartago, 30802, Costa Rica"
+  "GX011760": {
+    "lat": 10.1691036,
+    "lon": -84.315399,
+    "place": "Sarchí Norte",
+    "admin": "Alajuela",
+    "display": "Sarchí Norte, Sarchí, Alajuela, 21201, Costa Rica"
   },
-  "GX012969": {
-    "lat": 9.6219794,
-    "lon": -83.831602,
-    "place": "San Isidro",
-    "admin": "",
-    "display": "San Isidro, El Guarco, Cartago, 30802, Costa Rica"
+  "GX011761": {
+    "lat": 10.2241169,
+    "lon": -84.28904,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012970": {
-    "lat": 9.6902937,
-    "lon": -84.029543,
-    "place": "San Pablo",
-    "admin": "",
-    "display": "San Pablo, León Cortés Castro, San José, 12001, Costa Rica"
+  "GX011762": {
+    "lat": 10.2241082,
+    "lon": -84.28905,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012971": {
-    "lat": 9.7358772,
-    "lon": -84.0722812,
-    "place": "San Andrés",
-    "admin": "",
-    "display": "San Andrés, León Cortés Castro, San José, 12002, Costa Rica"
+  "GX011763": {
+    "lat": 10.2240967,
+    "lon": -84.2890657,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012972": {
-    "lat": 9.7507246,
-    "lon": -84.1056529,
-    "place": "Monterrey",
-    "admin": "",
-    "display": "Monterrey, Aserrí, San José, 10606, Costa Rica"
+  "GX011764": {
+    "lat": 10.2240991,
+    "lon": -84.2890553,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012973": {
-    "lat": 9.7507246,
-    "lon": -84.1056529,
-    "place": "Monterrey",
-    "admin": "",
-    "display": "Monterrey, Aserrí, San José, 10606, Costa Rica"
+  "GX011765": {
+    "lat": 10.2241105,
+    "lon": -84.2889901,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012974": {
-    "lat": 9.7507246,
-    "lon": -84.1056529,
-    "place": "Monterrey",
-    "admin": "",
-    "display": "Monterrey, Aserrí, San José, 10606, Costa Rica"
+  "GX011766": {
+    "lat": 10.2139726,
+    "lon": -84.2837566,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012975": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011767": {
+    "lat": 10.2139702,
+    "lon": -84.2836722,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012976": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011768": {
+    "lat": 10.2139702,
+    "lon": -84.2836722,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012977": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011769": {
+    "lat": 10.20772,
+    "lon": -84.2720329,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012978": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011771": {
+    "lat": 10.2077641,
+    "lon": -84.2714397,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012979": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011772": {
+    "lat": 10.2006752,
+    "lon": -84.2503802,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012980": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011773": {
+    "lat": 10.1993677,
+    "lon": -84.2331896,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012981": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011774": {
+    "lat": 10.1993697,
+    "lon": -84.2331921,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012982": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011775": {
+    "lat": 10.1992351,
+    "lon": -84.2332859,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012983": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011776": {
+    "lat": 10.1992194,
+    "lon": -84.2333025,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012984": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011777": {
+    "lat": 10.19867,
+    "lon": -84.2335773,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012985": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011778": {
+    "lat": 10.1986439,
+    "lon": -84.2335947,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012986": {
-    "lat": 9.7758796,
-    "lon": -84.1188923,
-    "place": "San Gabriel",
-    "admin": "",
-    "display": "San Gabriel, Aserrí, San José, 10604, Costa Rica"
+  "GX011789": {
+    "lat": 10.1982596,
+    "lon": -84.2336175,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012987": {
-    "lat": 9.8008108,
-    "lon": -84.2521628,
-    "place": "Guaitil",
-    "admin": "",
-    "display": "Guaitil, Acosta, San José, 11202, Costa Rica"
+  "GX011790": {
+    "lat": 10.1982615,
+    "lon": -84.2335997,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012988": {
-    "lat": 9.8042336,
-    "lon": -84.2614531,
-    "place": "Guaitil",
-    "admin": "",
-    "display": "Guaitil, Acosta, San José, 11202, Costa Rica"
+  "GX011791": {
+    "lat": 10.198268,
+    "lon": -84.2335981,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012989": {
-    "lat": 9.8044145,
-    "lon": -84.2668194,
-    "place": "Guaitil",
-    "admin": "",
-    "display": "Guaitil, Acosta, San José, 11202, Costa Rica"
+  "GX011792": {
+    "lat": 10.1982538,
+    "lon": -84.2335958,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012990": {
-    "lat": 9.8048533,
-    "lon": -84.2835803,
-    "place": "Santiago",
-    "admin": "",
-    "display": "Santiago, Puriscal, San José, 10401, Costa Rica"
+  "GX011793": {
+    "lat": 10.198268,
+    "lon": -84.2335945,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012991": {
-    "lat": 9.8146,
-    "lon": -84.2967148,
-    "place": "Santiago",
-    "admin": "",
-    "display": "Santiago, Puriscal, San José, 10401, Costa Rica"
+  "GX011794": {
+    "lat": 10.1984551,
+    "lon": -84.2335609,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012992": {
-    "lat": 9.8444974,
-    "lon": -84.3145326,
-    "place": "Santiago",
-    "admin": "",
-    "display": "Santiago, Puriscal, San José, 10401, Costa Rica"
+  "GX011804": {
+    "lat": 10.1983542,
+    "lon": -84.2336371,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012993": {
-    "lat": 9.8347079,
-    "lon": -84.3180333,
-    "place": "Mercedes Sur",
-    "admin": "",
-    "display": "Mercedes Sur, Puriscal, San José, 10402, Costa Rica"
+  "GX011805": {
+    "lat": 10.1987754,
+    "lon": -84.2335717,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012994": {
-    "lat": 9.8164049,
-    "lon": -84.3287072,
-    "place": "Candelarita",
-    "admin": "",
-    "display": "Candelarita, Puriscal, San José, 10406, Costa Rica"
+  "GX011817": {
+    "lat": 10.1989373,
+    "lon": -84.2334892,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012995": {
-    "lat": 9.8035709,
-    "lon": -84.3298042,
-    "place": "Candelarita",
-    "admin": "",
-    "display": "Candelarita, Puriscal, San José, 10406, Costa Rica"
+  "GX011819": {
+    "lat": 10.1990167,
+    "lon": -84.2334506,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012996": {
-    "lat": 9.7933824,
-    "lon": -84.3401193,
-    "place": "Candelarita",
-    "admin": "",
-    "display": "Candelarita, Puriscal, San José, 10406, Costa Rica"
+  "GX011820": {
+    "lat": 10.1990209,
+    "lon": -84.2334336,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012997": {
-    "lat": 9.7492996,
-    "lon": -84.3462096,
-    "place": "Candelarita",
-    "admin": "",
-    "display": "Candelarita, Puriscal, San José, 10406, Costa Rica"
+  "GX011821": {
+    "lat": 10.1992497,
+    "lon": -84.2333101,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012998": {
-    "lat": 9.7309948,
-    "lon": -84.35033,
-    "place": "Mercedes Sur",
-    "admin": "",
-    "display": "Mercedes Sur, Puriscal, San José, 10402, Costa Rica"
+  "GX011822": {
+    "lat": 10.1995021,
+    "lon": -84.2333115,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX012999": {
-    "lat": 9.7304168,
-    "lon": -84.3517258,
-    "place": "Mercedes Sur",
-    "admin": "",
-    "display": "Mercedes Sur, Puriscal, San José, 10402, Costa Rica"
+  "GX011823": {
+    "lat": 10.199948,
+    "lon": -84.2340877,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013000": {
-    "lat": 9.7304107,
-    "lon": -84.3517481,
-    "place": "Mercedes Sur",
-    "admin": "",
-    "display": "Mercedes Sur, Puriscal, San José, 10402, Costa Rica"
+  "GX011825": {
+    "lat": 10.1997752,
+    "lon": -84.2351387,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013001": {
-    "lat": 9.6976826,
-    "lon": -84.3479428,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011826": {
+    "lat": 10.2001126,
+    "lon": -84.2374271,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013002": {
-    "lat": 9.6937713,
-    "lon": -84.339367,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011827": {
+    "lat": 10.2002701,
+    "lon": -84.2377496,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013003": {
-    "lat": 9.6937713,
-    "lon": -84.339367,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011828": {
+    "lat": 10.200371,
+    "lon": -84.2380584,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013004": {
-    "lat": 9.6891911,
-    "lon": -84.3329778,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011829": {
+    "lat": 10.200371,
+    "lon": -84.2380584,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013005": {
-    "lat": 9.6706154,
-    "lon": -84.3260135,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011830": {
+    "lat": 10.2008105,
+    "lon": -84.2407073,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013006": {
-    "lat": 9.6592593,
-    "lon": -84.3167035,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011831": {
+    "lat": 10.2008669,
+    "lon": -84.2410706,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013007": {
-    "lat": 9.6592593,
-    "lon": -84.3167035,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011832": {
+    "lat": 10.2008145,
+    "lon": -84.2413453,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013008": {
-    "lat": 9.6041777,
-    "lon": -84.3133868,
-    "place": "Parrita",
-    "admin": "",
-    "display": "Parrita, Puntarenas, 60901, Costa Rica"
+  "GX011833": {
+    "lat": 10.2012141,
+    "lon": -84.2427083,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013009": {
-    "lat": 9.5340915,
-    "lon": -84.4884975,
-    "place": "Parrita",
-    "admin": "",
-    "display": "Parrita, Puntarenas, 60901, Costa Rica"
+  "GX011834": {
+    "lat": 10.2013235,
+    "lon": -84.2431756,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013010": {
-    "lat": 9.5298245,
-    "lon": -84.4996241,
-    "place": "Parrita",
-    "admin": "",
-    "display": "Parrita, Puntarenas, 60901, Costa Rica"
+  "GX011835": {
+    "lat": 10.2015822,
+    "lon": -84.2442822,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013011": {
-    "lat": 9.5185584,
-    "lon": -84.4360273,
-    "place": "Parrita",
-    "admin": "",
-    "display": "Parrita, Puntarenas, 60901, Costa Rica"
+  "GX011836": {
+    "lat": 10.2019672,
+    "lon": -84.2451643,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013012": {
-    "lat": 9.516655,
-    "lon": -84.2331433,
-    "place": "Parrita",
-    "admin": "",
-    "display": "Parrita, Puntarenas, 60901, Costa Rica"
+  "GX011837": {
+    "lat": 10.2018317,
+    "lon": -84.2460768,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013013": {
-    "lat": 9.4422767,
-    "lon": -84.1652073,
-    "place": "Quepos",
-    "admin": "",
-    "display": "Quepos, Puntarenas, 60601, Costa Rica"
+  "GX011838": {
+    "lat": 10.1998848,
+    "lon": -84.2488628,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013014": {
-    "lat": 9.4302048,
-    "lon": -84.1652353,
-    "place": "Quepos",
-    "admin": "",
-    "display": "Quepos, Puntarenas, 60601, Costa Rica"
+  "GX011839": {
+    "lat": 10.1998798,
+    "lon": -84.2488735,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013015": {
-    "lat": 9.478445,
-    "lon": -84.1079343,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011840": {
+    "lat": 10.2005296,
+    "lon": -84.2498871,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013016": {
-    "lat": 9.4810601,
-    "lon": -84.1111008,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011841": {
+    "lat": 10.2005459,
+    "lon": -84.2499364,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013017": {
-    "lat": 9.5011906,
-    "lon": -84.1075726,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011842": {
+    "lat": 10.2008189,
+    "lon": -84.2508674,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013018": {
-    "lat": 9.4999511,
-    "lon": -84.1043969,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011846": {
+    "lat": 10.2010227,
+    "lon": -84.2521742,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013019": {
-    "lat": 9.4999511,
-    "lon": -84.1043969,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011847": {
+    "lat": 10.2010031,
+    "lon": -84.2522502,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013020": {
-    "lat": 9.5421642,
-    "lon": -84.0862337,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011852": {
+    "lat": 10.2010502,
+    "lon": -84.2524235,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX013021": {
-    "lat": 9.6259551,
-    "lon": -84.0514807,
-    "place": "San Lorenzo",
-    "admin": "",
-    "display": "San Lorenzo, Tarrazú, San José, 10502, Costa Rica"
+  "GX011853": {
+    "lat": 10.2015243,
+    "lon": -84.2525979,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX022997": {
-    "lat": 9.7321437,
-    "lon": -84.3501835,
-    "place": "Mercedes Sur",
-    "admin": "",
-    "display": "Mercedes Sur, Puriscal, San José, 10402, Costa Rica"
+  "GX011854": {
+    "lat": 10.2019396,
+    "lon": -84.2527973,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX023000": {
-    "lat": 9.7051757,
-    "lon": -84.3531309,
-    "place": "Chires",
-    "admin": "",
-    "display": "Chires, Puriscal, San José, 10409, Costa Rica"
+  "GX011855": {
+    "lat": 10.2019396,
+    "lon": -84.2527973,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX023009": {
-    "lat": 9.5278362,
-    "lon": -84.499305,
-    "place": "Parrita",
-    "admin": "",
-    "display": "Parrita, Puntarenas, 60901, Costa Rica"
+  "GX011856": {
+    "lat": 10.2019396,
+    "lon": -84.2527973,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX023016": {
-    "lat": 9.5012326,
-    "lon": -84.1075329,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011857": {
+    "lat": 10.2019396,
+    "lon": -84.2527973,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX023019": {
-    "lat": 9.5110433,
-    "lon": -84.0930817,
-    "place": "Naranjito",
-    "admin": "",
-    "display": "Naranjito, Quepos, Puntarenas, 60603, Costa Rica"
+  "GX011858": {
+    "lat": 10.2019396,
+    "lon": -84.2527973,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX023020": {
-    "lat": 9.5768284,
-    "lon": -84.0731368,
-    "place": "San Lorenzo",
-    "admin": "",
-    "display": "San Lorenzo, Tarrazú, San José, 10502, Costa Rica"
+  "GX011859": {
+    "lat": 10.2059901,
+    "lon": -84.2597829,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
   },
-  "GX033020": {
-    "lat": 9.6078834,
-    "lon": -84.0656829,
-    "place": "San Lorenzo",
+  "GX011860": {
+    "lat": 10.2059901,
+    "lon": -84.2597829,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011863": {
+    "lat": 10.206974,
+    "lon": -84.2696258,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011864": {
+    "lat": 10.2064137,
+    "lon": -84.2702975,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011865": {
+    "lat": 10.2065691,
+    "lon": -84.2702424,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011866": {
+    "lat": 10.2065652,
+    "lon": -84.2702029,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011867": {
+    "lat": 10.206638,
+    "lon": -84.2698812,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011872": {
+    "lat": 10.2067524,
+    "lon": -84.2698217,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011885": {
+    "lat": 10.2065538,
+    "lon": -84.2698917,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX011890": {
+    "lat": 10.2098751,
+    "lon": -84.2760356,
+    "place": "Toro Amarillo",
+    "admin": "Alajuela",
+    "display": "Toro Amarillo, Sarchí, Alajuela, 21203, Costa Rica"
+  },
+  "GX013878": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
     "admin": "",
-    "display": "San Lorenzo, Tarrazú, San José, 10502, Costa Rica"
+    "display": ""
+  },
+  "GX013879": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013880": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013881": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013882": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013883": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013884": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013885": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013886": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013887": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013888": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013889": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013890": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013891": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013892": {
+    "lat": -19.675696,
+    "lon": -100.5411175,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013893": {
+    "lat": -10.0519953,
+    "lon": -97.0725242,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013894": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013895": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013896": {
+    "lat": 19.792233,
+    "lon": -69.1375078,
+    "place": "?",
+    "admin": "",
+    "display": "República Dominicana"
+  },
+  "GX013897": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013898": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013899": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013900": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013901": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013902": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013903": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013904": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013905": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013906": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013907": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013908": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013909": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013910": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013911": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013912": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013913": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013914": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013915": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013916": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013941": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013942": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013943": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013944": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013945": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013946": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013947": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013948": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013949": {
+    "lat": 0.0,
+    "lon": 0.0,
+    "place": "?",
+    "admin": "",
+    "display": ""
+  },
+  "GX013950": {
+    "lat": 9.6093035,
+    "lon": -83.9087067,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013951": {
+    "lat": 9.6093035,
+    "lon": -83.9087067,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013952": {
+    "lat": 9.6093035,
+    "lon": -83.9087067,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013953": {
+    "lat": 9.6093035,
+    "lon": -83.9087067,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013954": {
+    "lat": 9.6093035,
+    "lon": -83.9087067,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013955": {
+    "lat": 9.6061509,
+    "lon": -83.8964743,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013956": {
+    "lat": 9.6061509,
+    "lon": -83.8964743,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013957": {
+    "lat": 9.6061509,
+    "lon": -83.8964743,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013958": {
+    "lat": 9.6061509,
+    "lon": -83.8964743,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013959": {
+    "lat": 9.6061509,
+    "lon": -83.8964743,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013960": {
+    "lat": 9.6061509,
+    "lon": -83.8964743,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013961": {
+    "lat": 9.6061509,
+    "lon": -83.8964743,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013962": {
+    "lat": 9.5427641,
+    "lon": -83.9333595,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013963": {
+    "lat": 9.5442509,
+    "lon": -83.8525374,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013964": {
+    "lat": 9.5442509,
+    "lon": -83.8525374,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013965": {
+    "lat": 9.5442509,
+    "lon": -83.8525374,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013966": {
+    "lat": 9.5442509,
+    "lon": -83.8525374,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013967": {
+    "lat": 9.5442509,
+    "lon": -83.8525374,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013968": {
+    "lat": 9.5442509,
+    "lon": -83.8525374,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013969": {
+    "lat": 9.5442509,
+    "lon": -83.8525374,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013970": {
+    "lat": 9.5442942,
+    "lon": -83.9606987,
+    "place": "Santa María",
+    "admin": "",
+    "display": "Santa María, Dota, San José, 11701, Costa Rica"
+  },
+  "GX013971": {
+    "lat": 9.4020126,
+    "lon": -81.7377223,
+    "place": "?",
+    "admin": "Bocas del Toro",
+    "display": "Bocas del Toro, Panamá"
+  },
+  "GX013972": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013973": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013974": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013975": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013976": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013977": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013978": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013979": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013980": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013981": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013982": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013983": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013984": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013985": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013986": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013987": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013988": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX013989": {
+    "lat": 9.5232824,
+    "lon": -83.9288991,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
+  },
+  "GX023962": {
+    "lat": 9.544207,
+    "lon": -83.8524784,
+    "place": "Copey",
+    "admin": "",
+    "display": "Copey, Dota, San José, 11703, Costa Rica"
   }
 }

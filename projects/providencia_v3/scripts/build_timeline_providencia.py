@@ -15,7 +15,14 @@ Target ~12-13 min, 1080p H264 CRF 23, LUT yecoCR, fonts Bebas/Anton, audio -16 L
 import json
 from pathlib import Path
 
-OUT = Path(r"C:\Users\Usuario\Videos\video\work\timeline_v3.json")
+# === PATH BOILERPLATE (self-contained project) ===
+HERE = Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+OUT = WORK / "timeline_v3.json"
 
 clips = [
     # ============ COLD OPEN (0:00-0:25) ============

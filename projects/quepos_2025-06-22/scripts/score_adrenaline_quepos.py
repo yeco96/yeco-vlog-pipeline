@@ -22,8 +22,16 @@ from collections import defaultdict
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
 ROOT = Path(r"C:\Users\Usuario\Videos\video")
-WORK = ROOT / "work"
 INTENSITY_DIR = WORK / "intensity_quepos"
 TRANSCRIPTS_DIR = WORK / "transcripts"
 TRANSCRIPTS_V3 = WORK / "transcripts_v3"
@@ -99,6 +107,7 @@ def load_gpx_speed_per_second(clip_basename):
 
 def zscore_capped(values, cap=3.0):
     import statistics as st
+
     if len(values) < 2: return [0.0]*len(values)
     mean = st.mean(values); std = st.pstdev(values) or 1.0
     return [max(0, min(cap, (v - mean)/std)) / cap for v in values]

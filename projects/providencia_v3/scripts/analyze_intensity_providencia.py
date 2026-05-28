@@ -17,15 +17,25 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 ROOT = Path(r"C:\Users\Usuario\Videos\video")
 RAW = ROOT / "projects" / "providencia_2025-07-03" / "raw"
-OUT_DIR = ROOT / "work" / "intensity_providencia"
+OUT_DIR = WORK / "intensity_providencia"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-MASTER = ROOT / "work" / "intensity_providencia_master.json"
+MASTER = WORK / "intensity_providencia_master.json"
 
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 FFPROBE = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffprobe.exe"
 
 import cv2
 import numpy as np
+
+# === PATH BOILERPLATE (self-contained project) ===
+from pathlib import Path as _Path
+HERE = _Path(__file__).resolve().parent          # projects/<viaje>/scripts/
+PROJECT_DIR = HERE.parent                        # projects/<viaje>/
+WORK = PROJECT_DIR / "work"
+WORK.mkdir(parents=True, exist_ok=True)
+# =================================================
+
+
 
 
 def audio_rms_per_second(media_path):
