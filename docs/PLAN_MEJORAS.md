@@ -149,9 +149,9 @@ Numeradas por orden de ejecución. Cada una pisa una causa concreta del audit.
   - `shorts_highlight.json` (60-75s, mejor momento de adrenalina del `adrenaline.json`)
   - `shorts_hook.json` (45-60s, micro-conflicto/curiosity gap de la transcripción)
 - Cada uno se rinde con `render_v3.py --target=shorts`.
-- Actualizar `docs/01_PIPELINE.md` para reflejar el ×2.
+- Actualizar `docs/COMO_HACER_UN_VIDEO.md` para reflejar el ×2.
 
-**Toca**: `scripts/build_shorts_timeline.py`, `docs/01_PIPELINE.md`.
+**Toca**: `scripts/build_shorts_timeline.py`, `docs/COMO_HACER_UN_VIDEO.md`.
 
 **Métrica**: en cada `projects/<viaje>/output/` debe haber ≥2 `*_SHORTS_<n>.mp4`.
 

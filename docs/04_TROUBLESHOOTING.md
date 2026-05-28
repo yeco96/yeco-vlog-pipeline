@@ -203,7 +203,7 @@ vf = f"transpose=2,transpose=2,scale=1920:1080,lut3d='{lut_path}'"
 - Aspect ratio: 9:16 (1080x1920) obligatorio
 - Duración: ≤ 60s ideal, máximo 180s en 2026
 
-**Conversión**: scale + blur background + center fit (ver `01_PIPELINE.md` Fase 8.4).
+**Conversión**: scale + blur background + center fit (ver `COMO_HACER_UN_VIDEO.md` Fase 9 + `scripts/convert_to_shorts.py` / `scripts/auto_reframe_shorts.py`).
 
 ## 🗂️ GoPro file naming
 
