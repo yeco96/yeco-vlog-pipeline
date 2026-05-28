@@ -66,7 +66,7 @@ inputs:
   music_tracks_used: []           # tracks de music/ que usa este timeline
 
 # ─── Decisiones / overrides editoriales ─────────────────────────────────────
-# Si este viaje rompe algún default de docs/02_PREFERENCES.md, documentarlo.
+# Si este viaje rompe algún default de docs/PREFERENCES.md, documentarlo.
 # Ej: "este viaje usó LUT distinto", "narrativa story arc en vez de cronológica".
 overrides: []
 
