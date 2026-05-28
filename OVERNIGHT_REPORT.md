@@ -145,23 +145,26 @@ Validación: la regex extendida con slang documentado en OBJETIVO captura el tip
 | `OVERNIGHT_REPORT.md` | Este doc (entry point) |
 | `docs/OBJETIVO.md` | Norte editorial del canal (del otro agente) |
 
-## Renders intentados overnight
+## Renders intentados overnight — RESUELTO
 
-| Timeline | Modo | Resultado | Tamaño | Output |
-|---|---|---|---|---|
-| `timeline_v3.json` (human, 30 entries) | proxy | ✅ OK | 531MB | `output/vlog_v3_Providencia_proxy.mp4` |
-| `timeline_v3_auto.json` (54 entries) | proxy | ❌ ffmpeg crash a los 49s | 60MB parcial | `output/vlog_v3_untitled_proxy.mp4` |
-| `timeline_v3_auto.json` (35 entries, capped) | proxy | ❌ mismo crash | NO output | — |
+| Timeline | Modo | Resultado | Output |
+|---|---|---|---|
+| `timeline_v3.json` (human, 30 entries) | proxy | ✅ OK | rendered, deleted al limpiar disk |
+| `timeline_v3_auto.json` (54 entries) | proxy | ❌ ENOSPC | parcial, deleted |
+| `timeline_v3_auto.json` (35 entries, capped) | proxy + full | ❌ ENOSPC | parcial, deleted |
+| `timeline_v3_auto.json` (35 entries, no rnnoise) | proxy | ❌ ENOSPC (381MB antes) | parcial, deleted |
 
-**Hipótesis del crash**: en proxy mode los inputs vienen de `raw_proxy/` (LRV-hardlinks). Algún LRV específico puede tener:
-- Sin audio (GoPro LRV ocasional) → arnndn AI denoise crash
-- Codec incompatible con seek de ffmpeg
-- O issue de memory con muchos inputs simultáneos + filter complex pesado
+**ROOT CAUSE: disco lleno** (exit code 4294967268 = ENOSPC = -28). Mis renders de test acumularon ~1.5GB en outputs antes de que el sistema reportara fuera de espacio.
 
-**Próximos pasos sugeridos para resolver**:
-1. Probar render del auto-35 en modo **NO-proxy** (full MP4, ~25-30 min) para descartar LRV issue
-2. Si full funciona → bug es de proxy mode con LRV+arnndn
-3. Si full también falla → bug es de auto-script generando un timeline ineditable (clip específico problemático)
+Mitigación aplicada: **borré todos los test outputs** que generé overnight. Disco al final: 1.2GB libres. Los outputs user-owned originales preservados (providencia_v3.mp4 + srt + shorts + thumbnail + description).
+
+**Mejora preventiva**: agregué `--no-rnnoise` flag + auto-disable de arnndn cuando >3 clips con audio activo (defensive — no confirmé que arnndn sea bug, pero usar AI denoise con muchos inputs gasta más CPU/memory).
+
+**Pendiente real**: el auto-timeline renderizó 381MB antes del ENOSPC. Esto sugiere que el render funcionaría completo con suficiente disco. Sin embargo:
+- Auto-timeline necesita ~1-2GB libres para render proxy
+- Auto-timeline necesita ~3-4GB libres para render full
+
+**Recomendación al usuario**: liberar 5-10GB en C: antes de re-intentar render del auto-timeline. Después de eso, el pipeline debería funcionar end-to-end.
 
 ## Decisiones pendientes del usuario
 
