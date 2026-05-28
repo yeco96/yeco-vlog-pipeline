@@ -324,6 +324,36 @@ Forzar enable manual (--rnnoise) si:
          └── NO → --proxy si solo querés preview/validación
 ```
 
+### H. ¿Cuándo marcar `act: cold_open` o `act: intro` en anotación?
+
+`build_highlight_intro.py` pickea por `adrenaline.score` por default. Pero si
+hay clips con `act: cold_open` o `act: intro` marcados a mano, **esos mandan**
+sobre el ranking automático (intención editorial > score). Usar así:
+
+```
+¿El primer impacto narrativo del viaje es un evento dramático específico
+(caída, encuentro, pico visual único)?
+├── SÍ → marcar ese clip con act: cold_open en clip_annotation.yaml
+│         + dejar 5-7 clips siguientes con act: intro (en orden cronológico
+│           o temático, no necesariamente top adrenaline)
+│         → highlight_intro respeta ese orden, solo aplica speed-ramp + title
+└── NO → no marcar nada. highlight_intro auto-pickea top adrenaline.
+         Esto es el flujo default y está bien para 80% de viajes.
+
+¿Viaje contemplativo sin picos (puro paisaje, ej. poas)?
+├── SÍ → no marcar act: cold_open. Usar `--cuts 3 --cut-duration 2.0`
+│         (reel calmo) o `cold_open_picker.py --pick-1` (single-clip Sinewan)
+└── NO → flujo default
+```
+
+**Patrón de referencia (montaña, primer vlog)**:
+- `act: cold_open` = caída con speed-ramp 0.65x (no era el pico de adrenalina,
+  era el drama)
+- `act: intro` x6 = montaje cronológico: carretera → pueblos → offroad →
+  post-caída → río épico → llegada playa
+- Sin esos `act:` marcados, el auto-script habría puesto la caída + 5 momentos
+  top-score, perdiendo el arco narrativo.
+
 ---
 
 ## 🚀 Pipeline detallado — 10 fases
@@ -369,12 +399,24 @@ decisions:
 ### Fase 1 — Material crudo a raw/ (5-15 min)
 
 ```bash
-# Desde SD card
+# Opción A — desde SD card (copia, ocupa GB extra)
 cp -r /path/sd/DCIM/100GOPRO/* projects/<viaje>/raw/
 
-# O hardlink desde otra carpeta misma volumen
-python -c "import os; from pathlib import Path; src=Path('SRC'); dst=Path('projects/<viaje>/raw'); [os.link(str(s), str(dst/s.name)) for s in src.iterdir() if s.suffix in ('.MP4','.LRV','.THM')]"
+# Opción B — hardlink desde otra carpeta del MISMO volumen (cero costo de disco)
+# Mismo inode = no duplica los 25-50 GB del GoPro raw.
+python <<'PY'
+import os
+from pathlib import Path
+src = Path(r"C:\ruta\al\dump\original")        # cambiar
+dst = Path("projects/<viaje>/raw")             # cambiar <viaje>
+dst.mkdir(parents=True, exist_ok=True)
+for f in src.iterdir():
+    if f.suffix.upper() in (".MP4", ".LRV", ".THM"):
+        os.link(f, dst / f.name)
+PY
 ```
+⚠️ `os.link` (no `mklink` ni `shutil.copy`). En Windows, `mklink` desde bash
+falla silente. Hardlink solo funciona dentro del mismo volumen físico.
 
 Verificar:
 ```bash
@@ -468,6 +510,23 @@ inputs.clip_annotation_filled: true
 ```
 
 ### Fase 5 — Generar timeline (5 seg auto + 30-60 min refinamiento)
+
+**Orden estricto de sub-comandos** (cada uno asume el anterior):
+
+| # | Script | Output | Obligatorio |
+|---|---|---|---|
+| 1 | `clip_annotation_to_timeline.py` | `timeline_v3_auto.json` (base) | ✅ |
+| 2 | *(refinamiento humano)* | revisar in/out, chapters, overlays | ✅ |
+| 3 | `build_highlight_intro.py --write` | shiftea chapters + cold open 0 | ✅ |
+| 4 | `music_scheduler.py <viaje> --write` | `music_tracks[]` + `music_schedule[]` | ✅ |
+| 5 | `sfx_mapper.py <viaje> --write` | `sfx[]` deterministas | ✅ |
+| 6 | `snap_sfx_to_beats.py <viaje> --write` | SFX al downbeat más cercano | recomendado |
+| 7 | `assign_ambient_track.py <viaje> --write` | `ambient_track` loop | recomendado |
+| 8 | `score_hook_strength.py <viaje>` | validar retention 0-15s ≥70 | ✅ |
+| 9 | `build_creative_summary.py` | `EDITORIAL_REVIEW.md` | recomendado |
+| 10 | `propose_timeline_extension.py` | solo si duración < target | opt-in |
+
+⚠️ Si rehacés #3 (highlight_intro), tenés que re-correr #4-#6 porque los chapters absolutos cambian.
 
 ```bash
 python scripts/clip_annotation_to_timeline.py projects/<viaje> \
@@ -590,6 +649,30 @@ python scripts/generate_thumbnail_variants.py projects/<viaje>
 python scripts/generate_final_thumbnail.py projects/<viaje>
 python scripts/auto_reframe_shorts.py projects/<viaje>/output/vlog_v3_*.mp4
 python scripts/generate_youtube_description.py projects/<viaje>
+```
+
+### Fase 9b — Multi-platform shorts (opt-in, ~15-25 min)
+
+Opcional. Solo si vas a publicar también en Reels / TikTok aparte del Short
+vertical de YouTube. Generan timelines más cortos optimizados por plataforma.
+
+```bash
+# Instagram Reels (30-60s, hook 0.5-1s + cortes 1.5-2s + repeat climax)
+python scripts/build_reels_timeline.py projects/<viaje>
+python scripts/render_v3.py projects/<viaje>/work/timeline_reels.json --target=shorts
+python scripts/auto_reframe_shorts.py projects/<viaje>/output/vlog_v3_reels.mp4
+
+# TikTok (15-30s, cortes 1.0-1.5s + speed 1.2x en hook)
+python scripts/build_tiktok_timeline.py projects/<viaje>
+# ⚠️ El timeline trae placeholder music_trending_TBD.mp3 — bajar trending del día
+python scripts/render_v3.py projects/<viaje>/work/timeline_tiktok.json --target=shorts
+python scripts/auto_reframe_shorts.py projects/<viaje>/output/vlog_v3_tiktok.mp4
+```
+
+Bonus cross-viaje (showreel / anual):
+```bash
+python scripts/compile_bestof_cross_viaje.py --since 2026-01-01
+# Hardlinks top adrenaline de TODOS los proyectos en projects/_bestof_<fecha>/raw/
 ```
 
 ### Fase 10 — Validación pre-upload (5-15 min)
@@ -745,7 +828,13 @@ Cada vez que una AI toca un proyecto, hace esto:
    - decisions: + entry si tomó decisión editorial
    - outputs: marcar present:true los nuevos
 7. Commit en español, 1-2 líneas, estilo repo:
-   git add <files> && git commit -m "<viaje>: fase X - <qué hizo>"
+   ⚠️ Per `CLAUDE.md` regla cero: **NUNCA `git add -A` ni `git add .` literales**.
+   Stagear archivo por archivo solo lo que YO toqué en la sesión (la conversación
+   es la fuente, no `git status`). Correr `git status` solo para CONFIRMAR que
+   nada ajeno se cuela:
+       git status
+       git add path/a/archivo1 path/a/archivo2
+       git commit -m "<viaje>: fase X - <qué hizo>"
 8. Reportar al humano:
    - Qué ejecutó
    - Qué decisiones tomó (con rationale)
@@ -769,7 +858,6 @@ Cada vez que una AI toca un proyecto, hace esto:
 | Validate_pacing: payoff muy temprano | Climax cae <55% | Re-ordenar o extender pre-climax |
 | Render proxy clips negros | LRV sin audio + arnndn | `--no-rnnoise` |
 | `--proxy` no encuentra raw_proxy/ | No corriste build_proxies | `build_proxies.py --dir=projects/<viaje>/raw` |
-| Auto-script genera "untitled" en nombre | YAML sin `meta.viaje` | Llenar `meta.viaje` en clip_annotation.yaml |
 
 ---
 
@@ -782,11 +870,13 @@ Cada vez que una AI toca un proyecto, hace esto:
 | 2. Proxies | <1 min (LRV) o 15 min (encode) | 0 |
 | 3. Análisis | 45-90 min CPU | 0 |
 | 4. Anotación | 5 seg auto + 15-30 min humano | 15-30 min |
+| 5a. Recommend duration | 5 seg | 2 min lectura |
 | 5. Timeline | 5 seg auto + 30-60 min humano | 30-60 min |
 | 6. Validate pacing | 10 seg | 5 min lectura |
 | 7. Preview proxy | 3-7 min CPU | 5-15 min watchando |
 | 8. Render full | 25-40 min CPU | 0 |
 | 9. Post-render | 10-20 min CPU | 5 min |
+| 9b. Multi-platform (opt-in) | 15-25 min CPU | 5 min |
 | 10. Validación humana | 5 min CPU | 15-30 min |
 | **TOTAL** | **3-5 hrs wall-clock** | **1.5-2 hrs atención** |
 
