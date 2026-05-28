@@ -4,6 +4,11 @@ Los pull-quotes son frases del transcript que aparecen como texto grande en pant
 
 Esta guía aplica a TODOS los proyectos del canal. Si el código auto-genera pull-quotes (ver `clip_annotation_to_timeline.py`), el humano valida contra estos criterios antes de renderizar.
 
+> **Valores numéricos** (frecuencia máxima, cap de MAYÚSCULAS) viven en
+> `config/style_profile.yaml` § `pull_quotes`. Ver con
+> `python scripts/show_style.py --section pull_quotes`. Este doc explica
+> el **por qué editorial**.
+
 ## Why — qué pasó en poas_v3
 
 En el vlog Poás los pull-quotes salieron rechazados como "robóticos, no como yo los diría":
@@ -22,11 +27,11 @@ Esta guía codifica las correcciones.
 
 2. **Sentence case con puntuación viva**: `¡!`, `…`, `,`. Refleja conversación real, no titular periodístico.
 
-3. **MAYÚSCULAS solo 1-2 veces** en todo el video (en el reveal/clímax visual fuerte). Si todos están en mayúsculas, ninguno destaca.
+3. **MAYÚSCULAS limitadas** en todo el video (en el reveal/clímax visual fuerte). Cap exacto en `style_profile.yaml § pull_quotes.allow_caps_max`. Si todos están en mayúsculas, ninguno destaca.
 
 4. **Acento tico preservado**: "qué chiva", "diay", "mae", "pura vida", "tuanis", "salado". Whisper tiende a "corregir" estos términos a español neutro — verificar de oído los clips clave.
 
-5. **Cantidad limitada**: máximo **1 cada ~90 segundos**. Si hay 4+ en menos de 4 min, eliminar los más débiles.
+5. **Cantidad limitada**: frecuencia máxima en `style_profile.yaml § pull_quotes.max_per_90s`. Si hay 4+ en menos de 4 min, eliminar los más débiles.
 
 6. **Imagen primero**: si el clip ya es visualmente impactante (cráter al amanecer, reveal del mar, atardecer), **no metas texto encima**. La imagen habla sola. Pull-quote solo donde el visual es secundario.
 
@@ -36,7 +41,7 @@ Esta guía codifica las correcciones.
 - ❌ Banner-style ("¡EL VIAJE COMIENZA!" — eso no lo dice nadie hablando).
 - ❌ Slang neutralizado por Whisper (verificar antes de aceptar el transcript).
 - ❌ Texto sobre paisaje épico (compite con la imagen).
-- ❌ Más de 1 cada 90s (saturación).
+- ❌ Saturación (ver cap en `style_profile.yaml § pull_quotes.max_per_90s`).
 - ❌ Todo en mayúsculas constantes (pierde énfasis).
 
 ## Workflow

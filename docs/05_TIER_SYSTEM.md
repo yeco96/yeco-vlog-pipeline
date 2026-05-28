@@ -38,7 +38,7 @@
 **Qué**: metadata mp4 con [CHAPTER] entries.
 **Por qué**: +15-20% retention (data pública). Gratis, sólo metadata.
 **Cómo**: archivo metadata + `ffmpeg -map_metadata 1`.
-**Default**: ✅ siempre. 12-17 capítulos para 12-16 min de video.
+**Default**: ✅ siempre. ~1 capítulo cada 1-3 min (sweet spot validado por `validate_upload_readiness.py`; thresholds en `style_profile.yaml` § `pacing.chapter_length_min_s/max_s`).
 
 ## 🟡 Tier 2 — Medium effort (1-2 hr procesamiento extra)
 
@@ -147,12 +147,11 @@
 
 **Total aplicados**: 15 de 18.
 
-## 📐 Reglas de retention probadas (YouTube 2026)
+## 📐 Reglas de retention probadas
 
-- **Primeros 30s**: target 70% retention = YouTube te promueve
-- **<50% retention en primeros 15s** = hook roto → revisar #15 cold open
-- **Pattern interrupts** cada 8-12 seg → cuts, overlays, music changes
-- **Cold open con sonido + visual sincronizado** = mejor apertura para adventure
+- **Hook strength** (primeros 15s): medido por `score_hook_strength.py`. Thresholds en `style_profile.yaml` § `hook` (min_score, window_s).
+- **Pattern interrupts**: cuts/overlays/music changes a intervalo regular. Threshold de gap en `style_profile.yaml` § `pacing.gap_threshold_s`. Validado por `validate_pacing.py`.
+- **Cold open con sonido + visual sincronizado** = mejor apertura para adventure. Patrón implementado en `build_highlight_intro.py`.
 
 ## 📚 Estilo referentes
 

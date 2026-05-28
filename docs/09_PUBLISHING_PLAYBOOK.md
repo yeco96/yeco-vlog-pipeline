@@ -171,8 +171,8 @@ Un solo viaje, máximo aprovechamiento:
 
 | Plataforma | Formato | Contenido | Frecuencia |
 |---|---|---|---|
-| **YouTube** | Long-form 12-16 min | Vlog principal | 1 por viaje |
-| **YouTube Shorts** | 60-90s vertical | Best moments | 3-5 por viaje |
+| **YouTube** | Long-form (duración data-driven, ver `recommend_duration.py` + `style_profile.yaml` § `duration`) | Vlog principal | 1 por viaje |
+| **YouTube Shorts** | Vertical 9:16 (ver `style_profile.yaml` § `duration.shorts_target_s/max_s`) | Best moments | 3-5 por viaje |
 | **Instagram Feed** | 1:1 cuadrado 60s | Hero shots + atardecer | 2-3 por viaje |
 | **Instagram Stories** | 15s vertical | Behind scenes | 5-10 durante el viaje |
 | **Instagram Reels** | 60s vertical | Lo mismo que Shorts | Iguales que Shorts |
