@@ -26,6 +26,7 @@ video/
 
 | # | Doc | Cuándo leer |
 |---|---|---|
+| ★ | `OBJETIVO.md` | **Norte editorial del canal** — qué buscamos, esencia, brechas, decisiones |
 | 00 | `00_SETUP.md` | Primera vez — instalar Python, ffmpeg, venv, fonts |
 | 01 | `01_PIPELINE.md` | Workflow paso a paso de un viaje (9 fases) |
 | 02 | `02_PREFERENCES.md` | **Decisiones del canal ya tomadas** — LUT, fonts, audio, narrativa, tier |

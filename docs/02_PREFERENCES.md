@@ -84,9 +84,12 @@ Del catálogo de 18 (ver `05_TIER_SYSTEM.md`):
 
 | Tipo | Duración | Aspect | Bitrate |
 |---|---|---|---|
-| Long-form | 12-16 min | 1920x1080 | CRF 23-24 |
+| Long-form | 22-30 min | 1920x1080 | CRF 23-24 |
 | Shorts | 60-90s | 1080x1920 (blur background fit) | CRF 26 |
 | Thumbnail | — | 1920x1080 | JPEG 92% |
+
+> Duración revisada 2026-05-28 a partir del audit del canal: 7 de los top-10
+> hits son >25 min. El "largo cuando hay tema" funciona. Ver `OBJETIVO.md`.
 
 ## 🗺️ Datos del canal
 
@@ -136,20 +139,24 @@ Agregar por video: lugares específicos (`#puriscal #quepos #tarrazu` etc).
 | Thumbnail | `thumbnail.jpg` |
 | Description | `youtube_description.txt` |
 
-## 🎞️ Estructura típica de timeline (referencia 12-16 min)
+## 🎞️ Estructura típica de timeline (referencia 22-30 min)
 
 ```
-0:00-0:05   Cold open dramático
-0:05-0:30   Intro montaje (6 cuts) + question hook
-0:30-2:00   Capítulos I-III (salida + entrada al offroad + cordillera)
-2:00-4:30   Capítulos IV-V (puentes + foreshadow drama)
-4:30-7:00   Capítulo VI (LA CAÍDA o momento dramático principal)
-7:00-9:00   Capítulos VII-VIII (recuperación + cultural moment local)
-9:00-12:00  Capítulos IX-XII (descenso + reveal destino + llegada)
-12:00-14:00 Capítulos XIII-XIV (atardecer + camping)
-14:00-15:30 Capítulo XV (Día 2 / regreso)
-15:30-16:00 Outro + callback final + stats
+0:00-0:05    Cold open dramático (sin logo, sin intro pesada)
+0:05-0:40    Intro montaje (6-8 cuts) + question hook
+0:40-3:00    Capítulos I-III (salida + entrada al offroad + primera cordillera)
+3:00-6:00    Capítulos IV-V (puentes + foreshadow drama)
+6:00-10:00   Capítulo VI (LA CAÍDA o momento dramático principal)
+10:00-13:00  Capítulos VII-VIII (recuperación + cultural moment local)
+13:00-17:00  Capítulos IX-XII (descenso + reveal destino + llegada)
+17:00-21:00  Capítulos XIII-XIV (atardecer + camping + comida)
+21:00-25:00  Capítulo XV-XVI (Día 2 / exploración / regreso)
+25:00-26:00  Outro + callback final + stats
 ```
+
+Para vlog corto (single de un día, sin segundo día) reducir a 18-22 min
+comprimiendo cap XV-XVI o eliminándolos. **No forzar a 30 si el material
+no da** — mejor 20 min apretados que 28 con relleno.
 
 ## ✅ Defaults que aplico SIN preguntar
 
