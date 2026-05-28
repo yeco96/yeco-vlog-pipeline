@@ -50,6 +50,10 @@ Campos opcionales del timeline JSON:
     ambient_volume: 0.15
     chapters: [{start, end, title}, ...]
     output: "vlog_v3.mp4"
+    xfade_chapters: false                     — opt-in: two-pass xfade entre chapters
+    xfade_chapters_duration_s: 1.0            — duración del xfade en boundaries
+                                                 caveat: incompatible con ken_burns
+                                                 en chapters con >1 clip (zoompan OOM)
 """
 import json, os, sys, io, subprocess
 from pathlib import Path
@@ -57,6 +61,17 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 PROJ = Path(r"C:\Users\Usuario\Videos\video")
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
+FFPROBE = FFMPEG.replace("ffmpeg.exe", "ffprobe.exe")
+
+
+def probe_duration(mp4_path):
+    """Return container duration in seconds (float). Fail-fast si ffprobe falla."""
+    r = subprocess.run(
+        [FFPROBE, "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(mp4_path)],
+        capture_output=True, text=True
+    )
+    return float(r.stdout.strip())
 
 LUT_PATH      = PROJ / "reference" / "luts" / "yecoCR_Orange_and_teal.cube"
 FONT_TITLE    = PROJ / "reference" / "fonts" / "BebasNeue-Regular.ttf"
@@ -232,6 +247,218 @@ def derive_project_dirs(timeline_path):
     return PROJ / "work", PROJ / "output", PROJ
 
 
+def _add_master_audio(fc, timeline, music_paths, ambient, sfx_events,
+                      m_base, a_base, sfx_base, target, voice_label="[afull_voice]"):
+    """Append music + sidechain duck + ambient + sfx + loudnorm chain to fc.
+    Termina en label [afinal]. Compartido por one-pass y two-pass."""
+    # 7. Music
+    if music_paths:
+        m_count = len(music_paths)
+        crossfade = timeline.get("music_crossfade_seconds", 2.0)
+        default_vol = timeline.get("music_default_volume", 0.28)
+        schedule = timeline.get("music_schedule", [])
+        if m_count == 1:
+            fc.append(f"[{m_base}:a]aloop=loop=-1:size=2e9[music_loop]")
+        else:
+            for i in range(m_count):
+                fc.append(f"[{m_base+i}:a]anull[mp{i}]")
+            current = "[mp0]"
+            for i in range(1, m_count):
+                fc.append(f"{current}[mp{i}]acrossfade=d={crossfade}:c1=tri:c2=tri[mx{i}]")
+                current = f"[mx{i}]"
+            fc.append(f"{current}aloop=loop=-1:size=2e9[music_loop]")
+        if schedule:
+            expr = f"{schedule[-1]['volume']}"
+            for seg in reversed(schedule[:-1]):
+                expr = f"if(lt(t,{seg['end']}),{seg['volume']},{expr})"
+            fc.append(f"[music_loop]volume=volume='{expr}':eval=frame[music_raw]")
+        else:
+            fc.append(f"[music_loop]volume={default_vol}[music_raw]")
+        fc.append(f"{voice_label}asplit=2[avoice1][avoice2]")
+        fc.append("[music_raw][avoice2]sidechaincompress=threshold=0.04:ratio=8:attack=8:release=400:makeup=1[mducked]")
+        fc.append("[avoice1][mducked]amix=inputs=2:duration=first:weights=1.0 0.85:normalize=0[amix1]")
+    else:
+        fc.append(f"{voice_label}anull[amix1]")
+
+    # 8. Ambient
+    if ambient:
+        amb_vol = timeline.get("ambient_volume", 0.15)
+        fc.append(f"[{a_base}:a]aloop=loop=-1:size=2e9,volume={amb_vol}[ambient]")
+        fc.append("[amix1][ambient]amix=inputs=2:duration=first:weights=1.0 1.0:normalize=0[amix2]")
+        mix_label = "[amix2]"
+    else:
+        mix_label = "[amix1]"
+
+    # 9. SFX
+    if sfx_events:
+        prev = mix_label
+        for j, ev in enumerate(sfx_events):
+            at = ev.get("at", 0)
+            vol = ev.get("volume", 0.6)
+            fc.append(f"[{sfx_base+j}:a]adelay={int(at*1000)}|{int(at*1000)},volume={vol}[sfx{j}]")
+            out_label = f"[sfxmix{j}]"
+            fc.append(f"{prev}[sfx{j}]amix=inputs=2:duration=first:weights=1.0 1.0:normalize=0{out_label}")
+            prev = out_label
+        mix_label = prev
+
+    # 10. Loudnorm + master
+    loudnorm = LOUDNORM_TARGETS.get(target, LOUDNORM_TARGETS["youtube"])
+    fc.append(
+        f"{mix_label}"
+        f"{loudnorm},"
+        "deesser=i=0.5:m=0.5:f=0.5,"
+        "highpass=f=80,"
+        "compand=attacks=0.3:decays=0.8:points=-90/-90|-60/-40|-30/-15|0/-5"
+        "[afinal]"
+    )
+
+
+def build_chapter_intermediate(timeline, chapter_clips, chapter_idx, proxy,
+                                work_dir, project_dir, use_rnnoise):
+    """Pass 1 del modo xfade_chapters: render UN chapter a mp4 intermedio.
+    Aplica filter chain per-clip + concat dentro del chapter, sin música/master.
+    Output: work_dir/_tmp/chapters_xfade/chXX.mp4 (1080p, ultrafast crf 18, AAC 256k)."""
+    args = [FFMPEG, "-y", "-hide_banner", "-stats"]
+    raw_subdir = "raw_proxy" if proxy else "raw"
+    if project_dir and (project_dir / raw_subdir).exists() and any((project_dir / raw_subdir).iterdir()):
+        raw_root = project_dir
+    else:
+        raw_root = PROJ
+
+    n = len(chapter_clips)
+    n_aud = sum(1 for c in chapter_clips if not c.get("mute_audio"))
+    use_rn = use_rnnoise and n_aud <= 3
+    if use_rnnoise and not use_rn:
+        print(f"  [pass1 ch{chapter_idx}] {n_aud} clips con audio > 3 → auto-disable arnndn")
+
+    for clip in chapter_clips:
+        src = str(raw_root / raw_subdir / clip["src"])
+        start = clip["in"]
+        dur = clip["out"] - clip["in"]
+        args.extend(["-noautorotate", "-ss", f"{start}", "-t", f"{dur}", "-i", src])
+
+    fc = []
+    for i, clip in enumerate(chapter_clips):
+        vchain, achain = build_clip_filter(clip, i, n, proxy=proxy, use_rnnoise=use_rn)
+        fc.append(f"[{i}:v]{vchain}[v{i}]")
+        fc.append(f"[{i}:a]{achain}[a{i}]")
+    if n == 1:
+        fc.append("[v0]null[vout]")
+        fc.append("[a0]anull[aout]")
+    else:
+        cinp = "".join(f"[v{i}][a{i}]" for i in range(n))
+        fc.append(f"{cinp}concat=n={n}:v=1:a=1[vout][aout]")
+
+    tmp_dir = work_dir / "_tmp" / "chapters_xfade"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    fc_file = tmp_dir / f"filter_ch{chapter_idx:02d}.txt"
+    fc_file.write_text(";".join(fc), encoding='utf-8')
+    args.extend(["-/filter_complex", str(fc_file)])
+    args.extend(["-map", "[vout]", "-map", "[aout]"])
+    args.extend([
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "256k",
+        # NO -shortest aquí — el concat puede tener mismatch sutil video/audio
+        # que -shortest convertía en intermedios truncados (ej. ch07 cortado al 50%).
+        # Pass 2 mide duraciones reales con ffprobe y usa esas para los offsets xfade.
+    ])
+    out_path = tmp_dir / f"ch{chapter_idx:02d}.mp4"
+    args.append(str(out_path))
+    return args, out_path
+
+
+def build_pass2_command(timeline, intermediates, chapter_durs, proxy, target,
+                        work_dir, output_dir):
+    """Pass 2 del modo xfade_chapters: stitch intermedios con xfade + master audio.
+    Demux ligero (sin per-clip filters), xfade encadenado + acrossfade en audio,
+    música/duck/ambient/sfx/loudnorm igual que one-pass."""
+    args = [FFMPEG, "-y", "-hide_banner", "-stats"]
+    n_ch = len(intermediates)
+
+    for inter in intermediates:
+        args.extend(["-i", str(inter)])
+
+    music_paths = timeline.get("music_tracks", [])
+    for m in music_paths:
+        args.extend(["-i", str(PROJ / "music" / m)])
+    m_base = n_ch
+
+    ambient = timeline.get("ambient_track")
+    a_base = m_base + len(music_paths)
+    if ambient:
+        args.extend(["-i", str(PROJ / "sfx" / ambient)])
+
+    sfx_events = timeline.get("sfx", [])
+    sfx_srcs = [s["src"] for s in sfx_events]
+    sfx_base = a_base + (1 if ambient else 0)
+    for src in sfx_srcs:
+        args.extend(["-i", str(PROJ / "sfx" / src)])
+
+    xfade_dur = float(timeline.get("xfade_chapters_duration_s", 1.0))
+    fc = []
+    for i in range(n_ch):
+        # Reset PTS + timebase consistente para que xfade y acrossfade no truenen
+        fc.append(f"[{i}:v]setpts=PTS-STARTPTS,settb=1/30[vch{i}]")
+        fc.append(f"[{i}:a]asetpts=PTS-STARTPTS,aresample=async=1[ach{i}]")
+
+    if n_ch == 1:
+        fc.append("[vch0]null[vfull]")
+        fc.append("[ach0]anull[afull_voice]")
+    else:
+        prev_v = "[vch0]"
+        prev_a = "[ach0]"
+        acc = chapter_durs[0]
+        for j in range(1, n_ch):
+            offset = max(acc - xfade_dur, 0.0)
+            is_last = (j == n_ch - 1)
+            v_out = "[vfull]" if is_last else f"[vmix{j}]"
+            a_out = "[afull_voice]" if is_last else f"[amixv{j}]"
+            fc.append(
+                f"{prev_v}[vch{j}]"
+                f"xfade=transition=fade:duration={xfade_dur}:offset={offset:.3f}{v_out}"
+            )
+            fc.append(f"{prev_a}[ach{j}]acrossfade=d={xfade_dur}{a_out}")
+            prev_v = v_out
+            prev_a = a_out
+            acc += chapter_durs[j] - xfade_dur
+
+    _add_master_audio(fc, timeline, music_paths, ambient, sfx_events,
+                      m_base, a_base, sfx_base, target)
+
+    fc_str = ";".join(fc)
+    fc_file = work_dir / "filter_complex_v3.txt"
+    fc_file.parent.mkdir(parents=True, exist_ok=True)
+    fc_file.write_text(fc_str, encoding='utf-8')
+    args.extend(["-/filter_complex", str(fc_file)])
+    args.extend(["-map", "[vfull]", "-map", "[afinal]"])
+
+    if proxy:
+        args.extend([
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28",
+            "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "128k",
+            "-movflags", "+faststart",
+            "-shortest",
+        ])
+    else:
+        args.extend([
+            "-c:v", "libx264", "-preset", "medium", "-crf", "23",
+            "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            "-movflags", "+faststart",
+            "-shortest",
+        ])
+
+    out_name = timeline.get("output", "vlog_v3.mp4")
+    if proxy:
+        out_name = out_name.replace(".mp4", "_proxy.mp4")
+    out_path = output_dir / out_name
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    args.append(str(out_path))
+    return args, out_path
+
+
 def build_command(timeline, proxy=False, target="youtube", work_dir=None, output_dir=None, project_dir=None, use_rnnoise=True):
     args = [FFMPEG, "-y", "-hide_banner", "-stats"]
     n_video = len(timeline["clips"])
@@ -286,76 +513,17 @@ def build_command(timeline, proxy=False, target="youtube", work_dir=None, output
         fc.append(f"[{i}:v]{vchain}[v{i}]")
         fc.append(f"[{i}:a]{achain}[a{i}]")
 
-    # 6. Concat clips
+    # 6. Concat clips → [vfull][afull_voice]
+    #    NOTA: xfade_chapters NO se maneja aquí — el one-pass filter graph
+    #    explota la RAM (OOM al 30s con 8 chapters). Cuando timeline tiene
+    #    xfade_chapters: true, main() rutea a build_chapter_intermediate +
+    #    build_pass2_command (two-pass). Ver docstring del módulo.
     cinp = "".join(f"[v{i}][a{i}]" for i in range(n_video))
     fc.append(f"{cinp}concat=n={n_video}:v=1:a=1[vfull][afull_voice]")
 
-    # 7. Music: concat con crossfade + loop + schedule de volumen + sidechain duck
-    if music_paths:
-        m_count = len(music_paths)
-        crossfade = timeline.get("music_crossfade_seconds", 2.0)
-        default_vol = timeline.get("music_default_volume", 0.28)
-        schedule = timeline.get("music_schedule", [])
-
-        # 7a. Concat tracks con crossfade entre cada par
-        if m_count == 1:
-            fc.append(f"[{m_base}:a]aloop=loop=-1:size=2e9[music_loop]")
-        else:
-            for i in range(m_count):
-                fc.append(f"[{m_base+i}:a]anull[mp{i}]")
-            current = "[mp0]"
-            for i in range(1, m_count):
-                fc.append(f"{current}[mp{i}]acrossfade=d={crossfade}:c1=tri:c2=tri[mx{i}]")
-                current = f"[mx{i}]"
-            fc.append(f"{current}aloop=loop=-1:size=2e9[music_loop]")
-
-        # 7b. Volumen variable por tiempo o fijo
-        if schedule:
-            expr = f"{schedule[-1]['volume']}"
-            for seg in reversed(schedule[:-1]):
-                expr = f"if(lt(t,{seg['end']}),{seg['volume']},{expr})"
-            fc.append(f"[music_loop]volume=volume='{expr}':eval=frame[music_raw]")
-        else:
-            fc.append(f"[music_loop]volume={default_vol}[music_raw]")
-
-        # 7c. Sidechain duck con voz (suave, no pumping)
-        fc.append("[afull_voice]asplit=2[avoice1][avoice2]")
-        fc.append("[music_raw][avoice2]sidechaincompress=threshold=0.04:ratio=8:attack=8:release=400:makeup=1[mducked]")
-        fc.append("[avoice1][mducked]amix=inputs=2:duration=first:weights=1.0 0.85:normalize=0[amix1]")
-    else:
-        fc.append("[afull_voice]anull[amix1]")
-
-    # 8. Ambient track (loop de fondo, volumen bajo)
-    if ambient:
-        amb_vol = timeline.get("ambient_volume", 0.15)
-        fc.append(f"[{a_base}:a]aloop=loop=-1:size=2e9,volume={amb_vol}[ambient]")
-        fc.append("[amix1][ambient]amix=inputs=2:duration=first:weights=1.0 1.0:normalize=0[amix2]")
-        mix_label = "[amix2]"
-    else:
-        mix_label = "[amix1]"
-
-    # 9. SFX overlays con timing exacto (whoosh, impact, ding)
-    if sfx_events:
-        prev = mix_label
-        for j, ev in enumerate(sfx_events):
-            at = ev.get("at", 0)
-            vol = ev.get("volume", 0.6)
-            fc.append(f"[{sfx_base+j}:a]adelay={int(at*1000)}|{int(at*1000)},volume={vol}[sfx{j}]")
-            out_label = f"[sfxmix{j}]"
-            fc.append(f"{prev}[sfx{j}]amix=inputs=2:duration=first:weights=1.0 1.0:normalize=0{out_label}")
-            prev = out_label
-        mix_label = prev
-
-    # 10. Master audio: loudnorm por plataforma + deesser + highpass + compand
-    loudnorm = LOUDNORM_TARGETS.get(target, LOUDNORM_TARGETS["youtube"])
-    fc.append(
-        f"{mix_label}"
-        f"{loudnorm},"
-        "deesser=i=0.5:m=0.5:f=0.5,"
-        "highpass=f=80,"
-        "compand=attacks=0.3:decays=0.8:points=-90/-90|-60/-40|-30/-15|0/-5"
-        "[afinal]"
-    )
+    # 7-10. Master audio (música + ambient + sfx + loudnorm)
+    _add_master_audio(fc, timeline, music_paths, ambient, sfx_events,
+                      m_base, a_base, sfx_base, target)
 
     # Write filter_complex to file (Windows command line 32K limit)
     fc_str = ";".join(fc)
@@ -464,9 +632,8 @@ def main():
         # directo y dejamos que build_command decida. Si el user quiere force, debe
         # editar manualmente. Documentado.
         pass
-    args, out_path = build_command(timeline, proxy=proxy, target=target,
-                                   work_dir=work_dir, output_dir=output_dir,
-                                   project_dir=project_dir, use_rnnoise=use_rnnoise)
+    chapters_meta = timeline.get("chapters", []) or []
+    xfade_enabled = bool(timeline.get("xfade_chapters", False)) and len(chapters_meta) >= 2
     total_dur = sum((c["out"]-c["in"])/c.get("speed", 1.0) for c in timeline["clips"])
     print(f"Timeline: {len(timeline['clips'])} clips, ~{total_dur:.1f}s ({total_dur/60:.1f} min)")
     print(f"Project:  {project_dir}")
@@ -474,8 +641,97 @@ def main():
     print(f"Music tracks: {len(timeline.get('music_tracks', []))}")
     print(f"Ambient: {timeline.get('ambient_track', '—')}")
     print(f"SFX events: {len(timeline.get('sfx', []))}")
-    print(f"Chapters: {len(timeline.get('chapters', []))}")
+    print(f"Chapters: {len(chapters_meta)}{' (xfade two-pass)' if xfade_enabled else ''}")
     print(f"Mode: {'PROXY (480p, skip LUT/grain)' if proxy else 'FULL 1080p'}  |  Target: {target} → {LOUDNORM_TARGETS[target]}")
+
+    if xfade_enabled:
+        # ── Two-pass xfade chapters ─────────────────────────────────────
+        # Pass 1: cada chapter a un mp4 intermedio (clips + per-clip filters
+        # + concat dentro del chapter, sin música/master).
+        # Pass 2: demux intermedios + xfade encadenado + acrossfade + música/master.
+        # Motivo: el one-pass filter graph con xfade entre 8 chapters explota
+        # heap de ffmpeg (OOM al 30s del output).
+        clip_durs = []
+        for c in timeline["clips"]:
+            d = float(c["out"]) - float(c["in"])
+            sp = c.get("speed") or 1.0
+            if sp > 0:
+                d = d / sp
+            clip_durs.append(max(d, 0.0))
+        clips_by_chapter = [[] for _ in chapters_meta]
+        chapter_dur_real = [0.0 for _ in chapters_meta]
+        cum = 0.0
+        for i, dur in enumerate(clip_durs):
+            placed = False
+            for ci, ch in enumerate(chapters_meta):
+                cs = float(ch.get("start", 0))
+                ce = float(ch.get("end", float("inf")))
+                if cs <= cum < ce:
+                    clips_by_chapter[ci].append(timeline["clips"][i])
+                    chapter_dur_real[ci] += dur
+                    placed = True
+                    break
+            if not placed:
+                clips_by_chapter[-1].append(timeline["clips"][i])
+                chapter_dur_real[-1] += dur
+            cum += dur
+        chapters_active = [(ci, clips, chapter_dur_real[ci])
+                           for ci, clips in enumerate(clips_by_chapter) if clips]
+        print(f"Chapters activos: {len(chapters_active)} / {len(chapters_meta)}")
+
+        intermediates = []
+        durs_real = []
+        for ci, clips, dur in chapters_active:
+            print(f"\n[pass1] ch{ci:02d}: {len(clips)} clips, ~{dur:.1f}s")
+            args_p1, out_p1 = build_chapter_intermediate(
+                timeline, clips, ci, proxy, work_dir, project_dir, use_rnnoise)
+            if dry:
+                print("  (dry-run) " + " ".join(f'"{a}"' if " " in a else a for a in args_p1[:6]) + " ...")
+            else:
+                r = subprocess.run(args_p1)
+                if r.returncode != 0:
+                    print(f"[ERR] pass1 ch{ci} ffmpeg exit {r.returncode}")
+                    return
+                if not out_p1.exists():
+                    print(f"[ERR] pass1 ch{ci} no produjo {out_p1}")
+                    return
+            intermediates.append(out_p1)
+            durs_real.append(dur)  # placeholder — re-probe abajo con ffprobe
+
+        # Pass 2 necesita duraciones REALES de los intermedios (no las teoricas).
+        # ffmpeg-render puede divergir de (out-in)/speed cuando hay speed-ramp
+        # u otras transformaciones (ej. clip 0 con speed=0.6 → calc 33.3s, real 22.8s).
+        # Si pasamos teoricas, los offsets de xfade caen fuera del intermedio y la
+        # cascada se trunca silenciosamente.
+        if not dry:
+            durs_probed = [probe_duration(p) for p in intermediates]
+            for (ci, _, _), th, pr in zip(chapters_active, durs_real, durs_probed):
+                if abs(th - pr) > 0.5:
+                    print(f"  [pass1 ch{ci:02d}] dur teorica={th:.2f}s vs real={pr:.2f}s")
+            durs_real = durs_probed
+
+        print(f"\n[pass2] stitching {len(intermediates)} chapters con xfade={timeline.get('xfade_chapters_duration_s', 1.0)}s")
+        args, out_path = build_pass2_command(
+            timeline, intermediates, durs_real, proxy, target, work_dir, output_dir)
+        print(f"Output: {out_path}")
+        if dry:
+            print("=== PASS2 CMD ===")
+            print(" ".join(f'"{a}"' if " " in a else a for a in args))
+            return
+        r = subprocess.run(args)
+        if r.returncode != 0:
+            print(f"[ERR] pass2 ffmpeg exit {r.returncode}")
+            return
+        add_chapters_metadata(out_path, chapters_meta, work_dir=work_dir)
+        if out_path.exists():
+            size_mb = out_path.stat().st_size / 1024 / 1024
+            print(f"\n[DONE] {out_path} ({size_mb:.1f} MB)")
+        return
+
+    # ── One-pass (default) ───────────────────────────────────────────────
+    args, out_path = build_command(timeline, proxy=proxy, target=target,
+                                   work_dir=work_dir, output_dir=output_dir,
+                                   project_dir=project_dir, use_rnnoise=use_rnnoise)
     print(f"Output: {out_path}")
 
     if dry:
@@ -491,7 +747,7 @@ def main():
     if r.returncode != 0:
         print(f"[ERR] ffmpeg exit {r.returncode}")
         return
-    add_chapters_metadata(out_path, timeline.get("chapters", []), work_dir=work_dir)
+    add_chapters_metadata(out_path, chapters_meta, work_dir=work_dir)
     if out_path.exists():
         size_mb = out_path.stat().st_size / 1024 / 1024
         print(f"\n[DONE] {out_path} ({size_mb:.1f} MB)")

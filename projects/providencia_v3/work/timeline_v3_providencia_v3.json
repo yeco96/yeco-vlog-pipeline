@@ -465,5 +465,7 @@
       "note": "fin"
     }
   ],
-  "output": "vlog_v3_Providencia_v3.mp4"
+  "output": "vlog_v3_Providencia_v3.mp4",
+  "xfade_chapters": false,
+  "xfade_chapters_duration_s": 1.0
 }

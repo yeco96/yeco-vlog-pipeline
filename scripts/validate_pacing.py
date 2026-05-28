@@ -19,10 +19,15 @@ Uso:
   python scripts/validate_pacing.py <timeline.json> --no-creative   # solo gaps
   python scripts/validate_pacing.py <timeline.json> --quiet
 """
-import json, sys, io, argparse
+import json, sys, io, argparse, re
 from pathlib import Path
 from collections import defaultdict
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
+try:
+    import yaml
+except ImportError:
+    yaml = None
 
 
 def derive_project_dir(timeline_path):
@@ -249,6 +254,169 @@ def check_overlay_overload(events, total_dur, window_s=30, max_per_window=5):
     return {"overloaded_windows": deduped}
 
 
+def check_retention_gates(timeline, events, total_dur, project_dir):
+    """Gates de retención YouTube (factor #1 de visibility). Cada gate retorna
+    {pass: bool, detail: str}. No son chequeos opcionales — el video falla
+    al algoritmo de YouTube si no los pasa.
+
+    Gates:
+      G1  Hook visual/emocional antes de 0:05
+          (≥2 cuts antes de 5s, o pull_quote/title antes de 5s, o speed-ramp <3s)
+      G2  Promesa clara antes de 0:20
+          (title overlay o pull_quote en los primeros 20s)
+      G3  Contexto antes de 1:00
+          (timestamp, stats o referencia a place en primer minuto)
+      G4  No >30s de carretera seguida sin variación
+          (run de clips sin overlay/chapter/sfx)
+      G5  Payoff (climax o is_payoff) entre 55-80% del video
+      G6  Cierre breve (último beat <60s desde el fin)
+    """
+    gates = {}
+
+    # G1 — Hook 0-5s
+    events_5s = [e for e in events if e[0] <= 5.0]
+    cuts_5s = sum(1 for e in events_5s if e[1] == "cut")
+    overlay_5s = any(e[1] in ("title", "quote", "stats") for e in events_5s)
+    ramp_3s = any(e[1] == "speed" and e[0] <= 3.0 for e in events)
+    g1_pass = cuts_5s >= 2 or overlay_5s or ramp_3s
+    g1_detail = f"{cuts_5s} cuts en 5s · overlay={overlay_5s} · speed-ramp<3s={ramp_3s}"
+    gates["G1_hook_5s"] = {"pass": g1_pass, "detail": g1_detail,
+                           "fix": "agregar más cortes / pull_quote / speed-ramp en primer clip"}
+
+    # G2 — Promesa 0-20s
+    overlay_20s = any(e[1] in ("title", "quote") for e in events if e[0] <= 20.0)
+    gates["G2_promesa_20s"] = {
+        "pass": overlay_20s,
+        "detail": f"title/pull_quote en primeros 20s: {overlay_20s}",
+        "fix": "inyectar un title overlay corto o pull_quote en primer/segundo clip"
+    }
+
+    # G3 — Contexto 0-60s
+    has_context = False
+    for e in events:
+        if e[0] > 60.0:
+            break
+        if e[1] in ("timestamp", "stats", "chapter"):
+            has_context = True
+            break
+    # También cuenta si hay overlay con texto de lugar en primer clip (no podemos
+    # detectar place sin geocode — proxy: timestamp/stats/chapter)
+    gates["G3_contexto_60s"] = {
+        "pass": has_context,
+        "detail": f"timestamp/stats/chapter en primer minuto: {has_context}",
+        "fix": "agregar lower-third con lugar/fecha o chapter marker en primer min"
+    }
+
+    # G4 — No >30s carretera seguida (run sin variación)
+    # Heurística: secuencia de clips sin overlay/title/quote/stats/chapter/sfx
+    # cuya suma de duración >30s
+    t_abs = 0.0
+    run_start = 0.0
+    run_dur = 0.0
+    longest_road_run = 0.0
+    longest_at = 0.0
+    for clip in timeline["clips"]:
+        clip_dur = (clip["out"] - clip["in"]) / clip.get("speed", 1.0)
+        has_var = any(clip.get(k, "").strip() for k in ("title", "timestamp", "stats", "pull_quote"))
+        if has_var or clip.get("speed", 1.0) != 1.0:
+            if run_dur > longest_road_run:
+                longest_road_run = run_dur
+                longest_at = run_start
+            run_start = t_abs + clip_dur
+            run_dur = 0.0
+        else:
+            run_dur += clip_dur
+        t_abs += clip_dur
+    if run_dur > longest_road_run:
+        longest_road_run = run_dur
+        longest_at = run_start
+    g4_pass = longest_road_run <= 30.0
+    gates["G4_carretera_30s"] = {
+        "pass": g4_pass,
+        "detail": f"run más largo sin variación: {longest_road_run:.1f}s en {fmt_ts(longest_at)}",
+        "fix": "agregar pull_quote / SFX / chapter / overlay en medio de ese run"
+    }
+
+    # G5 — Payoff 55-80%
+    payoffs_pct = []
+    t_abs = 0.0
+    for clip in timeline["clips"]:
+        dur = (clip["out"] - clip["in"]) / clip.get("speed", 1.0)
+        if clip.get("act") == "climax" or clip.get("is_payoff"):
+            pct = (t_abs + dur / 2) / total_dur if total_dur else 0
+            payoffs_pct.append(pct)
+        t_abs += dur
+    in_range = any(0.55 <= p <= 0.80 for p in payoffs_pct)
+    gates["G5_payoff_pos"] = {
+        "pass": in_range,
+        "detail": (f"payoffs en {[f'{p:.0%}' for p in payoffs_pct]}" if payoffs_pct
+                   else "ningún clip marcado climax/is_payoff"),
+        "fix": "mover climax a 60-75% del video; marcar act:climax o is_payoff:true"
+    }
+
+    # G6 — Cierre breve (último chapter o último beat <60s antes del fin)
+    last_chapter_start = max((ch["start"] for ch in timeline.get("chapters", [])
+                              if ch.get("start", 0) > 0), default=0)
+    closing_len = total_dur - last_chapter_start if last_chapter_start > 0 else None
+    if closing_len is None:
+        # Fallback: medir desde el último cut significativo
+        last_overlay_t = max((e[0] for e in events
+                              if e[1] in ("title", "quote", "stats", "chapter")),
+                             default=0)
+        closing_len = total_dur - last_overlay_t if last_overlay_t > 0 else total_dur
+    g6_pass = closing_len <= 60.0
+    gates["G6_cierre_60s"] = {
+        "pass": g6_pass,
+        "detail": f"cierre desde último chapter/overlay: {closing_len:.1f}s",
+        "fix": "recortar outro / acelerar últimos clips; cierre ideal <30s"
+    }
+
+    return gates
+
+
+def print_retention_report(gates):
+    print()
+    print("=" * 70)
+    print("RETENTION GATES (factor #1 YouTube)")
+    print("=" * 70)
+    print()
+    failed = []
+    for gate_id, g in gates.items():
+        mark = "✓ PASS" if g["pass"] else "✗ FAIL"
+        label = gate_id.split("_", 1)[1] if "_" in gate_id else gate_id
+        print(f"  {mark}  {gate_id:<22}  {g['detail']}")
+        if not g["pass"]:
+            failed.append((gate_id, g))
+    if failed:
+        print()
+        print("  Cómo arreglar:")
+        for gate_id, g in failed:
+            print(f"    {gate_id}: {g['fix']}")
+    return bool(failed)
+
+
+def check_paper_edit_approved(project_dir):
+    """Pre-flight: verifica que paper_edit.md exista y esté approved=true.
+    No bloquea (warn) — el usuario puede saltarse por --skip-paper-edit."""
+    if not project_dir:
+        return None
+    pe = project_dir / "work" / "paper_edit.md"
+    if not pe.exists():
+        return {"present": False, "approved": False,
+                "msg": "no existe — correr build_paper_edit.py primero"}
+    text = pe.read_text(encoding="utf-8")
+    m = re.search(r"```yaml\s*\n(.*?)\n```", text, re.S)
+    approved = False
+    if m and yaml is not None:
+        try:
+            data = yaml.safe_load(m.group(1)) or {}
+            approved = bool(data.get("approved") or data.get("aprobado"))
+        except Exception:
+            pass
+    return {"present": True, "approved": approved,
+            "msg": "✓ aprobado" if approved else "presente pero aprobado:false"}
+
+
 def check_payoff_position(timeline, total_dur):
     """Climax debe caer en 55-80% del video.
     Solo cuenta como payoff:
@@ -349,6 +517,10 @@ def main():
     ap.add_argument("--threshold", type=float, default=12.0, help="Gap máximo aceptable en segundos (default 12)")
     ap.add_argument("--quiet", action="store_true", help="Solo imprime warnings, no stats globales")
     ap.add_argument("--no-creative", action="store_true", help="Skip chequeos creativos (solo gaps)")
+    ap.add_argument("--no-retention", action="store_true",
+                    help="Skip retention gates (no recomendado para videos pre-upload)")
+    ap.add_argument("--skip-paper-edit", action="store_true",
+                    help="No verificar que paper_edit.md esté aprobado")
     args = ap.parse_args()
 
     tl_path = Path(args.timeline)
@@ -356,6 +528,14 @@ def main():
     events, total_dur = collect_events(timeline)
     chapters = timeline.get("chapters", [])
     project_dir = derive_project_dir(tl_path)
+
+    # Pre-flight: paper_edit aprobado
+    if not args.skip_paper_edit:
+        pe = check_paper_edit_approved(project_dir)
+        if pe and not pe["approved"]:
+            print(f"[WARN] paper_edit.md: {pe['msg']}")
+            print(f"       (pasá --skip-paper-edit para silenciar)")
+            print()
 
     if not args.quiet:
         print(f"Timeline: {tl_path.name}")
@@ -402,8 +582,14 @@ def main():
         }
         creative_warning = print_creative_report(checks)
 
+    # Retention gates (YouTube)
+    retention_failed = False
+    if not args.no_retention:
+        gates = check_retention_gates(timeline, events, total_dur, project_dir)
+        retention_failed = print_retention_report(gates)
+
     print()
-    if gaps or creative_warning:
+    if gaps or creative_warning or retention_failed:
         print("Sugerencias generales:")
         print("  - Gaps: pull_quote / SFX / stats / sub-cuts en el rango problemático")
         print("  - Dialogue saturado: music_schedule con drops, agregar paisaje sin voz")
@@ -411,7 +597,7 @@ def main():
         print("  - Overlay overload: distribuir más, no acumular en 30s")
         print("  - Payoff fuera de rango: re-ordenar clips climax al 60-75% del video")
 
-    return 1 if (gaps or creative_warning) else 0
+    return 1 if (gaps or creative_warning or retention_failed) else 0
 
 
 if __name__ == "__main__":
