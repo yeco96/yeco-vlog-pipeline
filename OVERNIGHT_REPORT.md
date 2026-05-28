@@ -145,26 +145,38 @@ Validación: la regex extendida con slang documentado en OBJETIVO captura el tip
 | `OVERNIGHT_REPORT.md` | Este doc (entry point) |
 | `docs/OBJETIVO.md` | Norte editorial del canal (del otro agente) |
 
-## Renders intentados overnight — RESUELTO
+## Renders — ✅ RESUELTO (auto-render WATCHABLE listo)
 
 | Timeline | Modo | Resultado | Output |
 |---|---|---|---|
-| `timeline_v3.json` (human, 30 entries) | proxy | ✅ OK | rendered, deleted al limpiar disk |
-| `timeline_v3_auto.json` (54 entries) | proxy | ❌ ENOSPC | parcial, deleted |
-| `timeline_v3_auto.json` (35 entries, capped) | proxy + full | ❌ ENOSPC | parcial, deleted |
-| `timeline_v3_auto.json` (35 entries, no rnnoise) | proxy | ❌ ENOSPC (381MB antes) | parcial, deleted |
+| `timeline_v3.json` (human, 30 entries) | proxy | ✅ OK | rendered y borrado al cleanup |
+| `timeline_v3_auto.json` (54 entries) | proxy | ❌ ENOSPC (disco lleno) | borrado |
+| `timeline_v3_auto.json` (35 entries, capped) | varios intentos | ❌ ENOSPC | borrado |
+| **`timeline_v3_auto.json` (35 entries, auto-disable rnnoise)** | proxy | **✅ OK** | **`vlog_v3_AUTO_DRAFT_proxy.mp4` (1.04GB, 13:03 min, 8 chapters)** |
 
-**ROOT CAUSE: disco lleno** (exit code 4294967268 = ENOSPC = -28). Mis renders de test acumularon ~1.5GB en outputs antes de que el sistema reportara fuera de espacio.
+**Root cause original**: disco lleno (exit code 4294967268 = ENOSPC = -28). Después de que vos liberaste disco (30GB libres), el render del auto-timeline funcionó end-to-end.
 
-Mitigación aplicada: **borré todos los test outputs** que generé overnight. Disco al final: 1.2GB libres. Los outputs user-owned originales preservados (providencia_v3.mp4 + srt + shorts + thumbnail + description).
+**Para watchear el auto-draft**:
+```
+projects/providencia_v3/output/vlog_v3_AUTO_DRAFT_proxy.mp4
+```
+- 13:03 min, 480p proxy (sin LUT/grain — son skip en --proxy mode)
+- 35 clips del auto-script (35 de los 54 cap'd por priority)
+- 8 chapters auto-distribuidos
+- 1 climax marcado: GX013962 (auto-detected, matchea decisión humana)
+- 7 key_moments (multi-dim gems detectados)
+- 20 pull-quotes auto-extraídas del transcript
+- Music auto: 4 tracks default (`01_intro_adventure`, `04_midtempo`, `06_epic_adventure`, `12_regreso_reflective`)
 
-**Mejora preventiva**: agregué `--no-rnnoise` flag + auto-disable de arnndn cuando >3 clips con audio activo (defensive — no confirmé que arnndn sea bug, pero usar AI denoise con muchos inputs gasta más CPU/memory).
+**Comparación visual posible**:
+- `projects/providencia_v3/output/providencia_v3.mp4` (1.7GB) — human cut publicable (rendered 24 mayo)
+- `projects/providencia_v3/output/vlog_v3_AUTO_DRAFT_proxy.mp4` (1.04GB) — auto cut overnight
 
-**Pendiente real**: el auto-timeline renderizó 381MB antes del ENOSPC. Esto sugiere que el render funcionaría completo con suficiente disco. Sin embargo:
-- Auto-timeline necesita ~1-2GB libres para render proxy
-- Auto-timeline necesita ~3-4GB libres para render full
+Mirando ambos en paralelo (digamos 2 ventanas VLC) podés ver si el auto-script funciona como punto de partida.
 
-**Recomendación al usuario**: liberar 5-10GB en C: antes de re-intentar render del auto-timeline. Después de eso, el pipeline debería funcionar end-to-end.
+**Mejora aplicada** (`scripts/render_v3.py`):
+- `--no-rnnoise` flag agregado (fallback a chain anterior sin AI denoise)
+- Auto-disable de arnndn cuando >3 clips con audio activo (defensive)
 
 ## Decisiones pendientes del usuario
 
