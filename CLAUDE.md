@@ -5,25 +5,36 @@ de acá, vas a romper el pipeline. Lee primero, después actuá.
 
 ---
 
-## 🚨 ANTES DE TODO: leer el playbook maestro
+## 🚨 ANTES DE TODO: leer la fuente oficial del proceso
 
 Si la tarea involucra **video** (analizar clips, generar timeline, renderizar,
-post-render, anotaciones, scoring), **leer PRIMERO**:
+post-render, anotaciones, scoring), leé estos dos en orden:
 
-**👉 [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md)**
+1. **👉 [`docs/FLUJO_COMPLETO.md`](docs/FLUJO_COMPLETO.md)** — versión canonical
+   resumida (1 página escaneable). Empezá acá para el panorama end-to-end:
+   12 fases, pausas humanas, hard-stops, retention gates G1-G7, taxonomía
+   editorial, qué es del repo vs decisiones nuevas.
 
-Ese doc es la fuente de verdad operativa. Tiene:
+2. **👉 [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md)** — playbook
+   maestro completo. La fuente detallada con comandos, ETAs, decisiones
+   creativas, troubleshooting. Cuando necesités profundidad, vení acá.
+
+Si hay conflicto entre ambos, **el playbook manda** (más detallado y
+mantenido). FLUJO_COMPLETO es la versión escaneable.
+
+Lo que cubren entre los dos:
 - Protocolo de primera interacción (qué leer en qué orden)
-- Pipeline 10 fases con comandos exactos + ETAs
-- Índice de los 55 scripts (qué hace cada uno, cuándo usarlo)
-- Índice de los 22 docs (qué leer cuándo, priorizado)
-- 7 árboles de decisión creativos (transiciones, música, overlays, climax, etc.)
-- Schema de `status.yaml` con `decisions[]` que la AI debe actualizar
-- Workflow obligatorio (8 pasos por sesión)
-- Troubleshooting de 11 errores reales
+- 12 fases del pipeline con scripts + inputs/outputs + ETAs
+- Story report editorial (Fase 4) y paper edit (Fase 5)
+- Retention gates G1-G7 + audio safety
+- 14 roles editoriales (taxonomía nueva)
+- Índice de los 60+ scripts en `scripts/manifest.yaml`
+- 7 árboles de decisión creativos
+- Schema de `status.yaml` con `decisions[]`
+- Troubleshooting de errores reales
 
 Las reglas de este `CLAUDE.md` son **restricciones globales** del proyecto;
-el playbook es **cómo se hace el trabajo**. Ambos aplican siempre.
+los playbooks son **cómo se hace el trabajo**. Ambos aplican siempre.
 
 ---
 

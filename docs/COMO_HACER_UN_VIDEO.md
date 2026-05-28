@@ -25,7 +25,7 @@ Antes de ejecutar cualquier script, hacé este checklist en orden:
 5. **Antes de cualquier render**:
    - `df -h /c` → confirmar ≥5GB libres
    - Verificar `projects/<viaje>/work/orientation_final.json` existe (sin esto, clips salen de cabeza)
-   - Verificar `projects/<viaje>/clip_annotation.yaml` existe (o auto-draftearlo, ver Fase 4)
+   - Verificar `projects/<viaje>/clip_annotation.yaml` existe (o auto-draftearlo, ver Fase 6)
 
 6. **Después de cualquier paso significativo**: actualizar `projects/<viaje>/status.yaml`:
    - Marcar `stages.<fase>: done` o `in_progress`
@@ -54,8 +54,9 @@ Regla editorial:
 
 | Doc | Cuándo leerlo | Para qué |
 |---|---|---|
+| 🔴 `docs/FLUJO_COMPLETO.md` | SIEMPRE al arrancar sesión | Versión canonical escaneable del flujo end-to-end (12 fases, hard-stops, gates) |
 | 🔴 `docs/OBJETIVO.md` | SIEMPRE antes de decisiones editoriales | Norte del canal: duración, voz tica, hits geográficos, anti-patrones |
-| 🔴 `docs/COMO_HACER_UN_VIDEO.md` (este) | SIEMPRE | Pipeline + decisiones + índices + protocolo |
+| 🔴 `docs/COMO_HACER_UN_VIDEO.md` (este) | SIEMPRE para profundidad | Pipeline + decisiones + índices + protocolo (versión completa) |
 | 🔴 `projects/<viaje>/status.yaml` | Al inicio de cada sesión | Estado actual + decisiones tomadas + pendientes |
 | 🟡 `docs/PREFERENCES.md` | Antes de render | Defaults técnicos: LUT, fonts, audio LUFS, encoder |
 | 🟡 `docs/MUSIC_CATALOG.md` | Al elegir música | Tracks disponibles por mood, atribuciones |
@@ -91,6 +92,9 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 
 | Script | Qué hace | Comando | ETA |
 |---|---|---|---|
+| `mark_vertical_candidates.py` | Marca candidatos Shorts/Reels durante análisis (no opt-in tardío). Detecta caída/río/barro/trillo/problema/paisaje/entrevista/reacción/llegada → `work/vertical_candidates.json` | `python scripts/mark_vertical_candidates.py <viaje>` | 30 seg |
+| `detect_human_moments.py` | Detecta lo que adrenaline NO captura: risa, frase espontánea, reacción al paisaje, duda, conversación, equivocación, cansancio, emoción de llegada, silencio bonito → `work/human_moments.json` | `python scripts/detect_human_moments.py <viaje>` | 30 seg |
+| `detect_risky_audio.py` | Red de seguridad copyright/música. Flaggea clips con loudness sostenido + baja varianza (mean_lu>-18, sostenido>80%, std<2.5dB, dur≥60s) → `work/risky_audio.json`. G7 lo respeta | `python scripts/detect_risky_audio.py <viaje>` | 30 seg |
 | `inventory.py` | ffprobe sweep por clip: duración, resolución, fps, codec, GPS metadata, creation_time | `python scripts/inventory.py projects/<viaje>` | 3 min |
 | `detect_rotation.py` | Lee metadata GoPro (displaymatrix, rotate tag) por clip | `python scripts/detect_rotation.py projects/<viaje>` | 3 min |
 | `detect_orientation_cv.py` | Heurística CV brillo cielo/suelo por 3 frames sample | `python scripts/detect_orientation_cv.py projects/<viaje>` | 10 min |
@@ -112,10 +116,13 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `score_story.py` | Speech density + vocab richness + dramatic markers + place transitions | Conversaciones, narrativa, micro-conflictos |
 | `build_creative_summary.py` | Cross-references los 3 scores + timeline → `EDITORIAL_REVIEW.md` | Auditoría editorial del cut |
 
-### Anotación + Timeline (Fases 4-5)
+### Story report + Paper edit + Anotación + Timeline (Fases 4-6)
 
 | Script | Qué hace |
 |---|---|
+| `build_story_report.py` | **DOC EDITORIAL PRINCIPAL** (Fase 4). Genera `work/story_report.md` con 12 secciones: resumen, historia recomendada, 3 propuestas A/B/C, 3 hooks, tabla por rol editorial, top 10, dudas, descartes, estructura minutada, títulos+thumbnails, Shorts, **decisión**. Requiere lectura editorial (20-40 min) — no es resumen rápido. Sección 12 con `aprobado: true` es hard-stop antes de paper_edit |
+| `build_paper_edit.py` | Genera `work/paper_edit.md` minutado (Fase 5). Lee la sección 12 del story_report. **Hard-stop con exit 3 si `aprobado: false`**. Estructura por beats según historia A/B/C: cold open → contexto → build-up → climax → alivio → payoff → cierre |
+| `propose_clip_roles.py` | Pre-clasifica `rol_editorial` por clip en clip_annotation con los 14 roles (hook · contexto · salida · ruta · paisaje_premium · problema_tecnico · momento_humano · humor_caida · offroad · climax · payoff · cierre · broll · descarte). Top adrenaline → climax · primer/último con place → salida/payoff · resto por heurística. Preserva ediciones humanas |
 | `build_annotation_draft.py` | Pre-llena `clip_annotation.yaml` con datos del análisis (transcripts, geocode, scores) |
 | `clip_summary.py` | `--generate` arma `clip_summary.md` narrativo legible (prosa cronológica con transcript + peaks + geocode + sugerencias). Humano edita agregando ⭐❌🎯🎬🔒🎵 en `**Tu nota**`. `--merge` re-parsea y mergea al YAML |
 | `clip_annotation_to_timeline.py` | YAML → timeline_v3_auto.json. Aplica rotación, exclusiones, pull-quotes auto-extraídas, auto-climax detection |
@@ -142,11 +149,11 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `snap_timeline_to_beats.py` | Ajusta `clip.out` al downbeat más cercano (per clip con `snap_to_beat: true`) |
 | `download_music_v3.py` | yt-dlp Pixabay royalty-free |
 
-### Validación (Fases 6, 7, 10)
+### Validación (Fases 7, 8, 11)
 
 | Script | Qué hace |
 |---|---|
-| `validate_pacing.py` | 5 chequeos: gaps >12s, dialogue density, road repetition, overlay overload, payoff position |
+| `validate_pacing.py` | Bloques: (A) gaps >12s. (B) creativos: dialogue density, road repetition, overlay overload, payoff position. (C) **7 retention gates** G1 hook<5s · G2 promesa<20s · G3 contexto<60s · G4 carretera<30s · G5 payoff 55-80% · G6 cierre<60s · G7 audio safety (clips con `mute_audio` en annotation deben tener mute en timeline). Pre-flight: warn si paper_edit no aprobado |
 | `propose_pacing_fixes.py` | Propone fixes concretos por gap. 🟢 overlay_in_clip (`--apply-safe` auto-aplica) · 🟡 insert_broll · 🔴 trim_clip |
 | `detect_color_jumps.py` | Detecta jumps de white balance / luminancia / saturación entre clips consecutivos. `--inject-fade` para suavizar |
 | `multi_lut_per_chapter.py` | Plan de LUT secundario por chapter mood. Genera metadata `chapter.lut` (render_v3 aún no consume este campo) |
@@ -155,7 +162,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `audio_diagnostics.py` | Spectrograma + loudness analysis del output |
 | `find_upside_down_in_render.py` | Sample frames del render → detecta clips de cabeza ex-post |
 
-### Render + Post-render (Fases 7, 8, 9)
+### Render + Post-render (Fases 8, 9, 10)
 
 | Script | Qué hace |
 |---|---|
@@ -476,6 +483,11 @@ python scripts/score_adrenaline.py $PROJ
 python scripts/score_cinematic.py $PROJ
 python scripts/score_story.py $PROJ
 python scripts/analyze_music_beats.py                # cache música
+
+# Fase 3 ampliada: 3 detectores editoriales que alimentan el story_report
+python scripts/mark_vertical_candidates.py $PROJ     # candidatos Shorts ya marcados
+python scripts/detect_human_moments.py $PROJ         # risa, paisaje, duda, silencio
+python scripts/detect_risky_audio.py $PROJ           # red de seguridad copyright
 ```
 
 Validar al final:
@@ -483,19 +495,116 @@ Validar al final:
 ls projects/<viaje>/work/orientation_final.json    # debe existir
 ls projects/<viaje>/work/intensity_master.json     # debe existir
 ls projects/<viaje>/work/adrenaline.json projects/<viaje>/work/cinematic.json projects/<viaje>/work/story.json
+ls projects/<viaje>/work/vertical_candidates.json projects/<viaje>/work/human_moments.json projects/<viaje>/work/risky_audio.json
 ```
 
-### Fase 4 — Anotación (15-30 min humano)
+### Fase 4 — Story report editorial (20-40 min ⏸️ DECISIÓN PRINCIPAL)
+
+**Este es el documento editorial principal del viaje.** Acá se decide qué video se cuenta antes de tocar paper edit, anotación, timeline o render. Si esta fase sale superficial, el video sale superficial.
 
 ```bash
-# 1. Auto-draft del YAML técnico
+python scripts/build_story_report.py <viaje>
+```
+
+Genera `projects/<viaje>/work/story_report.md` con **12 secciones obligatorias**:
+
+| # | Sección | Qué propone la AI |
+|---|---|---|
+| 1 | Resumen del video | ruta, tipo, tono, duración, promesa, payoff |
+| 2 | Historia recomendada | 5-8 líneas justificando una de A/B/C |
+| 3 | Opciones de enfoque | A aventura · B problema · C escénica (con hook + climax + por qué funciona) |
+| 4 | Hooks propuestos | 3 versiones (acción / problema / paisaje) con clip + timecode + frase |
+| 5 | Momentos por rol editorial | tabla con 14 roles (hook, contexto, climax, payoff, broll, descarte…) |
+| 6 | Top 10 momentos | adrenaline + hint del transcript |
+| 7 | Dudas a aprobar | caídas completas / promociones / audio riesgoso / privacidad |
+| 8 | Descartes recomendados | clips cortos sin pico sin voz |
+| 9 | Estructura minutada preliminar | 8 bloques con clips sugeridos |
+| 10 | Títulos + thumbnails | 3 combinaciones (título + idea visual + texto) |
+| 11 | Candidatos para Shorts | leído de `vertical_candidates.json` |
+| 12 | **Decisión que necesito aprobar** | bloque YAML — llenarlo es obligatorio |
+
+⏸️ **Pausa humana**: leer las 12 secciones con criterio editorial. Llenar la sección 12:
+
+```yaml
+historia: A | B | C
+hook: 1 | 2 | 3
+climax_principal: <clip>
+momentos_obligatorios: [<clips>]
+momentos_prohibidos: [<clips o personas>]
+titulo_provisional: "..."
+duracion_objetivo_min: <8-14>
+aprobado: true       # ← hard-stop. Sin esto, paper_edit no se genera.
+aprobado_por: <quien>
+fecha: YYYY-MM-DD
+```
+
+Hasta que `aprobado: true`, **no avanzar**. El reporte es la fuente de verdad de lo que se va a editar.
+
+### Fase 5 — Paper edit (5 min ⏸️)
+
+```bash
+python scripts/build_paper_edit.py <viaje>
+```
+
+Lee la sección 12 del story_report. **Hard-stop con exit 3 si `aprobado: false`**. Si sí, genera `projects/<viaje>/work/paper_edit.md`: estructura textual minutada del video con beats reales según la historia A/B/C elegida.
+
+Estructura típica (Historia A — aventura con tensión):
+
+| Tiempo | Beat | Clip | Descripción |
+|---|---|---|---|
+| 00:00 | Cold open | clip del climax | 1-3s sin contexto |
+| 00:05 | Title card | — | frase corta sentence case |
+| 00:12 | Contexto / salida | primer clip cronológico | voz diciendo destino |
+| 0:X | Primer paisaje | wide premium | respiración antes del conflicto |
+| 0:X | Build-up | clips con adrenaline media | tensión sube |
+| ~60% | CLIMAX | clip del climax (completo) | acá se entiende qué pasó |
+| ~72% | Alivio / reacción | — | voz post-evento |
+| ~85% | Payoff visual | último wide con place | llegada |
+| ~95% | Cierre | — | <60s, no logo largo |
+
+⏸️ **Pausa humana**: revisar beats, ajustar manualmente (mover, cambiar clips, eliminar), aprobar:
+
+```yaml
+approved: true   # ← otro hard-stop antes del timeline JSON
+```
+
+Incluye un **checklist de retención** que `validate_pacing.py` va a chequear automáticamente después.
+
+### Fase 6 — Anotación + Timeline (15-30 min humano + 5 seg auto)
+
+#### 6.1 Pre-clasificación AI de roles editoriales
+
+```bash
+python scripts/propose_clip_roles.py <viaje>
+```
+
+Pre-clasifica `rol_editorial` por clip en `clip_annotation.yaml` con los 14 roles:
+
+```
+hook · contexto · salida · ruta · paisaje_premium · problema_tecnico
+momento_humano · humor_caida · offroad · climax · payoff · cierre · broll · descarte
+```
+
+Reglas:
+- Top adrenaline del viaje → `climax`
+- Primer clip cronológico con place → `salida`
+- Último cronológico con place → `payoff`
+- Resto → heurística sobre notas + transcript + adrenaline + duración + place
+- **Preserva ediciones humanas existentes** (no sobrescribe sin `--force`)
+
+⏸️ El humano corrige **excepciones, descartes y errores** — NO clasifica los 50 clips a mano.
+
+#### 6.2 Detalle por clip (clip_summary)
+
+```bash
+# Auto-draft del YAML técnico (si no existe)
 python scripts/build_annotation_draft.py projects/<viaje>
 
-# 2. Summary narrativo legible (recomendado para edición humana)
+# Summary narrativo legible con roles ya asignados
 python scripts/clip_summary.py <viaje> --generate
 ```
 
-El humano edita el `clip_summary.md` agregando marcadores en `**Tu nota**`:
+El humano edita el `clip_summary.md` agregando marcadores en `**Tu nota**` SOLO donde la AI se equivocó o falte info:
 
 | Símbolo | Significado |
 |---|---|
@@ -504,7 +613,7 @@ El humano edita el `clip_summary.md` agregando marcadores en `**Tu nota**`:
 | 🎯 | marcar como climax del viaje (1 solo) |
 | 🎬 | usar como cold-open / highlight reel |
 | 🔒 | privacidad — no mostrar |
-| 🎵 | tiene audio nativo (mute_audio: true) |
+| 🎵 | tiene audio nativo (mute_audio: true) — **lo respeta G7** |
 
 Después de editar, mergea al YAML:
 
@@ -513,11 +622,11 @@ python scripts/clip_summary.py <viaje> --merge --dry-run    # preview
 python scripts/clip_summary.py <viaje> --merge              # aplica
 ```
 
-Mínimo crítico que el humano DEBE proveer:
-- `meta.viaje` (afecta nombre del output)
-- `meta.fecha_inicio`
+Mínimo crítico:
+- `meta.viaje` + `meta.fecha_inicio`
 - `climax.clip` + `climax.timestamp` si hay clímax claro
 - `privacidad.no_mostrar_clips` si aplica
+- `mute_audio: true` en clips con música nativa / copyright
 
 Actualizar status.yaml:
 ```yaml
@@ -525,7 +634,7 @@ stages.annotation: done
 inputs.clip_annotation_filled: true
 ```
 
-### Fase 5 — Generar timeline (5 seg auto + 30-60 min refinamiento)
+#### 6.3 Generar timeline JSON
 
 **Orden estricto de sub-comandos** (cada uno asume el anterior):
 
@@ -548,7 +657,7 @@ inputs.clip_annotation_filled: true
 - `G1_CLIMAX_COLD_OPEN` (`REVIEW`): definir clímax y cold open.
 - `G2_EPISODE_STRUCTURE` (`REVIEW`): arco cronológico final (acts/chapters).
 - `G3_TITLE_THUMBNAIL` (`APPROVE`): título y thumbnail finales.
-- `G4_PUBLISH_DECISION` (`APPROVE`, Fase 10): publicar/no publicar.
+- `G4_PUBLISH_DECISION` (`APPROVE`, Fase 11): publicar/no publicar.
 
 Si un gate `APPROVE` queda pendiente, pasar a `stage: pending_approval`.
 
@@ -593,16 +702,16 @@ Decisiones a documentar en status.yaml:
 ```yaml
 decisions:
   - date: <hoy>
-    phase: 5
+    phase: 6
     decision: "Climax = <CLIP_ID> '<frase memorable>'"
     rationale: "<top adrenaline / matches narrative arc / etc>"
     made_by: human
 ```
 
-### Fase 5b — Pulido de apertura (OPENING_90S_PRO)
+### Fase 6b — Pulido de apertura (OPENING_90S_PRO)
 
 Los primeros 90 segundos deciden retención. Estándar editorial completo
-en `OBJETIVO.md § 6`. Cadena fija a correr **siempre** post-Fase 5:
+en `OBJETIVO.md § 6`. Cadena fija a correr **siempre** post-Fase 6:
 
 ```bash
 python scripts/build_highlight_intro.py <viaje> --cuts 8 --cut-duration 1.2 --write --force
@@ -626,13 +735,40 @@ Validaciones 0-90s automáticas en `validate_upload_readiness.py`:
 
 Si pasa todo + hook ≥70 → gate G0_FIRST_90S = done en `status.yaml`.
 
-### Fase 6 — Validar pacing (10 seg)
+### Fase 7 — Validar pacing + 7 retention gates (1 min)
 
 ```bash
 python scripts/validate_pacing.py projects/<viaje>/work/timeline_v3.json
 ```
 
-Opcional — fixes automáticos:
+Corre **tres bloques de chequeos** sobre el timeline:
+
+**A. Gaps clásicos**:
+- gaps > `--threshold` (default 12s) sin pattern interrupt (cut/overlay/sfx/chapter)
+
+**B. Chequeos creativos**:
+- dialogue density (target 20-85%)
+- road repetition (3+ clips speed similar sin overlay)
+- overlay overload (>5 overlays / 30s)
+- payoff position (climax debe caer 55-80%)
+
+**C. Retention gates G1-G7** (factor #1 de visibility YouTube):
+
+| Gate | Chequeo | FAIL si |
+|---|---|---|
+| G1 | hook < 5s | <2 cuts ni overlay ni speed-ramp <3s |
+| G2 | promesa < 20s | sin title/pull_quote en los primeros 20s |
+| G3 | contexto < 60s | sin timestamp/stats/chapter en primer minuto |
+| G4 | carretera < 30s seguidos | run sin variación >30s |
+| G5 | payoff 55-80% | climax fuera de rango |
+| G6 | cierre < 60s | desde último chapter/overlay |
+| G7 | audio safety | clip con `mute_audio:true` en clip_annotation aparece en timeline SIN mute |
+
+Pre-flight: warning si `paper_edit.md` no existe o no tiene `approved: true`.
+
+Si algún gate falla → salida con código 1, reporta qué arreglar.
+
+Opcional — fixes automáticos / análisis adicional:
 
 ```bash
 python scripts/propose_pacing_fixes.py <viaje>              # ver propuestas
@@ -641,7 +777,7 @@ python scripts/detect_color_jumps.py <viaje> --use-proxies  # alertas color
 python scripts/multi_lut_per_chapter.py <viaje>             # plan multi-LUT
 ```
 
-### Fase 7 — Preview con proxies (3-7 min CPU)
+### Fase 8 — Preview con proxies (3-7 min CPU)
 
 ```bash
 python scripts/render_v3.py projects/<viaje>/work/timeline_v3.json --proxy
@@ -649,18 +785,18 @@ python scripts/render_v3.py projects/<viaje>/work/timeline_v3.json --proxy
 
 Iterar timeline → re-correr proxy hasta que el ritmo se sienta bien.
 
-### Fase 8 — Render full (25-40 min CPU)
+### Fase 9 — Render full (25-40 min CPU)
 
 ```bash
 python scripts/render_v3.py projects/<viaje>/work/timeline_v3.json --target=youtube
 python scripts/validate_render.py projects/<viaje>/output/vlog_v3_*.mp4
 ```
 
-`validate_render.py` hace sanity check del MP4 (duración esperada vs timeline, codec, audio peaks). Si reporta drift >2s o codec inesperado, no avanzar a Fase 9.
+`validate_render.py` hace sanity check del MP4 (duración esperada vs timeline, codec, audio peaks). Si reporta drift >2s o codec inesperado, no avanzar a Fase 10.
 
 Output: `projects/<viaje>/output/vlog_v3_<nombre>.mp4`.
 
-### Fase 9 — Post-render (10-20 min, mayormente automático)
+### Fase 10 — Post-render (10-20 min, mayormente automático)
 
 ```bash
 python scripts/generate_srt.py projects/<viaje>/work/timeline_v3.json
@@ -670,7 +806,7 @@ python scripts/auto_reframe_shorts.py projects/<viaje>/output/vlog_v3_*.mp4
 python scripts/generate_youtube_description.py projects/<viaje>
 ```
 
-### Fase 9b — Multi-platform shorts (opt-in, ~15-25 min)
+### Fase 10b — Multi-platform shorts (opt-in, ~15-25 min)
 
 Opcional. Solo si vas a publicar también en Reels / TikTok aparte del Short
 vertical de YouTube. Generan timelines más cortos optimizados por plataforma.
@@ -694,7 +830,7 @@ python scripts/compile_bestof_cross_viaje.py --since 2026-01-01
 # Hardlinks top adrenaline de TODOS los proyectos en projects/_bestof_<fecha>/raw/
 ```
 
-### Fase 10 — Validación pre-upload (5-15 min)
+### Fase 11 — Validación pre-upload (5-15 min)
 
 **Validación automática**:
 ```bash
@@ -945,7 +1081,7 @@ Cada vez que una AI toca un proyecto, hace esto:
 ```
 projects/<viaje>/
 ├── clip_annotation.yaml         # input humano (refinado del auto-draft)
-├── clip_summary.md              # versión narrativa (Fase 4)
+├── clip_summary.md              # versión narrativa (Fase 6)
 ├── pretrip_brief.md             # brief Fase 0 (si aplica)
 ├── status.yaml                  # estado + gates + decisions[] (LEER PRIMERO, schema v3)
 ├── README.md                    # qué es este proyecto
