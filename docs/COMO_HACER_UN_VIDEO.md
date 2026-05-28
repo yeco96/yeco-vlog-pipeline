@@ -186,6 +186,9 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `cleanup_workspace.py` | Limpia work/ root, mantiene per-project |
 | `summarize_channel.py` | Audit de los videos del canal (yt-dlp metadata) |
 | `setup_environment.py` | Setup deps + fonts + LUT (una sola vez) |
+| `pipeline_dashboard.py` | **Sprint 3**: tabla con estado de TODOS los viajes (lee projects/*/status.yaml) — stage % outputs decisions last_update. `--filter render`, `--json`, `--verbose` |
+| `query_decisions.py` | **Sprint 3**: audit del decision log distribuido. Filtros: `--viaje`, `--phase`, `--made-by ai\|human`, `--grep <text>`, `--since YYYY-MM-DD`. Reporta agrupado por viaje + stats por fase/autor |
+| `show_style.py` | **Sprint 3**: muestra efective `style_profile` (merge global + `projects/<viaje>/style_override.yaml`). `--section music` para filtrar. `--json` para machine-read |
 
 ### Legacy / one-shot (NO usar en producción nueva)
 
@@ -726,6 +729,26 @@ blockers: [<solo si algo bloquea, vacío de default>]
 
 notes: |
   <contexto narrativo / decisiones rápidas que no merecen entry formal>
+```
+
+---
+
+## ⚙️ Style profile — defaults editoriales centralizados (Sprint 3)
+
+`config/style_profile.yaml` es SSOT de defaults: gap thresholds,
+hook score min, music volumes por mood, hashtags cap, etc. Reemplaza
+hardcoded values en scripts (migración gradual).
+
+Override por viaje: `projects/<viaje>/style_override.yaml` con merge
+profundo. Ver con `python scripts/show_style.py [<viaje>] [--section X]`.
+
+## 📊 Dashboard / decision audit (Sprint 3)
+
+```bash
+python scripts/pipeline_dashboard.py              # estado de todos los viajes
+python scripts/pipeline_dashboard.py --filter render --verbose
+python scripts/query_decisions.py --viaje <X>     # auditoría decisiones
+python scripts/query_decisions.py --made-by ai    # solo lo que decidió AI
 ```
 
 ---

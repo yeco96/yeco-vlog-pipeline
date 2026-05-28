@@ -657,6 +657,32 @@ scripts:
     depends_on: []
     duration_estimate: 2
 
+  pipeline_dashboard:
+    one_line: "Sprint 3: tabla con estado de todos los viajes (stage % outputs decisions). --filter --json --verbose"
+    phase: utility
+    inputs: ["projects/*/status.yaml"]
+    outputs: ["stdout (tabla o JSON)"]
+    depends_on: []
+    duration_estimate: 1
+
+  query_decisions:
+    one_line: "Sprint 3: audit del decision log distribuido (--viaje, --phase, --made-by, --grep, --since, --json)"
+    phase: utility
+    inputs: ["projects/*/status.yaml (decisions[])"]
+    outputs: ["stdout agrupado por viaje + stats"]
+    depends_on: []
+    duration_estimate: 1
+
+  show_style:
+    one_line: "Sprint 3: muestra efective style_profile (global + projects/<viaje>/style_override.yaml merge profundo)"
+    phase: utility
+    inputs:
+      - "config/style_profile.yaml"
+      - "projects/<viaje>/style_override.yaml (opcional)"
+    outputs: ["stdout (YAML del efective config)"]
+    depends_on: []
+    duration_estimate: 1
+
   summarize_channel:
     one_line: "Parsea reference/metadata/channel_recent.jsonl, imprime stats de videos"
     phase: utility

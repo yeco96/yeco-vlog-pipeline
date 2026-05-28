@@ -1,0 +1,111 @@
+# Style profile del canal @yecoCR — defaults editoriales centralizados.
+#
+# Por qué este archivo: cada script tenía hardcoded sus thresholds (gap >12s,
+# max pull-quotes/90s, hook score min 70, etc). Ahora viven acá como SSOT.
+# Override por viaje: crear `projects/<viaje>/style_override.yaml` con las
+# mismas keys (merge profundo).
+#
+# Si un script aún NO lee de acá, es candidato para integrar (ver
+# scripts/show_style.py para ver qué scripts respetan qué keys).
+
+schema_version: 1
+canal: "@yecoCR"
+descripcion: "Motoaventura Costa Rica · documental itinerario"
+
+# ─── Pacing ─────────────────────────────────────────────────────────
+pacing:
+  gap_threshold_s: 12.0                # propose_pacing_fixes, validate_pacing
+  dialogue_density_target: 6.0         # eventos/min (5-7 sweet spot adventure)
+  road_repetition_max_s: 45            # carretera plana max antes de B-roll
+  chapter_length_min_s: 45             # validate_upload_readiness
+  chapter_length_max_s: 300
+
+# ─── Hook (primeros 15s) ────────────────────────────────────────────
+hook:
+  min_score: 70                        # score_hook_strength.py
+  window_s: 15
+  face_window_s: 5
+
+# ─── Highlight intro / cold open ────────────────────────────────────
+intro:
+  reel_cuts: 6                         # build_highlight_intro.py
+  reel_duration_per_cut: 1.5           # s
+  first_cut_speed: 0.7                 # speed-ramp cinematic
+  first_cut_duration: 2.5
+  max_per_clip: 2                      # diversidad
+  min_gap_same_clip_s: 5
+
+# ─── Pull-quotes ────────────────────────────────────────────────────
+# Política completa en docs/PULL_QUOTES_GUIDE.md
+pull_quotes:
+  max_per_90s: 1                       # banner cap
+  allow_caps_max: 2                    # MAYÚSCULAS max veces en TODO el video
+  prefer_sentence_case: true
+  literal_from_transcript: true        # no parafrasear
+  preserve_tica_slang: true            # "qué chiva", "diay", "mae"
+
+# ─── Música ─────────────────────────────────────────────────────────
+music:
+  default_volume: 0.28                 # render_v3 default
+  crossfade_s: 2.0
+  per_mood_volume:                     # music_scheduler.py
+    intro: 0.22
+    camino: 0.30
+    drama: 0.35
+    reveal: 0.40
+    camping: 0.20
+    outro: 0.25
+  ambient_volume_default: 0.15         # assign_ambient_track.py
+
+# ─── SFX ────────────────────────────────────────────────────────────
+sfx:
+  impact_threshold_adrenaline: 45      # sfx_mapper.py
+  max_impacts_global: 4
+  min_gap_between_events_s: 3.0
+  snap_to_beat_max_s: 0.3              # snap_sfx_to_beats.py
+  whoosh_volume: 0.55
+  ding_volume: 0.45
+  impact_volume: 0.70
+
+# ─── Color ──────────────────────────────────────────────────────────
+color:
+  primary_lut: "yecoCR_Orange_and_teal.cube"
+  jump_thresholds:                     # detect_color_jumps.py
+    delta_h_deg: 30
+    delta_l: 25
+    delta_s: 0.25
+  inject_fade_on_jump_s: 0.3
+  film_grain_strength: 0.04            # render_v3
+
+# ─── Audio ──────────────────────────────────────────────────────────
+audio:
+  loudnorm_target_youtube: -14         # LUFS
+  loudnorm_target_shorts: -14
+  loudnorm_tp_youtube: -1.5            # true peak
+  loudnorm_tp_shorts: -1.0
+  use_rnnoise: true                    # auto-disable >3 clips audio
+  sidechain_duck:
+    threshold: 0.04
+    ratio: 8
+
+# ─── Duración objetivo ──────────────────────────────────────────────
+# Override editorial: data-driven, no rígido (ver recommend_duration.py).
+duration:
+  sweet_spot_min: 18
+  sweet_spot_max: 25
+  hard_min: 8
+  hard_max: 40
+  shorts_target_s: 60
+  shorts_max_s: 90
+
+# ─── YouTube description / SEO ──────────────────────────────────────
+youtube:
+  hashtags_min: 4
+  hashtags_max: 12                     # generate_youtube_description.py
+  title_max_chars: 70                  # validate_upload_readiness
+  thumbnail_max_kb: 2048
+  description_must_have:
+    - chapters
+    - cta
+    - hashtags
+  bilingual_mix: true                  # ~30% titulares en inglés
