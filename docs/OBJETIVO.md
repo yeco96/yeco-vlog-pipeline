@@ -61,14 +61,21 @@ Métricas norte (objetivos a 12 meses):
 
 | Métrica | Actual estimado | Norte |
 |---|---|---|
-| Retention a los 30s | desconocido | ≥ 70% |
-| Retention al 50% del video | desconocido | ≥ 50% |
-| CTR thumbnail | desconocido | ≥ 6% |
-| Avg view duration | desconocido | ≥ 40% del largo total |
+| Retention a 15% del video | 41.7% promedio (9 videos) | meta 6m: ≥ 55% · stretch 12m: ≥ 65% |
+| Retention a 50% del video | 24.8% - 37.7% (rango) | meta 6m: ≥ 35% · stretch 12m: ≥ 45% |
+| CTR thumbnail | desconocido (no importado) | ≥ 6% |
+| Avg view duration | desconocido (no importado) | ≥ 40% del largo total |
 | Likes / views | 5-8% (alto) | mantener ≥ 5% |
 | Frecuencia | dispersa (2-4 / año desde 2024) | 1 long + 2 Shorts / mes |
 
-Lo "desconocido" se llena cuando se conecte YouTube Studio.
+> **Norte revisado 2026-05-28** con métricas reales de YT Studio (9 videos
+> importados). El target original "≥70% retention a 30s" era inalcanzable —
+> el mejor video del canal está en 53% a los 15%. Las metas se ajustaron a
+> realistas-progresivas: 6 meses + stretch a 12. Hallazgo crítico: **el hook
+> empeoró 2021→2026** (53% → 33%). Revisar qué cambió en la edición.
+>
+> CTR y avg-duration siguen pendientes: requieren export adicional del
+> "Overview" CSV por video desde YT Studio (no incluido en los retention zips).
 
 ---
 
