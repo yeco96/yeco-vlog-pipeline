@@ -1,0 +1,69 @@
+schema_version: 1
+
+project:
+  name: providencia_v3
+  title: "Vamos al Cielo"
+  trip_date: 2026-05-19
+  route: "Tarrazú → Providencia de Dota"
+  created: 2026-05-22
+
+stage: render
+
+stages:
+  annotation:   in_progress       # esperando que el usuario llene clip_annotation.yaml
+  analysis:     done
+  timeline:     done
+  render:       done
+  shorts:       done
+  thumbnail:    done
+  description:  done
+  srt:          done
+  validation:   in_progress       # falta revisión humana en VLC
+  published:    not_started
+
+last_updated: 2026-05-27
+last_render: 2026-05-24T07:44:31-06:00
+last_render_seconds: null
+
+outputs:
+  - name: vlog principal
+    path: output/providencia_v3.mp4
+    present: true
+  - name: subtítulos español
+    path: output/providencia_v3.srt
+    present: true
+  - name: shorts vertical
+    path: output/providencia_v3_SHORTS.mp4
+    present: true
+  - name: shorts landscape (alt)
+    path: output/providencia_v3_SHORT_landscape.mp4
+    present: true
+  - name: thumbnail final
+    path: output/thumbnail_providencia_v3.jpg
+    present: true
+  - name: descripción YouTube
+    path: output/providencia_v3_description.txt
+    present: true
+
+inputs:
+  raw_clips_count: 54             # 54 MP4 + 54 LRV = 108 entradas en raw/
+  raw_total_gb: 29
+  clip_annotation_filled: false
+  music_tracks_used: []           # llenar al revisar timeline_v3_providencia_v3.json
+
+overrides: []
+
+pending:
+  - "Usuario reproduce mp4 + Shorts en VLC y valida orientación/audio/pull-quotes"
+  - "Usuario llena clip_annotation.yaml con micro-resumen por clip"
+  - "Cross-referenciar anotación con transcripts_v3/ → posibles patches al timeline"
+  - "Decidir si vale re-render (>2 cambios sustanciales) o subir como está"
+  - "Publicar en YouTube"
+
+blockers: []
+
+notes: |
+  - Vlog renderizado el 2026-05-24, NO subido a YouTube todavía.
+  - Detalle de re-edición rápida en NEXT_STEPS.md.
+  - Master visual index: work/INDEX_all_clips.jpg.
+  - Top adrenalina: work/adrenaline.json.

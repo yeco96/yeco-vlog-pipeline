@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/*.py:*)",
+      "Bash(python scripts/*.py)",
+      "Bash(python projects/*/scripts/*.py:*)",
+      "Bash(python projects/*/scripts/*.py)",
+      "Bash(python -m venv:*)",
+      "Bash(python -c:*)",
+      "Bash(.venv/Scripts/python:*)",
+      "Bash(source .venv/Scripts/activate)",
+      "Bash(source scripts/env.sh)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(yt-dlp:*)",
+      "Bash(pip install:*)",
+      "Bash(pip show:*)",
+      "Bash(pip list:*)",
+      "Bash(pip freeze:*)",
+      "Bash(ls:*)",
+      "Bash(stat:*)",
+      "Bash(file:*)",
+      "Bash(du:*)",
+      "Bash(wc:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(jq:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git rev-parse:*)",
+      "Read(*)",
+      "Grep(*)",
+      "Glob(*)"
+    ],
+    "deny": [
+      "Bash(rm -rf raw/*)",
+      "Bash(rm -rf projects/*/raw/*)",
+      "Bash(rm -rf output/*)",
+      "Bash(rm -rf projects/*/output/*)",
+      "Bash(git push:*)",
+      "Bash(git push)",
+      "Bash(git reset --hard:*)",
+      "Bash(git commit --amend:*)",
+      "Bash(git commit --no-verify:*)"
+    ]
+  },
+  "_comment": "Permisos del proyecto vlog @yecoCR. Allow incluye python/ffmpeg/yt-dlp para no pedir prompt en pipeline ops. Deny bloquea acciones destructivas sobre raw/ y output/ (GoPro originales y entregables finales). Git push y amend siempre requieren confirmación explícita por la regla auto-commit del CLAUDE.md global."
+}

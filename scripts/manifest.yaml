@@ -1,0 +1,465 @@
+# Manifest machine-readable de scripts/ — pipeline vlog @yecoCR
+#
+# Propósito: que una AI (o un humano) pueda validar pre-condiciones antes de
+# correr un script, sin parsear prosa de SCRIPTS_CATALOG.md. Permite responder:
+#
+#   - "¿qué tengo que correr antes de render_v3?" → leer depends_on transitivo
+#   - "¿este script ya corrió?" → chequear si todos los outputs existen
+#   - "¿qué fase del pipeline es esta?" → leer phase
+#
+# Convenciones de paths:
+#   - Relativos a la raíz del repo (`C:\Users\Usuario\Videos\video\`)
+#   - `raw/` y `work/` sin prefijo = del viaje ACTIVO (scratch raíz)
+#   - `projects/<viaje>/raw/` etc. = un viaje específico
+#   - `<placeholder>` = el script lo recibe por argv/argparse
+#   - `*.MP4` = glob
+#
+# Phases (orden típico):
+#   setup → analysis → assets → timeline → render → post_render → utility (orthogonal)
+#
+# Si modificás un script y cambia su contrato (inputs/outputs/deps), actualizá
+# este archivo. SCRIPTS_CATALOG.md es la versión humana; este es la fuente
+# machine-readable.
+
+version: 1
+generated_from: scripts/*.py reading (2026-05-27)
+
+scripts:
+
+  # ─── setup ──────────────────────────────────────────────────────────────
+  setup_environment:
+    one_line: "Verifica/instala Python deps, ffmpeg, yt-dlp, pip packages"
+    phase: setup
+    inputs: ["--skip-python-install", "--skip-music"]
+    outputs: [".venv/"]
+    depends_on: []
+    duration_estimate: 10
+
+  new_project:
+    one_line: "Bootstrap nuevo viaje bajo projects/<viaje>/"
+    phase: setup
+    inputs: ["templates/clip_annotation.yaml", "templates/timeline_skeleton.json"]
+    outputs:
+      - "projects/<viaje>/raw/"
+      - "projects/<viaje>/work/"
+      - "projects/<viaje>/output/"
+      - "projects/<viaje>/clip_annotation.yaml"
+      - "projects/<viaje>/status.yaml"
+    depends_on: []
+    duration_estimate: 1
+
+  build_proxies:
+    one_line: "Genera proxies 480p, prefiere LRV nativos GoPro antes de encodear"
+    phase: setup
+    inputs: ["raw/*.MP4", "raw/*.LRV"]
+    outputs: ["raw_proxy/*.MP4"]
+    depends_on: []
+    duration_estimate: 15
+
+  # ─── analysis ───────────────────────────────────────────────────────────
+  inventory:
+    one_line: "Inventory completo: duración, resolución, FPS, codec, GPS metadata"
+    phase: analysis
+    inputs: ["raw/*.MP4"]
+    outputs: ["work/inventory.json"]
+    depends_on: []
+    duration_estimate: 5
+
+  detect_rotation:
+    one_line: "Extrae rotation metadata de clips GoPro vía ffprobe"
+    phase: analysis
+    inputs: ["raw/*.MP4"]
+    outputs: ["work/rotation.json"]
+    depends_on: []
+    duration_estimate: 2
+
+  extract_samples:
+    one_line: "Extrae 1 frame por clip a los 3s (raw, sin autorotate) para validación"
+    phase: analysis
+    inputs: ["raw/*.MP4", "work/rotation.json"]
+    outputs: ["work/samples_raw/<clip>.jpg"]
+    depends_on: ["detect_rotation"]
+    duration_estimate: 5
+
+  detect_orientation_cv:
+    one_line: "Detecta clips upside-down por diferencial de brillo (CV-based)"
+    phase: analysis
+    inputs: ["raw/*.MP4", "work/rotation.json"]
+    outputs: ["work/orientation_cv.json", "work/orient_frames/<clip>_t*.jpg"]
+    depends_on: ["detect_rotation"]
+    duration_estimate: 10
+
+  orientation_combine:
+    one_line: "Combina rotation metadata + CV brightness con lógica OR"
+    phase: analysis
+    inputs: ["work/rotation.json", "work/orientation_cv.json"]
+    outputs: ["work/orientation_final.json"]
+    depends_on: ["detect_rotation", "detect_orientation_cv"]
+    duration_estimate: 1
+
+  build_contact_sheet:
+    one_line: "Contact sheet visual validando resultados de detección de orientación"
+    phase: analysis
+    inputs: ["work/orient_frames/*.jpg", "work/orientation_cv.json"]
+    outputs: ["work/contact_sheet_orientation.jpg"]
+    depends_on: ["detect_orientation_cv"]
+    duration_estimate: 2
+
+  build_per_clip_sheets:
+    one_line: "Mini contact sheets (6 frames) por clip con rotación aplicada"
+    phase: analysis
+    inputs: ["raw_proxy/*.MP4", "work/rotation.json", "work/inventory.json"]
+    outputs: ["work/clip_sheets/<clip>.jpg"]
+    depends_on: ["inventory", "detect_rotation", "build_proxies"]
+    duration_estimate: 10
+
+  color_mood_mosaic:
+    one_line: "Visualiza colores dominantes por clip para ver arco visual del viaje"
+    phase: analysis
+    inputs: ["work/clip_sheets/*.jpg"]
+    outputs: ["work/color_mood_mosaic.jpg"]
+    depends_on: ["build_per_clip_sheets"]
+    duration_estimate: 2
+
+  scene_detect:
+    one_line: "Detecta scene cuts dentro de clips usando PySceneDetect ContentDetector"
+    phase: analysis
+    inputs: ["raw/*.MP4"]
+    outputs: ["work/scenes/<clip>.json"]
+    depends_on: []
+    duration_estimate: 30
+
+  whisper_batch:
+    one_line: "Transcribe todos los clips con Whisper medium (~30-60 min CPU)"
+    phase: analysis
+    inputs: ["raw/*.MP4"]
+    outputs: ["work/transcripts/<clip>.json", "work/transcripts_master.json"]
+    depends_on: []
+    duration_estimate: 45
+
+  whisper_retranscribe_largev3:
+    one_line: "Re-transcribe clips críticos con large-v3 para timing word-level"
+    phase: analysis
+    inputs: ["raw/*.MP4"]
+    outputs: ["work/transcripts_v3/<clip>.json"]
+    depends_on: []
+    duration_estimate: 60
+
+  extract_gps_batch:
+    one_line: "Extrae GPX de clips GoPro y construye master track JSON"
+    phase: analysis
+    inputs: ["raw/*.MP4"]
+    outputs: ["work/gpx/<clip>.gpx", "work/gps_track.json"]
+    depends_on: []
+    duration_estimate: 15
+
+  geocode_route:
+    one_line: "Reverse-geocode 1 GPS point por clip para identificar lugares (Nominatim)"
+    phase: analysis
+    inputs: ["work/gpx/*.gpx"]
+    outputs: ["work/geocode.json"]
+    depends_on: ["extract_gps_batch"]
+    duration_estimate: 2
+
+  build_route_map:
+    one_line: "Mapa folium HTML interactivo a partir de GPX tracks"
+    phase: analysis
+    inputs: ["work/gpx/*.gpx"]
+    outputs: ["work/route_map.html"]
+    depends_on: ["extract_gps_batch"]
+    duration_estimate: 2
+
+  build_script:
+    one_line: "Análisis unificado de timeline desde inventory + transcripts + GPS"
+    phase: analysis
+    inputs:
+      - "work/inventory.json"
+      - "work/orientation_cv.json"
+      - "work/transcripts_master.json"
+      - "work/gps_track.json"
+    outputs: ["work/guion.json", "work/guion.md"]
+    depends_on: ["inventory", "detect_orientation_cv", "whisper_batch", "extract_gps_batch"]
+    duration_estimate: 2
+
+  audio_analysis:
+    one_line: "Audio per-clip: waveform PNG, loudness, peaks, BPM detection"
+    phase: analysis
+    inputs: ["raw/*.MP4"]
+    outputs: ["work/audio_analysis/<clip>.json", "work/audio_analysis/<clip>_wave.png"]
+    depends_on: []
+    duration_estimate: 15
+
+  analyze_intensity:
+    one_line: "Intensidad por segundo (movimiento + audio), multi-proyecto"
+    phase: analysis
+    inputs:
+      - "projects/<viaje>/raw/*.MP4"
+      - "projects/<viaje>/work/orientation_final.json"
+    outputs:
+      - "projects/<viaje>/work/intensity/<clip>.json"
+      - "projects/<viaje>/work/intensity_master.json"
+    depends_on: ["orientation_combine"]
+    duration_estimate: 25
+
+  auto_detect_peaks:
+    one_line: "Detecta peaks de acción combinando scoring de motion + audio"
+    phase: analysis
+    inputs: ["raw/*.MP4", "work/orientation_final.json"]
+    outputs: ["work/peak_moments.json"]
+    depends_on: ["orientation_combine"]
+    duration_estimate: 20
+
+  extract_motion_strip:
+    one_line: "Strip de 8 frames por clip mostrando evolución temporal"
+    phase: analysis
+    inputs: ["raw/*.MP4", "work/orientation_final.json"]
+    outputs: ["work/strips/<clip>.jpg"]
+    depends_on: ["orientation_combine"]
+    duration_estimate: 20
+
+  score_adrenaline:
+    one_line: "Score momentos pico combinando motion + audio + voz + GPS speed"
+    phase: analysis
+    inputs:
+      - "projects/<viaje>/work/intensity/"
+      - "projects/<viaje>/work/transcripts/"
+      - "projects/<viaje>/work/gpx/"
+      - "projects/<viaje>/work/inventory.json"
+    outputs: ["projects/<viaje>/work/adrenaline.json"]
+    depends_on: ["analyze_intensity", "whisper_batch", "extract_gps_batch", "inventory"]
+    duration_estimate: 5
+
+  # ─── assets ─────────────────────────────────────────────────────────────
+  download_music_v3:
+    one_line: "Baja tracks royalty-free de Pixabay Music por mood"
+    phase: assets
+    inputs: ["pixabay URLs (hardcoded)"]
+    outputs: ["music/<track>.mp3"]
+    depends_on: []
+    duration_estimate: 3
+
+  analyze_music_beats:
+    one_line: "Extrae tempo y beat times de tracks con librosa (cachea para cuts-to-beat)"
+    phase: assets
+    inputs: ["music/*.mp3"]
+    outputs: ["music/<track>.beats.json"]
+    depends_on: []
+    duration_estimate: 5
+
+  build_thumb_gallery:
+    one_line: "Extrae ~148 frames de clips escénicos/acción para selección de thumb"
+    phase: assets
+    inputs: ["raw/*.MP4", "work/inventory.json", "work/orientation_final.json"]
+    outputs: ["output/thumb_candidates/<frames>.jpg", "work/contact_sheet_thumbs.jpg"]
+    depends_on: ["inventory", "orientation_combine"]
+    duration_estimate: 5
+
+  build_thumb_bestof:
+    one_line: "Selecciona 16 best-of candidatos de momentos manuales épicos"
+    phase: assets
+    inputs: ["raw/*.MP4", "work/orientation_final.json"]
+    outputs: ["work/contact_sheet_bestof.jpg", "work/thumb_bestof/<frames>.jpg"]
+    depends_on: ["orientation_combine"]
+    duration_estimate: 3
+
+  build_text_overlays:
+    one_line: "PNG sequences animados: lower-third, kinetic title, pull-quote overlays"
+    phase: assets
+    inputs: ["--batch overlays_spec.json"]
+    outputs: ["work/overlays/<id>_%04d.png", "work/overlays/<id>.meta.json"]
+    depends_on: []
+    duration_estimate: 5
+
+  auto_reframe_shorts:
+    one_line: "16:9 → 9:16 con motion-tracking intelligent crop"
+    phase: assets
+    inputs: ["--input <mp4>"]
+    outputs: ["--output <mp4>"]
+    depends_on: []
+    duration_estimate: 10
+
+  convert_to_shorts:
+    one_line: "16:9 → 9:16 con técnica de fondo blureado"
+    phase: assets
+    inputs: ["--input <mp4>"]
+    outputs: ["<stem>_vertical.mp4"]
+    depends_on: []
+    duration_estimate: 8
+
+  # ─── timeline ───────────────────────────────────────────────────────────
+  cross_reference_transcripts:
+    one_line: "Extrae frases exactas de transcripts en timestamps anotados"
+    phase: timeline
+    inputs: ["work/transcripts/*.json"]
+    outputs: ["stdout (cross-ref human-readable)"]
+    depends_on: ["whisper_batch"]
+    duration_estimate: 2
+
+  clip_annotation_to_timeline:
+    one_line: "[STUB / WIP] Convierte clip_annotation.yaml → timeline_v3.json"
+    phase: timeline
+    inputs: ["clip_annotation.yaml"]
+    outputs: ["work/timeline_v3.json"]
+    depends_on: []
+    duration_estimate: unknown
+
+  apply_orientation_to_timeline:
+    one_line: "Actualiza campo rotate180 en timeline desde orientation_final.json"
+    phase: timeline
+    inputs: ["work/timeline_v3.json", "work/orientation_final.json"]
+    outputs: ["work/timeline_v3.json"]
+    depends_on: ["orientation_combine"]
+    duration_estimate: 1
+
+  build_shorts_timeline:
+    one_line: "Timeline manual de 60s para Shorts con cortes épicos"
+    phase: timeline
+    inputs: ["work/orientation_final.json"]
+    outputs: ["work/shorts_timeline.json"]
+    depends_on: ["orientation_combine"]
+    duration_estimate: 1
+
+  validate_pacing:
+    one_line: "Detecta valle de aburrimiento + valida densidad de pattern interrupts"
+    phase: timeline
+    inputs: ["--timeline <timeline.json>"]
+    outputs: ["stdout (pacing report)"]
+    depends_on: []
+    duration_estimate: 2
+
+  # ─── render ─────────────────────────────────────────────────────────────
+  render_v3:
+    one_line: "Render canonical: LUT + RNNoise + música + overlays + chapters (~30 min)"
+    phase: render
+    inputs:
+      - "work/timeline.json"
+      - "raw/*.MP4"
+      - "raw_proxy/*.MP4"
+      - "music/*.mp3"
+      - "work/orientation_final.json"
+      - "reference/luts/*"
+      - "reference/fonts/*"
+      - "reference/rnnoise/*"
+    outputs: ["output/<vlog>.mp4"]
+    depends_on: ["build_proxies", "orientation_combine"]
+    duration_estimate: 30
+    flags:
+      - "--proxy: render sobre raw_proxy/ 480p (~3-5 min, skip LUT/grain)"
+      - "--target=youtube: loudnorm I=-14 TP=-1.5 (default)"
+      - "--target=shorts: loudnorm I=-14 TP=-1.0"
+
+  # ─── post_render ────────────────────────────────────────────────────────
+  generate_srt:
+    one_line: "Genera SRT desde timeline + transcripts per-clip"
+    phase: post_render
+    inputs: ["work/timeline.json", "work/transcripts/*.json"]
+    outputs: ["work/vlog_subtitles.srt", "output/<vlog>.srt"]
+    depends_on: ["render_v3"]
+    duration_estimate: 2
+
+  generate_final_thumbnail:
+    one_line: "Thumbnail final YouTube desde best-of frame + LUT + texto"
+    phase: post_render
+    inputs:
+      - "raw/*.MP4"
+      - "work/orientation_final.json"
+      - "reference/luts/yecoCR_Orange_and_teal.cube"
+      - "reference/fonts/*"
+    outputs: ["output/thumbnail.jpg"]
+    depends_on: ["orientation_combine"]
+    duration_estimate: 2
+
+  generate_thumbnail_variants:
+    one_line: "5 variantes de thumbnail con distintos frames + textos"
+    phase: post_render
+    inputs: ["raw/*.MP4", "work/orientation_final.json", "reference/fonts/*"]
+    outputs: ["output/thumbnail_variants/<variant>.jpg"]
+    depends_on: ["orientation_combine"]
+    duration_estimate: 2
+
+  generate_youtube_description:
+    one_line: "Descripción YouTube con capítulos, créditos, hashtags desde timeline"
+    phase: post_render
+    inputs: ["work/timeline_v3.json"]
+    outputs: ["work/youtube_description.txt", "output/youtube_description.txt"]
+    depends_on: []
+    duration_estimate: 1
+
+  burn_subtitles_shorts:
+    one_line: "Quema SRT en el video (Shorts/Reels)"
+    phase: post_render
+    inputs: ["--video <mp4>", "--srt <srt>"]
+    outputs: ["<stem>_subs.mp4"]
+    depends_on: []
+    duration_estimate: 5
+
+  audio_diagnostics:
+    one_line: "Spectrograma + loudness check sobre video renderizado"
+    phase: post_render
+    inputs: ["--video <mp4>"]
+    outputs: ["<out_dir>/<stem>_spectrum.png"]
+    depends_on: []
+    duration_estimate: 2
+
+  find_upside_down_in_render:
+    one_line: "Escanea video renderizado por frames upside-down (brightness heuristic)"
+    phase: post_render
+    inputs: ["--video <mp4>"]
+    outputs: ["stdout (timestamps list)"]
+    depends_on: []
+    duration_estimate: 3
+
+  validate_render:
+    one_line: "Auto-valida render: orientación, audio levels, duración, color"
+    phase: post_render
+    inputs: ["--video <mp4>"]
+    outputs: ["work/render_validation_report.md"]
+    depends_on: []
+    duration_estimate: 5
+
+  # ─── utility ────────────────────────────────────────────────────────────
+  orchestrator:
+    one_line: "Pipeline orchestrator: corre stages analysis/assets/render en orden"
+    phase: utility
+    inputs: ["--stage analysis|assets|render|all"]
+    outputs: "[depende del stage]"
+    depends_on: []
+    duration_estimate: 90
+
+  archive_project:
+    one_line: "Archiva proyecto completado a projects/<nombre>/ (opcional compresión)"
+    phase: utility
+    inputs: ["raw/", "work/", "output/"]
+    outputs: ["projects/<nombre>/raw/", "projects/<nombre>/work/", "projects/<nombre>/output/"]
+    depends_on: []
+    duration_estimate: 5
+
+  cleanup_workspace:
+    one_line: "Mueve proyecto activo a projects/<nombre>/ y resetea workdirs raíz"
+    phase: utility
+    inputs: ["raw/", "work/", "output/"]
+    outputs: ["projects/<nombre>/*"]
+    depends_on: []
+    duration_estimate: 3
+
+  self_contain_project:
+    one_line: "Copia subset clip-specific de work/ raíz a projects/<viaje>/work/"
+    phase: utility
+    inputs:
+      - "work/inventory.json"
+      - "work/rotation.json"
+      - "work/gps_track.json"
+      - "work/geocode.json"
+      - "work/transcripts/"
+      - "work/gpx/"
+    outputs: ["projects/<viaje>/work/*"]
+    depends_on: []
+    duration_estimate: 2
+
+  summarize_channel:
+    one_line: "Parsea reference/metadata/channel_recent.jsonl, imprime stats de videos"
+    phase: utility
+    inputs: ["reference/metadata/channel_recent.jsonl"]
+    outputs: ["stdout (summary table)"]
+    depends_on: []
+    duration_estimate: 1

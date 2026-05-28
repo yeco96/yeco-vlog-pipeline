@@ -110,8 +110,10 @@ credentials*.json
 filter_complex*.txt
 chapters*.txt
 
-# === CLAUDE LOCAL SESSION DATA ===
-.claude/
+# === CLAUDE: commitear settings.json (permisos del proyecto), ignorar el resto ===
+.claude/*
+!.claude/settings.json
+.claude/settings.local.json
 
 # === Allow-list: assets binarios que SÍ se commitean ===
 !reference/fonts/*.ttf

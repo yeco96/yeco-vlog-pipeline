@@ -1,0 +1,84 @@
+# Template de status.yaml por proyecto. Copiar a projects/<viaje>/status.yaml
+# y mantener vigente. Una AI (o vos) deberían poder leer SOLO este archivo y
+# saber inmediatamente en qué etapa está el viaje y qué falta.
+#
+# Convención: actualizar al terminar cualquier fase o al cerrar una sesión.
+# `last_updated` es el único campo que SIEMPRE debe estar al día.
+#
+# Esquema versionado por si más adelante agregamos campos.
+
+schema_version: 1
+
+# ─── Identidad del viaje ────────────────────────────────────────────────────
+project:
+  name: <slug>                    # ej. providencia_v3, quepos_2025-06-22
+  title: "<Título narrativo>"     # ej. "Vamos al Cielo"
+  trip_date: 2026-MM-DD           # fecha real del viaje
+  route: "<origen> → <destino>"   # ej. "Los Santos → Quepos"
+  created: 2026-MM-DD             # cuándo se bootstrappeó el proyecto
+
+# ─── Estado del pipeline ────────────────────────────────────────────────────
+# Stages en orden. Cada uno: not_started | in_progress | done | skipped.
+# `stage` (top-level) es el más avanzado que se completó.
+stage: not_started                # not_started | annotation | analysis | timeline | render | post_render | published
+
+stages:
+  annotation:       not_started   # usuario llenó clip_annotation.yaml
+  analysis:         not_started   # inventory, rotation, whisper, gps, geocode, scoring
+  timeline:         not_started   # build_timeline_<viaje>.py generó timeline_v3_<viaje>.json
+  render:           not_started   # render_v3.py terminó vlog principal
+  shorts:           not_started   # Shorts 9:16 listo
+  thumbnail:        not_started   # thumbnail.jpg final + variantes
+  description:      not_started   # youtube_description.txt
+  srt:              not_started   # .srt español
+  validation:       not_started   # validate_render + audio_diagnostics + revisión usuario
+  published:        not_started   # subido a YouTube
+
+last_updated: 2026-MM-DD          # ÚLTIMA mod a este archivo (no del render)
+last_render: null                 # ISO datetime del último render_v3 ejecutado, o null
+last_render_seconds: null         # duración del último render (para estimar el próximo)
+
+# ─── Outputs esperados vs presentes ─────────────────────────────────────────
+# Lista de archivos que deberían existir cuando el viaje está "done".
+# Marcar `present: true` cuando exista en output/.
+outputs:
+  - name: vlog principal
+    path: output/vlog_v3_<viaje>.mp4
+    present: false
+  - name: subtítulos español
+    path: output/vlog_v3_<viaje>.srt
+    present: false
+  - name: shorts vertical
+    path: output/vlog_v3_SHORTS.mp4
+    present: false
+  - name: thumbnail final
+    path: output/thumbnail.jpg
+    present: false
+  - name: descripción YouTube
+    path: output/youtube_description.txt
+    present: false
+
+# ─── Inputs críticos ────────────────────────────────────────────────────────
+inputs:
+  raw_clips_count: 0              # cuántos MP4 hay en raw/
+  raw_total_gb: 0                 # tamaño total raw/
+  clip_annotation_filled: false   # ¿el usuario llenó clip_annotation.yaml?
+  music_tracks_used: []           # tracks de music/ que usa este timeline
+
+# ─── Decisiones / overrides editoriales ─────────────────────────────────────
+# Si este viaje rompe algún default de docs/02_PREFERENCES.md, documentarlo.
+# Ej: "este viaje usó LUT distinto", "narrativa story arc en vez de cronológica".
+overrides: []
+
+# ─── Pendientes y bloqueadores ──────────────────────────────────────────────
+# Lista corta y vigente. Lo viejo se borra, no se acumula.
+pending:
+  - "<qué falta hacer, redactado como acción>"
+
+blockers: []                      # solo si algo está bloqueado (sin music, sin clip X, etc.)
+
+# ─── Notas libres ───────────────────────────────────────────────────────────
+# Cualquier contexto narrativo o decisión que ayudará a una AI futura.
+# Mantener corto. Lo extenso va a README.md del proyecto.
+notes: |
+  -
