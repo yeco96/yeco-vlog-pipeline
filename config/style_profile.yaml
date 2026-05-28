@@ -76,6 +76,39 @@ color:
     delta_s: 0.25
   inject_fade_on_jump_s: 0.3
   film_grain_strength: 0.04            # render_v3
+  vignette_intensity: "PI/5.5"         # ffmpeg vignette expr (suave)
+  title_color: "white"
+  title_border: "black"
+  accent_color: "#FFD500"              # amarillo subtítulos / stats
+
+# ─── Video / format ─────────────────────────────────────────────────
+video:
+  long_form:
+    width: 1920
+    height: 1080
+    fps: 30
+    crf: 23                            # 23-24 ~15-20 Mbps
+    vcodec: "h264"
+    acodec: "aac"
+  shorts:
+    width: 1080
+    height: 1920
+    crf: 26
+    fit_method: "auto_reframe"         # auto_reframe_shorts.py (motion tracking) > blur
+  thumbnail:
+    width: 1920
+    height: 1080
+    jpeg_quality: 92
+  letterbox_21_9: false                # NO — moto necesita FOV vertical
+
+# ─── Fonts ──────────────────────────────────────────────────────────
+fonts:
+  title: "reference/fonts/BebasNeue-Regular.ttf"
+  title_size_px: 110
+  subtitle: "reference/fonts/Anton-Regular.ttf"
+  subtitle_size_px: 44
+  stats_size_px: 38
+  pull_quote_size_px: 82
 
 # ─── Audio ──────────────────────────────────────────────────────────
 audio:
@@ -87,6 +120,13 @@ audio:
   sidechain_duck:
     threshold: 0.04
     ratio: 8
+  voice_processing:                    # render_v3 voice chain
+    highpass_hz: 180                   # corta viento
+    lowpass_hz: 4500                   # corta agudo
+    compressor_threshold_db: -20
+    compressor_ratio: 3
+    boost_db: 1.6                      # multiplicador volumen voz
+    deesser: true
 
 # ─── Duración objetivo ──────────────────────────────────────────────
 # Override editorial: data-driven, no rígido (ver recommend_duration.py).

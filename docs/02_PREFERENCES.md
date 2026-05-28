@@ -1,107 +1,100 @@
-# 02 · Preferencias confirmadas — @yecoCR
+# 02 · Preferencias del canal — @yecoCR
 
-Decisiones del usuario que NO se preguntan de nuevo. Si cambian, actualizar este doc.
+Doc narrativo del **por qué editorial** detrás de los defaults técnicos. Para los **valores exactos** consultar el SSOT:
+
+```bash
+python scripts/show_style.py                    # ver todo
+python scripts/show_style.py --section audio    # ver una sección
+python scripts/show_style.py <viaje>            # con override per-viaje
+```
+
+Si un número aparece en este doc y también en `config/style_profile.yaml`, **el .yaml manda** — este doc puede estar desalineado. Reportar al humano si hay conflicto.
+
+---
 
 ## 🎬 Guion preferido
 
-**Estructura**: `C+ Documental Itinerario` (estilo Charly Sinewan + Itchy Boots).
+**Estructura**: `C+ Documental Itinerario` (estilo Sinewan + Itchy Boots).
 
 Características:
 - Cronológico con capítulos numerados (I, II, III, ...)
+- **Highlight reel intro obligatorio** — 5-8 cortes rápidos del top adrenaline al inicio (no un solo cold-open). Ver `scripts/build_highlight_intro.py`
 - Interludios reflexivos en momentos clave
 - Cultural moments incluidos (encuentros con locales, comida típica)
-- Cold open con momento dramático del viaje (caída, drama climatológico, etc.)
-- Callback narrativo: la pregunta del intro se responde visualmente al final
+- Callback narrativo: la pregunta del `pretrip_brief.md` se responde visualmente al final
 - Outro con frase memorable + stats finales del viaje
 
 **NO usar**:
-- Story Arc clásico Hollywood (B) — perdés autenticidad
-- Cronológico plano sin capítulos (A) — falta polish
+- Story Arc clásico Hollywood — perdés autenticidad
+- Cronológico plano sin capítulos — falta polish
+- Cold-open de 1 clip único — solo para viajes contemplativos sin picos (poas-style); usar `cold_open_picker.py` solo en ese caso
 
-## ⚙️ Tier improvements aplicar
+## ⚙️ Tier improvements
 
-Del catálogo de 18 (ver `05_TIER_SYSTEM.md`).
+Catálogo completo en `05_TIER_SYSTEM.md`. El pipeline actual cubre la mayoría automáticamente:
 
-**A · Implementado en render_v3 y aplicar siempre** (el código lo hace, la
-annotation por defecto lo lleva):
-
-- ✅ #3 Music drops en momentos críticos — via `music_schedule`
-- ✅ #4 Speed ramps en revelaciones/caídas — via `clip.speed`
-- ✅ #6 Chapters YouTube (siempre, es gratis) — via 2ª pasada
-- ✅ #11 Pull-quotes en pantalla — via `clip.pull_quote`
-- ✅ #12 Question hook intro — via `title` overlay primer clip
-- ✅ #16 Callbacks narrativos — manual, sin chequeo automático
-- ✅ #18 Cultural moments — editorial + regex en `score_story.py`
-
-**B · Implementado en render_v3 pero típicamente vacío en la annotation —
-hay que poblarlo viaje por viaje**:
-
-- ⚠️ #5 Timestamps en pantalla — feature OK, en los timelines actuales hay 1 por video (debería ser ≥1 por capítulo). Ver `PLAN_MEJORAS.md` M2.
-- ⚠️ #8 Stats overlay — feature OK, 2-8 por video (subutilizado).
-- ⚠️ #9 SFX pack — feature OK (timeline.sfx[] con adelay+amix), pero 0 SFX events en los 4 viajes activos. Bajar 6-8 stems a `sfx/` y citarlos. Ver `PLAN_MEJORAS.md` M3.
-- ⚠️ #15 Cold open dramático — soportado parcialmente con `clip.mute_audio:true` (silencia). Falta el corte-a-negro entre cold open e intro. Ver `PLAN_MEJORAS.md` M8.
-
-**C · Pendiente render v3.1 — marcado ✅ históricamente pero el código aún
-no lo hace**:
-
-- 🚧 #1 J-cuts audio anticipándose al corte visual — hoy sólo hay `audio_extend` que pad-ea silencio al final del clip; no es lo mismo.
-- 🚧 #2 Crossfade xfade entre actos — el concat de clips es duro. El xfade entre tracks de música sí existe; entre clips de video no.
-- 🚧 #7 Minimap PNG animado en esquina — `build_route_map.py` genera HTML interactivo, no PNG overlay. Workaround manual: snapshot Google Maps insertado como clip estático en el timeline.
-- 🚧 #17 Drone-fake Ken Burns — no hay `zoompan` en `render_v3.py`. Se puede emular insertando clips zoomados ya re-encodeados.
-
-Estimaciones y priorización de implementar el bloque C: ver
-`PLAN_MEJORAS.md` § 3 M8.
+- **Highlight reel intro** — `build_highlight_intro.py` (obligatorio)
+- **Music drops por mood** — `music_scheduler.py` por chapter
+- **SFX deterministas** — `sfx_mapper.py` + `snap_sfx_to_beats.py` (whoosh/ding/impact en downbeat)
+- **Speed ramps** — `clip.speed` en cold open + climax
+- **Chapters YouTube** — `render_v3` genera 2ª pasada
+- **Pull-quotes literales** — `clip_annotation_to_timeline.py` + `PULL_QUOTES_GUIDE.md`
+- **Question hook** — `pretrip_brief.md` §1 → `callback_finder.py` propone respuesta
+- **Cultural moments** — editorial + regex en `score_story.py`
+- **Timestamps + stats** — `auto_populate_overlays.py` por chapter + climax + outro
+- **Ambient track** — `assign_ambient_track.py` por mood dominante
+- **Ken Burns** — flag `ken_burns: true` per-clip (render_v3 zoompan)
 
 **NO aplicar**:
-- ❌ #10 Color por hora del día (el LUT ya hace heavy lift)
-- ❌ #13 Re-estructurar story arc (preferimos cronológico)
-- ❌ #14 Presentación explícita de personajes (Deiby aparece naturalmente)
+- ❌ Color por hora del día — el LUT primario ya hace heavy lift
+- ❌ Re-estructurar story arc — preferimos cronológico
+- ❌ Presentación explícita de personajes — Deiby aparece naturalmente
 
 ## 🎨 Estilo visual
 
-| Decisión | Valor |
-|---|---|
-| LUT | `reference/luts/yecoCR_Orange_and_teal.cube` siempre |
-| Tipografía título | Bebas Neue Regular |
-| Tipografía subtítulo | Anton Regular (Montserrat falla en Pillow) |
-| Color título principal | Blanco con borde negro |
-| Color subtítulo/accent | Amarillo `#FFD500` |
-| Vignette | suave (`PI/5.5`) |
-| Letterbox 21:9 | NO (moto necesita FOV vertical) |
-| Format | 1080p H264 + AAC |
-| Bitrate | CRF 23-24 (~15-20 Mbps) |
+Valores en `config/style_profile.yaml` § `color`, `video`, `fonts`.
+
+Decisiones editoriales (no cambian):
+- **LUT primario**: Orange & Teal del canal (no swappear sin razón editorial)
+- **Vignette suave** (no marketing-style heavy)
+- **NO letterbox 21:9** — moto necesita FOV vertical completo
+- **Tipografía título**: Bebas Neue (alta legibilidad small-screen)
+- **Tipografía subtítulo**: Anton (Montserrat-Bold no se usa: bug Pillow variable font)
+- **Color título**: blanco + borde negro (legible sobre cualquier paisaje)
+- **Color accent**: amarillo `#FFD500` (stats, números, énfasis)
+
+Multi-LUT por chapter mood disponible vía `multi_lut_per_chapter.py` (plan, render_v3 aún no consume el campo `chapter.lut`).
 
 ## 🎵 Música
 
-| Decisión | Valor |
-|---|---|
-| Estilo | Cinematic-adventure (Pixabay) |
-| Cantidad por video | 6-8 tracks distintos por mood |
-| Atribución | Sí en YouTube description (Pixabay Content License) |
-| Tracks ya descargados | 12 en `music/` reusables |
-| Voiceover | NO (usuario no puede grabar) |
+Valores en `config/style_profile.yaml` § `music`. Catálogo en `docs/MUSIC_CATALOG.md`.
+
+Decisiones editoriales:
+- **Estilo**: cinematic-adventure de Pixabay (uso comercial OK con atribución)
+- **Cantidad por video**: 5-8 tracks únicos asignados automáticamente por mood (intro/camino/drama/reveal/camping/outro) vía `music_scheduler.py`
+- **Atribución**: siempre en YouTube description (auto-incluida por `generate_youtube_description.py`)
+- **Voiceover**: NO. El usuario no graba VO en estudio. Toda la voz viene del audio crudo de las GoPro
 
 ## 🎤 Audio
 
-| Decisión | Valor |
-|---|---|
-| Highpass voz | 180 Hz (corta viento) |
-| Lowpass voz | 4500 Hz (corta agudo) |
-| Compresión | acompressor threshold=-20dB ratio=3 |
-| Boost volumen voz | 1.6x |
-| Sidechain duck | threshold=0.025 ratio=10 (música baja con voz) |
-| Loudness target | -16 LUFS (YouTube standard) |
-| De-esser | Sí |
+Valores exactos en `config/style_profile.yaml` § `audio` (loudnorm, sidechain, voice processing chain).
 
-## 🎯 Format / Duración
+Decisiones editoriales:
+- **Voz prioritaria sobre música** — sidechain duck activo (música baja cuando habla)
+- **RNNoise activado** para denoise (auto-disable cuando >3 clips para evitar memory crash ffmpeg)
+- **De-esser activo** — el chin mount captura mucho sibilance
+- **Highpass corta viento** + **lowpass corta agudo** (chain estándar voz GoPro)
+- **Loudness target -14 LUFS** — spec actual YouTube/Shorts (no usar -16, es spec viejo de Spotify)
 
-| Tipo | Duración | Aspect | Bitrate |
-|---|---|---|---|
-| Long-form | 22-30 min | 1920x1080 | CRF 23-24 |
-| Shorts | 60-90s | 1080x1920 (blur background fit) | CRF 26 |
-| Thumbnail | — | 1920x1080 | JPEG 92% |
+## 🎯 Duración
 
-> Duración objetivo: 7 de los top-10 hits del canal son >25 min — el "largo cuando hay tema" funciona. Ver `OBJETIVO.md`.
+Valores en `config/style_profile.yaml` § `duration`.
+
+**Regla**: data-driven, no rígida. Correr `recommend_duration.py` antes de decidir target.
+
+- **Long-form**: sweet spot 18-25 min, hard range 8-40 (ver OBJETIVO.md sobre por qué)
+- **Shorts**: 60-90s (vertical 9:16 vía `auto_reframe_shorts.py`, mejor que blur)
+- **Anti-pattern**: forzar 22-30 min cuando el material da 15. Mejor 15 sólidos que 25 con relleno.
 
 ## 🗺️ Datos del canal
 
@@ -109,11 +102,10 @@ Estimaciones y priorización de implementar el bloque C: ver
 |---|---|
 | Canal | https://www.youtube.com/@yecoCR |
 | Logo | `reference/branding/channel.jpg` |
-| Colores marca | Teal `#1a4d5c`, Naranja `#d97706`, Amarillo `#FFD500` |
-| Idioma | Español Costa Rica (con slang: "pura vida", "mae", "diay", "tuanis") |
+| Idioma principal | Español Costa Rica con slang (mae, diay, pura vida, tuanis, qué chiva) |
 | País | Costa Rica |
-| Tipo contenido | Moto-aventura long-form |
-| Audiencia | Bilingüe (español/inglés via títulos bilingües) |
+| Tipo contenido | Moto-aventura long-form documental |
+| Audiencia | Bilingüe — títulos mix ES/EN (~70/30) |
 
 ## 🏍️ Equipo (constantes)
 
@@ -122,7 +114,7 @@ Estimaciones y priorización de implementar el bloque C: ver
 | Moto 1 | Honda CRF250L |
 | Moto 2 | Honda CRF230 |
 | Cámara | GoPro Hero (1080p30, chin mount) |
-| Ruta cámara | Mayoría rotada -180° (~85% chip mount upside down) |
+| Orientación cámara | ~85% chip mount upside down — el pipeline lo detecta y corrige automáticamente (`orientation_combine.py`) |
 
 ## 👥 Personas recurrentes
 
@@ -131,15 +123,11 @@ Estimaciones y priorización de implementar el bloque C: ver
 | **Yeco** | Narrador / dueño canal | POV principal, voz frecuente |
 | **Deiby** | Compañero recurrente | Aparece naturalmente, NO presentar explícito |
 
-## 🏷️ Hashtags estándar canal
+Otras personas requieren autorización — capturadas en `clip_annotation.yaml.privacidad.no_mostrar_personas` o `no_mostrar_clips`.
 
-```
-#motoaventura #costarica #offroad #overland #motorcycle #vlogviaje
-#hondacrf #puravida #adventure #motorcycletravel #adventureriding
-#motovlog #costaricaadventure
-```
+## 🏷️ Hashtags
 
-Agregar por video: lugares específicos (`#puriscal #quepos #tarrazu` etc).
+`generate_youtube_description.py` los genera automáticamente: 4 base del canal + contextuales por terreno/vehículo + lugares específicos del geocode. Cap 12 (YouTube castiga >15).
 
 ## 📝 Convenciones de naming
 
@@ -151,37 +139,34 @@ Agregar por video: lugares específicos (`#puriscal #quepos #tarrazu` etc).
 | Thumbnail | `thumbnail.jpg` |
 | Description | `youtube_description.txt` |
 
-## 🎞️ Estructura típica de timeline (referencia 22-30 min)
+## ✅ Defaults que se aplican SIN preguntar
 
+Si el usuario delega, el pipeline ejecuta:
+
+- **Thumbnail**: extrae frames best-of, prioriza con cara detectable (`find_face_frames.py`) + selfie con paisaje atrás. Fallback: top adrenaline frame.
+- **Texto thumbnail**: 3 palabras grandes con micro-conflicto (`ME CAÍ`, `NO LOGRAMOS`, `MUCHO MIEDO`). Fallback: `<KM> KM EN MOTO`.
+- **Música**: asignada por mood de cada chapter (`music_scheduler.py`).
+- **SFX**: whoosh chapter-end, ding chapter-start, impact en picos adrenaline, todos snappeados al downbeat (`sfx_mapper.py` + `snap_sfx_to_beats.py`).
+- **Ambient track**: por mood dominante del viaje (`assign_ambient_track.py`).
+- **Stats overlay**: en climax + outro, formato `<km> KM · <horas> HORAS · <caídas> CAÍDAS · <lugares> LUGARES`.
+- **Timestamps overlay**: en primer clip de cada chapter, formato `HH:MM AM · LUGAR`.
+- **Highlight reel intro**: 6 cortes del top adrenaline al inicio (`build_highlight_intro.py`).
+- **YouTube description**: auto-generada con chapters + ruta + música + hashtags.
+- **Validación pre-upload**: `validate_upload_readiness.py` debe pasar antes de subir.
+
+## 🔧 Override per-viaje
+
+Cualquier default editorial se puede overridear creando `projects/<viaje>/style_override.yaml` con las mismas keys que `config/style_profile.yaml`. Merge profundo.
+
+Ejemplo: si un viaje contemplativo (tipo poas) necesita reel intro más calmo:
+
+```yaml
+# projects/poas_v3/style_override.yaml
+intro:
+  reel_cuts: 3
+  reel_duration_per_cut: 2.0
+sfx:
+  max_impacts_global: 1   # menos impacto, más respiro
 ```
-0:00-0:05    Cold open dramático (sin logo, sin intro pesada)
-0:05-0:40    Intro montaje (6-8 cuts) + question hook
-0:40-3:00    Capítulos I-III (salida + entrada al offroad + primera cordillera)
-3:00-6:00    Capítulos IV-V (puentes + foreshadow drama)
-6:00-10:00   Capítulo VI (LA CAÍDA o momento dramático principal)
-10:00-13:00  Capítulos VII-VIII (recuperación + cultural moment local)
-13:00-17:00  Capítulos IX-XII (descenso + reveal destino + llegada)
-17:00-21:00  Capítulos XIII-XIV (atardecer + camping + comida)
-21:00-25:00  Capítulo XV-XVI (Día 2 / exploración / regreso)
-25:00-26:00  Outro + callback final + stats
-```
 
-Para vlog corto (single de un día, sin segundo día) reducir a 18-22 min
-comprimiendo cap XV-XVI o eliminándolos. **No forzar a 30 si el material
-no da** — mejor 20 min apretados que 28 con relleno.
-
-## ✅ Defaults que aplico SIN preguntar
-
-Si el usuario delega, aplico:
-- Thumbnail: extraigo 16 best-of, **priorizo frames con cara detectable +
-  selfie del rider con paisaje atrás**. Si no hay cara clara, fallback al
-  #3 (suele ser dos motos en off-road).
-- Texto thumbnail: **3 palabras grandes** con un micro-conflicto o sorpresa
-  (`ME CAÍ`, `NO LOGRAMOS`, `MUCHO MIEDO`, `SOLOS EN MONTAÑA`). Si no hay
-  micro-conflicto del transcript, fallback a `<KM> KM EN MOTO`.
-- Música: bajo según mood de cada capítulo
-- SFX: extraigo motor de tus clips + bajo whoosh/impact de Pixabay
-- Minimap: snapshot Google Maps satelital en 2-3 transiciones geográficas grandes
-- Stats: aparecen en reveal mar (`<km> KM RECORRIDOS`), outro (`<km> KM · <días> DÍAS · <eventos>`)
-- Cleanup: borrar versiones viejas v1/v2 al final, dejar solo el v3 final
-- File size target: 800 MB - 2 GB según duración
+Verificar el efective config con `python scripts/show_style.py poas_v3`.
