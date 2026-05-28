@@ -102,9 +102,15 @@ beats:
   - n: 1
     src: GX013971.MP4
     in: 157
-    out: 160
+    out: 159
     rol: hook
-    note: "cold open: 'uy uy uy hay un padron ahi' (teaser sin contexto, 3s)"
+    note: "cold open teaser A: 'uy uy uy hay un padron ahi' (2s)"
+  - n: 1.5
+    src: GX013970.MP4
+    in: 275
+    out: 278
+    rol: hook
+    note: "cold open teaser B: caida 1 trillo (3s, justo el momento de caer)"
   - n: 2
     src: GX013950.MP4
     in: 0
@@ -321,33 +327,33 @@ beats:
 chapters:
   - title: "Cold open"
     start: 0
-    end: 33
+    end: 35
   - title: "La salida"
-    start: 33
-    end: 100
+    start: 35
+    end: 102
   - title: "Hacia Providencia"
-    start: 100
-    end: 194
+    start: 102
+    end: 196
   - title: "Llegando"
-    start: 194
-    end: 233
+    start: 196
+    end: 235
   - title: "El estallido"
-    start: 233
-    end: 313
+    start: 235
+    end: 315
   - title: "En el taller"
-    start: 313
-    end: 397
+    start: 315
+    end: 399
   - title: "El barro"
-    start: 397
-    end: 447
+    start: 399
+    end: 449
   - title: "El trillo"
-    start: 447
-    end: 617
+    start: 449
+    end: 619
   - title: "Volvemos"
-    start: 617
-    end: 720
+    start: 619
+    end: 722
   - title: "Pura vida"
-    start: 720
-    end: 782
+    start: 722
+    end: 784
 ```
 

@@ -1,7 +1,70 @@
 # 🎵 Music Catalog
 
 Tracks descargados en `music/`. Por cada uno: mood, BPM aprox, uso recomendado.
-Todos royalty-free de Pixabay Music (uso comercial OK).
+Royalty-free de Pixabay Music + YouTube (No Copyright) — uso comercial OK.
+
+## 📁 Organización por género
+
+```
+music/
+├── 01_intro_adventure.mp3 .. 12_regreso_reflective.mp3   ← catálogo base (cinematic)
+└── rock/
+    ├── 13_intro_cinematic_tension.mp3   (31s, build-up)
+    ├── 14_funk_sport_motovlog.mp3       (186s, midtempo motovlog)
+    ├── 15_heavy_rock_offroad.mp3        (129s, intense para caídas)
+    └── 16_rock_instrumental_outro.mp3   (110s, cierre)
+```
+
+**Géneros futuros** (mismo patrón `music/<genero>/<NN_descripcion>.mp3`):
+- `rock/` — listo ✓
+- `electro/` — pendiente
+- `latino/` — pendiente
+- `acoustic/` — pendiente
+- `country/` — pendiente
+- `pop/` — pendiente
+- `afro/` — pendiente
+
+Para descargar a un nuevo género, usar yt-dlp directo:
+
+```bash
+YTDLP="C:/Users/Usuario/AppData/Local/.../yt-dlp.exe"
+mkdir -p music/electro
+cd music/electro
+"$YTDLP" -x --audio-format mp3 --audio-quality 0 --max-downloads 1 \
+  "ytsearch1:no copyright electro instrumental energetic" \
+  -o "%(title).40s.%(ext)s"
+```
+
+⚠️ **Verificar siempre el título descargado**. Si suena a una canción conocida
+(ej. "Chamber of Reflection" = Mac DeMarco), eliminar y re-descargar — el
+search puede arrojar covers con copyright.
+
+## 🎯 Cómo aplicar selectivamente
+
+`render_v3.py` concatena los tracks de `timeline.music_tracks[]` con crossfade
+y los loopea. El control fino se hace con `timeline.music_schedule[]` (piecewise
+volume por tiempo). Para "silencio en sección X": `{end: T, volume: 0}`.
+
+Ejemplo (providencia_v3): 1 track con 7 segmentos (música solo en cold open,
+trillo, climax, regreso, outro — silencio en miradores, taller, paisaje):
+
+```json
+"music_tracks": ["rock/14_funk_sport_motovlog.mp3"],
+"music_schedule": [
+  {"end":  35, "volume": 0.22, "_chapter": "Cold open"},
+  {"end": 401, "volume": 0.0,  "_chapter": "SILENCIO: salida + estallido + taller"},
+  {"end": 515, "volume": 0.18, "_chapter": "Vuelta a ruta + barro"},
+  {"end": 619, "volume": 0.22, "_chapter": "CLIMAX caídas"},
+  {"end": 665, "volume": 0.16, "_chapter": "Regreso"},
+  {"end": 722, "volume": 0.0,  "_chapter": "SILENCIO: catarata + almuerzo"},
+  {"end": 784, "volume": 0.15, "_chapter": "Outro"}
+]
+```
+
+⚠️ **Limitación del renderer actual**: si usás múltiples tracks, el playback
+es SECUENCIAL con crossfade (no por chapter). Para 1 track por sección
+específica, usar 1 track y modular con volume. Ver issue futuro:
+"per-chapter track switching".
 
 ## 📜 Tracks disponibles
 

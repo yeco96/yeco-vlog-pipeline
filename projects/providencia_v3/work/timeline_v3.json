@@ -4,72 +4,80 @@
   "_built_from": "work/paper_edit.md (bloque yaml beats)",
   "_built_by": "scripts/paper_edit_to_timeline.py",
   "music_tracks": [
-    "05_main_alive.mp3",
-    "01_intro_adventure.mp3",
-    "04_midtempo_background.mp3"
+    "rock/14_funk_sport_motovlog.mp3"
   ],
   "chapters": [
     {
       "title": "Cold open",
       "start": 0,
-      "end": 33
+      "end": 35
     },
     {
       "title": "La salida",
-      "start": 33,
-      "end": 100
+      "start": 35,
+      "end": 102
     },
     {
       "title": "Hacia Providencia",
-      "start": 100,
-      "end": 194
+      "start": 102,
+      "end": 196
     },
     {
       "title": "Llegando",
-      "start": 194,
-      "end": 233
+      "start": 196,
+      "end": 235
     },
     {
       "title": "El estallido",
-      "start": 233,
-      "end": 313
+      "start": 235,
+      "end": 315
     },
     {
       "title": "En el taller",
-      "start": 313,
-      "end": 397
+      "start": 315,
+      "end": 399
     },
     {
       "title": "El barro",
-      "start": 397,
-      "end": 447
+      "start": 399,
+      "end": 449
     },
     {
       "title": "El trillo",
-      "start": 447,
-      "end": 617
+      "start": 449,
+      "end": 619
     },
     {
       "title": "Volvemos",
-      "start": 617,
-      "end": 720
+      "start": 619,
+      "end": 722
     },
     {
       "title": "Pura vida",
-      "start": 720,
-      "end": 782
+      "start": 722,
+      "end": 784
     }
   ],
   "clips": [
     {
       "src": "GX013971.MP4",
       "in": 157.0,
-      "out": 160.0,
+      "out": 159.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "hook",
       "rol_editorial": "hook",
-      "note": "cold open: 'uy uy uy hay un padron ahi' (teaser sin contexto, 3s)"
+      "note": "cold open teaser A: 'uy uy uy hay un padron ahi' (2s)"
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 275.0,
+      "out": 278.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "cold open teaser B: caida 1 trillo (3s, justo el momento de caer)"
     },
     {
       "src": "GX013950.MP4",
@@ -426,52 +434,42 @@
   "output": "vlog_v3_rutas_abandonadas_en_providencia_de_dota.mp4",
   "music_schedule": [
     {
-      "end": 33,
-      "volume": 0.28
+      "end": 35,
+      "volume": 0.22,
+      "_chapter": "Cold open + título"
     },
     {
-      "end": 100,
-      "volume": 0.22
+      "end": 401,
+      "volume": 0.0,
+      "_chapter": "SILENCIO: salida + ruta + miradores + estallido + taller"
     },
     {
-      "end": 194,
-      "volume": 0.28
+      "end": 515,
+      "volume": 0.18,
+      "_chapter": "Vuelta a ruta + barro + inicio trillo"
     },
     {
-      "end": 233,
-      "volume": 0.28
+      "end": 619,
+      "volume": 0.22,
+      "_chapter": "CLIMAX: caídas + decisión"
     },
     {
-      "end": 313,
-      "volume": 0.28
+      "end": 665,
+      "volume": 0.16,
+      "_chapter": "Regreso al grupo + cuadra"
     },
     {
-      "end": 397,
-      "volume": 0.28
+      "end": 722,
+      "volume": 0.0,
+      "_chapter": "SILENCIO: catarata + almuerzo"
     },
     {
-      "end": 447,
-      "volume": 0.3
-    },
-    {
-      "end": 617,
-      "volume": 0.3
-    },
-    {
-      "end": 720,
-      "volume": 0.28
-    },
-    {
-      "end": 782,
-      "volume": 0.28
+      "end": 784,
+      "volume": 0.15,
+      "_chapter": "Outro Pura vida"
     }
   ],
   "sfx": [
-    {
-      "src": "impact_1.mp3",
-      "at": 0.0,
-      "volume": 0.7
-    },
     {
       "src": "whoosh_1.mp3",
       "at": 32.83,
@@ -488,39 +486,24 @@
       "volume": 0.55
     },
     {
-      "src": "impact_1.mp3",
-      "at": 242.0,
-      "volume": 0.7
-    },
-    {
-      "src": "impact_1.mp3",
-      "at": 255.98,
-      "volume": 0.7
-    },
-    {
-      "src": "impact_1.mp3",
-      "at": 259.97,
-      "volume": 0.7
-    },
-    {
       "src": "whoosh_1.mp3",
       "at": 396.86,
       "volume": 0.55
     },
     {
-      "src": "impact_1.mp3",
-      "at": 511.5,
-      "volume": 0.7
-    },
-    {
-      "src": "impact_1.mp3",
-      "at": 514.5,
+      "src": "impact_clean.mp3",
+      "at": 513.3,
       "volume": 0.75
     },
     {
-      "src": "impact_1.mp3",
-      "at": 597.5,
+      "src": "impact_clean.mp3",
+      "at": 517.5,
       "volume": 0.8
+    },
+    {
+      "src": "impact_clean.mp3",
+      "at": 599.5,
+      "volume": 0.85
     },
     {
       "src": "whoosh_1.mp3",
