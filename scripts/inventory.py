@@ -1,11 +1,25 @@
-"""Inventario completo de los 63 clips: duracion, resolucion, fps, bitrate, audio, GPS."""
-import os, sys, json, subprocess, io
+"""Inventario completo de clips: duracion, resolucion, fps, bitrate, audio, GPS.
+
+Uso:
+  python scripts/inventory.py projects/<viaje>   # per-project (preferido)
+  python scripts/inventory.py                    # legacy: lee raw/ ROOT
+"""
+import os, sys, json, subprocess, io, argparse
+from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
 FFPROBE = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffprobe.exe"
-RAW_DIR = r"C:\Users\Usuario\Videos\video\raw"
-OUT = r"C:\Users\Usuario\Videos\video\work\inventory.json"
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ),
+                 help="Path al proyecto (default: PROJ ROOT)")
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+OUT = str(PROJECT_DIR / "work" / "inventory.json")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
+print(f"Project: {PROJECT_DIR}  |  RAW: {RAW_DIR}")
 
 videos = sorted(f for f in os.listdir(RAW_DIR) if f.lower().endswith('.mp4'))
 print(f"Analizando {len(videos)} clips...")

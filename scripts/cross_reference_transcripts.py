@@ -1,15 +1,34 @@
-"""Cruza las anotaciones del usuario (clip + timestamp) con las transcripciones reales
-para extraer las frases EXACTAS dichas en cada momento clave."""
-import json, sys, io
+"""Cruza anotaciones del usuario (clip + timestamp) con transcripts reales para
+extraer las frases EXACTAS dichas en cada momento clave.
+
+Uso:
+  python scripts/cross_reference_transcripts.py projects/<viaje>
+  python scripts/cross_reference_transcripts.py projects/<viaje> --queries=path.json
+  python scripts/cross_reference_transcripts.py                      # legacy montana defaults
+
+Formato de queries.json opcional:
+  [{"clip": "GX...", "t_start": 0, "t_end": 30, "desc": "..."}]
+"""
+import json, sys, io, argparse
 from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-TR = Path(r"C:\Users\Usuario\Videos\video\work\transcripts")
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_ap.add_argument("--queries", default=None, help="JSON con lista de queries (default: legacy montana)")
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+TR = PROJECT_DIR / "work" / "transcripts"
 
-# Lista de momentos clave segun anotaciones del usuario
-QUERIES = [
-    # (clip, t_start, t_end, descripcion del momento segun usuario)
-    ("GX012974.MP4", 0,   None, "PERDIDOS viendo mapa"),
+# Lista de queries: --queries CLI o default legacy montana
+if _args.queries:
+    _q = json.loads(Path(_args.queries).read_text(encoding='utf-8'))
+    QUERIES = [(q["clip"], q.get("t_start", 0), q.get("t_end"), q.get("desc", "")) for q in _q]
+else:
+    QUERIES = [
+        # Default legacy montana — formato (clip, t_start, t_end, descripcion)
+        ("GX012974.MP4", 0,   None, "PERDIDOS viendo mapa"),
     ("GX012987.MP4", -90, None, "Final del video - offroad real empieza"),
     ("GX012988.MP4", 60,  130,  "Punto importante + pasada puente"),
     ("GX012989.MP4", 0,   30,   "Preparacion cruce puente"),
@@ -37,8 +56,8 @@ QUERIES = [
     ("GX023016.MP4", 220, None, "Llegada camping + saludo amigos"),
     ("GX013018.MP4", 0,   None, "Buenos dias dia 2 alistar"),
     ("GX013019.MP4", 160, 190,  "Saluda a alguien en camino vuelta"),
-    ("GX013021.MP4", 0,   None, "Despedida 300km pura vida"),
-]
+        ("GX013021.MP4", 0,   None, "Despedida 300km pura vida"),
+    ]
 
 print("="*80)
 print("CRUCE DE ANOTACIONES vs TRANSCRIPCIONES")

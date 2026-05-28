@@ -1,23 +1,26 @@
-"""Constructor del guion del vlog. Cruza todas las señales y propone un timeline editado.
+"""Constructor del análisis editorial. Cruza señales y propone scoring por clip.
 
-Inputs (todos en work/):
-  - inventory.json: specs de cada clip
-  - orientation_cv.json: rotacion correcta por clip
-  - transcripts/<clip>.json: transcripciones con timestamps
-  - transcripts_master.json: master combinado
-  - gps_track.json: ruta GPS por clip
-  - scenes/<clip>.json (pendiente): cortes de escena
+Inputs (todos en <project>/work/):
+  - inventory.json, orientation_cv.json, transcripts_master.json, gps_track.json
 
 Output:
-  - guion.json: timeline propuesto con clip, in/out, tipo de toma, narrativa
-  - guion.md: presentacion legible para el usuario
+  - script_analysis.json: scoring por clip + quotes destacadas
+
+Uso:
+  python scripts/build_script.py projects/<viaje>
+  python scripts/build_script.py                            # legacy: work/ ROOT
 """
-import os, sys, json, io, re
+import os, sys, json, io, re, argparse
 from datetime import datetime
 from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-WORK = Path(r"C:\Users\Usuario\Videos\video\work")
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+WORK = PROJECT_DIR / "work"
 
 def load_json(name):
     p = WORK / name

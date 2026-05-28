@@ -1,10 +1,24 @@
-"""Detecta rotacion de cada clip (GoPro escribe metadata side_data displaymatrix)."""
-import os, sys, json, subprocess, io
+"""Detecta rotacion de cada clip (GoPro metadata side_data displaymatrix).
+
+Uso:
+  python scripts/detect_rotation.py projects/<viaje>   # per-project
+  python scripts/detect_rotation.py                    # legacy: raw/ ROOT
+"""
+import os, sys, json, subprocess, io, argparse
+from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
 FFPROBE = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffprobe.exe"
-RAW_DIR = r"C:\Users\Usuario\Videos\video\raw"
-OUT     = r"C:\Users\Usuario\Videos\video\work\rotation.json"
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+OUT = str(PROJECT_DIR / "work" / "rotation.json")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+print(f"Project: {PROJECT_DIR}")
 
 videos = sorted(f for f in os.listdir(RAW_DIR) if f.lower().endswith('.mp4'))
 result = {}

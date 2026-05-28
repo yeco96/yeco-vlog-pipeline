@@ -1,17 +1,29 @@
 """Detecta orientacion por vision (brillo mitad superior vs inferior).
-Para cada clip extrae 3 frames a distintos tiempos y vota."""
-import os, sys, json, subprocess, io
+Para cada clip extrae 3 frames a distintos tiempos y vota.
+
+Uso:
+  python scripts/detect_orientation_cv.py projects/<viaje>
+  python scripts/detect_orientation_cv.py                  # legacy: raw/ ROOT
+"""
+import os, sys, json, subprocess, io, argparse
+from pathlib import Path
 import cv2, numpy as np
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 FFPROBE = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffprobe.exe"
-RAW_DIR = r"C:\Users\Usuario\Videos\video\raw"
-TMP_DIR = r"C:\Users\Usuario\Videos\video\work\orient_frames"
-OUT     = r"C:\Users\Usuario\Videos\video\work\orientation_cv.json"
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+TMP_DIR = str(PROJECT_DIR / "work" / "orient_frames")
+OUT = str(PROJECT_DIR / "work" / "orientation_cv.json")
 os.makedirs(TMP_DIR, exist_ok=True)
 
-with open(r"C:\Users\Usuario\Videos\video\work\rotation.json") as f:
+with open(PROJECT_DIR / "work" / "rotation.json") as f:
     meta_rot = json.load(f)
 
 videos = sorted(f for f in os.listdir(RAW_DIR) if f.lower().endswith('.mp4'))

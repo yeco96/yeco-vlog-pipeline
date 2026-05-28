@@ -1,13 +1,24 @@
-"""Transcribe los 63 clips con Whisper medium. Carga modelo una sola vez.
-Guarda transcript JSON por clip y un master combinado."""
-import os, sys, json, time, io
+"""Transcribe los clips con Whisper medium. Carga modelo una sola vez.
+Guarda transcript JSON por clip y un master combinado. Reanudable (cache por clip).
+
+Uso:
+  python scripts/whisper_batch.py projects/<viaje>
+  python scripts/whisper_batch.py                       # legacy: raw/ ROOT
+"""
+import os, sys, json, time, io, argparse
+from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_buffering=True)
 
 from faster_whisper import WhisperModel
 
-RAW_DIR = r"C:\Users\Usuario\Videos\video\raw"
-OUT_DIR = r"C:\Users\Usuario\Videos\video\work\transcripts"
-MASTER  = r"C:\Users\Usuario\Videos\video\work\transcripts_master.json"
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+OUT_DIR = str(PROJECT_DIR / "work" / "transcripts")
+MASTER = str(PROJECT_DIR / "work" / "transcripts_master.json")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 videos = sorted(f for f in os.listdir(RAW_DIR) if f.lower().endswith('.mp4'))

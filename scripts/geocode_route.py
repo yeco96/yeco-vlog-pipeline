@@ -1,12 +1,22 @@
 """Reverse-geocode puntos significativos de la ruta para identificar lugares.
-Toma el primer punto de cada clip + algunos puntos espaciados."""
-import os, sys, json, time, io, glob
+
+Uso:
+  python scripts/geocode_route.py projects/<viaje>
+  python scripts/geocode_route.py                       # legacy: work/ ROOT
+"""
+import os, sys, json, time, io, glob, argparse
+from pathlib import Path
 import xml.etree.ElementTree as ET
 import urllib.request, urllib.parse
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-GPX_DIR = r"C:\Users\Usuario\Videos\video\work\gpx"
-OUT     = r"C:\Users\Usuario\Videos\video\work\geocode.json"
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+GPX_DIR = str(PROJECT_DIR / "work" / "gpx")
+OUT = str(PROJECT_DIR / "work" / "geocode.json")
 NS = "{http://www.topografix.com/GPX/1/1}"
 
 UA = "VlogMotoYecoCR/1.0 (soporte@tarrazoft.com)"

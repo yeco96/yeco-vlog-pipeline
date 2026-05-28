@@ -1,12 +1,23 @@
-"""Genera un mapa HTML interactivo con la ruta completa del viaje + marcadores por clip."""
-import os, sys, json, io, glob
+"""Genera mapa HTML interactivo con la ruta completa + marcadores por clip.
+
+Uso:
+  python scripts/build_route_map.py projects/<viaje>
+  python scripts/build_route_map.py                         # legacy: work/ ROOT
+"""
+import os, sys, json, io, glob, argparse
+from pathlib import Path
 import xml.etree.ElementTree as ET
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 import folium
 
-GPX_DIR = r"C:\Users\Usuario\Videos\video\work\gpx"
-OUT_HTML = r"C:\Users\Usuario\Videos\video\work\route_map.html"
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+GPX_DIR = str(PROJECT_DIR / "work" / "gpx")
+OUT_HTML = str(PROJECT_DIR / "work" / "route_map.html")
 NS = "{http://www.topografix.com/GPX/1/1}"
 
 # Cargar todos los gpx

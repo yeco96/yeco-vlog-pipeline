@@ -1,13 +1,25 @@
-"""Extrae GPX de cada clip y arma un track maestro con puntos lat,lon,timestamp,speed,clip_name."""
-import os, sys, json, subprocess, io
+"""Extrae GPX de cada clip y arma master con lat,lon,timestamp,speed,clip_name.
+
+Uso:
+  python scripts/extract_gps_batch.py projects/<viaje>
+  python scripts/extract_gps_batch.py                   # legacy: raw/ ROOT
+"""
+import os, sys, json, subprocess, io, argparse
+from pathlib import Path
 import xml.etree.ElementTree as ET
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_buffering=True)
 
-RAW_DIR = r"C:\Users\Usuario\Videos\video\raw"
-GPX_DIR = r"C:\Users\Usuario\Videos\video\work\gpx"
-OUT     = r"C:\Users\Usuario\Videos\video\work\gps_track.json"
-GOPROGPX = r"C:\Users\Usuario\Videos\video\.venv\Scripts\gopro-to-gpx.py"
+PROJ = Path(r"C:\Users\Usuario\Videos\video")
+GOPROGPX = str(PROJ / ".venv" / "Scripts" / "gopro-to-gpx.py")
 FFMPEG_DIR = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin"
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("project_dir", nargs="?", default=str(PROJ))
+_args = _ap.parse_args()
+PROJECT_DIR = Path(_args.project_dir).resolve()
+RAW_DIR = str(PROJECT_DIR / "raw")
+GPX_DIR = str(PROJECT_DIR / "work" / "gpx")
+OUT = str(PROJECT_DIR / "work" / "gps_track.json")
 os.makedirs(GPX_DIR, exist_ok=True)
 
 env = os.environ.copy()

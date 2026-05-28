@@ -27,6 +27,7 @@ output/
 music/
 sfx/
 reference/videos/
+/work/
 
 # === PER-PROJECT HEAVY ===
 projects/*/raw/
