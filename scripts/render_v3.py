@@ -112,6 +112,20 @@ def build_clip_filter(clip, idx, total_clips, proxy=False, use_rnnoise=True):
     if speed != 1.0:
         chain.append(f"setpts={1/speed:.4f}*PTS")
 
+    # 6b. Ken Burns (drone-fake) — OPT-IN per clip
+    # ⚠️ HISTÓRICO: zoompan crasheó con 'Cannot allocate memory' al 16% con
+    #    ~40 clips en v5 (ver scripts/legacy/render_v5.py:54). Por eso default OFF.
+    #    Usar SOLO en clips puntuales (paisajes wide). Si crashea el render con
+    #    muchos clips, desactivar y procesar por chunks.
+    if clip.get("ken_burns", False):
+        # Zoom suave 1.0 → 1.15 sobre la duración del clip
+        # n_frames asumiendo fps=30
+        dur_s = (clip["out"] - clip["in"]) / speed
+        n_frames = int(dur_s * 30)
+        chain.append(
+            f"zoompan=z='min(zoom+0.0008,1.15)':d={n_frames}:s=1920x1080:fps=30"
+        )
+
     # 7. TITLE overlay
     title = clip.get("title", "").strip()
     if title:

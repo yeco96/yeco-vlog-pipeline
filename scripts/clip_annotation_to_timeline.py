@@ -171,7 +171,19 @@ def expand_clip_segments(clip_name, info, inventory, score_peak=None):
 
 def find_pull_quote_for_segment(work_dir, clip_name, t_in, t_out):
     """Busca en transcripts (prefer v3) una frase que cae en el rango.
-    Devuelve la frase más larga (>20 chars) en mayúsculas, o None."""
+
+    Per docs/PULL_QUOTES_GUIDE.md:
+    - Literal del transcript (no parafrasear, no inventar)
+    - Sentence case con puntuación viva (NO MAYÚSCULAS forzadas — eso lo hace robótico)
+    - Preserva slang tico (qué chiva, diay, mae, pura vida, tuanis)
+    - Frase 20-80 chars
+
+    El humano luego decide si esta frase pasa la barra de "natural vs robótica"
+    y la elimina si:
+    - El clip ya es visualmente impactante (compite con imagen)
+    - Hay >1 pull_quote cada 90s en el video
+    - No es literal (Whisper neutralizó slang)
+    """
     base = clip_name.replace(".MP4", "").replace(".mp4", "")
     for sub in ("transcripts_v3", "transcripts"):
         tr_path = work_dir / sub / f"{base}.json"
@@ -191,9 +203,12 @@ def find_pull_quote_for_segment(work_dir, clip_name, t_in, t_out):
             # Pick the longest "punchy" phrase
             candidates.sort(key=lambda t: -len(t))
             quote = candidates[0]
-            # Limpiar y mayúsculas suaves (preservar acentos)
+            # Limpiar pero NO mayúsculas (preservar caso original del transcript)
             quote = re.sub(r"\s+", " ", quote.strip(" .,!?\"'"))
-            return quote.upper()
+            # Sentence case suave: primera letra mayúscula, resto preservado
+            if quote and quote[0].islower():
+                quote = quote[0].upper() + quote[1:]
+            return quote
     return None
 
 

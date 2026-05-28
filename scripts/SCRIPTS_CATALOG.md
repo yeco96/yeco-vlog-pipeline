@@ -1,18 +1,24 @@
-# 📜 Catálogo de scripts del seed
+# 📜 Catálogo de scripts (deprecated — ver docs/COMO_HACER_UN_VIDEO.md)
 
-Todos los scripts asumen el layout estándar:
+> ⚠️ **Este doc está DEPRECATED.** El índice completo y actualizado de los 55+
+> scripts vive ahora en [`docs/COMO_HACER_UN_VIDEO.md`](../docs/COMO_HACER_UN_VIDEO.md)
+> sección "Índice de scripts" — agrupado por fase con qué hace cada uno + cuándo
+> usarlo + ETA.
+>
+> Conservado por ahora como referencia rápida histórica. Si una AI lee esto,
+> el master playbook es `docs/COMO_HACER_UN_VIDEO.md`.
+
+Layout actual (multi-proyecto, post-cleanup mayo 2026):
 ```
 C:\Users\Usuario\Videos\video\
-├── raw/      ← input clips GoPro
-├── work/     ← intermedios
-├── output/   ← entregables finales
-├── music/    ← tracks musicales (shared)
-├── reference/← fonts, LUTs, branding (shared)
-└── .venv/    ← Python virtual env
+├── scripts/       ← TODOS los scripts compartidos (55+, single source)
+├── docs/          ← documentación (entry: COMO_HACER_UN_VIDEO.md)
+├── projects/<viaje>/  ← UN viaje self-contained (raw, work, output, scripts custom)
+├── reference/     ← fonts, LUTs, branding, sh.rnnn (shared)
+├── music/         ← tracks Pixabay (shared)
+├── sfx/           ← SFX pack (whoosh, impact, ding, motor, ambient)
+└── .venv/         ← Python 3.12
 ```
-
-⚠️ **Workflow single-project**: trabajar UN viaje a la vez en esta carpeta.
-Para empezar uno nuevo, mover el actual a `projects/<nombre>/` antes.
 
 ## 🎯 Scripts por fase
 
