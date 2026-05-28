@@ -328,6 +328,23 @@ scripts:
     duration_estimate: 8
 
   # ─── timeline ───────────────────────────────────────────────────────────
+  build_story_report:
+    one_line: "Story report editorial RESUMIDO (top momentos/frases/paisajes, climax cand., descartes, 3 historias A/B/C, 3 títulos). Leer ANTES de timeline."
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/work/inventory.json"
+      - "projects/<viaje>/work/geocode.json"
+      - "projects/<viaje>/work/transcripts*/"
+      - "projects/<viaje>/work/intensity_master.json (opcional)"
+      - "projects/<viaje>/clip_annotation.yaml (opcional)"
+      - "projects/<viaje>/pretrip_brief.md (opcional)"
+    outputs: ["projects/<viaje>/work/story_report.md"]
+    depends_on: ["score_adrenaline", "inventory", "geocode_route", "whisper_batch"]
+    duration_estimate: 1
+    flags:
+      - "--force: sobrescribe si ya existe"
+
   clip_summary:
     one_line: "RECOMENDADO: genera clip_summary.md narrativo y re-parsea ediciones humanas al YAML (puente legible entre AI y editor)"
     phase: timeline
