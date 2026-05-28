@@ -695,9 +695,8 @@ Cada vez que una AI toca un proyecto, hace esto:
 ```
 projects/<viaje>/
 ├── clip_annotation.yaml         # input humano (refinado del auto-draft)
-├── status.yaml                  # estado + decisiones (LEER PRIMERO)
+├── status.yaml                  # estado + decisions[] (LEER PRIMERO, schema v2)
 ├── README.md                    # qué es este proyecto
-├── NEXT_STEPS.md                # opcional, pendientes
 ├── raw/                         # clips originales (gitignored)
 ├── raw_proxy/                   # LRV proxies (gitignored)
 ├── work/                        # análisis intermedio
@@ -711,7 +710,10 @@ projects/<viaje>/
 │   ├── *_score_top.md
 │   ├── EDITORIAL_REVIEW.md
 │   ├── timeline_v3.json         # cut definitivo
-│   └── timeline_v3_auto.json    # primer draft auto (opcional)
+│   ├── timeline_v3_auto.json    # primer draft auto (opcional)
+│   ├── _archive/<fecha>_<desc>/ # versiones viejas archivadas (jsons whitelisted)
+│   └── _tmp/                    # ephemeral, gitignored, borrar libremente
+├── scripts/                     # scripts custom del viaje (build_timeline, post_render)
 └── output/                      # entregables (gitignored)
     ├── vlog_v3_<nombre>.mp4
     ├── *.srt
@@ -719,6 +721,12 @@ projects/<viaje>/
     ├── thumbnail_*.jpg
     └── *_description.txt
 ```
+
+**Política de archivado**: cuando iterás un timeline o quemás scratch obsoleto,
+movelo a `work/_archive/<YYYY-MM-DD>_<descripcion>/`. `_archive/` >30 días
+son candidatos a borrado con `scripts/archive_project.py --prune-old`.
+Scratch ephemeral (logs, filter_complex, frames de debug) va a `work/_tmp/`
+que está gitignored y se puede borrar entero sin pérdida.
 
 ---
 

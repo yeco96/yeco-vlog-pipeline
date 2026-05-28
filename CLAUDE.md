@@ -33,24 +33,29 @@ el playbook es **cómo se hace el trabajo**. Ambos aplican siempre.
 video/
 ├── scripts/          ← ÚNICA fuente de scripts compartidos. NO duplicar en otro lado.
 ├── docs/             ← 19 .md numerados. 00_SETUP → 16_ADRENALINE_SCORING.
-├── templates/        ← clip_annotation.yaml, timeline_skeleton.json, voiceover, etc.
-├── examples/         ← Anotaciones y build_timeline reales de referencia.
-├── reference/        ← LUT, fonts, branding, rnnoise. SE commitea (chico).
-├── projects/<viaje>/ ← UN viaje self-contained:
+├── templates/        ← clip_annotation.yaml, status_skeleton.yaml, timeline_skeleton.json.
+├── examples/         ← Anotaciones y build_timeline reales de referencia (montana).
+├── reference/        ← LUT, fonts, branding, rnnoise, videos/yeco_ref. SE commitea (chico).
+├── music/ sfx/       ← Pixabay royalty-free (gitignored).
+├── projects/<viaje>/ ← UN viaje self-contained — único modelo válido:
 │   ├── raw/          ← hardlinks a clips originales (cero costo de disco)
-│   ├── work/         ← JSONs (timeline, inventory, gps, geocode) + intermedios
+│   ├── raw_proxy/    ← proxies 480p (build_proxies.py)
+│   ├── work/         ← JSONs (timeline, inventory, gps, geocode) + sub-dirs
+│   │   ├── _archive/<fecha>_<desc>/  ← versiones viejas (timelines, scratch)
+│   │   └── _tmp/     ← ephemeral, gitignored, borrar libremente
 │   ├── output/       ← entregables (mp4, srt, shorts, thumb, desc)
-│   ├── scripts/      ← scripts CUSTOM de este viaje (build_timeline_X, post_render_X)
+│   ├── scripts/      ← scripts CUSTOM de este viaje (build_timeline, post_render)
 │   ├── clip_annotation.yaml
 │   ├── README.md
-│   └── status.yaml   ← machine-readable: stage, last_render, pending outputs
-├── raw/ work/ output/ music/ sfx/  ← scratch del viaje ACTIVO (gitignored)
+│   └── status.yaml   ← machine-readable: stage, decisions[], pending, outputs
 └── .venv/            ← Python 3.12
 ```
 
-**Regla cero**: si una cosa pertenece a UN viaje, vive en `projects/<viaje>/`.
-Si la comparten todos, vive en la raíz (`scripts/`, `docs/`, `templates/`,
-`reference/`, `music/`, `sfx/`).
+**Regla cero**: cada viaje vive **completo** en `projects/<viaje>/`. Ya **no
+existe** scratch raíz compartido (`raw/`, `work/`, `output/` en la raíz están
+deprecados — si encontrás scripts que los asumen, migralos al patrón
+`PROJECT_DIR / "raw"` con `argparse`). Lo que comparten TODOS los viajes vive
+en la raíz: `scripts/`, `docs/`, `templates/`, `reference/`, `music/`, `sfx/`.
 
 ---
 
