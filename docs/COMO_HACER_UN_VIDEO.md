@@ -108,7 +108,8 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 
 | Script | Qué hace |
 |---|---|
-| `build_annotation_draft.py` | **NUEVO**: agent pre-llena `clip_annotation.yaml` con datos del análisis (transcripts, geocode, scores). Humano refina. **Reemplaza el "copiar template en blanco"** |
+| `build_annotation_draft.py` | Agent pre-llena `clip_annotation.yaml` con datos del análisis (transcripts, geocode, scores). Humano refina. **Reemplaza el "copiar template en blanco"** |
+| `clip_summary.py` | **NUEVO RECOMENDADO**: `--generate` arma `clip_summary.md` narrativo legible (prosa cronológica con transcript + peaks + geocode + sugerencias). Humano edita agregando ⭐❌🎯🎬🔒🎵 en `**Tu nota**`. `--merge` re-parsea y mergea al YAML. Mucho más cómodo que editar YAML denso |
 | `clip_annotation_to_timeline.py` | YAML → timeline_v3_auto.json funcional. Aplica rotación, exclusiones, pull-quotes auto-extraídas, auto-climax detection |
 | `sfx_mapper.py` | Agrega `timeline.sfx[]` determinista — whoosh en chapter ends, ding en chapter starts, impact en picos `adrenaline.score >= 45`. Caps: ≥3s gap, máx 4 impacts. `--write` para grabar in-place |
 | `music_scheduler.py` | **NUEVO**: asigna `music_tracks[]` + `music_schedule[]` por chapter mood (intro/camino/drama/reveal/camping/outro) leyendo MUSIC_CATALOG. Sin esto el audio queda plano (un solo track @ default volume). `--write` graba in-place |
@@ -436,24 +437,44 @@ decisions:
     made_by: ai
 ```
 
-### Fase 4 — Anotación: auto-draft + refinamiento humano (15-30 min humano)
+### Fase 4 — Anotación: auto-draft + summary narrativo + refinamiento humano (15-30 min humano)
 
-**Nuevo flujo**: la AI NO entrega yaml en blanco. Pre-llena lo que pueda con análisis hecho:
+**Flujo recomendado** (2 pasos para que el humano edite en formato cómodo):
 
 ```bash
+# 1. Auto-draft del YAML técnico
 python scripts/build_annotation_draft.py projects/<viaje>
-# Output: projects/<viaje>/clip_annotation.yaml CON datos pre-llenados
+# Output: projects/<viaje>/clip_annotation.yaml (denso, anidado)
+
+# 2. Summary narrativo legible — RECOMENDADO para edición humana
+python scripts/clip_summary.py <viaje> --generate
+# Output: projects/<viaje>/clip_summary.md
+# Prosa cronológica clip-por-clip con transcript + peaks + geocode +
+# sugerencias 💡 + espacio "**Tu nota**" en cada bloque.
 ```
 
-Cada campo auto-llenado lleva `_auto: true`. El humano:
-1. Lee el YAML
-2. Confirma o cambia los pre-llenados
-3. Agrega `timestamps_clave` específicos donde sabe
-4. Marca `climax` y `usar_en_cold_open`
-5. Define `privacidad.no_mostrar_clips`
-6. Quita el `_auto: true` de los que validó
+El humano edita el **summary.md** (más cómodo que el YAML), agregando
+marcadores en `**Tu nota**`:
 
-Si el draft no es bueno, el humano puede partir de `templates/clip_annotation.yaml` en blanco o `examples/annotation_example_montana.yaml`.
+| Símbolo | Significado |
+|---|---|
+| ⭐ | timestamps_clave (importante) — opcional `⭐ 0:30-0:60 razon` |
+| ❌ | excluir clip o rango — `❌ 0:00-2:30 audio malo` |
+| 🎯 | marcar como climax del viaje (1 solo) |
+| 🎬 | usar como cold-open / highlight reel (requiere 🎯 también) |
+| 🔒 | privacidad — no mostrar |
+| 🎵 | tiene audio nativo (mute_audio: true) |
+
+Después de editar, mergea de vuelta al YAML:
+
+```bash
+python scripts/clip_summary.py <viaje> --merge --dry-run    # preview
+python scripts/clip_summary.py <viaje> --merge              # aplica
+```
+
+Si el draft no es bueno, el humano puede partir de
+`templates/clip_annotation.yaml` en blanco o
+`examples/annotation_example_montana.yaml`.
 
 **Mínimo crítico que el humano DEBE proveer aunque sea**:
 - `meta.viaje` (afecta nombre del output)

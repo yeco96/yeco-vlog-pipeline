@@ -295,6 +295,26 @@ scripts:
     duration_estimate: 8
 
   # ─── timeline ───────────────────────────────────────────────────────────
+  clip_summary:
+    one_line: "RECOMENDADO: genera clip_summary.md narrativo y re-parsea ediciones humanas al YAML (puente legible entre AI y editor)"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/inventory.json"
+      - "projects/<viaje>/work/transcripts/ (o transcripts_v3/)"
+      - "projects/<viaje>/work/geocode.json"
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/work/orientation_final.json"
+      - "projects/<viaje>/clip_annotation.yaml (mergea si existe)"
+    outputs:
+      - "projects/<viaje>/clip_summary.md (--generate)"
+      - "projects/<viaje>/clip_annotation.yaml (--merge)"
+    depends_on: ["inventory", "whisper_batch", "score_adrenaline", "geocode_route", "orientation_combine"]
+    duration_estimate: 1
+    flags:
+      - "--generate: escribe clip_summary.md (preserva 'Tu nota' existente sin --force)"
+      - "--merge: parsea ⭐❌🎯🎬🔒🎵 del .md → mergea al clip_annotation.yaml"
+      - "--dry-run: con --merge, muestra cambios sin escribir"
+
   cross_reference_transcripts:
     one_line: "Extrae frases exactas de transcripts en timestamps anotados"
     phase: timeline
