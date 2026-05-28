@@ -366,6 +366,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path", help="Path al proyecto (auto-detecta YAML) o al YAML directamente")
     ap.add_argument("--output", default=None, help="Path de salida (default: <project>/work/timeline_v3_auto.json)")
+    ap.add_argument("--max-clips", type=int, default=35,
+                    help="Cap de entries en el timeline (ffmpeg crashea con >40-50 inputs simultáneos). "
+                         "Si excede, se conservan top clips por score. Default 35.")
     args = ap.parse_args()
 
     p = Path(args.path).resolve()
@@ -405,6 +408,31 @@ def main():
         orient = json.loads(orient_path.read_text(encoding='utf-8'))
 
     timeline = build_timeline(annot, inventory, orient, work_dir, None)
+
+    # Cap clips si excede el max — preservar climax + multi-dim primero, luego por orden
+    if len(timeline["clips"]) > args.max_clips:
+        clips = timeline["clips"]
+        # Priority: climax > key_moment > cold_open > resto en orden cronológico
+        priority_buckets = {"cold_open": [], "climax": [], "key_moment": [], "rest": []}
+        for c in clips:
+            act = c.get("act", "rest")
+            if act in priority_buckets:
+                priority_buckets[act].append(c)
+            else:
+                priority_buckets["rest"].append(c)
+        kept = []
+        for bucket_name in ("cold_open", "climax", "key_moment"):
+            kept.extend(priority_buckets[bucket_name])
+        remaining = args.max_clips - len(kept)
+        if remaining > 0:
+            # Tomar primeros N de "rest" (orden cronológico)
+            kept.extend(priority_buckets["rest"][:remaining])
+        # Re-ordenar cronológicamente preservando cold_open al inicio
+        cold = [c for c in kept if c.get("act") == "cold_open"]
+        rest = sorted([c for c in kept if c.get("act") != "cold_open"], key=lambda c: c["src"])
+        timeline["clips"] = cold + rest
+        timeline["_capped_to_max_clips"] = args.max_clips
+        timeline["_original_clip_count"] = len(clips)
 
     out = Path(args.output) if args.output else default_out
     out.parent.mkdir(parents=True, exist_ok=True)

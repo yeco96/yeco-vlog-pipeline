@@ -302,19 +302,6 @@
       "_auto_climax_suggestion": true
     },
     {
-      "src": "GX023962.MP4",
-      "in": 92,
-      "out": 122,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": " (auto: ventana alrededor pico ADR)",
-      "act": "interlude",
-      "pull_quote": "CHIQUITIQUE IGUAL MAMI, ES QUE LO QUE NO ES NADA ES QUE ES PEQUEÑO",
-      "quote_start": 2.0,
-      "quote_end": 7.0
-    },
-    {
       "src": "GX013963.MP4",
       "in": 0,
       "out": 43.71,
@@ -456,210 +443,20 @@
       "act": "interlude"
     },
     {
-      "src": "GX013975.MP4",
-      "in": 0,
-      "out": 7.81,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013976.MP4",
-      "in": 0,
-      "out": 5.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013977.MP4",
-      "in": 0,
-      "out": 6.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013978.MP4",
-      "in": 18,
-      "out": 31.0,
+      "src": "GX023962.MP4",
+      "in": 92,
+      "out": 122,
       "rotate180": false,
       "speed": 1.0,
       "_auto_generated": true,
       "note": " (auto: ventana alrededor pico ADR)",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013979.MP4",
-      "in": 4,
-      "out": 19.95,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": " (auto: ventana alrededor pico ADR)",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013980.MP4",
-      "in": 0,
-      "out": 17.95,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013981.MP4",
-      "in": 0,
-      "out": 43.01,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
       "act": "interlude",
-      "pull_quote": "BUENO, SI ME ESTÁS QUEDANDO LA BATERÍA ALGO LE PORTO A ESTA BOTADA",
+      "pull_quote": "CHIQUITIQUE IGUAL MAMI, ES QUE LO QUE NO ES NADA ES QUE ES PEQUEÑO",
       "quote_start": 2.0,
       "quote_end": 7.0
-    },
-    {
-      "src": "GX013982.MP4",
-      "in": 0,
-      "out": 26.99,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013983.MP4",
-      "in": 0,
-      "out": 3.77,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013984.MP4",
-      "in": 0,
-      "out": 7.94,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013985.MP4",
-      "in": 0,
-      "out": 5.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013986.MP4",
-      "in": 0,
-      "out": 5.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude",
-      "pull_quote": "ALGO LE ESTÁ PASANDO A MI CÁMARA QUE ME ESTÁ APAGANDO Y NO HE PODIDO GRABAR BIEN",
-      "quote_start": 2.0,
-      "quote_end": 4.97
-    },
-    {
-      "src": "GX013987.MP4",
-      "in": 0,
-      "out": 5.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude",
-      "pull_quote": "PERO BUENO, Y DESPUÉS LES CONTARÉ",
-      "quote_start": 2.0,
-      "quote_end": 4.97
-    },
-    {
-      "src": "GX013988.MP4",
-      "in": 0,
-      "out": 7.94,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013989.MP4",
-      "in": 0,
-      "out": 5.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013990.MP4",
-      "in": 0,
-      "out": 7.94,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
-    },
-    {
-      "src": "GX013991.MP4",
-      "in": 0,
-      "out": 5.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude",
-      "pull_quote": "BUENO, AHÍ NOS VAMOS",
-      "quote_start": 2.0,
-      "quote_end": 4.97
-    },
-    {
-      "src": "GX013992.MP4",
-      "in": 0,
-      "out": 5.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude",
-      "pull_quote": "BUENO, NOS FUIMOS ENTONCES",
-      "quote_start": 2.0,
-      "quote_end": 4.97
-    },
-    {
-      "src": "GX013993.MP4",
-      "in": 0,
-      "out": 3.97,
-      "rotate180": false,
-      "speed": 1.0,
-      "_auto_generated": true,
-      "note": "",
-      "act": "interlude"
     }
   ],
-  "output": "vlog_v3_untitled.mp4"
+  "output": "vlog_v3_untitled.mp4",
+  "_capped_to_max_clips": 35,
+  "_original_clip_count": 54
 }
