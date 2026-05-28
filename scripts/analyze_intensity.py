@@ -58,13 +58,21 @@ def audio_rms_via_ebur128(media_path):
     return out
 
 
-def frame_diff_per_second(video_path, sample_every_s=1.0):
-    """Read 1 frame per N seconds, compute mean abs diff vs previous frame (320x180)."""
+def frame_metrics_per_second(video_path, sample_every_s=1.0):
+    """Sample 1 frame por N segundos. Computa por frame:
+       - frame_diff: mean abs diff vs frame previo (movimiento)
+       - brightness: gray mean 0-255
+       - contrast: gray std 0-255 (dynamic range)
+       - saturation: HSV S channel mean 0-255 (riqueza de color)
+       - edge_density: Canny edges mean 0-255 (complejidad visual)
+       - sky_ratio: brillo tercio superior / total (paisaje vs primer plano)
+    """
     cap = cv2.VideoCapture(str(video_path))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     n_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     duration = n_frames / fps if fps > 0 else 0
-    out = []
+    diffs = []      # [(t, frame_diff)]
+    visuals = []    # [(t, brightness, contrast, saturation, edge_density, sky_ratio)]
     prev = None
     t = 0.0
     while t < duration:
@@ -74,13 +82,28 @@ def frame_diff_per_second(video_path, sample_every_s=1.0):
             break
         small = cv2.resize(frame, (320, 180))
         gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+        # frame_diff (movement)
         if prev is not None:
             diff = np.abs(gray.astype(np.int16) - prev.astype(np.int16)).mean()
-            out.append((round(t, 2), float(diff)))
+            diffs.append((round(t, 2), float(diff)))
+        # visual metrics (paisaje/cinematic)
+        brightness = float(gray.mean())
+        contrast = float(gray.std())
+        hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
+        saturation = float(hsv[:, :, 1].mean())
+        edges = cv2.Canny(gray, 50, 150)
+        edge_density = float(edges.mean())
+        h = gray.shape[0]
+        top_third = float(gray[:h // 3, :].mean())
+        sky_ratio = top_third / (brightness + 1e-6)  # 1.0 = uniform, >1 = sky brighter
+        visuals.append((round(t, 2),
+                        round(brightness, 1), round(contrast, 1),
+                        round(saturation, 1), round(edge_density, 2),
+                        round(sky_ratio, 3)))
         prev = gray
         t += sample_every_s
     cap.release()
-    return out
+    return diffs, visuals
 
 
 def process_clip(media_path, out_path):
@@ -101,12 +124,14 @@ def process_clip(media_path, out_path):
             if mp4.exists():
                 audio_data = audio_rms_via_ebur128(mp4)
 
-    visual_data = frame_diff_per_second(media_path, sample_every_s=1.0)
+    diffs, visuals = frame_metrics_per_second(media_path, sample_every_s=1.0)
 
     result = {
         "media": media_path.name,
         "audio_loudness_short_term": audio_data,
-        "frame_diff": visual_data,
+        "frame_diff": diffs,
+        "visual_metrics": visuals,  # [(t, brightness, contrast, saturation, edge_density, sky_ratio)]
+        "visual_metrics_keys": ["t", "brightness", "contrast", "saturation", "edge_density", "sky_ratio"],
         "elapsed_s": round(time.time() - t0, 1),
     }
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -155,7 +180,8 @@ def main():
             data = process_clip(mp, out_path)
             n_audio = len(data["audio_loudness_short_term"])
             n_vis = len(data["frame_diff"])
-            print(f"[{i:2}/{len(media_files)}] {mp.name}  audio={n_audio}pts visual={n_vis}pts  {data['elapsed_s']}s")
+            n_visual = len(data.get("visual_metrics", []))
+            print(f"[{i:2}/{len(media_files)}] {mp.name}  audio={n_audio}pts diff={n_vis}pts visual={n_visual}pts  {data['elapsed_s']}s")
             master.append({"file": mp.name, "out": str(out_path), "elapsed_s": data["elapsed_s"]})
         except Exception as e:
             print(f"[{i:2}/{len(media_files)}] {mp.name}  ERROR: {e}")
