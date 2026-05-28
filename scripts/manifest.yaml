@@ -531,6 +531,57 @@ scripts:
     depends_on: []
     duration_estimate: 5
 
+  validate_upload_readiness:
+    one_line: "Sprint 1: checklist pre-upload YouTube (aspect/loudness/SRT/description/thumbnail/hook/chapter-length)"
+    phase: post_render
+    inputs:
+      - "projects/<viaje>/output/vlog_v3_*.mp4"
+      - "projects/<viaje>/output/*.srt"
+      - "projects/<viaje>/output/youtube_description.txt"
+      - "projects/<viaje>/output/thumbnail*.jpg"
+      - "projects/<viaje>/work/timeline_v3.json"
+    outputs: ["stdout (✅/⚠️/❌ por chequeo + exit code 4 si bloquea)"]
+    depends_on: ["render_v3", "generate_srt", "generate_youtube_description", "generate_final_thumbnail"]
+    duration_estimate: 1
+
+  score_hook_strength:
+    one_line: "Sprint 1: predicción retention 0-15s (0-100). ≥70 sano. Heurística cuts+cara+verbal+adrenaline+overlay"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/work/transcripts/ (o transcripts_v3/)"
+    outputs: ["stdout (score + breakdown + recommendations)"]
+    depends_on: ["build_highlight_intro", "score_adrenaline"]
+    duration_estimate: 1
+    flags:
+      - "--verbose: muestra breakdown siempre (default solo si <70)"
+
+  assign_ambient_track:
+    one_line: "Sprint 1: asigna timeline.ambient_track (loop de fondo) por mood dominante de chapters"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "sfx/ambient_*.mp3"
+    outputs: ["projects/<viaje>/work/timeline_v3.json (+ ambient_track + ambient_volume)"]
+    depends_on: ["clip_annotation_to_timeline"]
+    duration_estimate: 1
+    flags:
+      - "--write: graba in-place. --force sobreescribe. --volume N override"
+
+  snap_sfx_to_beats:
+    one_line: "Sprint 1: re-snapea timeline.sfx[] al downbeat más cercano (±300ms). Convierte SFX casual en cinematográfico"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "music/*.beats.json"
+    outputs: ["projects/<viaje>/work/timeline_v3.json (sfx[].at snapped)"]
+    depends_on: ["sfx_mapper", "music_scheduler", "analyze_music_beats"]
+    duration_estimate: 1
+    flags:
+      - "--write: graba in-place"
+      - "--max-snap S: tolerancia en segundos (default 0.3)"
+
   # ─── utility ────────────────────────────────────────────────────────────
   orchestrator:
     one_line: "Pipeline orchestrator: corre stages analysis/assets/render en orden"

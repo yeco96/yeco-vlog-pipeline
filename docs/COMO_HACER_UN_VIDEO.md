@@ -114,6 +114,9 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `sfx_mapper.py` | Agrega `timeline.sfx[]` determinista — whoosh en chapter ends, ding en chapter starts, impact en picos `adrenaline.score >= 45`. Caps: ≥3s gap, máx 4 impacts. `--write` para grabar in-place |
 | `music_scheduler.py` | **NUEVO**: asigna `music_tracks[]` + `music_schedule[]` por chapter mood (intro/camino/drama/reveal/camping/outro) leyendo MUSIC_CATALOG. Sin esto el audio queda plano (un solo track @ default volume). `--write` graba in-place |
 | `build_highlight_intro.py` | **OBLIGATORIO** (todos los viajes): inyecta 5-8 cortes rápidos del top adrenaline al inicio del timeline. Primer cut con title del viaje + speed-ramp. Shiftea chapters[] y agrega chapter 0 "Cold Open". Corré DESPUÉS de `clip_annotation_to_timeline.py` y ANTES de music_scheduler / sfx_mapper |
+| `score_hook_strength.py` | **Sprint 1**: predicción retention 0-15s (0-100). Heurística: cuts, cara, hook verbal, adrenaline avg, variedad visual, overlay, speed-ramp. ≥70 sano · 50-69 débil · <50 reescribir. Corrá después de highlight_intro para validar |
+| `assign_ambient_track.py` | **Sprint 1**: asigna `timeline.ambient_track` (loop de fondo) por mood dominante de chapters (río/playa/selva/camping/montaña). Requiere SFX en `sfx/ambient_*.mp3` |
+| `snap_sfx_to_beats.py` | **Sprint 1**: re-snapea `timeline.sfx[]` al downbeat de música más cercano (±300ms default). Convierte SFX casual en cinematográfico. Corré DESPUÉS de sfx_mapper + music_scheduler |
 | `cold_open_picker.py` | **Opt-in** (modo Sinewan single-clip, solo para viajes contemplativos sin picos): top-N candidatos cold-open por `adrenaline.score` en los primeros N min cronológicos del raw. Para flow estándar usar `build_highlight_intro.py` |
 | `callback_finder.py` | **NUEVO**: propone clips de callback final que respondan la `pregunta` del `pretrip_brief.md`. Escanea último 20% del timeline + matching keywords transcripts. No escribe — la elección es editorial |
 | `validate_broll.py` | **NUEVO**: valida post-viaje si capturaste el b-roll obligatorio del brief (rollout/establecimiento/detalle/cara/despedida). Reporta ✅/❌/⚠️ por item cruzando contra anotación + timeline + transcripts (con `--deep`) |
@@ -136,6 +139,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 |---|---|
 | `validate_pacing.py` | 5 chequeos: gaps >12s, dialogue density, road repetition, overlay overload, payoff position |
 | `validate_render.py` | Sanity check del MP4 producido (duración, codec, audio peaks) |
+| `validate_upload_readiness.py` | **Sprint 1**: checklist pre-upload YouTube. Valida aspect 16:9, loudness, SRT, description (CTA + chapters + hashtags <15), thumbnail, hook present, chapter length sweet spot. ✅/⚠️/❌ con exit code 4 si bloquea |
 | `audio_diagnostics.py` | Spectrograma + loudness analysis del output |
 | `find_upside_down_in_render.py` | Sample frames del render → detecta clips de cabeza ex-post |
 
@@ -538,6 +542,28 @@ python scripts/sfx_mapper.py <viaje> --write
 # Whoosh chapter-ends, ding chapter-starts, impact en picos adrenaline
 ```
 
+**Snap SFX a beats musicales** (cinematográfico):
+
+```bash
+python scripts/snap_sfx_to_beats.py <viaje> --write
+# Mueve cada SFX al downbeat más cercano (±300ms). Sin esto los SFX se
+# sienten "casual". Con esto, "diseñado". Diferencia editor pro vs amateur.
+```
+
+**Asignar ambient track** (loop de fondo por mood):
+
+```bash
+python scripts/assign_ambient_track.py <viaje> --write
+# Río, viento, grillos, etc. Requiere sfx/ambient_*.mp3 descargados.
+```
+
+**Validar hook strength** (predicción retention 0-15s):
+
+```bash
+python scripts/score_hook_strength.py <viaje>
+# Score 0-100. ≥70 sano. Si <70, sugiere fixes específicos.
+```
+
 **Generar reporte editorial**:
 ```bash
 python scripts/build_creative_summary.py projects/<viaje>
@@ -600,11 +626,20 @@ python scripts/generate_youtube_description.py projects/<viaje>
 
 ### Fase 10 — Validación humana pre-upload (5-15 min)
 
+**Validación AUTOMÁTICA primero**:
+```bash
+python scripts/validate_upload_readiness.py <viaje>
+# 13+ chequeos: aspect, loudness, SRT, description, thumbnail, hook,
+# chapter lengths. Exit code 4 si bloquea. Vos NO subís si esto da ❌.
+```
+
+**Validación humana después** (lo que la AI no puede medir):
 - [ ] Watchear video completo en VLC, sin tomas de cabeza, sin gaps muertos
 - [ ] Thumbnail al 25% tamaño = legible
 - [ ] Título con micro-conflicto (OBJETIVO), no más de 1 pipe, no MAYÚSCULAS más de 1-2 palabras
 - [ ] Descripción YouTube con chapters mm:ss correctos
 - [ ] Shorts vertical watchado
+- [ ] Hook score ≥70 (`score_hook_strength.py <viaje>`)
 
 **Cerrar status.yaml**:
 ```yaml
