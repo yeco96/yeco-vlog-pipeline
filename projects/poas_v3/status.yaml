@@ -17,43 +17,28 @@ stages:
   srt: done
   validation: in_progress
   published: not_started
-last_updated: 2026-05-27
+last_updated: '2026-05-28'
 last_render: 2026-05-24 08:33:14-06:00
 last_render_seconds: null
 outputs:
 - name: vlog principal
-  path: output/poas_v3.mp4
-  present: true
-- name: vlog iteración 3.1
   path: output/vlog_v3.1_Poas.mp4
   present: true
-- name: subtítulos español
+- name: subtitulos espanol
   path: output/poas_v3.srt
   present: true
-- name: shorts vertical
-  path: output/poas_v3_SHORTS.mp4
-  present: true
-- name: shorts landscape (alt)
-  path: output/poas_v3_SHORT_landscape.mp4
-  present: true
-- name: thumbnail final
-  path: output/thumbnail_poas_v3.jpg
-  present: true
-- name: descripción YouTube
-  path: output/poas_v3_description.txt
-  present: true
-- name: subtitulos espanol
-  path: output/vlog_v3_<viaje>.srt
-  present: false
 - name: short 1 (hook conflicto)
   path: output/vlog_v3_<viaje>_SHORT1.mp4
   present: false
 - name: short 2 (payoff emocion)
   path: output/vlog_v3_<viaje>_SHORT2.mp4
   present: false
+- name: thumbnail final
+  path: output/thumbnail_poas_v3.jpg
+  present: true
 - name: descripcion YouTube
-  path: output/youtube_description.txt
-  present: false
+  path: output/poas_v3_description.txt
+  present: true
 inputs:
   raw_clips_count: 142
   raw_total_gb: 22

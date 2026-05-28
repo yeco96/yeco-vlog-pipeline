@@ -17,28 +17,13 @@ stages:
   srt: done
   validation: in_progress
   published: not_started
-last_updated: 2026-05-27
+last_updated: '2026-05-28'
 last_render: 2026-05-23 20:45:44-06:00
 last_render_seconds: null
 outputs:
 - name: vlog principal
-  path: output/vlog_v3_Quepos.mp4
-  present: true
-- name: subtítulos español
-  path: output/vlog_v3_Quepos.srt
-  present: true
-- name: shorts vertical
-  path: output/vlog_v3_Quepos_SHORTS.mp4
-  present: true
-- name: shorts landscape (alt)
-  path: output/vlog_v3_Quepos_SHORT_landscape.mp4
-  present: true
-- name: thumbnail final
-  path: output/thumbnail_quepos.jpg
-  present: true
-- name: descripción YouTube
-  path: output/vlog_v3_Quepos_description.txt
-  present: true
+  path: output/vlog_v3_<viaje>.mp4
+  present: false
 - name: subtitulos espanol
   path: output/vlog_v3_<viaje>.srt
   present: false
@@ -47,6 +32,9 @@ outputs:
   present: false
 - name: short 2 (payoff emocion)
   path: output/vlog_v3_<viaje>_SHORT2.mp4
+  present: false
+- name: thumbnail final
+  path: output/thumbnail.jpg
   present: false
 - name: descripcion YouTube
   path: output/youtube_description.txt

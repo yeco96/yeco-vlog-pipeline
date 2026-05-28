@@ -17,52 +17,28 @@ stages:
   srt: done
   validation: done
   published: done
-last_updated: 2026-05-27
+last_updated: '2026-05-28'
 last_render: 2026-05-23 11:14:57-06:00
 last_render_seconds: null
 outputs:
-- name: vlog v5 (canonical publicado)
+- name: vlog principal
   path: output/vlog_v5_DeLaMontana_alPacifico.mp4
   present: true
-- name: subtítulos v5
+- name: subtitulos espanol
   path: output/vlog_v5_DeLaMontana_alPacifico.srt
   present: true
-- name: shorts v5
+- name: short 1 (hook conflicto)
   path: output/vlog_v5_SHORTS.mp4
   present: true
-- name: descripción YouTube v5
-  path: output/vlog_v5_youtube_description.txt
-  present: true
-- name: thumbnail final
-  path: output/thumbnail_v5.jpg
-  present: true
-- name: thumbnail variants
-  path: output/thumbnail_variants/
-  present: true
-- name: thumb candidates
-  path: output/thumb_candidates/
-  present: true
-- name: vlog v3 (versión anterior)
-  path: output/vlog_v3_DeLaMontana_alPacifico.mp4
-  present: true
-- name: vlog v4 (versión anterior)
-  path: output/vlog_v4_DeLaMontana_alPacifico.mp4
-  present: true
-- name: vlog principal
-  path: output/vlog_v3_<viaje>.mp4
-  present: false
-- name: subtitulos espanol
-  path: output/vlog_v3_<viaje>.srt
-  present: false
-- name: short 1 (hook conflicto)
-  path: output/vlog_v3_<viaje>_SHORT1.mp4
-  present: false
 - name: short 2 (payoff emocion)
   path: output/vlog_v3_<viaje>_SHORT2.mp4
   present: false
+- name: thumbnail final
+  path: output/thumbnail_v5.jpg
+  present: true
 - name: descripcion YouTube
-  path: output/youtube_description.txt
-  present: false
+  path: output/vlog_v5_youtube_description.txt
+  present: true
 inputs:
   raw_clips_count: 71
   raw_total_gb: 8

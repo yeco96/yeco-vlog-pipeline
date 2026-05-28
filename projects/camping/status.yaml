@@ -17,7 +17,7 @@ stages:
   srt: not_started
   validation: not_started
   published: not_started
-last_updated: 2026-05-27
+last_updated: '2026-05-28'
 last_render: null
 last_render_seconds: null
 outputs:

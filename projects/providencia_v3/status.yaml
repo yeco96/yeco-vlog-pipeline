@@ -24,33 +24,21 @@ outputs:
 - name: vlog principal
   path: output/providencia_v3.mp4
   present: true
-- name: subtítulos español
+- name: subtitulos espanol
   path: output/providencia_v3.srt
   present: true
-- name: shorts vertical
+- name: short 1 (hook conflicto)
   path: output/providencia_v3_SHORTS.mp4
   present: true
-- name: shorts landscape (alt)
+- name: short 2 (payoff emocion)
   path: output/providencia_v3_SHORT_landscape.mp4
   present: true
 - name: thumbnail final
   path: output/thumbnail_providencia_v3.jpg
   present: true
-- name: descripción YouTube
+- name: descripcion YouTube
   path: output/providencia_v3_description.txt
   present: true
-- name: subtitulos espanol
-  path: output/vlog_v3_<viaje>.srt
-  present: false
-- name: short 1 (hook conflicto)
-  path: output/vlog_v3_<viaje>_SHORT1.mp4
-  present: false
-- name: short 2 (payoff emocion)
-  path: output/vlog_v3_<viaje>_SHORT2.mp4
-  present: false
-- name: descripcion YouTube
-  path: output/youtube_description.txt
-  present: false
 inputs:
   raw_clips_count: 54
   raw_total_gb: 29
