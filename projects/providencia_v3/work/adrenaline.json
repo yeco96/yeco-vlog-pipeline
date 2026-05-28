@@ -1,16 +1,6 @@
 {
   "top_segments": [
     {
-      "clip": "GX013971.MP4",
-      "start_s": 157,
-      "score": 55.0,
-      "frame_diff": 78.8,
-      "audio_lu": -20.0,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
       "clip": "GX013962.MP4",
       "start_s": 569,
       "score": 53.9,
@@ -211,16 +201,6 @@
       "transcript_hint": "cuidado choca"
     },
     {
-      "clip": "GX013971.MP4",
-      "start_s": 156,
-      "score": 42.6,
-      "frame_diff": 63.4,
-      "audio_lu": -17.9,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
       "clip": "GX013962.MP4",
       "start_s": 568,
       "score": 42.5,
@@ -271,16 +251,6 @@
       "transcript_hint": "cuidado choca"
     },
     {
-      "clip": "GX013971.MP4",
-      "start_s": 168,
-      "score": 39.1,
-      "frame_diff": 55.2,
-      "audio_lu": -12.8,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo está muy feo, está a trillos a pie"
-    },
-    {
       "clip": "GX013950.MP4",
       "start_s": 23,
       "score": 38.9,
@@ -298,7 +268,7 @@
       "audio_lu": -13.0,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013961.MP4",
@@ -338,17 +308,7 @@
       "audio_lu": -15.0,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 163,
-      "score": 37.4,
-      "frame_diff": 53.1,
-      "audio_lu": -12.4,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013962.MP4",
@@ -368,7 +328,7 @@
       "audio_lu": -19.1,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "muy bien"
+      "transcript_hint": "Muy bien, muy bien"
     },
     {
       "clip": "GX013979.MP4",
@@ -398,7 +358,7 @@
       "audio_lu": -20.4,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "muy bien"
+      "transcript_hint": "Muy bien, muy bien"
     },
     {
       "clip": "GX013962.MP4",
@@ -418,27 +378,7 @@
       "audio_lu": -11.0,
       "gps_speed_kmh": 0.0,
       "voice_excl": false,
-      "transcript_hint": "que habrá ahí, se va a batallar con la moto, ni batalle o no, ni batalle, no no, está muy feo"
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 151,
-      "score": 35.9,
-      "frame_diff": 54.1,
-      "audio_lu": -14.9,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 158,
-      "score": 35.2,
-      "frame_diff": 55.7,
-      "audio_lu": -24.4,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
+      "transcript_hint": "es que ahora y la batalla con la moto ni batalla o no ni batalla no no más está muy"
     },
     {
       "clip": "GX013962.MP4",
@@ -468,7 +408,7 @@
       "audio_lu": -15.2,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013969.MP4",
@@ -478,7 +418,7 @@
       "audio_lu": -13.9,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013969.MP4",
@@ -488,7 +428,7 @@
       "audio_lu": -12.1,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013962.MP4",
@@ -511,16 +451,6 @@
       "transcript_hint": "vamos a parar ahi a ver la llanta"
     },
     {
-      "clip": "GX013971.MP4",
-      "start_s": 164,
-      "score": 33.5,
-      "frame_diff": 51.0,
-      "audio_lu": -14.3,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
       "clip": "GX013969.MP4",
       "start_s": 282,
       "score": 33.1,
@@ -528,37 +458,7 @@
       "audio_lu": -14.5,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 152,
-      "score": 33.1,
-      "frame_diff": 50.1,
-      "audio_lu": -13.9,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 161,
-      "score": 33.1,
-      "frame_diff": 49.1,
-      "audio_lu": -12.9,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 162,
-      "score": 33.1,
-      "frame_diff": 48.7,
-      "audio_lu": -12.5,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013962.MP4",
@@ -579,16 +479,6 @@
       "gps_speed_kmh": 0.0,
       "voice_excl": false,
       "transcript_hint": ""
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 153,
-      "score": 32.6,
-      "frame_diff": 50.7,
-      "audio_lu": -14.9,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
     },
     {
       "clip": "GX013973.MP4",
@@ -618,7 +508,7 @@
       "audio_lu": -13.9,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013973.MP4",
@@ -648,7 +538,7 @@
       "audio_lu": -14.1,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013969.MP4",
@@ -658,7 +548,7 @@
       "audio_lu": -13.3,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013969.MP4",
@@ -668,7 +558,7 @@
       "audio_lu": -13.1,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013969.MP4",
@@ -678,7 +568,7 @@
       "audio_lu": -13.3,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013978.MP4",
@@ -701,16 +591,6 @@
       "transcript_hint": ""
     },
     {
-      "clip": "GX013971.MP4",
-      "start_s": 165,
-      "score": 31.6,
-      "frame_diff": 50.6,
-      "audio_lu": -15.8,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
       "clip": "GX013949.MP4",
       "start_s": 341,
       "score": 31.4,
@@ -718,7 +598,7 @@
       "audio_lu": -9.6,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "el cañazo, así le anda picando el culo a Nacho hoy verdad"
+      "transcript_hint": "demasiadas piedras, le anda picando el culo a nacho hoy verdad"
     },
     {
       "clip": "GX013962.MP4",
@@ -738,7 +618,7 @@
       "audio_lu": -12.6,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013954.MP4",
@@ -758,7 +638,7 @@
       "audio_lu": -12.5,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013949.MP4",
@@ -768,7 +648,7 @@
       "audio_lu": -9.4,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "se ve todo, pedregoso, que bonito, este lugar está lleno siempre de piedras"
+      "transcript_hint": "providencia 16 km y si es bonito, se ve todo, pedregoso, que bonito, este lugar está"
     },
     {
       "clip": "GX013962.MP4",
@@ -788,7 +668,7 @@
       "audio_lu": -15.4,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "¿Cuál es? Zapotal."
+      "transcript_hint": "llantas su nombre es armando armando céspedes mucho gusto danis zapotal"
     },
     {
       "clip": "GX013949.MP4",
@@ -798,7 +678,7 @@
       "audio_lu": -10.3,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "se ve todo, pedregoso, que bonito, este lugar está lleno siempre de piedras"
+      "transcript_hint": "providencia 16 km y si es bonito, se ve todo, pedregoso, que bonito, este lugar está"
     },
     {
       "clip": "GX013969.MP4",
@@ -808,7 +688,7 @@
       "audio_lu": -14.9,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013949.MP4",
@@ -818,7 +698,7 @@
       "audio_lu": -10.3,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "se ve todo, pedregoso, que bonito, este lugar está lleno siempre de piedras"
+      "transcript_hint": "providencia 16 km y si es bonito, se ve todo, pedregoso, que bonito, este lugar está"
     },
     {
       "clip": "GX013950.MP4",
@@ -848,7 +728,7 @@
       "audio_lu": -11.6,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013971.MP4",
@@ -858,7 +738,7 @@
       "audio_lu": -17.0,
       "gps_speed_kmh": 0.0,
       "voice_excl": false,
-      "transcript_hint": "que habrá ahí, se va a batallar con la moto, ni batalle o no, ni batalle, no no, está muy feo"
+      "transcript_hint": "es que ahora y la batalla con la moto ni batalla o no ni batalla no no más está muy"
     },
     {
       "clip": "GX013950.MP4",
@@ -912,23 +792,23 @@
     },
     {
       "clip": "GX013971.MP4",
+      "start_s": 157,
+      "score": 30.0,
+      "frame_diff": 78.8,
+      "audio_lu": -20.0,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": "y hay un padrón ahí un blanco y hecho el blanco para ya está feo feo feo más está a trillo a pie"
+    },
+    {
+      "clip": "GX013971.MP4",
       "start_s": 491,
       "score": 30.0,
       "frame_diff": 86.1,
       "audio_lu": -19.6,
       "gps_speed_kmh": 0.0,
       "voice_excl": false,
-      "transcript_hint": ""
-    },
-    {
-      "clip": "GX013971.MP4",
-      "start_s": 166,
-      "score": 29.9,
-      "frame_diff": 48.8,
-      "audio_lu": -15.9,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
+      "transcript_hint": "ya se cae"
     },
     {
       "clip": "GX013969.MP4",
@@ -938,7 +818,7 @@
       "audio_lu": -12.3,
       "gps_speed_kmh": 0,
       "voice_excl": false,
-      "transcript_hint": "Vamos al cielo."
+      "transcript_hint": "Sí, sí, pero voy a ver"
     },
     {
       "clip": "GX013970.MP4",
@@ -948,7 +828,7 @@
       "audio_lu": -26.1,
       "gps_speed_kmh": 0.0,
       "voice_excl": false,
-      "transcript_hint": "que hará ahí? la cabaña la que está arriba, que loco, mucha vuelta, y la cabaña es vuelta y rosca"
+      "transcript_hint": "que ahora ahí, la cabaña la que está arriba, que loco man, mucha vuelta, y la cabaña es vuelta y rosca"
     },
     {
       "clip": "GX013962.MP4",
@@ -981,16 +861,6 @@
       "transcript_hint": "ahi esta la mula"
     },
     {
-      "clip": "GX013971.MP4",
-      "start_s": 167,
-      "score": 29.6,
-      "frame_diff": 47.0,
-      "audio_lu": -14.4,
-      "gps_speed_kmh": 0.0,
-      "voice_excl": true,
-      "transcript_hint": "uy, uy, uy, hay un padrón ahí, un barranco y hecho el barranco para allá está feo feo"
-    },
-    {
       "clip": "GX013970.MP4",
       "start_s": 284,
       "score": 29.5,
@@ -998,8 +868,138 @@
       "audio_lu": -19.0,
       "gps_speed_kmh": 0.0,
       "voice_excl": false,
-      "transcript_hint": "que hará ahí? la cabaña la que está arriba, que loco, mucha vuelta, y la cabaña es vuelta y rosca"
+      "transcript_hint": "que ahora ahí, la cabaña la que está arriba, que loco man, mucha vuelta, y la cabaña es vuelta y rosca"
+    },
+    {
+      "clip": "GX023962.MP4",
+      "start_s": 102,
+      "score": 29.4,
+      "frame_diff": 63.2,
+      "audio_lu": -20.2,
+      "gps_speed_kmh": 18.4,
+      "voice_excl": false,
+      "transcript_hint": "no, ya que ando a dar el llave, espera esto no suena"
+    },
+    {
+      "clip": "GX013947.MP4",
+      "start_s": 301,
+      "score": 29.3,
+      "frame_diff": 78.5,
+      "audio_lu": -16.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "en el cañazo arriba"
+    },
+    {
+      "clip": "GX013949.MP4",
+      "start_s": 241,
+      "score": 29.3,
+      "frame_diff": 86.4,
+      "audio_lu": -9.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "providencia 16 km y si es bonito, se ve todo, pedregoso, que bonito, este lugar está"
+    },
+    {
+      "clip": "GX013962.MP4",
+      "start_s": 266,
+      "score": 29.3,
+      "frame_diff": 75.4,
+      "audio_lu": -15.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "y si se descarga la batería, yo ando uno de bici ahi si"
+    },
+    {
+      "clip": "GX013962.MP4",
+      "start_s": 635,
+      "score": 29.3,
+      "frame_diff": 74.3,
+      "audio_lu": -14.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "vamos a parar ahi a ver la llanta"
+    },
+    {
+      "clip": "GX013969.MP4",
+      "start_s": 42,
+      "score": 29.3,
+      "frame_diff": 65.5,
+      "audio_lu": -15.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Vamos al cielo"
+    },
+    {
+      "clip": "GX013969.MP4",
+      "start_s": 181,
+      "score": 29.1,
+      "frame_diff": 66.0,
+      "audio_lu": -16.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Sí, sí, pero voy a ver"
+    },
+    {
+      "clip": "GX013969.MP4",
+      "start_s": 374,
+      "score": 29.1,
+      "frame_diff": 63.7,
+      "audio_lu": -13.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Sí, sí, pero voy a ver"
+    },
+    {
+      "clip": "GX013969.MP4",
+      "start_s": 124,
+      "score": 28.9,
+      "frame_diff": 64.0,
+      "audio_lu": -14.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Sí, sí, pero voy a ver"
+    },
+    {
+      "clip": "GX013969.MP4",
+      "start_s": 203,
+      "score": 28.9,
+      "frame_diff": 62.5,
+      "audio_lu": -12.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Sí, sí, pero voy a ver"
+    },
+    {
+      "clip": "GX013962.MP4",
+      "start_s": 156,
+      "score": 28.8,
+      "frame_diff": 75.3,
+      "audio_lu": -17.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Ya volvé a marquisear, ya decía yo, viene el carro ahi, ahi esta"
+    },
+    {
+      "clip": "GX013962.MP4",
+      "start_s": 425,
+      "score": 28.7,
+      "frame_diff": 72.0,
+      "audio_lu": -13.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "ahi esta la mula"
+    },
+    {
+      "clip": "GX013969.MP4",
+      "start_s": 273,
+      "score": 28.7,
+      "frame_diff": 62.8,
+      "audio_lu": -13.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Sí, sí, pero voy a ver"
     }
   ],
-  "total_candidates": 213
+  "total_candidates": 184
 }
