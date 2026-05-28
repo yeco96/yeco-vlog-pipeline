@@ -1,0 +1,13 @@
+{
+  "video": "C:\\Users\\Usuario\\Videos\\video\\raw\\GX013011.MP4",
+  "model": "large-v3-turbo",
+  "language": "es",
+  "duration": 9.792,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.14,
+      "text": "¡Suscríbete!"
+    }
+  ]
+}

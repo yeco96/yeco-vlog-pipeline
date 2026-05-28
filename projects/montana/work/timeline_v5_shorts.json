@@ -1,0 +1,85 @@
+{
+  "version": 5,
+  "format": "shorts_9_16",
+  "title": "DE LA MONTAÑA AL PACIFICO - Shorts",
+  "duration_target_s": 67.8,
+  "music_tracks": [
+    "09_reveal_mar.mp3"
+  ],
+  "clips": [
+    {
+      "src": "GX022997.MP4",
+      "in": 17,
+      "out": 25,
+      "rotate180": true,
+      "speed": 0.6,
+      "title": "300 KM EN MOTO",
+      "subtitle": "DE LA MONTAÑA AL MAR",
+      "note": "HOOK - caida"
+    },
+    {
+      "src": "GX012987.MP4",
+      "in": 105,
+      "out": 113,
+      "rotate180": true,
+      "speed": 1.0,
+      "pull_quote": "QUE BONITO ESTOS PUEBLITOS",
+      "quote_start": 1.0,
+      "quote_end": 5.0,
+      "note": "pueblos"
+    },
+    {
+      "src": "GX012989.MP4",
+      "in": 28,
+      "out": 38,
+      "rotate180": true,
+      "speed": 1.0,
+      "pull_quote": "NO SE DONDE ESTAMOS",
+      "quote_start": 0.5,
+      "quote_end": 5.0,
+      "note": "puente"
+    },
+    {
+      "src": "GX022997.MP4",
+      "in": 83,
+      "out": 91,
+      "rotate180": true,
+      "speed": 1.0,
+      "pull_quote": "SEGUNDA VEZ TE TOCA PISO",
+      "quote_start": 1.0,
+      "quote_end": 6.0,
+      "note": "post caida"
+    },
+    {
+      "src": "GX013016.MP4",
+      "in": 364,
+      "out": 374,
+      "rotate180": true,
+      "speed": 0.8,
+      "note": "pasada rio epica"
+    },
+    {
+      "src": "GX013014.MP4",
+      "in": 28,
+      "out": 36,
+      "rotate180": true,
+      "speed": 1.0,
+      "title": "QUEPOS",
+      "note": "playa reveal"
+    },
+    {
+      "src": "GX013021.MP4",
+      "in": 0,
+      "out": 8,
+      "rotate180": true,
+      "speed": 1.0,
+      "title": "300 KM",
+      "subtitle": "PURA VIDA",
+      "pull_quote": "PURA VIDA",
+      "quote_start": 3.0,
+      "quote_end": 7.0,
+      "note": "outro"
+    }
+  ],
+  "output": "vlog_v5_SHORTS_horizontal.mp4"
+}

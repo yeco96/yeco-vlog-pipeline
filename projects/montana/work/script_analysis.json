@@ -1,0 +1,4828 @@
+{
+  "summary": {
+    "total_clips": 63,
+    "total_duration_s": 14129.27,
+    "speech_seconds": 6284.5005,
+    "rotated_count": 40
+  },
+  "clips_ordered": [
+    "GX012968.MP4",
+    "GX012969.MP4",
+    "GX012970.MP4",
+    "GX012971.MP4",
+    "GX012972.MP4",
+    "GX012973.MP4",
+    "GX012974.MP4",
+    "GX012975.MP4",
+    "GX012976.MP4",
+    "GX012977.MP4",
+    "GX012978.MP4",
+    "GX012979.MP4",
+    "GX012980.MP4",
+    "GX012981.MP4",
+    "GX012982.MP4",
+    "GX012983.MP4",
+    "GX012984.MP4",
+    "GX012985.MP4",
+    "GX012986.MP4",
+    "GX012987.MP4",
+    "GX012988.MP4",
+    "GX012989.MP4",
+    "GX012990.MP4",
+    "GX012991.MP4",
+    "GX012992.MP4",
+    "GX012993.MP4",
+    "GX012994.MP4",
+    "GX012995.MP4",
+    "GX012996.MP4",
+    "GX012997.MP4",
+    "GX022997.MP4",
+    "GX012998.MP4",
+    "GX012999.MP4",
+    "GX013000.MP4",
+    "GX023000.MP4",
+    "GX013001.MP4",
+    "GX013002.MP4",
+    "GX013003.MP4",
+    "GX013004.MP4",
+    "GX013005.MP4",
+    "GX013006.MP4",
+    "GX013007.MP4",
+    "GX013008.MP4",
+    "GX013009.MP4",
+    "GX023009.MP4",
+    "GX013010.MP4",
+    "GX013011.MP4",
+    "GX013012.MP4",
+    "GX013013.MP4",
+    "GX013014.MP4",
+    "GX013015.MP4",
+    "GX013016.MP4",
+    "GX023016.MP4",
+    "GX013017.MP4",
+    "GX013018.MP4",
+    "GX013019.MP4",
+    "GX023019.MP4",
+    "GX013020.MP4",
+    "GX023020.MP4",
+    "GX033020.MP4",
+    "GX013021.MP4",
+    "GX013022.MP4",
+    "GX013023.MP4"
+  ],
+  "clips": {
+    "GX012968.MP4": {
+      "name": "GX012968.MP4",
+      "duration": 7.67,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 25.8,
+      "creation_time": "2023-04-06T08:44:12.000000Z",
+      "rotation_180": true,
+      "gps_pts": 138,
+      "first_gps": {
+        "lat": 9.6219794,
+        "lon": -83.831602,
+        "elev": 3011.55,
+        "time": "2015-10-18T00:00:00.274000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.62,
+          "end": 4.16,
+          "text": "Hola gente, ocho y cuarenta, nos vamos."
+        }
+      ],
+      "speech_density": 0.46,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 7
+    },
+    "GX012969.MP4": {
+      "name": "GX012969.MP4",
+      "duration": 46.68,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 247.9,
+      "creation_time": "2023-04-06T08:53:56.000000Z",
+      "rotation_180": false,
+      "gps_pts": 843,
+      "first_gps": {
+        "lat": 9.6219794,
+        "lon": -83.831602,
+        "elev": 3011.55,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.66,
+          "end": 9.84,
+          "text": "Bueno gente les cuento, entonces estamos en San Pablo de León Cortés y vamos rumbo hacia Piscal"
+        },
+        {
+          "start": 9.84,
+          "end": 20.82,
+          "text": "a ver que tal nos va, pasamos la chave de gasolina, nada, la llanta baja cuando fuimos"
+        },
+        {
+          "start": 20.82,
+          "end": 30.42,
+          "text": "Bueno gente estamos en San Pablo de León Cortés y vamos saliendo rumbo hacia Piscal"
+        },
+        {
+          "start": 30.42,
+          "end": 40.42,
+          "text": "Vamonos, bueno gente estamos en San Pablo en Cortes y vamos saliendo por un pase fiscal, entonces vamos a ver que tal"
+        }
+      ],
+      "speech_density": 0.85,
+      "quotes": [],
+      "type": "normal",
+      "score": 15
+    },
+    "GX012970.MP4": {
+      "name": "GX012970.MP4",
+      "duration": 20.82,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 112.4,
+      "creation_time": "2023-04-06T09:11:13.000000Z",
+      "rotation_180": true,
+      "gps_pts": 376,
+      "first_gps": {
+        "lat": 9.6902937,
+        "lon": -84.029543,
+        "elev": 3010.95,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.43,
+          "end": 16.03,
+          "text": "Bueno, aquí vamos bajando por dentro, en teoría, la idea es ir buscando caminos del astre y todo lo más fuera de la carretera principal, entonces, aquí vamos."
+        }
+      ],
+      "speech_density": 0.75,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 7
+    },
+    "GX012971.MP4": {
+      "name": "GX012971.MP4",
+      "duration": 30.6,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 165.3,
+      "creation_time": "2023-04-06T09:19:33.000000Z",
+      "rotation_180": true,
+      "gps_pts": 553,
+      "first_gps": {
+        "lat": 9.7358772,
+        "lon": -84.0722812,
+        "elev": 3010.926,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 3.12,
+          "end": 7.22,
+          "text": "Esto que está a mi derecha, que medio se ve, es el cerro dragón."
+        },
+        {
+          "start": 7.22,
+          "end": 9.22,
+          "text": "Izquierda, esto es izquierda, izquierda."
+        },
+        {
+          "start": 11.39,
+          "end": 15.5,
+          "text": "Y aquí vamos, bajando."
+        },
+        {
+          "start": 15.5,
+          "end": 18.72,
+          "text": "El clima se ve súper chiva."
+        },
+        {
+          "start": 18.72,
+          "end": 21.22,
+          "text": "Vean lo que están ahí, en frente mío."
+        },
+        {
+          "start": 21.22,
+          "end": 23.44,
+          "text": "El clima está súper chiva."
+        },
+        {
+          "start": 23.44,
+          "end": 25.44,
+          "text": "Todo va bien por ahora."
+        },
+        {
+          "start": 25.44,
+          "end": 27.7,
+          "text": "Tengo como hambre."
+        }
+      ],
+      "speech_density": 0.73,
+      "quotes": [],
+      "type": "normal",
+      "score": 23
+    },
+    "GX012972.MP4": {
+      "name": "GX012972.MP4",
+      "duration": 31.13,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 167.8,
+      "creation_time": "2023-04-06T09:24:23.000000Z",
+      "rotation_180": false,
+      "gps_pts": 566,
+      "first_gps": {
+        "lat": 9.7507246,
+        "lon": -84.1056529,
+        "elev": 3011.476,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.9,
+          "end": 13.66,
+          "text": "Bueno, ya no salimos del asfalto y apenas estamos empezando, eso es lo bonito por estos lados que se presa para andar en caminos así."
+        }
+      ],
+      "speech_density": 0.38,
+      "quotes": [],
+      "type": "normal",
+      "score": 9
+    },
+    "GX012973.MP4": {
+      "name": "GX012973.MP4",
+      "duration": 40.84,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 219.4,
+      "creation_time": "2023-04-06T09:26:19.000000Z",
+      "rotation_180": false,
+      "gps_pts": 743,
+      "first_gps": {
+        "lat": 9.7507246,
+        "lon": -84.1056529,
+        "elev": 3011.476,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.34,
+          "end": 2.34,
+          "text": "Ahí está una escuela por aquí"
+        },
+        {
+          "start": 2.34,
+          "end": 7.15,
+          "text": "Que toque"
+        },
+        {
+          "start": 7.15,
+          "end": 9.15,
+          "text": "Siento que por aquí he pasado alguna vez"
+        },
+        {
+          "start": 9.15,
+          "end": 14.03,
+          "text": "Pero no sé cuándo"
+        },
+        {
+          "start": 14.03,
+          "end": 19.39,
+          "text": "Bueno señor, dejé la maleta muy atrás"
+        },
+        {
+          "start": 19.39,
+          "end": 21.39,
+          "text": "Y no me puedo sentar atrás casi"
+        },
+        {
+          "start": 21.39,
+          "end": 23.84,
+          "text": "Es muy adelante dejé la maleta"
+        },
+        {
+          "start": 23.84,
+          "end": 26.64,
+          "text": "Dejé la maleta muy adelante"
+        },
+        {
+          "start": 26.64,
+          "end": 28.64,
+          "text": "Y no me puedo casi acachar echar para atrás"
+        }
+      ],
+      "speech_density": 0.69,
+      "quotes": [],
+      "type": "normal",
+      "score": 23
+    },
+    "GX012974.MP4": {
+      "name": "GX012974.MP4",
+      "duration": 108.14,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 577.3,
+      "creation_time": "2023-04-06T09:27:17.000000Z",
+      "rotation_180": true,
+      "gps_pts": 1959,
+      "first_gps": {
+        "lat": 9.7507246,
+        "lon": -84.1056529,
+        "elev": 3011.476,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 2.67,
+          "end": 73.5,
+          "text": "Oh, qué casita."
+        },
+        {
+          "start": 73.5,
+          "end": 93.13,
+          "text": "Por ahí."
+        },
+        {
+          "start": 93.13,
+          "end": 94.13,
+          "text": "Por aquí."
+        }
+      ],
+      "speech_density": 0.85,
+      "quotes": [],
+      "type": "normal",
+      "score": 13
+    },
+    "GX012975.MP4": {
+      "name": "GX012975.MP4",
+      "duration": 95.33,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 513.0,
+      "creation_time": "2023-04-06T09:33:11.000000Z",
+      "rotation_180": true,
+      "gps_pts": 1727,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "normal",
+      "score": 7
+    },
+    "GX012976.MP4": {
+      "name": "GX012976.MP4",
+      "duration": 52.05,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 280.0,
+      "creation_time": "2023-04-06T09:35:22.000000Z",
+      "rotation_180": true,
+      "gps_pts": 938,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 7.09,
+          "end": 9.09,
+          "text": "Estamos en Puerta del Jorco"
+        },
+        {
+          "start": 9.09,
+          "end": 16.08,
+          "text": "Es rico un pinto"
+        },
+        {
+          "start": 16.08,
+          "end": 34.75,
+          "text": "Quien sabe si hará algo abierto"
+        },
+        {
+          "start": 34.75,
+          "end": 47.44,
+          "text": "En el piso de Apalí"
+        }
+      ],
+      "speech_density": 0.78,
+      "quotes": [],
+      "type": "normal",
+      "score": 15
+    },
+    "GX012977.MP4": {
+      "name": "GX012977.MP4",
+      "duration": 22.69,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 122.7,
+      "creation_time": "2023-04-06T09:54:23.000000Z",
+      "rotation_180": true,
+      "gps_pts": 410,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 3.63,
+          "end": 5.63,
+          "text": "¡San Ignacio da Costa!"
+        }
+      ],
+      "speech_density": 0.09,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 7
+    },
+    "GX012978.MP4": {
+      "name": "GX012978.MP4",
+      "duration": 21.82,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 117.4,
+      "creation_time": "2023-04-06T09:58:05.000000Z",
+      "rotation_180": false,
+      "gps_pts": 394,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.56,
+          "end": 5.48,
+          "text": "estábamos tomando una decisión, hay un cruce, a ver por dónde nos vamos, la idea es seguir buscando más"
+        },
+        {
+          "start": 7.61,
+          "end": 16.33,
+          "text": "más rutas de lastre o solitos más, que no sea la ruta común, esa es la idea"
+        }
+      ],
+      "speech_density": 0.63,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 9
+    },
+    "GX012979.MP4": {
+      "name": "GX012979.MP4",
+      "duration": 26.93,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 144.7,
+      "creation_time": "2023-04-06T10:01:32.000000Z",
+      "rotation_180": false,
+      "gps_pts": 488,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 2.45,
+          "end": 20.34,
+          "text": "Pero el camino está bonito en realidad, todo bien, y es más menos transitado como más no sé, más paraíso, no sé cómo explicarlo, pero es más se disfruta más."
+        }
+      ],
+      "speech_density": 0.66,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 7
+    },
+    "GX012980.MP4": {
+      "name": "GX012980.MP4",
+      "duration": 27.26,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 146.2,
+      "creation_time": "2023-04-06T10:06:17.000000Z",
+      "rotation_180": true,
+      "gps_pts": 493,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 5.01,
+          "end": 12.01,
+          "text": "Bueno, otra vez volvimos a desviarnos para seguir buscando más pueblitos para conocer."
+        },
+        {
+          "start": 12.01,
+          "end": 18.97,
+          "text": "Y la ruta, esta es la más larga, pero es como la que pasa como por más lugares, veámoslo así."
+        }
+      ],
+      "speech_density": 0.51,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 9
+    },
+    "GX012981.MP4": {
+      "name": "GX012981.MP4",
+      "duration": 68.74,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 369.0,
+      "creation_time": "2023-04-06T10:09:19.000000Z",
+      "rotation_180": false,
+      "gps_pts": 1245,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 2.99,
+          "end": 11.44,
+          "text": "Estamos en Bamos del Forro parece, interesante."
+        }
+      ],
+      "speech_density": 0.12,
+      "quotes": [],
+      "type": "normal",
+      "score": 9
+    },
+    "GX012982.MP4": {
+      "name": "GX012982.MP4",
+      "duration": 126.03,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 679.2,
+      "creation_time": "2023-04-06T10:10:35.000000Z",
+      "rotation_180": false,
+      "gps_pts": 2288,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.0,
+          "end": 14.18,
+          "text": "Que bonito lugar es, todo quemado, los movilizos"
+        }
+      ],
+      "speech_density": 0.11,
+      "quotes": [
+        {
+          "start": 0.0,
+          "end": 14.18,
+          "text": "Que bonito lugar es, todo quemado, los movilizos"
+        }
+      ],
+      "type": "normal",
+      "score": 19
+    },
+    "GX012983.MP4": {
+      "name": "GX012983.MP4",
+      "duration": 18.39,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 99.2,
+      "creation_time": "2023-04-06T10:14:28.000000Z",
+      "rotation_180": true,
+      "gps_pts": 332,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 2.35,
+          "end": 9.35,
+          "text": "todo es aquí como muy... como parrillas, pintas, eh..."
+        },
+        {
+          "start": 9.35,
+          "end": 13.95,
+          "text": "piscinas, no sé, o al menos esa impresión me da"
+        }
+      ],
+      "speech_density": 0.63,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 9
+    },
+    "GX012984.MP4": {
+      "name": "GX012984.MP4",
+      "duration": 54.05,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 290.4,
+      "creation_time": "2023-04-06T10:15:43.000000Z",
+      "rotation_180": false,
+      "gps_pts": 978,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 8.37,
+          "end": 14.64,
+          "text": "Vaya manera llegar a Cubiscales, buscando siempre los caminos del astro."
+        }
+      ],
+      "speech_density": 0.12,
+      "quotes": [],
+      "type": "normal",
+      "score": 9
+    },
+    "GX012985.MP4": {
+      "name": "GX012985.MP4",
+      "duration": 48.48,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 260.3,
+      "creation_time": "2023-04-06T10:16:47.000000Z",
+      "rotation_180": false,
+      "gps_pts": 879,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.69,
+          "end": 5.39,
+          "text": "Ahí se están tomando un shot de catiches, que señora más de tiros."
+        }
+      ],
+      "speech_density": 0.1,
+      "quotes": [],
+      "type": "normal",
+      "score": 9
+    },
+    "GX012986.MP4": {
+      "name": "GX012986.MP4",
+      "duration": 219.55,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 1179.6,
+      "creation_time": "2023-04-06T10:18:05.000000Z",
+      "rotation_180": true,
+      "gps_pts": 3977,
+      "first_gps": {
+        "lat": 9.7758796,
+        "lon": -84.1188923,
+        "elev": 3012.503,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.26,
+          "end": 6.3,
+          "text": "Guaitil, pero otra vez Guaitil. Allá se les llegaba a hacer a la vuelta y salieron aquí."
+        },
+        {
+          "start": 6.3,
+          "end": 13.99,
+          "text": "Ignacio, Puriscal. Allá no era que decía 8 kilómetros."
+        },
+        {
+          "start": 13.99,
+          "end": 15.99,
+          "text": "Puriscal 22."
+        },
+        {
+          "start": 15.99,
+          "end": 159.88,
+          "text": "No, de verdad que sí. Mucha quinta. Ibaras así. Qué curioso."
+        },
+        {
+          "start": 159.88,
+          "end": 163.38,
+          "text": "Claro, puramente."
+        },
+        {
+          "start": 163.38,
+          "end": 165.99,
+          "text": "Puramente, más de igual."
+        },
+        {
+          "start": 165.99,
+          "end": 167.99,
+          "text": "Yo por aquí nunca había pasado."
+        },
+        {
+          "start": 167.99,
+          "end": 171.99,
+          "text": "Ahí por Guaitil sí. De hecho hay una ruta que había hecho."
+        },
+        {
+          "start": 171.99,
+          "end": 175.99,
+          "text": "Pero yo no sé por dónde entrábamos. Porque nosotros nos pasamos por aquí."
+        },
+        {
+          "start": 175.99,
+          "end": 181.29,
+          "text": "que conociera una de aquí, mira que pichudo"
+        },
+        {
+          "start": 181.29,
+          "end": 190.65,
+          "text": "igual lo mismo, de hecho estamos haciendo un plan por que la idea era buscar puro lastre"
+        },
+        {
+          "start": 190.65,
+          "end": 192.65,
+          "text": "y ahora es así porque para eso no me aburre"
+        },
+        {
+          "start": 192.65,
+          "end": 195.88,
+          "text": "y de hecho ahora para bajar por ahorita es igual"
+        },
+        {
+          "start": 195.88,
+          "end": 197.88,
+          "text": "no, pues ahí para bajar por ahorita es que se agarra así"
+        },
+        {
+          "start": 197.88,
+          "end": 199.88,
+          "text": "ahora es así"
+        },
+        {
+          "start": 199.88,
+          "end": 200.88,
+          "text": "para allá?"
+        },
+        {
+          "start": 200.88,
+          "end": 205.68,
+          "text": "si"
+        },
+        {
+          "start": 205.68,
+          "end": 206.68,
+          "text": "que calor es el bicholo?"
+        },
+        {
+          "start": 206.68,
+          "end": 207.68,
+          "text": "ah?"
+        },
+        {
+          "start": 207.68,
+          "end": 210.25,
+          "text": "que calor?"
+        },
+        {
+          "start": 210.25,
+          "end": 211.25,
+          "text": "de concreta"
+        }
+      ],
+      "speech_density": 0.96,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX012987.MP4": {
+      "name": "GX012987.MP4",
+      "duration": 166.93,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 898.1,
+      "creation_time": "2023-04-06T10:22:08.000000Z",
+      "rotation_180": false,
+      "gps_pts": 3010,
+      "first_gps": {
+        "lat": 9.8008108,
+        "lon": -84.2521628,
+        "elev": 866.018,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.24,
+          "end": 78.0,
+          "text": "qué bonito, qué bonito estos pueblitos, en serio, es como tan sano, qué lindo"
+        },
+        {
+          "start": 78.0,
+          "end": 128.52,
+          "text": "se puede bajar que está toda en el norte, que no ¿qué? ¿cuál es esta? ¿aquí?"
+        },
+        {
+          "start": 128.52,
+          "end": 134.26,
+          "text": "maay, adelante es que la siento muy, es como muy pesada"
+        }
+      ],
+      "speech_density": 0.8,
+      "quotes": [
+        {
+          "start": 0.24,
+          "end": 78.0,
+          "text": "qué bonito, qué bonito estos pueblitos, en serio, es como tan sano, qué lindo"
+        }
+      ],
+      "type": "normal",
+      "score": 23
+    },
+    "GX012988.MP4": {
+      "name": "GX012988.MP4",
+      "duration": 383.52,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 2059.9,
+      "creation_time": "2023-04-06T10:25:02.000000Z",
+      "rotation_180": false,
+      "gps_pts": 6954,
+      "first_gps": {
+        "lat": 9.8042336,
+        "lon": -84.2614531,
+        "elev": 603.995,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 12.3,
+          "end": 26.55,
+          "text": "la finca, estamos metidos, cada vez se va haciendo más feo el camino, cada vez se va"
+        },
+        {
+          "start": 26.55,
+          "end": 38.55,
+          "text": "haciendo más feo el camino, va a ser lo bonito, va a andar en moto, no es que se va cerrando"
+        },
+        {
+          "start": 38.55,
+          "end": 102.14,
+          "text": "más bien, como bajamos hay que subir, interesante el camino, al rato nos podemos cruzar al"
+        },
+        {
+          "start": 102.14,
+          "end": 133.74,
+          "text": "otro lado, ya se donde estamos, puente negro se llama aquí, creo verdad, creo"
+        },
+        {
+          "start": 133.74,
+          "end": 143.8,
+          "text": "que es aquí? grande, venimos a ver quien es queriendo, que tonis, la pichazo gente que"
+        },
+        {
+          "start": 143.8,
+          "end": 154.02,
+          "text": "hay ahi, claro yo puedo sacar una bateria porque mi celco esta malo la va, ya va por"
+        },
+        {
+          "start": 154.02,
+          "end": 185.87,
+          "text": "¿Qué tal, hermano?"
+        },
+        {
+          "start": 185.87,
+          "end": 187.87,
+          "text": "¿Qué tal el sábado, wey?"
+        },
+        {
+          "start": 187.87,
+          "end": 192.08,
+          "text": "A ver, ¿qué?"
+        },
+        {
+          "start": 192.08,
+          "end": 194.08,
+          "text": "Nosotros nos hemos llegado a la casa y ya le estamos pidiendo que empezá, ¿o qué?"
+        },
+        {
+          "start": 194.08,
+          "end": 205.55,
+          "text": "Sí, sí"
+        },
+        {
+          "start": 207.55,
+          "end": 229.17,
+          "text": "Aquí está"
+        },
+        {
+          "start": 236.43,
+          "end": 238.43,
+          "text": "Sí, hermano, yo he estado por aquí una vez"
+        },
+        {
+          "start": 238.43,
+          "end": 240.43,
+          "text": "¿Sí?"
+        },
+        {
+          "start": 240.43,
+          "end": 242.43,
+          "text": "Sí"
+        },
+        {
+          "start": 242.43,
+          "end": 244.43,
+          "text": "Pero no me acordaba de la..."
+        },
+        {
+          "start": 244.43,
+          "end": 246.43,
+          "text": "Me acordé del puente"
+        },
+        {
+          "start": 246.43,
+          "end": 248.43,
+          "text": "¿Y cuánto es nada más?"
+        },
+        {
+          "start": 248.43,
+          "end": 250.43,
+          "text": "¿No es muy bien batalla así?"
+        },
+        {
+          "start": 250.43,
+          "end": 252.43,
+          "text": "Sí"
+        },
+        {
+          "start": 258.43,
+          "end": 260.43,
+          "text": "¿Puedo colar un poco más de agua?"
+        },
+        {
+          "start": 260.43,
+          "end": 262.43,
+          "text": "Bebido también"
+        },
+        {
+          "start": 262.43,
+          "end": 264.43,
+          "text": "Bebido"
+        },
+        {
+          "start": 268.43,
+          "end": 270.43,
+          "text": "¿Dónde está el agua?"
+        },
+        {
+          "start": 270.43,
+          "end": 272.43,
+          "text": "¿Dónde está el agua?"
+        },
+        {
+          "start": 272.43,
+          "end": 276.61,
+          "text": "¿Dónde está el agua?"
+        }
+      ],
+      "speech_density": 0.64,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX012989.MP4": {
+      "name": "GX012989.MP4",
+      "duration": 474.41,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 2552.4,
+      "creation_time": "2023-04-06T10:31:33.000000Z",
+      "rotation_180": true,
+      "gps_pts": 8605,
+      "first_gps": {
+        "lat": 9.8044145,
+        "lon": -84.2668194,
+        "elev": 478.021,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.27,
+          "end": 406.66,
+          "text": "No sé dónde estamos, no sé para dónde vamos, pero aquí seguimos, los balazos, bueno muchachos, puente fierro entonces, aquí es para arriba,"
+        },
+        {
+          "start": 406.66,
+          "end": 429.7,
+          "text": "que montón de balas aquí metidas en todo el agua, en todo el agua hay gente, si güey, nos pareciera, seguimos ahí, si ma, adelante ya porque si no me emociono mucho, ahí hay que parar para que se vea."
+        }
+      ],
+      "speech_density": 0.91,
+      "quotes": [],
+      "type": "long_take",
+      "score": 14
+    },
+    "GX012990.MP4": {
+      "name": "GX012990.MP4",
+      "duration": 302.67,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 1626.5,
+      "creation_time": "2023-04-06T10:39:35.000000Z",
+      "rotation_180": true,
+      "gps_pts": 5474,
+      "first_gps": {
+        "lat": 9.8048533,
+        "lon": -84.2835803,
+        "elev": 875.716,
+        "time": "2015-10-18T00:00:00.219000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 150.67,
+          "end": 152.67,
+          "text": "vamos a pasar por el centro puris, como vamos a hacer gasolina"
+        },
+        {
+          "start": 152.67,
+          "end": 158.93,
+          "text": "y nos vamos a pasar por el centro puris"
+        },
+        {
+          "start": 158.93,
+          "end": 161.89,
+          "text": "y le vamos a seguir volando por puro camino"
+        },
+        {
+          "start": 161.89,
+          "end": 171.02,
+          "text": "vamos a seguir por puro camino asi"
+        },
+        {
+          "start": 171.02,
+          "end": 173.02,
+          "text": "bueno ahorita llegamos a un desvío"
+        },
+        {
+          "start": 173.02,
+          "end": 175.02,
+          "text": "y empezamos a bajar y bajar y bajar"
+        },
+        {
+          "start": 195.76,
+          "end": 197.76,
+          "text": "no ando ubicando"
+        }
+      ],
+      "speech_density": 0.09,
+      "quotes": [
+        {
+          "start": 150.67,
+          "end": 152.67,
+          "text": "vamos a pasar por el centro puris, como vamos a hacer gasolina"
+        },
+        {
+          "start": 152.67,
+          "end": 158.93,
+          "text": "y nos vamos a pasar por el centro puris"
+        }
+      ],
+      "type": "long_take",
+      "score": 44
+    },
+    "GX012991.MP4": {
+      "name": "GX012991.MP4",
+      "duration": 343.48,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 1650.8,
+      "creation_time": "2023-04-06T10:52:48.000000Z",
+      "rotation_180": true,
+      "gps_pts": 5992,
+      "first_gps": {
+        "lat": 9.8146,
+        "lon": -84.2967148,
+        "elev": 1033.565,
+        "time": "2015-10-18T00:00:00.109000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.07,
+          "end": 7.33,
+          "text": "No teníamos que venir al centro, pero vamos a ir a tomarle una foto a las motos en la iglesia"
+        },
+        {
+          "start": 7.33,
+          "end": 9.83,
+          "text": "como para marcar el cheque"
+        },
+        {
+          "start": 9.83,
+          "end": 11.83,
+          "text": "que lo hicimos a Puris"
+        },
+        {
+          "start": 11.83,
+          "end": 14.25,
+          "text": "Ah, me cayó más que una basura en los ojos"
+        },
+        {
+          "start": 14.25,
+          "end": 168.98,
+          "text": "Dale ahí por de frente para que ve"
+        },
+        {
+          "start": 168.98,
+          "end": 170.98,
+          "text": "Qué guapa es esta, es fin, tamá"
+        },
+        {
+          "start": 170.98,
+          "end": 183.54,
+          "text": "Mira qué herta, tamá"
+        },
+        {
+          "start": 183.54,
+          "end": 185.54,
+          "text": "Sí, ¿verdad? Era una roja"
+        },
+        {
+          "start": 185.54,
+          "end": 192.86,
+          "text": "Puriscal, tú no conocías aquí nada, ¿verdad?"
+        },
+        {
+          "start": 192.86,
+          "end": 208.58,
+          "text": "No"
+        },
+        {
+          "start": 208.58,
+          "end": 238.12,
+          "text": "Ah, sí, es grande"
+        },
+        {
+          "start": 238.12,
+          "end": 239.12,
+          "text": "Quería decir"
+        },
+        {
+          "start": 239.12,
+          "end": 242.02,
+          "text": "No me echamos nada, le seguimos hablando"
+        },
+        {
+          "start": 242.02,
+          "end": 243.24,
+          "text": "Me cayó"
+        },
+        {
+          "start": 243.24,
+          "end": 244.24,
+          "text": "¿verdad?"
+        },
+        {
+          "start": 244.24,
+          "end": 256.62,
+          "text": "eso tambien esta bien"
+        },
+        {
+          "start": 269.77,
+          "end": 273.98,
+          "text": "nos vemos ahora por donde veníamos"
+        },
+        {
+          "start": 273.98,
+          "end": 274.98,
+          "text": "y nada mas seguimos a la polca"
+        },
+        {
+          "start": 274.98,
+          "end": 278.12,
+          "text": "la polca"
+        },
+        {
+          "start": 281.78,
+          "end": 282.78,
+          "text": "que tesura"
+        },
+        {
+          "start": 283.78,
+          "end": 291.67,
+          "text": "bueno ya hicimos el cheque aquí"
+        },
+        {
+          "start": 291.67,
+          "end": 293.77,
+          "text": "ahora si vamos"
+        }
+      ],
+      "speech_density": 0.8,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX012992.MP4": {
+      "name": "GX012992.MP4",
+      "duration": 16.72,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 89.2,
+      "creation_time": "2023-04-06T11:00:35.000000Z",
+      "rotation_180": true,
+      "gps_pts": 297,
+      "first_gps": {
+        "lat": 9.8444974,
+        "lon": -84.3145326,
+        "elev": 1140.757,
+        "time": "2015-10-18T00:00:00.219000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.05,
+          "end": 2.05,
+          "text": "y no me estamos por donde dice Candelaria"
+        }
+      ],
+      "speech_density": 0.12,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 7
+    },
+    "GX012993.MP4": {
+      "name": "GX012993.MP4",
+      "duration": 96.4,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 514.2,
+      "creation_time": "2023-04-06T11:05:17.000000Z",
+      "rotation_180": true,
+      "gps_pts": 1743,
+      "first_gps": {
+        "lat": 9.8347079,
+        "lon": -84.3180333,
+        "elev": 1147.231,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.0,
+          "end": 51.04,
+          "text": "¿Verdad mamá? Demasiado Tuanis. Y usted no va en la playa, ya para allá vamos, allá está el mar, vea todo lo que hay que pasar, porque para ningún lado se va a ver el mar, montañas tras montañas, muy Tuanis, muy Tuanis estos lados, y el clima hasta se ve, no creo que llueve ni nada, no, ahorita vamos así, y ahorita llegamos, bueno yo no se como estará el camino, pero uno llega a un pro torch y sabe el camino como así, por aquí pasé el año pasado, el mismo jueves"
+        },
+        {
+          "start": 51.06,
+          "end": 54.08,
+          "text": "y termine en Bahía Drake"
+        },
+        {
+          "start": 54.08,
+          "end": 59.66,
+          "text": "y pase por aquí el wey"
+        },
+        {
+          "start": 60.75,
+          "end": 62.75,
+          "text": "como a esta hora"
+        },
+        {
+          "start": 62.75,
+          "end": 66.1,
+          "text": "jajajaja"
+        },
+        {
+          "start": 66.1,
+          "end": 73.25,
+          "text": "si mami"
+        }
+      ],
+      "speech_density": 0.75,
+      "quotes": [],
+      "type": "normal",
+      "score": 19
+    },
+    "GX012994.MP4": {
+      "name": "GX012994.MP4",
+      "duration": 86.95,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 467.9,
+      "creation_time": "2023-04-06T11:08:10.000000Z",
+      "rotation_180": false,
+      "gps_pts": 1567,
+      "first_gps": {
+        "lat": 9.8164049,
+        "lon": -84.3287072,
+        "elev": 897.843,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.24,
+          "end": 7.23,
+          "text": "Ya estoy curioso, les estaba diciendo a David que por ningún lado uno ve el mar, pero para ningún"
+        },
+        {
+          "start": 7.23,
+          "end": 18.63,
+          "text": "lugar uno ve el mar, a ver que vamos a llegar, todo se ve montaña tras montaña, lindo, que lindo, que lindo"
+        }
+      ],
+      "speech_density": 0.21,
+      "quotes": [
+        {
+          "start": 7.23,
+          "end": 18.63,
+          "text": "lugar uno ve el mar, a ver que vamos a llegar, todo se ve montaña tras montaña, lindo, que lindo, que lindo"
+        }
+      ],
+      "type": "normal",
+      "score": 21
+    },
+    "GX012995.MP4": {
+      "name": "GX012995.MP4",
+      "duration": 41.61,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 224.1,
+      "creation_time": "2023-04-06T11:11:33.000000Z",
+      "rotation_180": false,
+      "gps_pts": 747,
+      "first_gps": {
+        "lat": 9.8035709,
+        "lon": -84.3298042,
+        "elev": 894.12,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.17,
+          "end": 2.17,
+          "text": "¡Dile!"
+        }
+      ],
+      "speech_density": 0.02,
+      "quotes": [],
+      "type": "normal",
+      "score": 9
+    },
+    "GX012996.MP4": {
+      "name": "GX012996.MP4",
+      "duration": 706.84,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3799.6,
+      "creation_time": "2023-04-06T11:16:04.000000Z",
+      "rotation_180": true,
+      "gps_pts": 12818,
+      "first_gps": {
+        "lat": 9.7933824,
+        "lon": -84.3401193,
+        "elev": 994.618,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "text": "ahora si, ya me ubique, camino para ahorita 4x4"
+        },
+        {
+          "start": 4.0,
+          "end": 15.77,
+          "text": "vamos bien, ahora si cholo"
+        },
+        {
+          "start": 15.77,
+          "end": 20.37,
+          "text": "a bajar, vamos a ver, vamos a ver"
+        },
+        {
+          "start": 20.37,
+          "end": 30.12,
+          "text": "se va hasta llegar allá"
+        },
+        {
+          "start": 30.12,
+          "end": 36.26,
+          "text": "yo llevo la llanta delante muy inflada, bueno ahí que importa"
+        },
+        {
+          "start": 36.26,
+          "end": 96.44,
+          "text": "ahi fue puta, yo digo que es por arriba"
+        },
+        {
+          "start": 96.44,
+          "end": 109.65,
+          "text": "aqui hay otro camino, que siempre una vez un señor me dijo"
+        },
+        {
+          "start": 109.65,
+          "end": 112.65,
+          "text": "que era bonito por ahi, nunca fuimos"
+        },
+        {
+          "start": 112.65,
+          "end": 115.65,
+          "text": "que hay que cruzar un río me dijo"
+        },
+        {
+          "start": 115.65,
+          "end": 118.65,
+          "text": "Bueno aquí hay que cruzar varios, pero allá me dijeron que son quebradas las de aquí"
+        },
+        {
+          "start": 118.65,
+          "end": 121.65,
+          "text": "Pero allá me dijeron que era un río, pero no creo que es esa entrada"
+        },
+        {
+          "start": 121.65,
+          "end": 125.63,
+          "text": "Hay que llegar hasta allá abajo, mami"
+        },
+        {
+          "start": 125.63,
+          "end": 126.63,
+          "text": "El río"
+        },
+        {
+          "start": 126.63,
+          "end": 128.46,
+          "text": "Ah?"
+        },
+        {
+          "start": 128.46,
+          "end": 193.46,
+          "text": "Muchachón"
+        },
+        {
+          "start": 193.46,
+          "end": 238.02,
+          "text": "Sube, cholo"
+        },
+        {
+          "start": 238.02,
+          "end": 357.65,
+          "text": "Tú sabes que ganas de preguntarle a aquel madre"
+        },
+        {
+          "start": 357.65,
+          "end": 361.12,
+          "text": "No, no, sigamos por donde yo conozco"
+        },
+        {
+          "start": 361.12,
+          "end": 362.6,
+          "text": "Por aquí sí conozco"
+        },
+        {
+          "start": 362.6,
+          "end": 396.98,
+          "text": "El parrita, le salimos"
+        },
+        {
+          "start": 396.98,
+          "end": 405.12,
+          "text": "El tira, no, no, no, jamás"
+        },
+        {
+          "start": 405.12,
+          "end": 414.23,
+          "text": "Por eso es que ahora llegamos y le llegamos a un codo de un río"
+        },
+        {
+          "start": 414.23,
+          "end": 415.23,
+          "text": "Pero allí abajo, mami"
+        },
+        {
+          "start": 415.23,
+          "end": 467.66,
+          "text": "Ese no hay que pasarlo"
+        },
+        {
+          "start": 467.66,
+          "end": 469.94,
+          "text": "Pero sí es grande"
+        },
+        {
+          "start": 469.94,
+          "end": 471.94,
+          "text": "Aquí el otro camino, ahora es el río"
+        },
+        {
+          "start": 471.94,
+          "end": 491.48,
+          "text": "Sí, aquel otro camino va a dar a ese río."
+        },
+        {
+          "start": 491.48,
+          "end": 498.31,
+          "text": "Aquel donde nos debíamos."
+        },
+        {
+          "start": 498.31,
+          "end": 500.31,
+          "text": "No, donde había un mesillo parado."
+        },
+        {
+          "start": 500.31,
+          "end": 502.31,
+          "text": "Yo le dije, ese va a dar a ese camino."
+        },
+        {
+          "start": 502.31,
+          "end": 506.42,
+          "text": "Este no, man."
+        },
+        {
+          "start": 506.42,
+          "end": 508.42,
+          "text": "Yo creo que sí lo pasa, pero pasa por un puente."
+        },
+        {
+          "start": 508.42,
+          "end": 510.42,
+          "text": "Creo, es que no me acuerdo."
+        },
+        {
+          "start": 510.42,
+          "end": 520.26,
+          "text": "Sí, man."
+        },
+        {
+          "start": 520.26,
+          "end": 551.0,
+          "text": "La vez que íbamos aquí se cayó un compa."
+        },
+        {
+          "start": 551.0,
+          "end": 555.46,
+          "text": "La vez que bajamos el año pasado,"
+        },
+        {
+          "start": 555.46,
+          "end": 557.46,
+          "text": "aquí se cayó un compa."
+        }
+      ],
+      "speech_density": 0.79,
+      "quotes": [
+        {
+          "start": 520.26,
+          "end": 551.0,
+          "text": "La vez que íbamos aquí se cayó un compa."
+        },
+        {
+          "start": 555.46,
+          "end": 557.46,
+          "text": "aquí se cayó un compa."
+        }
+      ],
+      "type": "long_take",
+      "score": 46
+    },
+    "GX012997.MP4": {
+      "name": "GX012997.MP4",
+      "duration": 709.72,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3815.3,
+      "creation_time": "2023-04-06T11:27:59.000000Z",
+      "rotation_180": true,
+      "gps_pts": 12852,
+      "first_gps": {
+        "lat": 9.7492996,
+        "lon": -84.3462096,
+        "elev": 217.372,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.0,
+          "end": 1.88,
+          "text": "Tiene mucha gente, ¿verdad?"
+        },
+        {
+          "start": 1.88,
+          "end": 6.25,
+          "text": "Tiene mucha gente en todos lados"
+        },
+        {
+          "start": 6.25,
+          "end": 6.75,
+          "text": "¿Ah?"
+        },
+        {
+          "start": 6.75,
+          "end": 11.24,
+          "text": "Sí, no, hombre"
+        },
+        {
+          "start": 11.24,
+          "end": 39.45,
+          "text": "Rico meternos en una bosa"
+        },
+        {
+          "start": 39.45,
+          "end": 51.53,
+          "text": "Mira, que rico aquí, ¿verdad?"
+        },
+        {
+          "start": 51.53,
+          "end": 131.48,
+          "text": "Chapuzón o se caga"
+        },
+        {
+          "start": 131.48,
+          "end": 182.73,
+          "text": "Nosotros pasamos a la parte del río"
+        },
+        {
+          "start": 182.73,
+          "end": 192.54,
+          "text": "¡Buenas!"
+        },
+        {
+          "start": 192.54,
+          "end": 195.63,
+          "text": "¿Por aquí se llega por arriba?"
+        },
+        {
+          "start": 195.63,
+          "end": 199.36,
+          "text": "¿Ah, es por el otro lado?"
+        },
+        {
+          "start": 199.36,
+          "end": 203.28,
+          "text": "Ah, ok. ¿Y aquí dónde va a llegar uno?"
+        },
+        {
+          "start": 203.28,
+          "end": 205.28,
+          "text": "Ahí se acaba"
+        },
+        {
+          "start": 205.28,
+          "end": 206.63,
+          "text": "Ah, ok, ok"
+        },
+        {
+          "start": 206.63,
+          "end": 211.96,
+          "text": "Listo, gracias"
+        },
+        {
+          "start": 211.96,
+          "end": 213.95,
+          "text": "¿Ah?"
+        },
+        {
+          "start": 213.95,
+          "end": 214.95,
+          "text": "El de zapatón, ¿sí?"
+        },
+        {
+          "start": 214.95,
+          "end": 215.95,
+          "text": "¿Aqueles?"
+        },
+        {
+          "start": 215.95,
+          "end": 216.98,
+          "text": "Ok"
+        },
+        {
+          "start": 216.98,
+          "end": 218.84,
+          "text": "Listo, gracias"
+        },
+        {
+          "start": 218.84,
+          "end": 238.41,
+          "text": "Ya sabía yo que íbamos perdidos, man"
+        }
+      ],
+      "speech_density": 0.34,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX012998.MP4": {
+      "name": "GX012998.MP4",
+      "duration": 169.34,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 906.6,
+      "creation_time": "2023-04-06T11:42:51.000000Z",
+      "rotation_180": false,
+      "gps_pts": 3063,
+      "first_gps": {
+        "lat": 9.7309948,
+        "lon": -84.35033,
+        "elev": 549.37,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.58,
+          "end": 7.42,
+          "text": "hay muchachones"
+        },
+        {
+          "start": 7.42,
+          "end": 9.42,
+          "text": "ahi habrá guamay, hay unos quebradillas"
+        },
+        {
+          "start": 9.42,
+          "end": 11.42,
+          "text": "hay como otras pasajas, quien sabe si ahi habrá"
+        },
+        {
+          "start": 11.42,
+          "end": 13.42,
+          "text": "ahi que guay"
+        },
+        {
+          "start": 13.42,
+          "end": 17.98,
+          "text": "hasta que me da depresión vela"
+        },
+        {
+          "start": 17.98,
+          "end": 20.88,
+          "text": "que pecado"
+        },
+        {
+          "start": 20.88,
+          "end": 24.03,
+          "text": "ahora vamos a que elcomanez"
+        },
+        {
+          "start": 24.03,
+          "end": 27.7,
+          "text": "la figura"
+        },
+        {
+          "start": 27.7,
+          "end": 30.62,
+          "text": "después lo pongo en las azules"
+        },
+        {
+          "start": 30.62,
+          "end": 32.62,
+          "text": "ahi se dice una guarda"
+        },
+        {
+          "start": 32.62,
+          "end": 34.78,
+          "text": "ahi abajo"
+        },
+        {
+          "start": 34.78,
+          "end": 82.16,
+          "text": "no se la cara que se llama"
+        },
+        {
+          "start": 82.16,
+          "end": 101.92,
+          "text": "ahi, vivo puto"
+        },
+        {
+          "start": 101.92,
+          "end": 103.95,
+          "text": "el vivo"
+        },
+        {
+          "start": 103.95,
+          "end": 112.28,
+          "text": "está medio chuchis mami también, yo no sé cómo viene esa conciueta mami"
+        },
+        {
+          "start": 112.28,
+          "end": 113.28,
+          "text": "que bárbaro"
+        },
+        {
+          "start": 113.28,
+          "end": 126.2,
+          "text": "uy que, que gozota de cura como si esto hubiera"
+        },
+        {
+          "start": 126.2,
+          "end": 146.54,
+          "text": "que chiquito"
+        },
+        {
+          "start": 146.54,
+          "end": 156.77,
+          "text": "ah ahora si"
+        },
+        {
+          "start": 156.77,
+          "end": 163.37,
+          "text": "mami creo, creo que tengo unos dos pasadillos de así de alto"
+        },
+        {
+          "start": 163.37,
+          "end": 166.37,
+          "text": "si va, para allá no me espera una hora"
+        },
+        {
+          "start": 166.37,
+          "end": 167.37,
+          "text": "si weon"
+        },
+        {
+          "start": 167.37,
+          "end": 168.53,
+          "text": "mira"
+        },
+        {
+          "start": 168.53,
+          "end": 169.53,
+          "text": "por pasarte la..."
+        }
+      ],
+      "speech_density": 0.99,
+      "quotes": [],
+      "type": "normal",
+      "score": 23
+    },
+    "GX012999.MP4": {
+      "name": "GX012999.MP4",
+      "duration": 29.23,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 154.0,
+      "creation_time": "2023-04-06T11:58:24.000000Z",
+      "rotation_180": false,
+      "gps_pts": 523,
+      "first_gps": {
+        "lat": 9.7304168,
+        "lon": -84.3517258,
+        "elev": 573.716,
+        "time": "2015-10-18T00:00:14.299000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.26,
+          "end": 22.86,
+          "text": "Bueno, ya nos refrescamos, ya nos queremos seguir, los daños de la moto, esos nada más, estos maletos protejan un montón"
+        }
+      ],
+      "speech_density": 0.74,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 7
+    },
+    "GX013000.MP4": {
+      "name": "GX013000.MP4",
+      "duration": 710.72,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3819.2,
+      "creation_time": "2023-04-06T12:08:22.000000Z",
+      "rotation_180": true,
+      "gps_pts": 12883,
+      "first_gps": {
+        "lat": 9.7304107,
+        "lon": -84.3517481,
+        "elev": 560.222,
+        "time": "2023-04-06T18:05:42.790000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.14,
+          "end": 1.64,
+          "text": "Bueno, continuamos."
+        },
+        {
+          "start": 1.64,
+          "end": 220.67,
+          "text": "Pusieron por atrás y casi me fiché, ¿no?"
+        },
+        {
+          "start": 220.67,
+          "end": 224.74,
+          "text": "Esta era la cuesta donde cuando yo venía,"
+        },
+        {
+          "start": 224.74,
+          "end": 227.83,
+          "text": "había algunas hectáreas de cucadenas."
+        },
+        {
+          "start": 227.83,
+          "end": 229.83,
+          "text": "Ahí era pegadero duro."
+        }
+      ],
+      "speech_density": 0.32,
+      "quotes": [],
+      "type": "long_take",
+      "score": 20
+    },
+    "GX013001.MP4": {
+      "name": "GX013001.MP4",
+      "duration": 445.34,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 2230.1,
+      "creation_time": "2023-04-06T12:24:49.000000Z",
+      "rotation_180": true,
+      "gps_pts": 7981,
+      "first_gps": {
+        "lat": 9.6976826,
+        "lon": -84.3479428,
+        "elev": 588.359,
+        "time": "2015-10-18T00:00:00.219000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.27,
+          "end": 2.27,
+          "text": "bueno aquí vamos llegando a Zapatón"
+        },
+        {
+          "start": 2.27,
+          "end": 79.25,
+          "text": "hay gente aqui otra vez"
+        },
+        {
+          "start": 79.25,
+          "end": 115.68,
+          "text": "como estan?"
+        },
+        {
+          "start": 115.68,
+          "end": 118.93,
+          "text": "si de paseo"
+        },
+        {
+          "start": 118.93,
+          "end": 123.01,
+          "text": "mas o menos"
+        },
+        {
+          "start": 123.01,
+          "end": 127.63,
+          "text": "si"
+        },
+        {
+          "start": 127.63,
+          "end": 129.63,
+          "text": "de paseando?"
+        },
+        {
+          "start": 129.63,
+          "end": 131.89,
+          "text": "no no simplemente"
+        },
+        {
+          "start": 131.89,
+          "end": 134.08,
+          "text": "vamos pasando"
+        },
+        {
+          "start": 134.08,
+          "end": 136.43,
+          "text": "si si"
+        },
+        {
+          "start": 136.43,
+          "end": 138.43,
+          "text": "todos los años paso por aqui"
+        },
+        {
+          "start": 138.43,
+          "end": 140.53,
+          "text": "a enserio? que se dirigen hacia aprieta?"
+        },
+        {
+          "start": 140.53,
+          "end": 142.53,
+          "text": "ah le falta poco"
+        },
+        {
+          "start": 142.53,
+          "end": 144.53,
+          "text": "45 minutos"
+        },
+        {
+          "start": 144.53,
+          "end": 148.67,
+          "text": "si hace como tres años fue la primera vez que pasé por aquí"
+        },
+        {
+          "start": 148.67,
+          "end": 152.91,
+          "text": "ah yo pensé, y como los de aquí de verdad tu quieres ir a las cataratas"
+        },
+        {
+          "start": 152.91,
+          "end": 156.01,
+          "text": "una vez fui, fue la primera vez que pasé"
+        },
+        {
+          "start": 156.01,
+          "end": 157.01,
+          "text": "en serio?"
+        },
+        {
+          "start": 157.01,
+          "end": 158.01,
+          "text": "la primera vez que vine fui"
+        },
+        {
+          "start": 158.01,
+          "end": 159.01,
+          "text": "ahora está muy seca el de agua"
+        },
+        {
+          "start": 159.01,
+          "end": 160.01,
+          "text": "si?"
+        },
+        {
+          "start": 160.01,
+          "end": 161.01,
+          "text": "si bastante"
+        },
+        {
+          "start": 161.01,
+          "end": 162.01,
+          "text": "ah me imagino"
+        },
+        {
+          "start": 162.01,
+          "end": 165.01,
+          "text": "ofrece como caminata solamente"
+        },
+        {
+          "start": 165.01,
+          "end": 166.01,
+          "text": "y alimentación también ofrece?"
+        },
+        {
+          "start": 166.01,
+          "end": 167.01,
+          "text": "si claro"
+        },
+        {
+          "start": 167.01,
+          "end": 172.01,
+          "text": "nada mas que ahorita como que seria una tortilla con huevo, un café o algo asi"
+        },
+        {
+          "start": 172.01,
+          "end": 175.61,
+          "text": "porque el almuerzo no ha hecho como nadie me ha encargado"
+        },
+        {
+          "start": 175.61,
+          "end": 179.81,
+          "text": "o si me queda para desayuno"
+        },
+        {
+          "start": 179.81,
+          "end": 183.7,
+          "text": "como desayuno, pinto, huevo, plátano maduro"
+        },
+        {
+          "start": 183.7,
+          "end": 187.55,
+          "text": "y café, agua dulce, chocolate"
+        },
+        {
+          "start": 187.55,
+          "end": 192.46,
+          "text": "ah sí, así como tres años, había venido la primera vez"
+        },
+        {
+          "start": 192.46,
+          "end": 194.98,
+          "text": "si de hecho creo que había comido en Río, no me acuerdo"
+        },
+        {
+          "start": 194.98,
+          "end": 196.58,
+          "text": "en serio, todo el rap"
+        },
+        {
+          "start": 196.58,
+          "end": 198.79,
+          "text": "si había ido a la catarata"
+        },
+        {
+          "start": 198.79,
+          "end": 200.59,
+          "text": "hay una cabeza de agua ahí que viene cerrado"
+        },
+        {
+          "start": 200.59,
+          "end": 201.79,
+          "text": "como es?"
+        },
+        {
+          "start": 201.79,
+          "end": 203.71,
+          "text": "esa vez había caído una cabeza de agua"
+        },
+        {
+          "start": 203.71,
+          "end": 205.71,
+          "text": "Uy, si peligroso unas tardes"
+        },
+        {
+          "start": 205.71,
+          "end": 206.71,
+          "text": "Si, si, si"
+        },
+        {
+          "start": 206.71,
+          "end": 207.85,
+          "text": "Si, muchas"
+        },
+        {
+          "start": 207.85,
+          "end": 208.35,
+          "text": "Ah bueno"
+        },
+        {
+          "start": 208.35,
+          "end": 209.35,
+          "text": "Si, son bonitos también"
+        },
+        {
+          "start": 209.35,
+          "end": 210.35,
+          "text": "Ya, y si"
+        },
+        {
+          "start": 210.35,
+          "end": 213.38,
+          "text": "De donde dices que vienen ustedes?"
+        },
+        {
+          "start": 213.38,
+          "end": 215.38,
+          "text": "Somos de la zona de Luzano"
+        },
+        {
+          "start": 215.38,
+          "end": 217.38,
+          "text": "Ah, y ustedes están lejísimos aquí"
+        },
+        {
+          "start": 217.38,
+          "end": 218.38,
+          "text": "Si"
+        },
+        {
+          "start": 218.38,
+          "end": 221.38,
+          "text": "Que agarran aquí a Parrita y se meten para Vijagual"
+        },
+        {
+          "start": 221.38,
+          "end": 222.38,
+          "text": "Y esas rutas no?"
+        },
+        {
+          "start": 222.38,
+          "end": 225.38,
+          "text": "Puede ser por ahí o hasta llegar a Quepos"
+        },
+        {
+          "start": 225.38,
+          "end": 226.38,
+          "text": "A Quepos también se despían"
+        },
+        {
+          "start": 226.38,
+          "end": 227.38,
+          "text": "Y es muy bueno"
+        },
+        {
+          "start": 227.38,
+          "end": 228.38,
+          "text": "Ah, ah bueno"
+        },
+        {
+          "start": 228.38,
+          "end": 230.38,
+          "text": "Si, exacto"
+        },
+        {
+          "start": 230.38,
+          "end": 231.38,
+          "text": "Si"
+        },
+        {
+          "start": 231.38,
+          "end": 236.19,
+          "text": "Si muchos se atreven a venir"
+        },
+        {
+          "start": 236.19,
+          "end": 239.79,
+          "text": "pero ya uno sientele sincero que están bastante bajas de agua en el verano"
+        },
+        {
+          "start": 239.79,
+          "end": 242.29,
+          "text": "es que aquí la época full es de agosto a diciembre"
+        },
+        {
+          "start": 242.29,
+          "end": 243.29,
+          "text": "cuando hay mucha agua"
+        },
+        {
+          "start": 243.29,
+          "end": 244.29,
+          "text": "cuando debe estar lleno"
+        },
+        {
+          "start": 244.29,
+          "end": 245.29,
+          "text": "correcto"
+        },
+        {
+          "start": 245.29,
+          "end": 248.29,
+          "text": "así es, porque una tarde no es muy peligroso por las cabezas ya"
+        },
+        {
+          "start": 248.29,
+          "end": 250.29,
+          "text": "sí, esa vez yo venía pasando, yo pasé tarde"
+        },
+        {
+          "start": 250.29,
+          "end": 252.29,
+          "text": "no conocía esa vez que viene la primera vez"
+        },
+        {
+          "start": 252.29,
+          "end": 253.29,
+          "text": "ajá"
+        },
+        {
+          "start": 253.29,
+          "end": 255.29,
+          "text": "y de paso nada más"
+        },
+        {
+          "start": 255.29,
+          "end": 256.29,
+          "text": "oye, gusto"
+        },
+        {
+          "start": 256.29,
+          "end": 259.15,
+          "text": "en eso sí había veces que había mucha gente"
+        },
+        {
+          "start": 259.15,
+          "end": 260.65,
+          "text": "pero ya todos habían ido, ya no había nada de más"
+        },
+        {
+          "start": 260.65,
+          "end": 264.65,
+          "text": "entonces ya si, imagínese, más que casi lo agarra la cabeza había agua"
+        },
+        {
+          "start": 264.65,
+          "end": 269.65,
+          "text": "entonces si, me acuerdo que bajamos en moto hasta ahí, y ahí fuimos caminando"
+        },
+        {
+          "start": 269.65,
+          "end": 273.91,
+          "text": "pero habíamos entrado como yo y otras personas, algo así"
+        },
+        {
+          "start": 273.91,
+          "end": 275.91,
+          "text": "ay señor"
+        },
+        {
+          "start": 275.91,
+          "end": 278.97,
+          "text": "si cuando llueve bastante que suelen crecer bastante"
+        },
+        {
+          "start": 278.97,
+          "end": 284.71,
+          "text": "ajay no muchachos, entonces no van a desayunar verdad?"
+        },
+        {
+          "start": 284.71,
+          "end": 287.71,
+          "text": "no se, no vamos a desayunar, seguimos dando"
+        },
+        {
+          "start": 287.71,
+          "end": 289.71,
+          "text": "que son los que mandan"
+        },
+        {
+          "start": 289.71,
+          "end": 297.92,
+          "text": "si van a pasar, para no atrasarlo y que toman ustedes cafecito, agua dulce, chocolate, fresco"
+        },
+        {
+          "start": 297.92,
+          "end": 301.8,
+          "text": "un buen pintazo"
+        },
+        {
+          "start": 303.8,
+          "end": 332.75,
+          "text": "ah? todo bien"
+        },
+        {
+          "start": 332.75,
+          "end": 392.44,
+          "text": "culinamos"
+        },
+        {
+          "start": 392.44,
+          "end": 395.72,
+          "text": "fresquito yo que tenía verdad?"
+        },
+        {
+          "start": 395.72,
+          "end": 398.46,
+          "text": "limón? si"
+        },
+        {
+          "start": 398.46,
+          "end": 400.59,
+          "text": "dos por favor"
+        },
+        {
+          "start": 400.59,
+          "end": 422.62,
+          "text": "zapatos"
+        },
+        {
+          "start": 422.62,
+          "end": 425.71,
+          "text": "princesa, rey"
+        },
+        {
+          "start": 425.71,
+          "end": 427.84,
+          "text": "son un montón verdad de cataratas distintas"
+        }
+      ],
+      "speech_density": 0.96,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX013002.MP4": {
+      "name": "GX013002.MP4",
+      "duration": 6.64,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 34.3,
+      "creation_time": "2023-04-06T12:44:16.000000Z",
+      "rotation_180": false,
+      "gps_pts": 120,
+      "first_gps": {
+        "lat": 9.6937713,
+        "lon": -84.339367,
+        "elev": 535.705,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 5
+    },
+    "GX013003.MP4": {
+      "name": "GX013003.MP4",
+      "duration": 145.41,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 781.1,
+      "creation_time": "2023-04-06T13:27:38.000000Z",
+      "rotation_180": true,
+      "gps_pts": 2633,
+      "first_gps": {
+        "lat": 9.6937713,
+        "lon": -84.339367,
+        "elev": 535.705,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.75,
+          "end": 34.03,
+          "text": "Listo entonces, índico mío, puesto al camino. Hasta luego, gracias, adiós. Eso sería todo por aquí, vamos a ver qué es de mí."
+        }
+      ],
+      "speech_density": 0.23,
+      "quotes": [],
+      "type": "normal",
+      "score": 9
+    },
+    "GX013004.MP4": {
+      "name": "GX013004.MP4",
+      "duration": 293.96,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 1580.4,
+      "creation_time": "2023-04-06T13:31:26.000000Z",
+      "rotation_180": true,
+      "gps_pts": 5315,
+      "first_gps": {
+        "lat": 9.6891911,
+        "lon": -84.3329778,
+        "elev": 481.53,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.02,
+          "end": 2.02,
+          "text": "es grande si ahi estamos empezando"
+        },
+        {
+          "start": 2.02,
+          "end": 5.2,
+          "text": "no hay las pulperias"
+        }
+      ],
+      "speech_density": 0.02,
+      "quotes": [],
+      "type": "long_take",
+      "score": 14
+    },
+    "GX013005.MP4": {
+      "name": "GX013005.MP4",
+      "duration": 220.09,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 1180.9,
+      "creation_time": "2023-04-06T13:36:28.000000Z",
+      "rotation_180": true,
+      "gps_pts": 3970,
+      "first_gps": {
+        "lat": 9.6706154,
+        "lon": -84.3260135,
+        "elev": 286.4,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.68,
+          "end": 5.03,
+          "text": "Ahí está la primer catarata"
+        },
+        {
+          "start": 5.03,
+          "end": 9.64,
+          "text": "Y aquí en una vuelta de esas está el rail"
+        },
+        {
+          "start": 9.64,
+          "end": 99.58,
+          "text": "Aquí la otra"
+        },
+        {
+          "start": 99.58,
+          "end": 101.95,
+          "text": "Aquí, aquí no"
+        },
+        {
+          "start": 101.95,
+          "end": 104.69,
+          "text": "Sí, esa es el rail"
+        },
+        {
+          "start": 104.69,
+          "end": 106.69,
+          "text": "La foto que yo le enseñé es allá abajo"
+        }
+      ],
+      "speech_density": 0.48,
+      "quotes": [],
+      "type": "long_take",
+      "score": 22
+    },
+    "GX013006.MP4": {
+      "name": "GX013006.MP4",
+      "duration": 33.77,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 181.6,
+      "creation_time": "2023-04-06T13:47:44.000000Z",
+      "rotation_180": true,
+      "gps_pts": 612,
+      "first_gps": {
+        "lat": 9.6592593,
+        "lon": -84.3167035,
+        "elev": 111.292,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "normal",
+      "score": 7
+    },
+    "GX013007.MP4": {
+      "name": "GX013007.MP4",
+      "duration": 76.44,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 409.1,
+      "creation_time": "2023-04-06T13:53:19.000000Z",
+      "rotation_180": true,
+      "gps_pts": 1375,
+      "first_gps": {
+        "lat": 9.6592593,
+        "lon": -84.3167035,
+        "elev": 111.292,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "normal",
+      "score": 7
+    },
+    "GX013008.MP4": {
+      "name": "GX013008.MP4",
+      "duration": 12.95,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 68.1,
+      "creation_time": "2023-04-06T14:12:40.000000Z",
+      "rotation_180": true,
+      "gps_pts": 232,
+      "first_gps": {
+        "lat": 9.6041777,
+        "lon": -84.3133868,
+        "elev": 61.722,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 5
+    },
+    "GX013009.MP4": {
+      "name": "GX013009.MP4",
+      "duration": 713.73,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3817.8,
+      "creation_time": "2023-04-06T14:27:48.000000Z",
+      "rotation_180": true,
+      "gps_pts": 12516,
+      "first_gps": {
+        "lat": 9.5340915,
+        "lon": -84.4884975,
+        "elev": 30.902,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 2.64,
+          "end": 11.29,
+          "text": "Hemos llegado a Ester y yo mis batallas favoritas, ahora bien hay que ver si logramos conseguir donde acampar"
+        },
+        {
+          "start": 11.29,
+          "end": 13.64,
+          "text": "Ese es el dilema"
+        },
+        {
+          "start": 13.64,
+          "end": 19.65,
+          "text": "Es jueves tanto así que todo mundo está en la calle posiblemente"
+        },
+        {
+          "start": 19.65,
+          "end": 24.93,
+          "text": "Así que no tengo esperanza de que haya campos"
+        },
+        {
+          "start": 24.93,
+          "end": 29.93,
+          "text": "Pero tal vez por ser moto y ser dos personas logremos encontrar un lugar"
+        },
+        {
+          "start": 29.93,
+          "end": 31.93,
+          "text": "O al menos espero"
+        },
+        {
+          "start": 31.93,
+          "end": 49.45,
+          "text": "Hay dos zonas de camping"
+        },
+        {
+          "start": 49.45,
+          "end": 54.41,
+          "text": "está allá, esa está al aire libre y la otra está allá, pero está cerrada, vamos a ver si en la"
+        },
+        {
+          "start": 54.41,
+          "end": 134.91,
+          "text": "cerrada hay campo, porque es más seguro para dejarnos la moto y salir, muy liado esta barra,"
+        },
+        {
+          "start": 134.91,
+          "end": 167.4,
+          "text": "pero se ve que está lleno, tal vez por ser moto, ya vengo, voy a hablar con el señor,"
+        },
+        {
+          "start": 167.4,
+          "end": 195.22,
+          "text": "bueno su amigo, que tal, como está, yo voy a hacer una consulta, si es pura casualidad, nos venimos de moto, somos dos,"
+        },
+        {
+          "start": 195.22,
+          "end": 196.22,
+          "text": "espacio no"
+        },
+        {
+          "start": 196.22,
+          "end": 197.22,
+          "text": "espacio no"
+        },
+        {
+          "start": 197.22,
+          "end": 215.05,
+          "text": "no es cholo?"
+        },
+        {
+          "start": 215.05,
+          "end": 216.21,
+          "text": "no"
+        },
+        {
+          "start": 216.21,
+          "end": 234.94,
+          "text": "y madre tal vez aquel de allá y si no vamos a quedarse conmigo en una playa botados"
+        },
+        {
+          "start": 234.94,
+          "end": 238.98,
+          "text": "ah?"
+        },
+        {
+          "start": 238.98,
+          "end": 239.98,
+          "text": "no me acuerdo si por aqui se puede pasar"
+        },
+        {
+          "start": 239.98,
+          "end": 240.98,
+          "text": "pero si"
+        },
+        {
+          "start": 240.98,
+          "end": 362.11,
+          "text": "Gustavo que tal?"
+        },
+        {
+          "start": 362.11,
+          "end": 363.3,
+          "text": "por ahi va madre"
+        },
+        {
+          "start": 363.3,
+          "end": 366.62,
+          "text": "vamos a consulta aca para darte el espacio"
+        },
+        {
+          "start": 366.62,
+          "end": 368.87,
+          "text": "acampar"
+        },
+        {
+          "start": 368.87,
+          "end": 389.7,
+          "text": "ir a San Marcos de Tarrazu"
+        },
+        {
+          "start": 395.18,
+          "end": 398.3,
+          "text": "no no es que nosotros veníamos"
+        },
+        {
+          "start": 398.3,
+          "end": 400.3,
+          "text": "salimos a hacer ruta veníamos por"
+        },
+        {
+          "start": 400.3,
+          "end": 405.75,
+          "text": "por puriscada, vendíamos dando vueltas digamos, pero no igual la calle normal está bonita"
+        },
+        {
+          "start": 405.75,
+          "end": 411.68,
+          "text": "sea por porrito o sea por a salir a que pues, están bonitas"
+        },
+        {
+          "start": 411.68,
+          "end": 417.05,
+          "text": "hay un chate que se llama la choza de alcides"
+        },
+        {
+          "start": 417.05,
+          "end": 423.12,
+          "text": "la que igual uno coge de aquí para allá"
+        },
+        {
+          "start": 429.59,
+          "end": 436.68,
+          "text": "no ni idea, pero posiblemente sea choza de alcides, no ni idea"
+        },
+        {
+          "start": 436.68,
+          "end": 440.44,
+          "text": "pero si, por esos lados es conocido ahora, esos lados de Acosta, seguro si"
+        },
+        {
+          "start": 441.82,
+          "end": 443.32,
+          "text": "y nosotros somos de San Marcos"
+        },
+        {
+          "start": 444.79,
+          "end": 445.79,
+          "text": "pues Cantago no"
+        },
+        {
+          "start": 445.79,
+          "end": 446.29,
+          "text": "ah?"
+        },
+        {
+          "start": 446.29,
+          "end": 447.36,
+          "text": "Cantago?"
+        },
+        {
+          "start": 447.36,
+          "end": 448.62,
+          "text": "San Marcos de Tarazú"
+        },
+        {
+          "start": 448.62,
+          "end": 450.3,
+          "text": "y eso pertenece a San Jose"
+        },
+        {
+          "start": 450.78,
+          "end": 451.78,
+          "text": "si"
+        },
+        {
+          "start": 452.0,
+          "end": 453.5,
+          "text": "pero si queda mas allá"
+        },
+        {
+          "start": 454.58,
+          "end": 458.18,
+          "text": "de Acosta es como una hora todavía, si no es mas hora y media"
+        },
+        {
+          "start": 458.18,
+          "end": 462.88,
+          "text": "no les quedo mal"
+        },
+        {
+          "start": 463.29,
+          "end": 464.29,
+          "text": "no les queda mal"
+        },
+        {
+          "start": 465.13,
+          "end": 468.43,
+          "text": "y eso se puede así como un campillo, no ahora si, como podemos formar las tiendas"
+        },
+        {
+          "start": 469.22,
+          "end": 472.34,
+          "text": "no, no, es que el problema no es el espacio, es el agua"
+        },
+        {
+          "start": 472.34,
+          "end": 473.14,
+          "text": "el agua"
+        },
+        {
+          "start": 473.18,
+          "end": 478.51,
+          "text": "un poco eh, ya se falta el agua"
+        },
+        {
+          "start": 478.51,
+          "end": 482.46,
+          "text": "si si entiendo"
+        },
+        {
+          "start": 482.46,
+          "end": 484.46,
+          "text": "dais si, esta bien, nada que hacer"
+        },
+        {
+          "start": 487.6,
+          "end": 489.6,
+          "text": "listo ma, prueba ya"
+        },
+        {
+          "start": 489.6,
+          "end": 491.66,
+          "text": "gracias ma"
+        },
+        {
+          "start": 491.66,
+          "end": 493.66,
+          "text": "que hacen?"
+        },
+        {
+          "start": 493.66,
+          "end": 495.66,
+          "text": "no, aqui ya esta difícil"
+        },
+        {
+          "start": 497.66,
+          "end": 499.7,
+          "text": "y aqui adonde mas ma?"
+        },
+        {
+          "start": 499.7,
+          "end": 502.72,
+          "text": "no tenemos ruta"
+        },
+        {
+          "start": 502.72,
+          "end": 506.86,
+          "text": "no tenemos ruta"
+        },
+        {
+          "start": 506.86,
+          "end": 525.17,
+          "text": "Si, si, si, ya seria de volvernos, si mas esta llena esta hora la verdad, si no, sale ahi a la playa y no sabe que hacemos"
+        },
+        {
+          "start": 525.17,
+          "end": 661.68,
+          "text": "Que pichazo de gente ma, que pichazo de gente, si bebuco va a estar igual de gente tambien, ya ma, pero ahi no es una de camping, miren que estan llenos estos, ahora aquellos ma, rios ahi por alla"
+        },
+        {
+          "start": 661.68,
+          "end": 671.54,
+          "text": "de esterillos este, a centro si, del centro al este si se cruza, pero de aqui a centro no se cruza"
+        },
+        {
+          "start": 673.65,
+          "end": 677.65,
+          "text": "es que por eso estan divididos, hay un estero donde esta uno de ellos en el centro"
+        },
+        {
+          "start": 677.65,
+          "end": 681.65,
+          "text": "que los divide los tres, es la misma playa pero esta dividido por dos esteros"
+        },
+        {
+          "start": 681.65,
+          "end": 700.62,
+          "text": "de hecho esa misma playa es la misma que esta de Jucco, voy a ver Jucco allá, vamos a verlo"
+        },
+        {
+          "start": 700.62,
+          "end": 706.92,
+          "text": "la prensa es dos veces, la probito esta vez"
+        },
+        {
+          "start": 706.92,
+          "end": 714.12,
+          "text": "nada mas que si que aqui aque estos son, nada mas ya ahora"
+        }
+      ],
+      "speech_density": 0.96,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX013010.MP4": {
+      "name": "GX013010.MP4",
+      "duration": 40.97,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 220.3,
+      "creation_time": "2023-04-06T14:51:34.000000Z",
+      "rotation_180": true,
+      "gps_pts": 729,
+      "first_gps": {
+        "lat": 9.5298245,
+        "lon": -84.4996241,
+        "elev": 24.344,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.0,
+          "end": 8.83,
+          "text": "A ver a que vuelto, me fuimos a dar pero estuvo chévere, es mi esposa, el que paso la ruta"
+        },
+        {
+          "start": 8.83,
+          "end": 14.43,
+          "text": "Me quedo yendo allá, me quedo yendo a la rex y ahí está"
+        },
+        {
+          "start": 14.43,
+          "end": 16.46,
+          "text": "Ustedes donde andan pegando turno?"
+        },
+        {
+          "start": 16.46,
+          "end": 20.94,
+          "text": "Andamos en Esterillo, a ver si hay campo, pero ahora está así de gente"
+        },
+        {
+          "start": 20.94,
+          "end": 23.01,
+          "text": "A ver como está esto aquí"
+        },
+        {
+          "start": 23.01,
+          "end": 27.49,
+          "text": "Sí, vamos para Melantónio"
+        },
+        {
+          "start": 27.49,
+          "end": 28.69,
+          "text": "Hasta cuándo?"
+        },
+        {
+          "start": 28.69,
+          "end": 30.69,
+          "text": "Mañana"
+        },
+        {
+          "start": 30.69,
+          "end": 32.69,
+          "text": "mira este lo hiciste vos?"
+        },
+        {
+          "start": 32.69,
+          "end": 34.69,
+          "text": "si wey"
+        },
+        {
+          "start": 34.69,
+          "end": 36.69,
+          "text": "esta aguantado"
+        }
+      ],
+      "speech_density": 0.9,
+      "quotes": [],
+      "type": "normal",
+      "score": 23
+    },
+    "GX013011.MP4": {
+      "name": "GX013011.MP4",
+      "duration": 9.81,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 47.8,
+      "creation_time": "2023-04-06T15:31:16.000000Z",
+      "rotation_180": false,
+      "gps_pts": 177,
+      "first_gps": {
+        "lat": 9.5185584,
+        "lon": -84.4360273,
+        "elev": 30.646,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.0,
+          "end": 9.78,
+          "text": "¡Gracias por ver el vídeo!"
+        }
+      ],
+      "speech_density": 1.0,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 7
+    },
+    "GX013012.MP4": {
+      "name": "GX013012.MP4",
+      "duration": 532.53,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 2855.0,
+      "creation_time": "2023-04-06T15:50:10.000000Z",
+      "rotation_180": true,
+      "gps_pts": 9335,
+      "first_gps": {
+        "lat": 9.516655,
+        "lon": -84.2331433,
+        "elev": 24.661,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.0,
+          "end": 8.37,
+          "text": "Bueno, luego de la descampada, nos vamos, los ingresos fue que estaba lloviendo, salimos"
+        },
+        {
+          "start": 10.5,
+          "end": 15.5,
+          "text": "No, los ingresos es que estaba lloviendo, paró de llover, salimos y empezó a llover otra vez, tenemos que volver a parar"
+        }
+      ],
+      "speech_density": 0.03,
+      "quotes": [],
+      "type": "long_take",
+      "score": 14
+    },
+    "GX013013.MP4": {
+      "name": "GX013013.MP4",
+      "duration": 27.56,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 145.4,
+      "creation_time": "2023-04-06T16:00:27.000000Z",
+      "rotation_180": true,
+      "gps_pts": 497,
+      "first_gps": {
+        "lat": 9.4422767,
+        "lon": -84.1652073,
+        "elev": 22.624,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 5
+    },
+    "GX013014.MP4": {
+      "name": "GX013014.MP4",
+      "duration": 380.05,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 2037.7,
+      "creation_time": "2023-04-06T16:11:49.000000Z",
+      "rotation_180": true,
+      "gps_pts": 6883,
+      "first_gps": {
+        "lat": 9.4302048,
+        "lon": -84.1652353,
+        "elev": 23.172,
+        "time": "2015-10-18T00:00:00.219000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 5.97,
+          "end": 8.48,
+          "text": "llegando a Manuel Antonio"
+        },
+        {
+          "start": 8.48,
+          "end": 11.7,
+          "text": "4 de la tarde"
+        },
+        {
+          "start": 11.7,
+          "end": 13.76,
+          "text": "en realidad estamos en el mismo"
+        },
+        {
+          "start": 13.76,
+          "end": 15.76,
+          "text": "lo extraño es que estamos en el mismo lugar"
+        },
+        {
+          "start": 15.76,
+          "end": 17.89,
+          "text": "andamos de allá para acá"
+        },
+        {
+          "start": 17.89,
+          "end": 19.89,
+          "text": "y aquí estamos"
+        },
+        {
+          "start": 19.89,
+          "end": 298.78,
+          "text": "había un campillo pero"
+        },
+        {
+          "start": 298.78,
+          "end": 301.36,
+          "text": "quedamos de achantarla"
+        },
+        {
+          "start": 301.36,
+          "end": 304.93,
+          "text": "y creo que detrás había un campo"
+        },
+        {
+          "start": 304.93,
+          "end": 317.49,
+          "text": "pero que no había donde sentarse"
+        },
+        {
+          "start": 317.49,
+          "end": 320.93,
+          "text": "aquí no hay donde meter las motos"
+        },
+        {
+          "start": 320.93,
+          "end": 363.47,
+          "text": "yo creo que había un campo"
+        },
+        {
+          "start": 363.47,
+          "end": 376.74,
+          "text": "la moto tiene calor"
+        },
+        {
+          "start": 376.74,
+          "end": 378.8,
+          "text": "esto es mental"
+        }
+      ],
+      "speech_density": 0.98,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX013015.MP4": {
+      "name": "GX013015.MP4",
+      "duration": 22.66,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 120.1,
+      "creation_time": "2023-04-06T17:26:12.000000Z",
+      "rotation_180": true,
+      "gps_pts": 410,
+      "first_gps": {
+        "lat": 9.478445,
+        "lon": -84.1079343,
+        "elev": 84.153,
+        "time": "2023-04-06T23:23:30.519000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 5
+    },
+    "GX013016.MP4": {
+      "name": "GX013016.MP4",
+      "duration": 813.82,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3818.1,
+      "creation_time": "2023-04-06T17:29:40.000000Z",
+      "rotation_180": true,
+      "gps_pts": 14738,
+      "first_gps": {
+        "lat": 9.4810601,
+        "lon": -84.1111008,
+        "elev": 85.989,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 23.47,
+          "end": 26.91,
+          "text": "no estaba, no estaba, no estaba"
+        },
+        {
+          "start": 26.91,
+          "end": 32.34,
+          "text": "y no se ve sucio"
+        },
+        {
+          "start": 32.34,
+          "end": 47.87,
+          "text": "si, si"
+        },
+        {
+          "start": 47.87,
+          "end": 51.6,
+          "text": "no me llevo la huelta"
+        },
+        {
+          "start": 65.62,
+          "end": 121.25,
+          "text": "aquí lo ando"
+        },
+        {
+          "start": 121.25,
+          "end": 123.6,
+          "text": "voy a intentar no mojar las botas"
+        },
+        {
+          "start": 123.6,
+          "end": 125.6,
+          "text": "que dura una semana secándose"
+        },
+        {
+          "start": 125.6,
+          "end": 156.85,
+          "text": "estoy igual"
+        },
+        {
+          "start": 156.85,
+          "end": 396.16,
+          "text": "y esa era la mas bajita de todas"
+        },
+        {
+          "start": 396.16,
+          "end": 400.62,
+          "text": "que embarcada"
+        },
+        {
+          "start": 400.62,
+          "end": 532.7,
+          "text": "vas a pasar mojado toda la noche"
+        },
+        {
+          "start": 532.7,
+          "end": 534.7,
+          "text": "quien es el que andara aca arriba?"
+        },
+        {
+          "start": 534.7,
+          "end": 537.41,
+          "text": "ah?"
+        },
+        {
+          "start": 537.41,
+          "end": 540.69,
+          "text": "donde esta?"
+        },
+        {
+          "start": 540.69,
+          "end": 543.23,
+          "text": "A ver, venga!"
+        },
+        {
+          "start": 543.23,
+          "end": 554.12,
+          "text": "Nos vemos ahí"
+        },
+        {
+          "start": 554.12,
+          "end": 556.12,
+          "text": "Sí, me encanta, a ver aquí"
+        },
+        {
+          "start": 556.12,
+          "end": 558.12,
+          "text": "Yo hasta que estay con el brazo cansado, este..."
+        },
+        {
+          "start": 558.12,
+          "end": 560.44,
+          "text": "No tengo la luz"
+        },
+        {
+          "start": 560.44,
+          "end": 562.44,
+          "text": "No, no tenemos luz"
+        },
+        {
+          "start": 562.44,
+          "end": 563.44,
+          "text": "Pero es de..."
+        },
+        {
+          "start": 563.44,
+          "end": 564.47,
+          "text": "¿Es el Brad?"
+        },
+        {
+          "start": 564.47,
+          "end": 565.76,
+          "text": "Sí"
+        },
+        {
+          "start": 565.76,
+          "end": 566.76,
+          "text": "Sí"
+        },
+        {
+          "start": 566.76,
+          "end": 569.76,
+          "text": "Hasta que estay con el brazo cansado de ese..."
+        },
+        {
+          "start": 569.76,
+          "end": 575.92,
+          "text": "De ese críleo de rosa"
+        },
+        {
+          "start": 575.92,
+          "end": 578.05,
+          "text": "No se que hay nada"
+        }
+      ],
+      "speech_density": 0.66,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX013017.MP4": {
+      "name": "GX013017.MP4",
+      "duration": 249.08,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 1318.3,
+      "creation_time": "2023-04-06T17:56:15.000000Z",
+      "rotation_180": true,
+      "gps_pts": 4505,
+      "first_gps": {
+        "lat": 9.5011906,
+        "lon": -84.1075726,
+        "elev": 47.532,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.85,
+          "end": 4.85,
+          "text": "antes de que la machasca y que va a agarrar"
+        },
+        {
+          "start": 4.85,
+          "end": 17.54,
+          "text": "esta pasadas por ahi? por aqui?"
+        },
+        {
+          "start": 17.54,
+          "end": 38.24,
+          "text": "casi que por aqui? ahi es verdad?"
+        },
+        {
+          "start": 38.24,
+          "end": 239.18,
+          "text": "ahi hay unas piedras ahi"
+        },
+        {
+          "start": 243.54,
+          "end": 244.76,
+          "text": "todo bien?"
+        },
+        {
+          "start": 244.76,
+          "end": 245.76,
+          "text": "todo bien"
+        }
+      ],
+      "speech_density": 0.97,
+      "quotes": [],
+      "type": "long_take",
+      "score": 22
+    },
+    "GX013018.MP4": {
+      "name": "GX013018.MP4",
+      "duration": 14.38,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 75.9,
+      "creation_time": "2023-04-07T10:10:01.000000Z",
+      "rotation_180": true,
+      "gps_pts": 262,
+      "first_gps": {
+        "lat": 9.4999511,
+        "lon": -84.1043969,
+        "elev": 51.993,
+        "time": "2015-10-18T00:00:00.219000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 6.93,
+          "end": 8.93,
+          "text": "Bueno, aquí no más que contenidos de huevo."
+        },
+        {
+          "start": 8.93,
+          "end": 14.86,
+          "text": "¡Kurajima!"
+        }
+      ],
+      "speech_density": 0.55,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 9
+    },
+    "GX013019.MP4": {
+      "name": "GX013019.MP4",
+      "duration": 710.72,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3815.1,
+      "creation_time": "2023-04-07T10:13:55.000000Z",
+      "rotation_180": true,
+      "gps_pts": 12748,
+      "first_gps": {
+        "lat": 9.4999511,
+        "lon": -84.1043969,
+        "elev": 51.993,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.58,
+          "end": 176.93,
+          "text": "ahi"
+        },
+        {
+          "start": 176.93,
+          "end": 179.95,
+          "text": "llegamos allá en la tarde, casi en la noche"
+        },
+        {
+          "start": 179.95,
+          "end": 187.46,
+          "text": "si, si, si"
+        },
+        {
+          "start": 187.46,
+          "end": 189.46,
+          "text": "ayer salimos tempranos"
+        },
+        {
+          "start": 189.46,
+          "end": 191.52,
+          "text": "que andamos dando vueltas largas"
+        },
+        {
+          "start": 191.52,
+          "end": 193.52,
+          "text": "pero en eso llegamos aquí"
+        },
+        {
+          "start": 193.52,
+          "end": 198.94,
+          "text": "yo llegue con machillo pero hoy nos perdimos"
+        },
+        {
+          "start": 198.94,
+          "end": 200.94,
+          "text": "barbie"
+        },
+        {
+          "start": 200.94,
+          "end": 202.94,
+          "text": "por ahi amanecimos"
+        },
+        {
+          "start": 207.58,
+          "end": 210.32,
+          "text": "si, si nos llevamos para arriba ya"
+        },
+        {
+          "start": 210.32,
+          "end": 212.67,
+          "text": "esta oscuro el dia"
+        },
+        {
+          "start": 212.67,
+          "end": 214.67,
+          "text": "hoy abrio esta lluvia"
+        },
+        {
+          "start": 214.67,
+          "end": 216.67,
+          "text": "hoy abrio esta lluvia?"
+        },
+        {
+          "start": 216.67,
+          "end": 218.67,
+          "text": "la mañana esta lluvia"
+        },
+        {
+          "start": 218.67,
+          "end": 220.67,
+          "text": "yo con ganas de subir"
+        },
+        {
+          "start": 220.67,
+          "end": 222.67,
+          "text": "para volver a bajar por el carro"
+        },
+        {
+          "start": 222.67,
+          "end": 224.67,
+          "text": "y llego de subir abrio"
+        },
+        {
+          "start": 224.67,
+          "end": 226.67,
+          "text": "yo llego de lado de la pereza"
+        },
+        {
+          "start": 226.67,
+          "end": 228.96,
+          "text": "ah esta lluvia esta lluvia"
+        },
+        {
+          "start": 228.96,
+          "end": 230.96,
+          "text": "esta lluvia"
+        },
+        {
+          "start": 230.96,
+          "end": 232.96,
+          "text": "esta lluvia"
+        },
+        {
+          "start": 232.96,
+          "end": 235.28,
+          "text": "esta lluvia"
+        },
+        {
+          "start": 235.28,
+          "end": 238.27,
+          "text": "esta lluvia"
+        },
+        {
+          "start": 238.27,
+          "end": 243.59,
+          "text": "Por la noche también es un empkedito"
+        },
+        {
+          "start": 243.97,
+          "end": 245.97,
+          "text": "Y por fin me salvo"
+        },
+        {
+          "start": 245.97,
+          "end": 247.29,
+          "text": "¿Tu Marvin?"
+        },
+        {
+          "start": 247.29,
+          "end": 248.9,
+          "text": "¿Oye?"
+        },
+        {
+          "start": 248.9,
+          "end": 255.98,
+          "text": "Ahí estaba aquella gente"
+        },
+        {
+          "start": 255.98,
+          "end": 256.92,
+          "text": "¿No, no es?"
+        },
+        {
+          "start": 256.92,
+          "end": 257.76,
+          "text": "¿Quién es?"
+        },
+        {
+          "start": 257.76,
+          "end": 260.49,
+          "text": "La madre que pasó"
+        },
+        {
+          "start": 260.49,
+          "end": 262.49,
+          "text": "Ah sí, ahí está"
+        },
+        {
+          "start": 262.49,
+          "end": 263.41,
+          "text": "La madre"
+        },
+        {
+          "start": 263.41,
+          "end": 264.35,
+          "text": "Sí"
+        },
+        {
+          "start": 264.35,
+          "end": 266.35,
+          "text": "Que el flow del Oro en Maripal"
+        },
+        {
+          "start": 267.15,
+          "end": 268.39,
+          "text": "Esta loco está"
+        },
+        {
+          "start": 268.39,
+          "end": 270.05,
+          "text": "Nos fuimos"
+        },
+        {
+          "start": 272.31,
+          "end": 276.78,
+          "text": "Bueno, hasta luego"
+        },
+        {
+          "start": 276.78,
+          "end": 279.22,
+          "text": "Ay, ya no llego"
+        },
+        {
+          "start": 279.98,
+          "end": 328.71,
+          "text": "hasta luego gente, un vacanza y esta feo"
+        }
+      ],
+      "speech_density": 0.45,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX013020.MP4": {
+      "name": "GX013020.MP4",
+      "duration": 709.72,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3815.3,
+      "creation_time": "2023-04-07T10:37:25.000000Z",
+      "rotation_180": false,
+      "gps_pts": 12832,
+      "first_gps": {
+        "lat": 9.5421642,
+        "lon": -84.0862337,
+        "elev": 642.353,
+        "time": "2015-10-18T00:00:00.219000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 642.74,
+          "end": 681.15,
+          "text": "Clima allá abajo"
+        }
+      ],
+      "speech_density": 0.05,
+      "quotes": [],
+      "type": "long_take",
+      "score": 12
+    },
+    "GX013021.MP4": {
+      "name": "GX013021.MP4",
+      "duration": 11.24,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 31.7,
+      "creation_time": "2023-04-07T11:29:39.000000Z",
+      "rotation_180": false,
+      "gps_pts": 203,
+      "first_gps": {
+        "lat": 9.6259551,
+        "lon": -84.0514807,
+        "elev": 1577.535,
+        "time": "2015-10-18T00:00:00.164000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 1.2,
+          "end": 7.69,
+          "text": "Bueno gente 300 kilómetros y ya en casa pura vida"
+        }
+      ],
+      "speech_density": 0.58,
+      "quotes": [
+        {
+          "start": 1.2,
+          "end": 7.69,
+          "text": "Bueno gente 300 kilómetros y ya en casa pura vida"
+        }
+      ],
+      "type": "short_filler",
+      "score": 17
+    },
+    "GX013022.MP4": {
+      "name": "GX013022.MP4",
+      "duration": 3.5,
+      "width": 2704,
+      "height": 1520,
+      "fps": 59.94,
+      "size_mb": 17.6,
+      "creation_time": "2023-04-11T08:25:40.000000Z",
+      "rotation_180": false,
+      "gps_pts": 0,
+      "first_gps": null,
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 0
+    },
+    "GX013023.MP4": {
+      "name": "GX013023.MP4",
+      "duration": 5.26,
+      "width": 2704,
+      "height": 1520,
+      "fps": 59.94,
+      "size_mb": 28.1,
+      "creation_time": "2023-04-11T08:26:35.000000Z",
+      "rotation_180": false,
+      "gps_pts": 0,
+      "first_gps": null,
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "short_filler",
+      "score": 0
+    },
+    "GX022997.MP4": {
+      "name": "GX022997.MP4",
+      "duration": 175.34,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 938.8,
+      "creation_time": "2023-04-06T11:27:59.000000Z",
+      "rotation_180": true,
+      "gps_pts": 3182,
+      "first_gps": {
+        "lat": 9.7321437,
+        "lon": -84.3501835,
+        "elev": 573.01,
+        "time": "2023-04-06T17:37:10.419000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 39.63,
+          "end": 40.63,
+          "text": "nada paso, nada paso"
+        },
+        {
+          "start": 41.73,
+          "end": 42.87,
+          "text": "no no no, no no"
+        },
+        {
+          "start": 42.87,
+          "end": 48.66,
+          "text": "si quedó de pie"
+        },
+        {
+          "start": 50.08,
+          "end": 64.41,
+          "text": "hay ma"
+        },
+        {
+          "start": 64.75,
+          "end": 66.78,
+          "text": "que?"
+        },
+        {
+          "start": 66.78,
+          "end": 67.78,
+          "text": "ahi carajo si?"
+        },
+        {
+          "start": 67.78,
+          "end": 69.04,
+          "text": "y me vine ahi?"
+        },
+        {
+          "start": 69.04,
+          "end": 70.04,
+          "text": "la botar por fuera?"
+        },
+        {
+          "start": 70.04,
+          "end": 71.04,
+          "text": "y la puse avait?"
+        },
+        {
+          "start": 71.04,
+          "end": 72.36,
+          "text": "no ahi me espiche"
+        },
+        {
+          "start": 72.36,
+          "end": 73.36,
+          "text": "es verdad."
+        },
+        {
+          "start": 73.76,
+          "end": 74.88,
+          "text": "no te golpea nada"
+        },
+        {
+          "start": 74.88,
+          "end": 75.64,
+          "text": "no, no"
+        },
+        {
+          "start": 75.64,
+          "end": 78.04,
+          "text": "no digo que quedo de pie"
+        },
+        {
+          "start": 78.04,
+          "end": 79.04,
+          "text": "ay no no"
+        },
+        {
+          "start": 79.04,
+          "end": 83.4,
+          "text": "Jason"
+        },
+        {
+          "start": 83.4,
+          "end": 84.4,
+          "text": "desg ruthless"
+        },
+        {
+          "start": 84.4,
+          "end": 85.4,
+          "text": "según la vez te toca piso"
+        },
+        {
+          "start": 85.68,
+          "end": 89.95,
+          "text": "hijo de puta"
+        },
+        {
+          "start": 89.95,
+          "end": 91.11,
+          "text": "esta mas ingracia ma"
+        },
+        {
+          "start": 91.11,
+          "end": 91.97,
+          "text": "ay ma"
+        },
+        {
+          "start": 91.97,
+          "end": 92.97,
+          "text": "nos donde venimos?"
+        },
+        {
+          "start": 92.97,
+          "end": 96.5,
+          "text": "venimos de este lado dos?"
+        },
+        {
+          "start": 96.5,
+          "end": 97.94,
+          "text": "estoy cansado para sacarla así"
+        },
+        {
+          "start": 97.94,
+          "end": 102.24,
+          "text": "si es ayer"
+        },
+        {
+          "start": 102.24,
+          "end": 104.5,
+          "text": "y marcha mucho"
+        },
+        {
+          "start": 104.5,
+          "end": 108.29,
+          "text": "no se ni si se marcha no"
+        },
+        {
+          "start": 108.29,
+          "end": 119.54,
+          "text": "ah? si"
+        },
+        {
+          "start": 119.54,
+          "end": 124.83,
+          "text": "ahi si"
+        },
+        {
+          "start": 124.83,
+          "end": 126.86,
+          "text": "para no espicharme"
+        },
+        {
+          "start": 126.86,
+          "end": 129.66,
+          "text": "ahi"
+        },
+        {
+          "start": 129.66,
+          "end": 133.36,
+          "text": "le voy a poner la despejuma"
+        },
+        {
+          "start": 133.36,
+          "end": 137.57,
+          "text": "hay que soltarle"
+        },
+        {
+          "start": 137.57,
+          "end": 139.82,
+          "text": "a meterlo"
+        },
+        {
+          "start": 139.82,
+          "end": 144.35,
+          "text": "ahi"
+        },
+        {
+          "start": 144.35,
+          "end": 146.86,
+          "text": "amai"
+        },
+        {
+          "start": 146.86,
+          "end": 176.1,
+          "text": "ahi"
+        }
+      ],
+      "speech_density": 0.76,
+      "quotes": [],
+      "type": "normal",
+      "score": 23
+    },
+    "GX023000.MP4": {
+      "name": "GX023000.MP4",
+      "duration": 149.28,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 803.3,
+      "creation_time": "2023-04-06T12:08:22.000000Z",
+      "rotation_180": true,
+      "gps_pts": 2697,
+      "first_gps": {
+        "lat": 9.7051757,
+        "lon": -84.3531309,
+        "elev": 647.909,
+        "time": "2023-04-06T18:17:34.819000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "normal",
+      "score": 7
+    },
+    "GX023009.MP4": {
+      "name": "GX023009.MP4",
+      "duration": 184.85,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 991.3,
+      "creation_time": "2023-04-06T14:27:48.000000Z",
+      "rotation_180": false,
+      "gps_pts": 3184,
+      "first_gps": {
+        "lat": 9.5278362,
+        "lon": -84.499305,
+        "elev": 32.363,
+        "time": "2023-04-06T20:37:03.125000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 6.06,
+          "end": 8.06,
+          "text": "Quedemos, ¿no es?"
+        },
+        {
+          "start": 8.06,
+          "end": 9.06,
+          "text": "¿A ver?"
+        },
+        {
+          "start": 9.06,
+          "end": 17.33,
+          "text": "Cercazo de gente, ¿no es?"
+        },
+        {
+          "start": 17.33,
+          "end": 24.7,
+          "text": "Está lleno, ¿verdad?"
+        },
+        {
+          "start": 24.7,
+          "end": 60.65,
+          "text": "Quisieron un taxi."
+        },
+        {
+          "start": 60.65,
+          "end": 61.65,
+          "text": "Quisieron un taxi antes."
+        },
+        {
+          "start": 61.65,
+          "end": 77.62,
+          "text": "Quisieron."
+        },
+        {
+          "start": 77.62,
+          "end": 78.62,
+          "text": "De ida de volvernos."
+        },
+        {
+          "start": 78.62,
+          "end": 79.88,
+          "text": "De ida de volvernos."
+        },
+        {
+          "start": 79.88,
+          "end": 93.97,
+          "text": "Todo el pachón de las papas."
+        },
+        {
+          "start": 93.97,
+          "end": 94.97,
+          "text": "Todo el pachón de las papas."
+        },
+        {
+          "start": 94.97,
+          "end": 101.32,
+          "text": "Todo el pachón de las papas."
+        },
+        {
+          "start": 101.32,
+          "end": 105.3,
+          "text": "Pam pam pam."
+        },
+        {
+          "start": 105.3,
+          "end": 106.3,
+          "text": "¿Qué da eso?"
+        },
+        {
+          "start": 106.3,
+          "end": 110.18,
+          "text": "Dos y cuarenta."
+        },
+        {
+          "start": 110.18,
+          "end": 112.04,
+          "text": "Al otro lado es yo."
+        },
+        {
+          "start": 112.04,
+          "end": 114.04,
+          "text": "¿Te has dado cuenta?"
+        }
+      ],
+      "speech_density": 0.58,
+      "quotes": [],
+      "type": "long_take",
+      "score": 26
+    },
+    "GX023016.MP4": {
+      "name": "GX023016.MP4",
+      "duration": 751.15,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 2683.6,
+      "creation_time": "2023-04-06T17:29:40.000000Z",
+      "rotation_180": true,
+      "gps_pts": 13633,
+      "first_gps": {
+        "lat": 9.5012326,
+        "lon": -84.1075329,
+        "elev": 58.564,
+        "time": "2023-04-06T23:40:34.234000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "long_take",
+      "score": 10
+    },
+    "GX023019.MP4": {
+      "name": "GX023019.MP4",
+      "duration": 692.96,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3725.4,
+      "creation_time": "2023-04-07T10:13:55.000000Z",
+      "rotation_180": false,
+      "gps_pts": 12564,
+      "first_gps": {
+        "lat": 9.5110433,
+        "lon": -84.0930817,
+        "elev": 75.624,
+        "time": "2023-04-07T16:23:02.454000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "long_take",
+      "score": 10
+    },
+    "GX023020.MP4": {
+      "name": "GX023020.MP4",
+      "duration": 713.71,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3815.9,
+      "creation_time": "2023-04-07T10:37:25.000000Z",
+      "rotation_180": true,
+      "gps_pts": 12853,
+      "first_gps": {
+        "lat": 9.5768284,
+        "lon": -84.0731368,
+        "elev": 1340.693,
+        "time": "2023-04-07T16:46:32.050000Z"
+      },
+      "transcript_segments": [],
+      "speech_density": 0.0,
+      "quotes": [],
+      "type": "long_take",
+      "score": 10
+    },
+    "GX033020.MP4": {
+      "name": "GX033020.MP4",
+      "duration": 676.61,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "size_mb": 3625.1,
+      "creation_time": "2023-04-07T10:37:25.000000Z",
+      "rotation_180": true,
+      "gps_pts": 12178,
+      "first_gps": {
+        "lat": 9.6078834,
+        "lon": -84.0656829,
+        "elev": 1507.056,
+        "time": "2023-04-07T16:58:25.730000Z"
+      },
+      "transcript_segments": [
+        {
+          "start": 0.43,
+          "end": 1.43,
+          "text": "¿De bonito?"
+        },
+        {
+          "start": 1.43,
+          "end": 2.43,
+          "text": "Chete."
+        },
+        {
+          "start": 2.43,
+          "end": 12.94,
+          "text": "Sí, sí."
+        },
+        {
+          "start": 12.94,
+          "end": 14.94,
+          "text": "Y quiero que sea complicado buscar campo."
+        },
+        {
+          "start": 14.94,
+          "end": 17.1,
+          "text": "Viera cómo está lleno eso."
+        },
+        {
+          "start": 17.1,
+          "end": 26.97,
+          "text": "Viera cómo está gente eso."
+        },
+        {
+          "start": 26.97,
+          "end": 27.97,
+          "text": "¿No les llena mucho?"
+        },
+        {
+          "start": 27.97,
+          "end": 29.42,
+          "text": "No."
+        },
+        {
+          "start": 29.42,
+          "end": 30.42,
+          "text": "Ayer sí."
+        },
+        {
+          "start": 30.42,
+          "end": 31.42,
+          "text": "Ayer como cinco veces nos llenó."
+        },
+        {
+          "start": 31.42,
+          "end": 32.9,
+          "text": "Oh."
+        },
+        {
+          "start": 32.9,
+          "end": 36.06,
+          "text": "Pero nada más, ¿no?"
+        },
+        {
+          "start": 36.06,
+          "end": 38.06,
+          "text": "Me mandé mensaje, pero es que nunca se le entregó."
+        },
+        {
+          "start": 38.06,
+          "end": 39.06,
+          "text": "Yo acabo de escribirlo ahorita."
+        },
+        {
+          "start": 39.06,
+          "end": 40.06,
+          "text": "¿En serio?"
+        },
+        {
+          "start": 40.06,
+          "end": 41.06,
+          "text": "¿Tampoco se me entregó?"
+        },
+        {
+          "start": 41.06,
+          "end": 42.06,
+          "text": "No."
+        },
+        {
+          "start": 42.06,
+          "end": 43.06,
+          "text": "Sí."
+        },
+        {
+          "start": 44.66,
+          "end": 46.66,
+          "text": "No, sí, sí, pero está lleno."
+        },
+        {
+          "start": 46.66,
+          "end": 47.66,
+          "text": "Está muy lleno."
+        },
+        {
+          "start": 47.66,
+          "end": 48.66,
+          "text": "Quiero buscar gente."
+        },
+        {
+          "start": 48.66,
+          "end": 49.94,
+          "text": "Sí, está bien."
+        },
+        {
+          "start": 49.94,
+          "end": 53.02,
+          "text": "Imagínense que había gente, había gente, había gente..."
+        },
+        {
+          "start": 53.02,
+          "end": 56.3,
+          "text": "Ah, no, ahí hay gente que hemos instalado, por ejemplo."
+        },
+        {
+          "start": 56.3,
+          "end": 60.82,
+          "text": "Tío Freddy llegó ayer, instaló y dice que ahí le vuelven hasta el domingo de lunes."
+        },
+        {
+          "start": 60.82,
+          "end": 63.42,
+          "text": "Dices que lo les he peleado, porque no hacemos eso."
+        },
+        {
+          "start": 63.42,
+          "end": 64.54,
+          "text": "No tiene mucha barra, pues."
+        },
+        {
+          "start": 64.54,
+          "end": 65.74,
+          "text": "Y..."
+        },
+        {
+          "start": 65.74,
+          "end": 67.26,
+          "text": "Ahí ya es desde mañana."
+        },
+        {
+          "start": 67.26,
+          "end": 69.7,
+          "text": "¿Y cómo se llama?"
+        },
+        {
+          "start": 69.7,
+          "end": 72.02,
+          "text": "Y sí, ya seguimos toda la gente instalada."
+        },
+        {
+          "start": 72.02,
+          "end": 73.74,
+          "text": "Está ahí hasta aquí."
+        },
+        {
+          "start": 73.74,
+          "end": 75.22,
+          "text": "¿Qué tal?"
+        },
+        {
+          "start": 75.22,
+          "end": 76.22,
+          "text": "Muy bien."
+        },
+        {
+          "start": 76.22,
+          "end": 77.94,
+          "text": "Muy bien."
+        },
+        {
+          "start": 77.94,
+          "end": 81.94,
+          "text": "Hola, ¿qué tal?"
+        },
+        {
+          "start": 81.94,
+          "end": 84.13,
+          "text": "Muy mal, vengo a ver a tu tía."
+        },
+        {
+          "start": 84.13,
+          "end": 87.13,
+          "text": "Como no cuesta que en la red te todavía vienes a interrumpir,"
+        },
+        {
+          "start": 87.13,
+          "end": 88.13,
+          "text": "la ciudad está en peor."
+        },
+        {
+          "start": 88.13,
+          "end": 90.13,
+          "text": "No, ya terminaba de cantar, se la jugó."
+        },
+        {
+          "start": 90.13,
+          "end": 94.02,
+          "text": "Un poquito más antes y me interrumpió."
+        },
+        {
+          "start": 94.02,
+          "end": 95.02,
+          "text": "Hola, ¿qué tal?"
+        },
+        {
+          "start": 95.02,
+          "end": 96.02,
+          "text": "¿Qué tal?"
+        },
+        {
+          "start": 96.02,
+          "end": 97.02,
+          "text": "Ah, lo siento."
+        },
+        {
+          "start": 97.02,
+          "end": 99.14,
+          "text": "¿Qué tal?"
+        },
+        {
+          "start": 99.14,
+          "end": 100.14,
+          "text": "Ya está yo."
+        },
+        {
+          "start": 100.14,
+          "end": 103.14,
+          "text": "Muy aquí todos los días."
+        },
+        {
+          "start": 103.14,
+          "end": 104.14,
+          "text": "¿Cómo duermes?"
+        },
+        {
+          "start": 104.14,
+          "end": 105.14,
+          "text": "¿Vamos o viene?"
+        },
+        {
+          "start": 105.14,
+          "end": 106.14,
+          "text": "Vengo."
+        },
+        {
+          "start": 106.14,
+          "end": 107.14,
+          "text": "Ah, está bonito el camino."
+        },
+        {
+          "start": 107.14,
+          "end": 109.14,
+          "text": "No se huyó mucho, no."
+        },
+        {
+          "start": 109.14,
+          "end": 110.64,
+          "text": "No, no, está lindo."
+        },
+        {
+          "start": 110.64,
+          "end": 111.64,
+          "text": "¿De cuándo bajó ayer?"
+        },
+        {
+          "start": 111.64,
+          "end": 114.69,
+          "text": "Ayer, pero íbamos por otro lado,"
+        },
+        {
+          "start": 114.69,
+          "end": 116.69,
+          "text": "íbamos por aquí desde la costa, Puri,"
+        },
+        {
+          "start": 116.69,
+          "end": 118.69,
+          "text": "y llegamos aquí."
+        },
+        {
+          "start": 122.07,
+          "end": 123.57,
+          "text": "Bueno, nos vemos."
+        },
+        {
+          "start": 123.57,
+          "end": 124.57,
+          "text": "Pórtenle bien, chao."
+        },
+        {
+          "start": 124.57,
+          "end": 125.57,
+          "text": "Ay, no, qué pereza."
+        },
+        {
+          "start": 125.57,
+          "end": 126.57,
+          "text": "Chao."
+        },
+        {
+          "start": 126.57,
+          "end": 127.57,
+          "text": "¡Hola!"
+        },
+        {
+          "start": 129.57,
+          "end": 130.57,
+          "text": "¿Y por qué Jason?"
+        },
+        {
+          "start": 130.57,
+          "end": 131.57,
+          "text": "¡Qué bueno!"
+        },
+        {
+          "start": 131.57,
+          "end": 132.57,
+          "text": "¿Cómo estamos, Teo?"
+        },
+        {
+          "start": 132.57,
+          "end": 133.6,
+          "text": "Hola, ¿qué tal?"
+        },
+        {
+          "start": 133.6,
+          "end": 134.6,
+          "text": "¡Vamos, Teo!"
+        },
+        {
+          "start": 134.6,
+          "end": 136.1,
+          "text": "Se me perdió la familia."
+        },
+        {
+          "start": 136.1,
+          "end": 137.1,
+          "text": "Ah, no, ya está."
+        },
+        {
+          "start": 137.1,
+          "end": 138.1,
+          "text": "Están allá, papá."
+        },
+        {
+          "start": 138.1,
+          "end": 139.1,
+          "text": "Ya está."
+        },
+        {
+          "start": 139.1,
+          "end": 144.1,
+          "text": "¿Qué es que yo estaba pensando? Porque nosotros veníamos desde allá, del potrero."
+        },
+        {
+          "start": 144.1,
+          "end": 148.1,
+          "text": "Sí, yo ahorita venía poniendo el cuidado que creía que a ver, al rato nos topábamos."
+        },
+        {
+          "start": 148.1,
+          "end": 152.1,
+          "text": "Le iba a mandar una mensaje. No, se venga muy temprano porque nos interrumpen."
+        },
+        {
+          "start": 152.1,
+          "end": 154.55,
+          "text": "Pero nunca se le entregó."
+        },
+        {
+          "start": 155.55,
+          "end": 157.55,
+          "text": "¿Amanició lloviendo?"
+        },
+        {
+          "start": 157.55,
+          "end": 158.55,
+          "text": "Me contó."
+        },
+        {
+          "start": 158.55,
+          "end": 160.55,
+          "text": "¿Quién es mi hijita? ¿Amanició lloviendo? Y ayer llovió todo."
+        },
+        {
+          "start": 160.55,
+          "end": 162.55,
+          "text": "Tio Marvin me contó que sí."
+        },
+        {
+          "start": 162.55,
+          "end": 163.55,
+          "text": "¿A Marvin entró ahí?"
+        },
+        {
+          "start": 163.55,
+          "end": 167.55,
+          "text": "No sé, pero yo escuché que amaneció ahí, yo escuché."
+        },
+        {
+          "start": 169.55,
+          "end": 171.55,
+          "text": "eso escuché, pero no sé si fue que"
+        },
+        {
+          "start": 171.55,
+          "end": 174.74,
+          "text": "hay una junta de tíos ahí abajo"
+        },
+        {
+          "start": 174.74,
+          "end": 177.47,
+          "text": "sí"
+        },
+        {
+          "start": 177.47,
+          "end": 179.47,
+          "text": "a los míos siempre hacen la junta de aquí"
+        },
+        {
+          "start": 179.47,
+          "end": 181.76,
+          "text": "yo iré a grabar a mami"
+        },
+        {
+          "start": 181.76,
+          "end": 183.76,
+          "text": "a mami porque bajé"
+        },
+        {
+          "start": 183.76,
+          "end": 186.21,
+          "text": "muy inesperado de seguirte"
+        },
+        {
+          "start": 186.21,
+          "end": 188.21,
+          "text": "estoy ganas de bajar, pero no"
+        },
+        {
+          "start": 188.21,
+          "end": 190.21,
+          "text": "no, yo estoy que vea, yo estoy que lo"
+        },
+        {
+          "start": 190.21,
+          "end": 192.21,
+          "text": "me den pelota, porque me voy y tío no se oye"
+        },
+        {
+          "start": 192.21,
+          "end": 197.79,
+          "text": "dale mañana"
+        },
+        {
+          "start": 197.79,
+          "end": 199.79,
+          "text": "dale mañana"
+        },
+        {
+          "start": 199.79,
+          "end": 201.79,
+          "text": "que llueva"
+        },
+        {
+          "start": 201.79,
+          "end": 203.79,
+          "text": "las amigas de las altas a mí se agarran"
+        },
+        {
+          "start": 203.79,
+          "end": 205.79,
+          "text": "Ya no se ve que va a hacer"
+        },
+        {
+          "start": 205.89,
+          "end": 207.76,
+          "text": "A ver mañana"
+        },
+        {
+          "start": 207.86,
+          "end": 209.86,
+          "text": "En el domingo nos salimos de la casa"
+        },
+        {
+          "start": 209.96,
+          "end": 210.96,
+          "text": "Yo estoy que..."
+        },
+        {
+          "start": 211.06,
+          "end": 214.14,
+          "text": "No nos descansamos"
+        },
+        {
+          "start": 214.24,
+          "end": 215.24,
+          "text": "Yo estoy que no se llama que..."
+        },
+        {
+          "start": 215.34,
+          "end": 216.34,
+          "text": "Que llego a ver a Mari"
+        },
+        {
+          "start": 216.44,
+          "end": 218.34,
+          "text": "Ahora a las 4 de la tarde"
+        },
+        {
+          "start": 218.44,
+          "end": 219.98,
+          "text": "Me están picando ya las patas"
+        },
+        {
+          "start": 220.08,
+          "end": 221.58,
+          "text": "Y de por si que van a hacer es bien"
+        },
+        {
+          "start": 221.68,
+          "end": 222.68,
+          "text": "¡Me beso!"
+        },
+        {
+          "start": 222.78,
+          "end": 223.78,
+          "text": "Y yo es que rezo mucho"
+        },
+        {
+          "start": 223.88,
+          "end": 225.18,
+          "text": "Te la empujo yo"
+        },
+        {
+          "start": 226.18,
+          "end": 228.18,
+          "text": "Muy raro, cuando lo pregunto"
+        },
+        {
+          "start": 228.38,
+          "end": 229.38,
+          "text": "Es raro"
+        },
+        {
+          "start": 232.48,
+          "end": 234.48,
+          "text": "Chau, entonces nos vemos"
+        },
+        {
+          "start": 234.48,
+          "end": 236.6,
+          "text": "Ahí nos hablamos, chau."
+        }
+      ],
+      "speech_density": 0.33,
+      "quotes": [
+        {
+          "start": 88.13,
+          "end": 90.13,
+          "text": "No, ya terminaba de cantar, se la jugó."
+        },
+        {
+          "start": 144.1,
+          "end": 148.1,
+          "text": "Sí, yo ahorita venía poniendo el cuidado que creía que a ver, al rato nos topábamos."
+        }
+      ],
+      "type": "long_take",
+      "score": 46
+    }
+  }
+}

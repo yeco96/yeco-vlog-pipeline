@@ -1,0 +1,19 @@
+# Python dependencies para el pipeline yecoCR
+# Instalar: pip install -r requirements.txt
+
+# Core analysis
+faster-whisper>=1.2.0       # transcripción (medium + large-v3)
+scenedetect[opencv]>=0.7    # scene detection (PySceneDetect)
+opencv-python>=4.13         # CV (motion, orientation, frames)
+numpy>=2.0                  # array math
+
+# GPS extraction
+gopro-overlay>=0.134        # gopro-to-gpx.py + parser GPMF
+
+# Visualization / thumbnails
+Pillow>=11.0                # thumbnails (NO Montserrat-Bold)
+folium>=0.20                # mapas HTML interactivos
+
+# Audio analysis (para Tier 2 - auto_detect_peaks, audio_analysis)
+librosa>=0.10               # spectral, BPM, onset
+matplotlib>=3.8             # waveforms PNG

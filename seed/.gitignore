@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Output / work files (very large)
+raw/
+work/
+output/
+projects/
+.cache/
+
+# Large binary assets
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.MP4
+
+# Except seed templates
+!seed/templates/*.mp4
+!seed/examples/*.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temp files
+*_tmp_*
+.tmp/

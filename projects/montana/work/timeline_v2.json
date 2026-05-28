@@ -1,0 +1,273 @@
+{
+  "version": 2,
+  "title": "Los Santos a Quepos - Vlog Moto v2",
+  "duration_total_s": 644.5,
+  "music_tracks": [
+    "01_intro_adventure.mp3",
+    "05_main_alive.mp3",
+    "06_epic_adventure.mp3"
+  ],
+  "clips": [
+    {
+      "src": "GX012994.MP4",
+      "in": 5.0,
+      "out": 9.0,
+      "rotate180": true,
+      "act": "intro",
+      "title": "",
+      "subtitle": "",
+      "note": "INTRO 1/6 - vista mar montana"
+    },
+    {
+      "src": "GX012987.MP4",
+      "in": 0.5,
+      "out": 4.5,
+      "rotate180": true,
+      "act": "intro",
+      "title": "",
+      "subtitle": "",
+      "note": "INTRO 2/6 - que bonito pueblos"
+    },
+    {
+      "src": "GX012996.MP4",
+      "in": 250,
+      "out": 254,
+      "rotate180": true,
+      "act": "intro",
+      "title": "",
+      "subtitle": "",
+      "note": "INTRO 3/6 - cordillera offroad"
+    },
+    {
+      "src": "GX022997.MP4",
+      "in": 76,
+      "out": 80,
+      "rotate180": true,
+      "act": "intro",
+      "title": "",
+      "subtitle": "",
+      "note": "INTRO 4/6 - momento caida"
+    },
+    {
+      "src": "GX013014.MP4",
+      "in": 30,
+      "out": 33,
+      "rotate180": true,
+      "act": "intro",
+      "title": "",
+      "subtitle": "",
+      "note": "INTRO 5/6 - playa Quepos"
+    },
+    {
+      "src": "GX013021.MP4",
+      "in": 0.5,
+      "out": 4.0,
+      "rotate180": true,
+      "act": "intro",
+      "title": "",
+      "subtitle": "",
+      "note": "INTRO 6/6 - 300km pura vida (teaser)"
+    },
+    {
+      "src": "GX012969.MP4",
+      "in": 0,
+      "out": 15,
+      "rotate180": false,
+      "act": "act1",
+      "title": "LOS SANTOS",
+      "subtitle": "8:53 AM",
+      "note": "Salida San Isidro"
+    },
+    {
+      "src": "GX012972.MP4",
+      "in": 0,
+      "out": 12,
+      "rotate180": true,
+      "act": "act1",
+      "title": "",
+      "subtitle": "",
+      "note": "Monterrey - apenas empezando"
+    },
+    {
+      "src": "GX012975.MP4",
+      "in": 50,
+      "out": 65,
+      "rotate180": true,
+      "act": "act1",
+      "title": "SAN GABRIEL",
+      "subtitle": "9:33 AM",
+      "note": "San Gabriel"
+    },
+    {
+      "src": "GX012986.MP4",
+      "in": 60,
+      "out": 95,
+      "rotate180": true,
+      "act": "act2",
+      "title": "CORDILLERA",
+      "subtitle": "Hacia Puriscal",
+      "note": "San Gabriel - exploration"
+    },
+    {
+      "src": "GX012987.MP4",
+      "in": 0,
+      "out": 30,
+      "rotate180": true,
+      "act": "act2",
+      "title": "",
+      "subtitle": "",
+      "note": "qué bonito estos pueblitos"
+    },
+    {
+      "src": "GX012988.MP4",
+      "in": 20,
+      "out": 50,
+      "rotate180": true,
+      "act": "act2",
+      "title": "",
+      "subtitle": "",
+      "note": "Guaitil - haciendo mas feo el camino, lo bonito"
+    },
+    {
+      "src": "GX012994.MP4",
+      "in": 0,
+      "out": 22,
+      "rotate180": true,
+      "act": "act3",
+      "title": "",
+      "subtitle": "",
+      "note": "vista mar y montanas"
+    },
+    {
+      "src": "GX022997.MP4",
+      "in": 60,
+      "out": 100,
+      "rotate180": true,
+      "act": "act3",
+      "title": "LA CAIDA",
+      "subtitle": "Mercedes Sur",
+      "note": "Caida + ay no no + ay ma"
+    },
+    {
+      "src": "GX012996.MP4",
+      "in": 515,
+      "out": 560,
+      "rotate180": true,
+      "act": "act3",
+      "title": "",
+      "subtitle": "",
+      "note": "la vez que se cayo un compa - reflection"
+    },
+    {
+      "src": "GX012990.MP4",
+      "in": 148,
+      "out": 175,
+      "rotate180": true,
+      "act": "act4",
+      "title": "PURISCAL",
+      "subtitle": "Centro - 12:00 PM",
+      "note": "vamos a pasar por el centro"
+    },
+    {
+      "src": "GX012991.MP4",
+      "in": 0,
+      "out": 30,
+      "rotate180": true,
+      "act": "act4",
+      "title": "",
+      "subtitle": "",
+      "note": "foto a las motos en la iglesia"
+    },
+    {
+      "src": "GX013001.MP4",
+      "in": 80,
+      "out": 130,
+      "rotate180": true,
+      "act": "act4",
+      "title": "",
+      "subtitle": "",
+      "note": "Chires - despues de Puriscal"
+    },
+    {
+      "src": "GX013004.MP4",
+      "in": 60,
+      "out": 90,
+      "rotate180": true,
+      "act": "act4",
+      "title": "",
+      "subtitle": "",
+      "note": "Chires - off-road continuation"
+    },
+    {
+      "src": "GX013009.MP4",
+      "in": 580,
+      "out": 620,
+      "rotate180": true,
+      "act": "act5",
+      "title": "DESCENSO PACIFICO",
+      "subtitle": "Parrita - 2:30 PM",
+      "note": "Bajada"
+    },
+    {
+      "src": "GX013014.MP4",
+      "in": 140,
+      "out": 175,
+      "rotate180": true,
+      "act": "act5",
+      "title": "QUEPOS",
+      "subtitle": "El mar",
+      "note": "Quepos - llegando"
+    },
+    {
+      "src": "GX013012.MP4",
+      "in": 300,
+      "out": 330,
+      "rotate180": true,
+      "act": "act5",
+      "title": "",
+      "subtitle": "",
+      "note": "Parrita - segundo pase"
+    },
+    {
+      "src": "GX013019.MP4",
+      "in": 170,
+      "out": 215,
+      "rotate180": true,
+      "act": "act6",
+      "title": "REGRESO",
+      "subtitle": "Día 2 - 10:13 AM",
+      "note": "ayer salimos tempranos"
+    },
+    {
+      "src": "GX013020.MP4",
+      "in": 100,
+      "out": 140,
+      "rotate180": true,
+      "act": "act6",
+      "title": "",
+      "subtitle": "",
+      "note": "subida de regreso"
+    },
+    {
+      "src": "GX033020.MP4",
+      "in": 280,
+      "out": 320,
+      "rotate180": true,
+      "act": "act6",
+      "title": "",
+      "subtitle": "",
+      "note": "GX033020 DESPUES de 4:20 (usuario excluyo 0-260s)"
+    },
+    {
+      "src": "GX013021.MP4",
+      "in": 0,
+      "out": 11,
+      "rotate180": true,
+      "act": "outro",
+      "title": "300 KM",
+      "subtitle": "PURA VIDA",
+      "note": "Cierre - 300km y ya en casa"
+    }
+  ],
+  "output": "vlog_LosSantos_Quepos_v2.mp4"
+}

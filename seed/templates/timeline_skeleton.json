@@ -1,0 +1,100 @@
+{
+  "version": 3,
+  "title": "<NOMBRE DEL VIAJE>",
+  "duration_target_s": 720,
+  "music_tracks": [
+    "01_intro_adventure.mp3",
+    "05_main_alive.mp3",
+    "07_caida_dramatic.mp3",
+    "12_regreso_reflective.mp3",
+    "09_reveal_mar.mp3",
+    "11_camping_ambient.mp3",
+    "06_epic_adventure.mp3"
+  ],
+  "chapters": [
+    {"start": 0.0, "end": 30.0, "title": "Intro"},
+    {"start": 30.0, "end": 90.0, "title": "I. La Salida"},
+    {"start": 90.0, "end": 180.0, "title": "II. El Desvío"},
+    {"start": 180.0, "end": 300.0, "title": "III. La Cordillera"},
+    {"start": 300.0, "end": 420.0, "title": "IV. El Momento Dramático"},
+    {"start": 420.0, "end": 540.0, "title": "V. La Recuperación"},
+    {"start": 540.0, "end": 660.0, "title": "VI. El Destino"},
+    {"start": 660.0, "end": 720.0, "title": "VII. Pura Vida"}
+  ],
+  "clips": [
+    {
+      "src": "GX022997.MP4",
+      "in": 18,
+      "out": 24,
+      "rotate180": true,
+      "speed": 0.65,
+      "act": "cold_open",
+      "note": "Cold open con momento dramático en speed ramp"
+    },
+    {
+      "src": "GX012969.MP4",
+      "in": 0,
+      "out": 20,
+      "rotate180": false,
+      "speed": 1.0,
+      "act": "ch1",
+      "title": "<LUGAR>",
+      "timestamp": "<HH:MM AM>",
+      "chapter": "I. La Salida",
+      "note": "Salida del viaje, intro real"
+    },
+    {
+      "src": "<CLIP_CON_FRASE_MEMORABLE>.MP4",
+      "in": 0,
+      "out": 30,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ch3",
+      "pull_quote": "<FRASE MEMORABLE EN MAYUSCULAS>",
+      "quote_start": 5.0,
+      "quote_end": 10.0,
+      "note": "Ejemplo de clip con pull-quote"
+    },
+    {
+      "src": "<CLIP_DEL_CLIMAX>.MP4",
+      "in": 0,
+      "out": 45,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "title": "<TITULO CLIMAX>",
+      "timestamp": "<HH:MM PM>",
+      "chapter": "IV. El Momento Dramático",
+      "stats": "<KM RECORRIDOS>",
+      "note": "Momento principal del viaje"
+    },
+    {
+      "src": "<CLIP_REVEAL_DESTINO>.MP4",
+      "in": 0,
+      "out": 30,
+      "rotate180": true,
+      "speed": 0.75,
+      "act": "ch6",
+      "title": "<DESTINO>",
+      "stats": "<KM TOTALES> · BAJAMOS <MSNM>",
+      "note": "Reveal del destino con speed ramp"
+    },
+    {
+      "src": "<CLIP_OUTRO>.MP4",
+      "in": 0,
+      "out": 11,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "outro",
+      "title": "<KM> KM",
+      "timestamp": "<HH:MM>",
+      "chapter": "VII. Pura Vida",
+      "pull_quote": "<KM> KILOMETROS · PURA VIDA",
+      "quote_start": 2.0,
+      "quote_end": 9.0,
+      "stats": "<KM> KM · <DIAS> DIAS · <EVENTOS> · PURA VIDA",
+      "note": "Cierre con callback final"
+    }
+  ],
+  "output": "vlog_v3_<NOMBRE_VIAJE>.mp4"
+}

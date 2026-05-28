@@ -1,0 +1,204 @@
+{
+  "version": 3,
+  "title": "Volcán Poás — Ascenso Nocturno",
+  "duration_target_s": 600,
+  "music_schedule": [
+    {"start": 0,   "end": 57,  "track": "poas_01_intro_ambient.mp3",   "volume": 0.18, "note": "intro+caminata nocturna - dark piano ambient"},
+    {"start": 57,  "end": 117, "track": "poas_02_carrera_build.mp3",   "volume": 0.32, "note": "carrera al amanecer - cinematic build no drums"},
+    {"start": 117, "end": 240, "track": "poas_03_crater_choral.mp3",   "volume": 0.40, "note": "cumbre + cráter - epic hopeful choir"},
+    {"start": 240, "end": 360, "track": "poas_04_desierto_tribal.mp3", "volume": 0.25, "note": "desierto - tribal organic drums"},
+    {"start": 360, "end": 452, "track": "poas_05_paramo_folk.mp3",     "volume": 0.30, "note": "páramo - acoustic indie folk"},
+    {"start": 452, "end": 530, "track": "poas_06_outro_piano.mp3",     "volume": 0.22, "note": "catarata + cierre - nostalgic piano"}
+  ],
+  "chapters": [
+    {"start": 0.0,   "end": 14.0,  "title": "Intro"},
+    {"start": 14.0,  "end": 57.0,  "title": "I. Caminata Nocturna"},
+    {"start": 57.0,  "end": 117.0, "title": "II. Carrera al Amanecer"},
+    {"start": 117.0, "end": 195.0, "title": "III. La Cumbre"},
+    {"start": 195.0, "end": 240.0, "title": "IV. El Cráter al Amanecer"},
+    {"start": 240.0, "end": 360.0, "title": "V. El Desierto"},
+    {"start": 360.0, "end": 452.0, "title": "VI. El Páramo"},
+    {"start": 452.0, "end": 521.0, "title": "VII. Cierre"}
+  ],
+  "clips": [
+    {
+      "src": "GX011764.MP4",
+      "in": 0, "out": 14,
+      "rotate180": false, "speed": 1.0,
+      "act": "intro",
+      "title": "VOLCAN POAS",
+      "timestamp": "BAJOS DEL TORO",
+      "stats": "23:45 SABADO",
+      "note": "intro: estamos en Bajos del Toro 11:45"
+    },
+    {
+      "src": "GX011769.MP4",
+      "in": 0, "out": 30,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch1",
+      "chapter": "I. Caminata Nocturna",
+      "title": "01:25 AM",
+      "note": "vamos caminando, esperar amanecer, luna chivisima"
+    },
+    {
+      "src": "GX011766.MP4",
+      "in": 0, "out": 13,
+      "rotate180": false, "speed": 1.0,
+      "mute_audio": true,
+      "act": "ch1",
+      "note": "b-roll silent dark hike (mute - solo viento)"
+    },
+    {
+      "src": "GX011771.MP4",
+      "in": 5, "out": 45,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch2",
+      "chapter": "II. Carrera al Amanecer",
+      "title": "03:40 AM",
+      "pull_quote": "vamos un poco tarde…",
+      "quote_start": 21, "quote_end": 29,
+      "note": "quemadero, todo es roca, intencion ver amanecer"
+    },
+    {
+      "src": "GX011772.MP4",
+      "in": 0, "out": 20,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch2",
+      "pull_quote": "¡qué chiva, mae!",
+      "quote_start": 15, "quote_end": 19,
+      "note": "vamos tarde como chiripo - qué chiva mae"
+    },
+    {
+      "src": "GX011774.MP4",
+      "in": 10, "out": 20,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch3",
+      "chapter": "III. La Cumbre",
+      "pull_quote": "¡y llegamos!",
+      "quote_start": 3, "quote_end": 8,
+      "note": "llegamos!"
+    },
+    {
+      "src": "GX011776.MP4",
+      "in": 0, "out": 30,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch3",
+      "title": "AMANECER AL FONDO",
+      "note": "llegamos, mucho viento, vi amanecer al fondo"
+    },
+    {
+      "src": "GX011778.MP4",
+      "in": 0, "out": 12,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch3",
+      "title": "05:15 AM · CUMBRE",
+      "note": "5:15, demasiado viento"
+    },
+    {
+      "src": "GX011789.MP4",
+      "in": 0, "out": 22,
+      "rotate180": false, "speed": 0.85,
+      "mute_audio": true,
+      "act": "ch3",
+      "note": "b-roll cumbre extendido slow-mo silent landscape"
+    },
+    {
+      "src": "GX011819.MP4",
+      "in": 0, "out": 18,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch4",
+      "chapter": "IV. El Cráter al Amanecer",
+      "note": "hoy de noche no pude mostrar, madrugada realmente"
+    },
+    {
+      "src": "GX011820.MP4",
+      "in": 0, "out": 14,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch4",
+      "note": "vinimos al amanecer, vamos a descender (cortado antes de repeticion) - imagen del crater habla sola, sin pull-quote"
+    },
+    {
+      "src": "GX011823.MP4",
+      "in": 5, "out": 18,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch4",
+      "pull_quote": "adiós, cráter",
+      "quote_start": 2, "quote_end": 9,
+      "note": "adios crater"
+    },
+    {
+      "src": "GX011825.MP4",
+      "in": 0, "out": 65,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch5",
+      "chapter": "V. El Desierto",
+      "title": "MÁS DE 100 PERSONAS",
+      "pull_quote": "el viento es tremendo",
+      "quote_start": 22, "quote_end": 30,
+      "note": "verguenza 100 personas, frio viento, lugar como desierto"
+    },
+    {
+      "src": "GX011830.MP4",
+      "in": 0, "out": 35,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch5",
+      "pull_quote": "MONTAÑAS COMO DESIERTOS",
+      "quote_start": 10, "quote_end": 18,
+      "note": "extendido - unico pull-quote MAYUSCULAS del video - momento pico visual"
+    },
+    {
+      "src": "GX011833.MP4",
+      "in": 0, "out": 20,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch5",
+      "note": "piedra redonda, paredes formadas por agua"
+    },
+    {
+      "src": "GX011842.MP4",
+      "in": 0, "out": 32,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch6",
+      "chapter": "VI. El Páramo",
+      "title": "08:10 AM",
+      "pull_quote": "uno que otro cayó sentado",
+      "quote_start": 8, "quote_end": 15,
+      "note": "se acaba quemada, paramo tierra, muy resbaloso"
+    },
+    {
+      "src": "GX011837.MP4",
+      "in": 0, "out": 35,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch6",
+      "note": "paramo charral raices, volvemos a quemaderos"
+    },
+    {
+      "src": "GX011857.MP4",
+      "in": 0, "out": 25,
+      "rotate180": false, "speed": 1.0,
+      "act": "ch6",
+      "title": "09:00 AM · POTRERO",
+      "note": "termino montaña, potrero suaves bonitos"
+    },
+    {
+      "src": "GX011885.MP4",
+      "in": 0, "out": 38,
+      "rotate180": false, "speed": 1.0,
+      "act": "outro",
+      "chapter": "VII. Cierre",
+      "title": "VOLCAN POAS",
+      "stats": "BAJOS DEL TORO · 2708M · SENDERISMO NOCTURNO",
+      "pull_quote": "son cosas que valen la pena",
+      "quote_start": 24, "quote_end": 32,
+      "note": "catarata, 3km, vale la pena, fue el viaje al volcan Poas"
+    },
+    {
+      "src": "GX011890.MP4",
+      "in": 0, "out": 22,
+      "rotate180": false, "speed": 0.7,
+      "mute_audio": true,
+      "act": "outro",
+      "note": "b-roll outro slow-mo silent reveal final"
+    }
+  ],
+  "output": "vlog_v3.1_Poas.mp4"
+}

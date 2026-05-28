@@ -1,0 +1,236 @@
+# Ejemplo REAL — viaje "Los Santos → Quepos" (mayo 2026)
+# Esta es la anotación que produjo el v3 final con éxito.
+# Sirve como referencia de qué nivel de detalle es útil.
+
+meta:
+  viaje: "De La Montaña al Pacífico"
+  ruta: "Los Santos → San Gabriel → Mercedes Sur → Puriscal → Bejuco → Quepos → Manuel Antonio → camping → regreso a Tarrazú"
+  dias: 2
+  km_estimados: 300
+  personas: ["Yeco", "Deiby"]
+  fecha_inicio: "2023-04-06"
+  fecha_fin: "2023-04-07"
+  highlights:
+    - "Caída en Mercedes Sur sin lesiones graves"
+    - "Encuentro con señora local en Zapatón que les ofrece desayuno y cataratas"
+    - "Encuentro con otro youtuber (Colochimba) en playa Bejuco — NO autorizado para mostrar"
+    - "Tormenta escampando en parada de buses"
+    - "Llegada al camping en Manuel Antonio bajo lluvia 5:30 PM sin saber dónde dormir"
+    - "Pasadas de río épicas al atardecer (casi se caen ambos)"
+
+clips:
+
+  GX012969:
+    contenido: "Intro salida con toma de cara de Yeco"
+    importancia: "alta"
+
+  GX012970:
+    contenido: "Carretera, explicación, voz"
+    importancia: "baja"
+
+  GX012971:
+    contenido: "Más carretera, explicación, voz"
+    importancia: "baja"
+
+  GX012972:
+    contenido: "Desvío a lastre, INICIO REAL DEL OFFROAD"
+    importancia: "alta"
+
+  GX012973:
+    contenido: "Lastre, offroad, voz"
+    importancia: "media"
+
+  GX012974:
+    contenido: "Lastre, PERDIDOS viendo mapa (drama narrativo)"
+    importancia: "alta"
+
+  GX012975:
+    contenido: "Carretera"
+    importancia: "baja"
+    excluir:
+      - { desde: "0:00", hasta: "end", razon: "nada interesante" }
+
+  GX012976:
+    contenido: "Carretera, pueblo, nada interesante"
+    importancia: "baja"
+    excluir: [{ desde: "0:00", hasta: "end", razon: "filler" }]
+
+  GX012987:
+    contenido: "Al FINAL del clip inicia offroad de verdad"
+    timestamps_clave:
+      - { in: "1:45", out: "2:46", tag: "offroad_real_start" }
+    importancia: "alta"
+
+  GX012988:
+    contenido: "Antes 1:00 punto importante + 2:10 pasada de puente"
+    timestamps_clave:
+      - { in: "0:30", out: "2:40", tag: "puente_negro" }
+    excluir:
+      - { desde: "2:40", hasta: "end", razon: "cámara grabando a la nada" }
+    importancia: "alta"
+
+  GX012989:
+    contenido: "GOLD CLIP. Cruce de puente + ambas motos suben + paran a hablar (Deiby visible)"
+    timestamps_clave:
+      - { in: "0:00", out: "0:30", tag: "preparacion_cruce" }
+      - { in: "0:30", out: "0:40", tag: "cruza_puente" }
+      - { in: "3:10", out: "3:50", tag: "ambas_motos_paran_a_hablar" }
+      - { in: "4:40", out: "5:00", tag: "mas_offroad" }
+    importancia: "critica"
+    personas_visibles: ["Yeco", "Deiby"]
+
+  GX012991:
+    contenido: "Llegada a Puriscal centro + foto motos iglesia"
+    timestamps_clave:
+      - { in: "0:50", out: "1:30", tag: "iglesia_puriscal" }
+    importancia: "alta"
+
+  GX012997:
+    contenido: "Cruce de puente offroad + tomas tranquilas río + pasada DIFÍCIL"
+    timestamps_clave:
+      - { in: "0:30", out: "1:00", tag: "tomas_rio_puente" }
+      - { in: "6:30", out: "6:37", tag: "pasada_dificil_foreshadow" }
+    importancia: "alta"
+
+  GX022997:
+    contenido: "LA CAÍDA"
+    timestamps_clave:
+      - { in: "0:19", out: "0:24", tag: "impacto" }
+      - { in: "0:00", out: "0:30", tag: "voz_post_caida_moto_apagada" }
+      - { in: "0:40", out: "1:00", tag: "deiby_llega" }
+      - { in: "0:58", out: "1:10", tag: "inicia_manejar" }
+      - { in: "1:12", out: "1:30", tag: "llega_quebrada" }
+      - { in: "1:58", out: "2:30", tag: "quitan_equipo" }
+    importancia: "critica"
+    personas_visibles: ["Yeco", "Deiby"]
+
+  GX012999:
+    contenido: "Refrescarse en agua + mostrar daños moto + riachuelo"
+    importancia: "alta"
+
+  GX013000:
+    contenido: "Más offroad (la señora NO está aquí, está en GX013001)"
+    importancia: "media"
+
+  GX013001:
+    contenido: "Conversación con señora local en Zapatón. Elogia la moto, ofrece desayuno y cataratas"
+    timestamps_clave:
+      - { in: "1:18", out: "2:00", tag: "saludo_senora" }
+      - { in: "2:28", out: "3:15", tag: "ofrece_desayuno_y_pinto_huevo_platano" }
+    importancia: "critica"
+    personas_visibles: ["Yeco", "Deiby", "Señora local"]
+    privacidad: "OK — ella autorizó"
+
+  GX013002:
+    contenido: "Gallo pinto (desayuno típico CR)"
+    importancia: "media"
+
+  GX013003:
+    contenido: "Salimos de vuelta, más lastre y offroad"
+    importancia: "media"
+
+  GX013007:
+    contenido: "Inicia pavimento de vuelta"
+    importancia: "media"
+
+  GX013008:
+    contenido: "Carretera costanera"
+    importancia: "media"
+
+  GX023009:
+    contenido: "Playa de Bejuco (pasamos solo a dar la vuelta)"
+    importancia: "alta"
+    audio_nota: "Tiene música de fondo nativa, hay que silenciar audio crudo"
+    mute_audio: true
+
+  GX013010:
+    contenido: "Encuentro con Colochimba (otro youtuber)"
+    importancia: "alta"
+    privacidad: "NO MOSTRAR — no autorizado"
+    excluir:
+      - { desde: "0:00", hasta: "end", razon: "no incluir a Colochimba" }
+
+  GX013011:
+    contenido: "Escampando bajo LLUVIA en parada de buses"
+    importancia: "alta"
+
+  GX013012:
+    contenido: "Para de llover, sigue por la costanera"
+    importancia: "media"
+
+  GX013013:
+    contenido: "Llegada a Quepos"
+    importancia: "alta"
+
+  GX013014:
+    contenido: "Llegada a Manuel Antonio"
+    importancia: "alta"
+
+  GX013015:
+    contenido: "Camino al camping 5:30 PM con AGUA, sin saber dónde dormir"
+    importancia: "alta"
+
+  GX013016:
+    contenido: "EPIC: pasadas de río en el atardecer"
+    timestamps_clave:
+      - { in: "6:00", out: "6:31", tag: "rio_casi_caigo_yo_6_10" }
+      - { in: "6:10", out: "6:14", tag: "rio_casi_cae_deiby_6_13" }
+      - { in: "7:15", out: "7:27", tag: "otra_pasada_rio" }
+    importancia: "critica"
+
+  GX023016:
+    contenido: "Llegada al camping + saludo a amigos que estaban ahí"
+    timestamps_clave:
+      - { in: "3:45", out: "end", tag: "saludo_amigos_camping" }
+    importancia: "alta"
+
+  GX013018:
+    contenido: "Día 2 - 'buenos días', alistando todo para salir"
+    importancia: "alta"
+
+  GX013019:
+    contenido: "Día 2 - pasadas de río de vuelta, saludo a alguien en 2:45"
+    timestamps_clave:
+      - { in: "2:45", out: "3:15", tag: "saludo_camino_vuelta" }
+    importancia: "media"
+
+  GX023019:
+    contenido: "Parte del camino de vuelta"
+    importancia: "baja"
+
+  GX033020:
+    contenido: "Final del viaje - asfalto vuelta"
+    excluir:
+      - { desde: "0:00", hasta: "4:20", razon: "no me gusta esa parte" }
+    timestamps_clave:
+      - { in: "4:30", out: "5:30", tag: "asfalto_vuelta_final" }
+    importancia: "media"
+
+  GX013021:
+    contenido: "Despedida - 'Bueno gente, 300 kilómetros y ya en casa, pura vida'"
+    timestamps_clave:
+      - { in: "0:00", out: "0:11", tag: "outro_300km_pura_vida" }
+    importancia: "critica"
+
+climax:
+  clip: "GX022997"
+  timestamp: "0:19"
+  descripcion: "La caída en Mercedes Sur"
+  usar_en_cold_open: true
+
+privacidad:
+  no_mostrar_personas:
+    - "Colochimba"
+  no_mostrar_clips:
+    - "GX013010"
+
+datos_viaje:
+  km_real: 300
+  msnm_inicio: 1500
+  msnm_minimo: 0
+  msnm_total_bajado: 1500
+  caidas: 1
+  tipo_terreno: "70% off-road / 30% pavimento"
+
+musica:
+  usar_default: true

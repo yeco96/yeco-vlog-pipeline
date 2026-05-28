@@ -1,0 +1,63 @@
+{
+  "version": 3,
+  "title": "Providencia SHORT",
+  "duration_target_s": 90,
+  "music_tracks": [
+    "02_epic_climax.mp3"
+  ],
+  "chapters": [],
+  "clips": [
+    {
+      "src": "GX013973.MP4",
+      "in": 25,
+      "out": 38,
+      "rotate180": true,
+      "speed": 0.55,
+      "mute_audio": true,
+      "pull_quote": "PROVIDENCIA",
+      "quote_start": 1.0,
+      "quote_end": 12.0
+    },
+    {
+      "src": "GX013941.MP4",
+      "in": 0,
+      "out": 12,
+      "rotate180": true,
+      "speed": 1.0,
+      "pull_quote": "ZONA 7 Y 27",
+      "quote_start": 1.0,
+      "quote_end": 8.0
+    },
+    {
+      "src": "GX013969.MP4",
+      "in": 58,
+      "out": 75,
+      "rotate180": true,
+      "speed": 1.0,
+      "pull_quote": "VAMOS AL CIELO",
+      "quote_start": 3.0,
+      "quote_end": 13.0
+    },
+    {
+      "src": "GX013962.MP4",
+      "in": 558,
+      "out": 580,
+      "rotate180": true,
+      "speed": 1.0,
+      "pull_quote": "CUIDADO CHOCA",
+      "quote_start": 4.0,
+      "quote_end": 16.0
+    },
+    {
+      "src": "GX013962.MP4",
+      "in": 600,
+      "out": 612,
+      "rotate180": true,
+      "speed": 1.0,
+      "pull_quote": "NO SE JODE",
+      "quote_start": 2.0,
+      "quote_end": 9.0
+    }
+  ],
+  "output": "vlog_v3_Providencia_SHORT_landscape.mp4"
+}

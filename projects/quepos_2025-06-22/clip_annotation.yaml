@@ -1,0 +1,90 @@
+# Anotacion clip-por-clip - quepos_2025-06-22
+# Total clips: 39  duracion raw: 75.2 min
+#
+# Por cada clip, llena 'contenido' en 1 linea. Opcional momentos_clave / exclusiones / personas.
+# Ejemplo:
+#   GX013888:
+#     contenido: 'bajada carretera asfalto, Yeco solo, sin dialogo'
+#     momentos_clave: ['1:33 - vista valle', '4:05 - curva cerrada peligrosa']
+#     exclusiones: ['0:30-1:00 - cubri lente sin querer']
+#     personas: ['Yeco']
+
+clips:
+  GX013878:    # 1:42
+    contenido: ''
+  GX013879:    # 1:32
+    contenido: ''
+  GX013880:    # 0:36
+    contenido: ''
+  GX013881:    # 0:42
+    contenido: ''
+  GX013882:    # 0:28
+    contenido: ''
+  GX013883:    # 0:12
+    contenido: ''
+  GX013884:    # 0:47
+    contenido: ''
+  GX013885:    # 0:37
+    contenido: ''
+  GX013886:    # 1:31
+    contenido: ''
+  GX013887:    # 0:37
+    contenido: ''
+  GX013888:    # 10:58
+    contenido: ''
+  GX013889:    # 3:38
+    contenido: ''
+  GX013890:    # 3:25
+    contenido: ''
+  GX013891:    # 6:05
+    contenido: ''
+  GX013892:    # 4:04
+    contenido: ''
+  GX013893:    # 4:36
+    contenido: ''
+  GX013894:    # 0:37
+    contenido: ''
+  GX013895:    # 1:22
+    contenido: ''
+  GX013896:    # 0:20
+    contenido: ''
+  GX013897:    # 0:10
+    contenido: ''
+  GX013898:    # 0:18
+    contenido: ''
+  GX013899:    # 0:07
+    contenido: ''
+  GX013900:    # 0:05
+    contenido: ''
+  GX013901:    # 0:07
+    contenido: ''
+  GX013902:    # 0:07
+    contenido: ''
+  GX013903:    # 4:05
+    contenido: ''
+  GX013904:    # 0:18
+    contenido: ''
+  GX013905:    # 0:24
+    contenido: ''
+  GX013906:    # 0:18
+    contenido: ''
+  GX013907:    # 0:29
+    contenido: ''
+  GX013908:    # 3:43
+    contenido: ''
+  GX013909:    # 2:35
+    contenido: ''
+  GX013910:    # 0:31
+    contenido: ''
+  GX013911:    # 3:12
+    contenido: ''
+  GX013912:    # 3:25
+    contenido: ''
+  GX013913:    # 5:00
+    contenido: ''
+  GX013914:    # 5:30
+    contenido: ''
+  GX013915:    # 0:14
+    contenido: ''
+  GX013916:    # 0:23
+    contenido: ''

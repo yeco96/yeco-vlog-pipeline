@@ -1,0 +1,145 @@
+# === HEAVY MEDIA (video) ===
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.mkv
+*.MKV
+*.lrv
+*.LRV
+*.thm
+*.THM
+*.webm
+
+# === AUDIO (music + sfx + extracted) ===
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+
+# === HEAVY DIRECTORIES ===
+raw/
+raw_proxy/
+output/
+music/
+sfx/
+reference/videos/
+
+# === PER-PROJECT HEAVY ===
+projects/*/raw/
+projects/*/raw_proxy/
+projects/*/output/
+
+# === work/ — WHITELIST: gitignore TODO excepto JSONs y READMEs pequeños ===
+# Justificación: work/ tiene cientos de subdirs (transcripts, frames, thumbs, gpx,
+# intensity, render_samples, strips, vidstab, etc.) — más simple ignorar todo y
+# permitir solo los JSONs (timelines, inventory, gps, geocode) y READMEs.
+work/*
+!work/*.json
+!work/*.md
+!work/.gitkeep
+!work/README*
+
+# Aún así, JSONs muy grandes (transcripts colapsados) — excluir
+work/transcripts_master.json
+work/transcripts/
+work/transcripts_v3/
+work/transcripts_*/
+
+projects/*/work/*
+!projects/*/work/*.json
+!projects/*/work/*.md
+!projects/*/work/.gitkeep
+!projects/*/work/README*
+projects/*/work/transcripts_master.json
+projects/*/work/transcripts/
+projects/*/work/transcripts_v3/
+projects/*/work/transcripts_*/
+
+# === PYTHON ===
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === NODE / JS (cualquier subdir: POCs Remotion, web apps, etc.) ===
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+*.tsbuildinfo
+.parcel-cache/
+.cache/
+
+# === ARCHIVE (experimentos viejos, no se commitea) ===
+projects/archive/
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor*
+
+# === ARCHIVES / BACKUPS ===
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.bak
+*.tmp
+
+# === LOGS ===
+*.log
+work/*.log
+projects/*/work/*.log
+
+# === SECRETS ===
+.env
+.env.local
+secrets/
+credentials*.json
+*.pem
+*.key
+
+# === RENDER AUTO-GENERATED ===
+filter_complex*.txt
+chapters*.txt
+
+# === CLAUDE LOCAL SESSION DATA ===
+.claude/
+
+# === Allow specific things back in ===
+# Reference assets son OK aunque sean binarios (fonts SIL OFL, LUT propio, rnnoise model open source)
+!reference/fonts/*.ttf
+!reference/fonts/*.otf
+!reference/luts/*.cube
+!reference/luts/*.CUBE
+!reference/branding/*.jpg
+!reference/branding/*.png
+!reference/rnnoise/*.rnnn
+
+# Subtitle files (.srt) viven con su MP4 → si MP4 está ignorado, srt también
+# pero los srt finales SÍ los queremos commitear como referencia/transcripción
+!projects/*/output/*.srt
+!output/*.srt

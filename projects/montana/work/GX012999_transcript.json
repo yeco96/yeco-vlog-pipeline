@@ -1,0 +1,13 @@
+{
+  "video": "C:\\Users\\Usuario\\Videos\\video\\raw\\GX012999.MP4",
+  "model": "medium",
+  "language": "es",
+  "duration": 29.2053125,
+  "segments": [
+    {
+      "start": 1.26,
+      "end": 22.86,
+      "text": "Bueno, ya nos refrescamos, ya nos queremos seguir, los daños de la moto, esos nada más, estos maletos protejan un montón"
+    }
+  ]
+}
