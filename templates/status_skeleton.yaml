@@ -7,7 +7,7 @@
 #
 # Esquema versionado por si más adelante agregamos campos.
 
-schema_version: 1
+schema_version: 2
 
 # ─── Identidad del viaje ────────────────────────────────────────────────────
 project:
@@ -69,6 +69,19 @@ inputs:
 # Si este viaje rompe algún default de docs/02_PREFERENCES.md, documentarlo.
 # Ej: "este viaje usó LUT distinto", "narrativa story arc en vez de cronológica".
 overrides: []
+
+# ─── Decisiones tomadas durante producción (cada agente/humano agrega entry) ─
+# Schema mínimo: date, phase, decision, rationale, made_by (ai|human).
+# La AI debe AGREGAR entry cada vez que toma una decisión editorial significativa
+# durante una fase del pipeline (per docs/COMO_HACER_UN_VIDEO.md).
+# Ejemplos: marcado climax, music elegida, exclusiones, override default.
+decisions:
+  # - date: 2026-MM-DD
+  #   phase: 5
+  #   decision: "Climax = GX012989 'cuidado choca'"
+  #   rationale: "Top adrenaline (47 picos) + matches narrative arc (caída)"
+  #   made_by: human
+  #   references: ["docs/OBJETIVO.md", "work/adrenaline.json"]   # opcional
 
 # ─── Pendientes y bloqueadores ──────────────────────────────────────────────
 # Lista corta y vigente. Lo viejo se borra, no se acumula.
