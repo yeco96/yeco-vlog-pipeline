@@ -48,7 +48,7 @@ winget install --id=yt-dlp.yt-dlp -e --accept-source-agreements --accept-package
 - ffmpeg: `C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-XXXXXX-win64-gpl\bin\ffmpeg.exe`
 - yt-dlp: `C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.yt-dlp_Microsoft.Winget.Source_8wekyb3d8bbwe\yt-dlp.exe`
 
-**Si los paths cambian**: actualizar `seed/scripts/env.sh` con las rutas nuevas.
+**Si los paths cambian**: actualizar `scripts/env.sh` con las rutas nuevas.
 
 ## 3️⃣ Crear estructura de carpetas
 
@@ -176,7 +176,7 @@ cd C:/Users/Usuario/Videos/video
 source .venv/Scripts/activate
 
 # Correr el descargador automático
-python seed/scripts/download_music_v3.py
+python scripts/download_music_v3.py
 
 # Verificar: deben aparecer ~12 .mp3 en music/
 ls -lh music/
@@ -199,7 +199,7 @@ Si faltan, se pueden bajar después con yt-dlp + impersonate flag (ver `04_TROUB
 ## 9️⃣ Copiar scripts del seed al working directory
 
 ```bash
-cp -r C:/Users/Usuario/Videos/video/seed/scripts/* C:/Users/Usuario/Videos/video/scripts/
+cp -r C:/Users/Usuario/Videos/video/scripts/* C:/Users/Usuario/Videos/video/scripts/
 
 # Verificar
 ls C:/Users/Usuario/Videos/video/scripts/
@@ -290,7 +290,7 @@ Ahora vas a `01_PIPELINE.md` para entender el workflow, o directamente:
 
 ```bash
 # Crear primer proyecto
-python seed/scripts/new_project.py "mi_primer_viaje"
+python scripts/new_project.py "mi_primer_viaje"
 ```
 
 ## 🆘 Si algo falla en setup
@@ -306,7 +306,7 @@ Ver `04_TROUBLESHOOTING.md` para errores conocidos. Top 3 más comunes:
 Para automatizar todo lo de arriba en una sola pasada:
 
 ```bash
-python seed/scripts/setup_environment.py
+python scripts/setup_environment.py
 ```
 
 (Ver siguiente archivo)

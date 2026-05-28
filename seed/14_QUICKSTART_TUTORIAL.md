@@ -46,20 +46,20 @@ which python
 ### Paso 4: Análisis automático (1-1.5 hr CPU, sin atención)
 ```bash
 # Opción A: orquestador (corre todo en cadena)
-python seed/scripts/orchestrator.py --stage analysis
+python scripts/orchestrator.py --stage analysis
 
 # Opción B: scripts individuales (más control)
-python seed/scripts/inventory.py            # 5 min
-python seed/scripts/detect_rotation.py      # 2 min
-python seed/scripts/extract_samples.py      # 5 min
-python seed/scripts/detect_orientation_cv.py # 10 min
-python seed/scripts/orientation_combine.py  # 1 min
-python seed/scripts/build_contact_sheet.py  # 1 min
-python seed/scripts/whisper_batch.py        # 30-60 min ←  el más largo
-python seed/scripts/extract_gps_batch.py    # 15 min
-python seed/scripts/geocode_route.py        # 1.5 min
-python seed/scripts/build_route_map.py      # 1 min
-python seed/scripts/build_script.py         # < 1 min
+python scripts/inventory.py            # 5 min
+python scripts/detect_rotation.py      # 2 min
+python scripts/extract_samples.py      # 5 min
+python scripts/detect_orientation_cv.py # 10 min
+python scripts/orientation_combine.py  # 1 min
+python scripts/build_contact_sheet.py  # 1 min
+python scripts/whisper_batch.py        # 30-60 min ←  el más largo
+python scripts/extract_gps_batch.py    # 15 min
+python scripts/geocode_route.py        # 1.5 min
+python scripts/build_route_map.py      # 1 min
+python scripts/build_script.py         # < 1 min
 ```
 
 ### Paso 5: Validar orientación visual (TU tiempo: 1 min)
@@ -74,21 +74,21 @@ Cada celda muestra cómo va a quedar el clip después de mi corrección de orien
 ### Paso 6: Re-transcribir clips críticos con large-v3 (30 min CPU)
 ```bash
 # Editar la lista CLIPS al inicio del script
-notepad seed/scripts/whisper_retranscribe_largev3.py
+notepad scripts/whisper_retranscribe_largev3.py
 
 # Agregar clips donde el modelo medium falló (segmentos colapsados)
 # Típicamente: clips largos (>7 min) con mucho diálogo
 
-python seed/scripts/whisper_retranscribe_largev3.py
+python scripts/whisper_retranscribe_largev3.py
 ```
 
 ### Paso 7: Cross-reference con tus anotaciones
 ```bash
 # Editar QUERIES al inicio del script con tus timestamps
-notepad seed/scripts/cross_reference_transcripts.py
+notepad scripts/cross_reference_transcripts.py
 
 # Ejecutar
-python seed/scripts/cross_reference_transcripts.py > work/cross_ref.txt
+python scripts/cross_reference_transcripts.py > work/cross_ref.txt
 cat work/cross_ref.txt
 ```
 
@@ -113,12 +113,12 @@ python scripts/build_timeline_v3.py
 ### Paso 9: Bajar música + assets adicionales
 ```bash
 # Música por mood (si faltan tracks)
-python seed/scripts/orchestrator.py --stage assets
+python scripts/orchestrator.py --stage assets
 
 # O específico:
-python seed/scripts/download_music_v3.py
-python seed/scripts/build_thumb_gallery.py
-python seed/scripts/build_thumb_bestof.py
+python scripts/download_music_v3.py
+python scripts/build_thumb_gallery.py
+python scripts/build_thumb_bestof.py
 ```
 
 Revisar `work/contact_sheet_bestof.jpg` y elegir frame para thumbnail.
@@ -126,38 +126,38 @@ Revisar `work/contact_sheet_bestof.jpg` y elegir frame para thumbnail.
 ### Paso 10: RENDER FINAL
 ```bash
 # Long-form (~25-30 min)
-python seed/scripts/render_v3.py work/timeline_v3.json
+python scripts/render_v3.py work/timeline_v3.json
 
 # Subtítulos
-python seed/scripts/generate_srt.py
+python scripts/generate_srt.py
 
 # Thumbnail final
-python seed/scripts/generate_final_thumbnail.py
+python scripts/generate_final_thumbnail.py
 
 # YouTube description
-python seed/scripts/generate_youtube_description.py
+python scripts/generate_youtube_description.py
 ```
 
 ### Paso 11 (opcional): Shorts vertical
 ```bash
 # 1. Construir timeline mini (60-70s)
-notepad seed/scripts/build_shorts_timeline.py  # editar clips
-python seed/scripts/build_shorts_timeline.py
+notepad scripts/build_shorts_timeline.py  # editar clips
+python scripts/build_shorts_timeline.py
 # Output: work/timeline_v3_shorts.json
 
 # 2. Render horizontal
-python seed/scripts/render_v3.py work/timeline_v3_shorts.json
+python scripts/render_v3.py work/timeline_v3_shorts.json
 
 # 3. Convertir a vertical 9:16
-python seed/scripts/convert_to_shorts.py output/vlog_v3_SHORTS.mp4
+python scripts/convert_to_shorts.py output/vlog_v3_SHORTS.mp4
 
 # 4. (Opcional) Quemar subtítulos para autoplay sin sonido
-python seed/scripts/burn_subtitles_shorts.py output/vlog_v3_SHORTS_vertical.mp4 output/vlog_v3_DeLaMontana_alPacifico.srt
+python scripts/burn_subtitles_shorts.py output/vlog_v3_SHORTS_vertical.mp4 output/vlog_v3_DeLaMontana_alPacifico.srt
 ```
 
 ### Paso 12: Validación final
 ```bash
-python seed/scripts/validate_render.py output/vlog_v3_<NOMBRE>.mp4
+python scripts/validate_render.py output/vlog_v3_<NOMBRE>.mp4
 # Genera reporte en work/render_validation_report.md
 cat work/render_validation_report.md
 ```
@@ -180,21 +180,21 @@ thumbnail_variants/                ← 5 thumbs alternativos
 Cambios pequeños → editar JSON, re-render:
 ```bash
 notepad work/timeline_v3.json  # modificar in/out, pull_quote, etc.
-python seed/scripts/render_v3.py work/timeline_v3.json
+python scripts/render_v3.py work/timeline_v3.json
 ```
 
 Cambios estructurales → editar script generator + regenerar:
 ```bash
 notepad scripts/build_timeline_v3.py
 python scripts/build_timeline_v3.py  # regenera timeline_v3.json
-python seed/scripts/render_v3.py work/timeline_v3.json
+python scripts/render_v3.py work/timeline_v3.json
 ```
 
 ## 🗂️ Para empezar otro viaje (cleanup)
 
 ```bash
 # Backup del actual + estructura limpia
-python seed/scripts/cleanup_workspace.py "nombre_viaje_anterior"
+python scripts/cleanup_workspace.py "nombre_viaje_anterior"
 # Mueve raw/, work/, output/ → projects/<nombre>/
 
 # Después: copiar clips nuevos a raw/ y repetir desde Paso 2

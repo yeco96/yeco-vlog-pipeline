@@ -28,7 +28,7 @@ quepos_2025-06-22/
 
 1. Editar `work/timeline_v3_*.json` (cambiar in/out, pull_quote, orden de clips)
 2. Verificar que los hardlinks a `raw/` root estén vigentes (si no, recrearlos con Python `os.link`)
-3. Re-renderizar: `python ../../seed/scripts/render_v3.py work/timeline_v3_*.json`
+3. Re-renderizar: `python ../../scripts/render_v3.py work/timeline_v3_*.json`
 4. Re-correr post: `python scripts/post_render_*.py`
 
 ## Volver a generar timeline desde scratch

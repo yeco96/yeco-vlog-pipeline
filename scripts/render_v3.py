@@ -191,10 +191,28 @@ def build_clip_filter(clip, idx, total_clips, proxy=False):
     return ",".join(chain), ",".join(achain)
 
 
-def build_command(timeline, proxy=False, target="youtube"):
+def derive_project_dirs(timeline_path):
+    """Si el timeline vive en projects/<viaje>/work/, usar ese proyecto como
+    self-contained (work + output van ahí). Sino fallback a PROJ/ root."""
+    tp = Path(timeline_path).resolve()
+    parts = tp.parts
+    if "projects" in parts:
+        idx = parts.index("projects")
+        if idx + 1 < len(parts):
+            project_dir = Path(*parts[:idx + 2])
+            return project_dir / "work", project_dir / "output", project_dir
+    # Fallback: render activo desde repo root
+    return PROJ / "work", PROJ / "output", PROJ
+
+
+def build_command(timeline, proxy=False, target="youtube", work_dir=None, output_dir=None):
     args = [FFMPEG, "-y", "-hide_banner", "-stats"]
     n_video = len(timeline["clips"])
     raw_dir = "raw_proxy" if proxy else "raw"
+    if work_dir is None:
+        work_dir = PROJ / "work"
+    if output_dir is None:
+        output_dir = PROJ / "output"
 
     # 1. inputs de video
     for clip in timeline["clips"]:
@@ -302,8 +320,8 @@ def build_command(timeline, proxy=False, target="youtube"):
 
     # Write filter_complex to file (Windows command line 32K limit)
     fc_str = ";".join(fc)
-    fc_file = PROJ / "work" / "filter_complex_v3.txt"
-    fc_file.parent.mkdir(exist_ok=True)
+    fc_file = work_dir / "filter_complex_v3.txt"
+    fc_file.parent.mkdir(parents=True, exist_ok=True)
     fc_file.write_text(fc_str, encoding='utf-8')
     args.extend(["-/filter_complex", str(fc_file)])
     args.extend(["-map", "[vfull]", "-map", "[afinal]"])
@@ -329,18 +347,20 @@ def build_command(timeline, proxy=False, target="youtube"):
     out_name = timeline.get("output", "vlog_v3.mp4")
     if proxy:
         out_name = out_name.replace(".mp4", "_proxy.mp4")
-    out_path = PROJ / "output" / out_name
-    out_path.parent.mkdir(exist_ok=True)
+    out_path = output_dir / out_name
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     args.append(str(out_path))
     return args, out_path
 
 
-def add_chapters_metadata(mp4_path, chapters):
+def add_chapters_metadata(mp4_path, chapters, work_dir=None):
     """Agrega chapters via segunda pasada (-map_metadata)."""
     if not chapters:
         return
-    meta_path = PROJ / "work" / "chapters.txt"
-    meta_path.parent.mkdir(exist_ok=True)
+    if work_dir is None:
+        work_dir = PROJ / "work"
+    meta_path = work_dir / "chapters.txt"
+    meta_path.parent.mkdir(parents=True, exist_ok=True)
     with open(meta_path, 'w', encoding='utf-8') as f:
         f.write(";FFMETADATA1\n")
         for ch in chapters:
@@ -388,9 +408,13 @@ def main():
     tp = Path(timeline_path)
     timeline = json.loads(tp.read_text(encoding='utf-8'))
 
-    args, out_path = build_command(timeline, proxy=proxy, target=target)
+    work_dir, output_dir, project_dir = derive_project_dirs(timeline_path)
+    args, out_path = build_command(timeline, proxy=proxy, target=target,
+                                   work_dir=work_dir, output_dir=output_dir)
     total_dur = sum((c["out"]-c["in"])/c.get("speed", 1.0) for c in timeline["clips"])
     print(f"Timeline: {len(timeline['clips'])} clips, ~{total_dur:.1f}s ({total_dur/60:.1f} min)")
+    print(f"Project:  {project_dir}")
+    print(f"Work:     {work_dir}")
     print(f"Music tracks: {len(timeline.get('music_tracks', []))}")
     print(f"Ambient: {timeline.get('ambient_track', '—')}")
     print(f"SFX events: {len(timeline.get('sfx', []))}")
@@ -401,7 +425,7 @@ def main():
     if dry:
         print("\n=== CMD ===")
         print(" ".join(f'"{a}"' if " " in a else a for a in args))
-        fc_file = PROJ / "work" / "filter_complex_v3.txt"
+        fc_file = work_dir / "filter_complex_v3.txt"
         if fc_file.exists():
             print(f"\nfilter_complex chars: {fc_file.stat().st_size}")
         return
@@ -411,7 +435,7 @@ def main():
     if r.returncode != 0:
         print(f"[ERR] ffmpeg exit {r.returncode}")
         return
-    add_chapters_metadata(out_path, timeline.get("chapters", []))
+    add_chapters_metadata(out_path, timeline.get("chapters", []), work_dir=work_dir)
     if out_path.exists():
         size_mb = out_path.stat().st_size / 1024 / 1024
         print(f"\n[DONE] {out_path} ({size_mb:.1f} MB)")

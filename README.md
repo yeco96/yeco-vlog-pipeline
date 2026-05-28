@@ -9,25 +9,39 @@ clips GoPro crudos en vlogs largos (12-16 min) + Shorts 9:16 + thumbnail + SRT
 
 ```
 .
-├── seed/                # Templates + docs + scripts canonicales (single source)
-│   ├── scripts/         # 23 scripts canonicales (render, transcripción, etc.)
+├── scripts/             # SINGLE SOURCE de todos los scripts ejecutables
+│   ├── render_v3.py     # render canonical (LUT + RNNoise + grain + ...)
+│   ├── build_proxies.py
+│   ├── validate_pacing.py
+│   ├── analyze_music_beats.py
+│   ├── auto_reframe_shorts.py
+│   ├── build_text_overlays.py
+│   ├── inventory.py, whisper_batch.py, detect_rotation.py, extract_gps_batch.py, ...
+│   ├── new_project.py, orchestrator.py, self_contain_project.py, ...
+│   ├── env.sh, SCRIPTS_CATALOG.md
+│   └── legacy/          # versiones obsoletas (render_v5, render_pipeline, _*.py one-shots)
+├── seed/                # Documentación + templates + examples (sin scripts)
 │   ├── 00_SETUP.md      # instalación del entorno
 │   ├── 01_PIPELINE.md   # workflow paso a paso
 │   ├── 02_PREFERENCES.md
 │   ├── 05_TIER_SYSTEM.md
 │   ├── 15_MULTI_PROJECT.md
-│   └── ...
-├── scripts/             # Hardlinks de seed/scripts/ (mismo inode, edit syncs)
-│   ├── render_v3.py     # ← hardlink al seed canonical
-│   ├── ...              # 22 shared scripts hardlinked
-│   ├── env.sh           # helper para exportar paths
-│   └── legacy/          # versiones obsoletas (render_v5, render_pipeline, etc.)
-├── projects/            # Un directorio por viaje editado
+│   ├── 16_ADRENALINE_SCORING.md
+│   ├── README.md
+│   ├── templates/       # clip_annotation.yaml, timeline_skeleton.json, ...
+│   ├── examples/        # annotation_example_*.yaml, build_timeline_*.py
+│   └── requirements.txt
+├── projects/            # Un directorio self-contained por viaje
 │   ├── providencia_v3/  # "Vamos al Cielo" - Providencia de Dota
-│   ├── quepos_2025-06-22/  # "Entre Más Abajo Más Bonito"
+│   │   ├── scripts/     # scripts per-proyecto (build_timeline, post_render, ...)
+│   │   ├── work/        # JSONs: timeline_v3, inventory, gps, geocode, ...
+│   │   ├── README.md
+│   │   └── clip_annotation.yaml
+│   ├── quepos_2025-06-22/   # "Entre Más Abajo Más Bonito"
 │   ├── poas_v3/         # Volcán Poás
 │   ├── montana/         # "De La Montaña al Pacífico" (Los Santos → Quepos)
-│   └── archive/
+│   │   └── work/_drafts/  # versiones viejas del timeline (v2, v4, v5, BACKUP)
+│   └── archive/         # ⚠️ POCs viejos (Remotion, etc.) — gitignored
 ├── reference/           # Assets que SÍ se commitean
 │   ├── branding/        # logo del canal
 │   ├── fonts/           # BebasNeue, Anton (SIL OFL)
@@ -35,11 +49,11 @@ clips GoPro crudos en vlogs largos (12-16 min) + Shorts 9:16 + thumbnail + SRT
 │   ├── rnnoise/         # sh.rnnn modelo AI denoise (~300KB)
 │   └── videos/          # ⚠️ downloads del canal — gitignored
 ├── raw/                 # ⚠️ GoPro clips originales — gitignored (~71GB)
-├── raw_proxy/           # ⚠️ Proxies 480p para preview — gitignored
+├── raw_proxy/           # ⚠️ Proxies 480p — gitignored
 ├── output/              # ⚠️ MP4 finales — gitignored
 ├── music/               # ⚠️ Pixabay royalty-free — gitignored
 ├── sfx/                 # ⚠️ SFX Pixabay — gitignored
-└── work/                # ⚠️ Intermedios pesados — gitignored (JSONs pequeños sí commit)
+└── work/                # ⚠️ Scratch transitorio del render activo — gitignored
 ```
 
 ## Stack técnico
@@ -50,8 +64,9 @@ clips GoPro crudos en vlogs largos (12-16 min) + Shorts 9:16 + thumbnail + SRT
   - `faster-whisper` (medium + large-v3 transcripción)
   - `scenedetect` + `opencv-python` (análisis visual, rotación)
   - `gopro-overlay` (extracción GPX de metadata GoPro)
-  - `folium` (mapa de ruta interactivo)
-  - `Pillow` (thumbnails)
+  - `librosa` (beat detection)
+  - `folium` (mapa de ruta)
+  - `Pillow` (thumbnails + motion graphics PNG sequences)
 - **Hardware**: Intel UHD iGPU (sin NVIDIA), renders CPU x264
 
 ## Quick start
@@ -59,9 +74,9 @@ clips GoPro crudos en vlogs largos (12-16 min) + Shorts 9:16 + thumbnail + SRT
 ### Arrancar un viaje nuevo
 
 ```bash
-python seed/scripts/new_project.py "<nombre_viaje>"
+python scripts/new_project.py "<nombre_viaje>"
 # 1. Copiar/hardlinkear clips GoPro a raw/
-# 2. Llenar projects/<nombre>/work/clip_annotation.yaml
+# 2. Llenar projects/<nombre>/clip_annotation.yaml (template en seed/templates/)
 # 3. Seguir seed/01_PIPELINE.md
 ```
 
@@ -69,21 +84,38 @@ python seed/scripts/new_project.py "<nombre_viaje>"
 
 ```bash
 # Full 1080p (~25-30 min)
-python seed/scripts/render_v3.py projects/<viaje>/work/timeline_v3_<viaje>.json
+python scripts/render_v3.py projects/<viaje>/work/timeline_v3_<viaje>.json
 
 # Preview rápido sobre proxies 480p (~3-5 min, skip LUT/grain)
-python seed/scripts/render_v3.py projects/<viaje>/work/timeline_v3_<viaje>.json --proxy
+python scripts/build_proxies.py                       # genera raw_proxy/ (prefiere LRV de GoPro)
+python scripts/render_v3.py <timeline> --proxy
 
 # Target loudnorm por plataforma
-python seed/scripts/render_v3.py <timeline> --target=youtube  # default I=-14 TP=-1.5
-python seed/scripts/render_v3.py <timeline> --target=shorts   # I=-14 TP=-1.0
+python scripts/render_v3.py <timeline> --target=youtube  # default I=-14 TP=-1.5
+python scripts/render_v3.py <timeline> --target=shorts   # I=-14 TP=-1.0
+```
+
+### Otras herramientas
+
+```bash
+# Validar pacing (detecta "valle de aburrimiento")
+python scripts/validate_pacing.py <timeline.json>
+
+# Analizar beats musicales (cachea para futuros cuts-to-beat)
+python scripts/analyze_music_beats.py
+
+# Shorts vertical con auto-reframe inteligente (sigue acción vs blur)
+python scripts/auto_reframe_shorts.py <input.mp4>
+
+# Motion graphics PNG sequences (lower thirds animados, kinetic typography)
+python scripts/build_text_overlays.py lower_third "ARMANDO CESPEDES · ZAPOTAL"
 ```
 
 ### Render pipeline en alto nivel
 
 1. **Análisis automático** (~1-3 hrs CPU, sin atención): inventory, rotación, Whisper, GPS, geocoding, scoring
 2. **Anotación humana** clip-por-clip (~15 min): el usuario llena `clip_annotation.yaml`
-3. **Build timeline JSON** + diseño narrativo (cronológico mejorado / story arc / documental Sinewan)
+3. **Build timeline JSON** + diseño narrativo (cronológico / story arc / documental Sinewan)
 4. **Render** con ffmpeg filter_complex (vía archivo por límite Windows 32K chars)
 5. **Post-render**: SRT, Shorts vertical, thumbnail, descripción YouTube
 
@@ -92,7 +124,7 @@ Detalles completos en `seed/01_PIPELINE.md`.
 ## Qué se commitea (y qué no)
 
 ✅ **Commit**:
-- Scripts (Python, shell)
+- Scripts (Python, shell) — `scripts/` único, sin duplicación
 - Docs y READMEs (Markdown)
 - Reference: fonts, LUTs, branding, RNNoise model
 - Timeline JSONs por proyecto (definición del corte editorial)
@@ -102,9 +134,10 @@ Detalles completos en `seed/01_PIPELINE.md`.
 ❌ **Gitignore** (ver [`.gitignore`](./.gitignore)):
 - Clips de video (raw, raw_proxy, output) — ~71GB raw solo
 - Audio (music, sfx) — copyright Pixabay
-- Intermedios pesados (transcripts JSON masivos, contact sheets JPG, frame samples)
+- Intermedios pesados (transcripts JSON masivos, contact sheets, frame samples)
 - Python venv (`.venv/`), `__pycache__/`, cachés
 - Reference videos (downloads del canal por copyright)
+- `projects/archive/` (POCs viejos, ~47K archivos node_modules)
 
 ## Vlogs producidos
 
@@ -117,13 +150,17 @@ Detalles completos en `seed/01_PIPELINE.md`.
 
 ## Sistema multi-proyecto
 
-Cada viaje vive self-contained en `projects/<viaje>/`. Los clips raw se
-**hardlinkean** del directorio raíz `raw/` (cero costo de disco, mismo inode).
-Patrón documentado en `seed/15_MULTI_PROJECT.md`.
+Cada viaje vive **self-contained** en `projects/<viaje>/`:
+- `projects/<viaje>/scripts/` — scripts específicos (build_timeline_*, post_render_*)
+- `projects/<viaje>/work/` — JSONs del proyecto (timeline, inventory, gps, ...)
+- `projects/<viaje>/clip_annotation.yaml` — anotación humana clip-por-clip
 
-Los scripts compartidos (render, whisper, inventory, etc.) viven en
-`seed/scripts/` y están **hardlinkeados** a `scripts/` — single source of truth,
-edit en cualquiera afecta ambas vistas.
+Los clips raw se **hardlinkean** del directorio raíz `raw/` (cero costo de disco,
+mismo inode). Patrón documentado en `seed/15_MULTI_PROJECT.md`.
+
+Los scripts compartidos (render, whisper, inventory, etc.) viven en `scripts/`
+como **única fuente**. Per-project scripts usan paths relativos a su propio
+`PROJECT_DIR` (via `__file__`) — son portables y re-runnable.
 
 ## Sistema de mejoras Tier
 
@@ -132,11 +169,11 @@ edit en cualquiera afecta ambas vistas.
 
 ## Contribuir
 
-Este es un repo personal de pipeline de producción. Las decisiones del canal
-(LUT, fonts, audio targets) están en `seed/02_PREFERENCES.md`.
+Repo personal de pipeline de producción. Las decisiones del canal (LUT, fonts,
+audio targets, narrativa) están en `seed/02_PREFERENCES.md`.
 
 ---
 
-**Stack**: Python 3.12 · ffmpeg · faster-whisper · OpenCV · Pillow · folium
+**Stack**: Python 3.12 · ffmpeg · faster-whisper · OpenCV · librosa · Pillow · folium
 **Plataforma**: Windows 11 + Intel UHD iGPU
 **Autor**: [@yecoCR](https://www.youtube.com/@yecoCR)

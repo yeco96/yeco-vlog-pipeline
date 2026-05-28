@@ -15,7 +15,7 @@ Vlog renderizado y entregable. **NO subido a YouTube todavía.**
 
 ## 🔧 Re-edición rápida (sin nueva anotación)
 - Editar `work/timeline_v3_*.json` (campos `in`, `out`, `pull_quote`, etc.)
-- `python ../../seed/scripts/render_v3.py work/timeline_v3_*.json`
+- `python ../../scripts/render_v3.py work/timeline_v3_*.json`
 - `python scripts/post_render_*.py`
 
 ## 📂 Quick reference

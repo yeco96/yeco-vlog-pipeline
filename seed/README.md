@@ -74,7 +74,7 @@ Si NO tenés el entorno instalado, leer **`00_SETUP.md`** primero. Te guía paso
 
 O para setup automático:
 ```bash
-python seed/scripts/setup_environment.py
+python scripts/setup_environment.py
 ```
 
 Instala Python deps, baja fonts, baja logo del canal, baja música base, copia scripts del seed al working dir, verifica todo. ~15-20 min.
@@ -113,7 +113,7 @@ cp seed/templates/clip_annotation.yaml clip_annotation.yaml
 **Yo (Claude) entonces**:
 1. Leo `02_PREFERENCES.md` para saber tus defaults
 2. Leo tu `clip_annotation.yaml`
-3. Corro `python seed/scripts/orchestrator.py --stage analysis` (~1 hr CPU)
+3. Corro `python scripts/orchestrator.py --stage analysis` (~1 hr CPU)
 4. Reviso outputs, valido orientación
 5. Decido qué clips re-transcribir con large-v3
 6. Cross-referencia tu anotación con transcripts → quotes exactas

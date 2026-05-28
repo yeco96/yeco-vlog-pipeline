@@ -1,5 +1,5 @@
 # Helper: hace self-contained un proyecto copiando subset clip-specific de root work/ + scripts.
-# Uso: python seed/scripts/self_contain_project.py <proyecto> <fecha_iso_inicio> [<fecha_iso_fin>]
+# Uso: python scripts/self_contain_project.py <proyecto> <fecha_iso_inicio> [<fecha_iso_fin>]
 import sys, json, shutil
 from pathlib import Path
 if len(sys.argv) < 3:

@@ -171,7 +171,7 @@ def main():
     print()
     if all_ok:
         print("✅ Setup completo. Todo listo para producir tu primer video.")
-        print("   Siguiente paso: python seed/scripts/new_project.py 'mi_primer_viaje'")
+        print("   Siguiente paso: python scripts/new_project.py 'mi_primer_viaje'")
     else:
         print("⚠️ Algunos checks fallaron. Revisar 00_SETUP.md.")
 

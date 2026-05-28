@@ -49,7 +49,7 @@ for src in src_dir.glob('*.MP4'):
 
 ## Snippet self-contain (ejecutar después de cada vlog terminado)
 
-Ver `seed/scripts/self_contain_project.py` — copia subset clip-specific al folder del proyecto para que sea re-editable.
+Ver `scripts/self_contain_project.py` — copia subset clip-specific al folder del proyecto para que sea re-editable.
 
 ## Trampas
 

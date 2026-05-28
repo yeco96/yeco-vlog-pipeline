@@ -34,8 +34,8 @@ Sin este scoring, el climax podría perderse porque la voz no es la mas alta y e
 
 ## Scripts
 
-- `seed/scripts/analyze_intensity.py` (template — adaptar paths por proyecto)
-- `seed/scripts/score_adrenaline.py` (template — filter por fecha en `creation_time`)
+- `scripts/analyze_intensity.py` (template — adaptar paths por proyecto)
+- `scripts/score_adrenaline.py` (template — filter por fecha en `creation_time`)
 
 Para nuevo proyecto: copiar y reemplazar `providencia_2025-07-03` por el nombre del nuevo viaje + ajustar regex de exclamaciones si dialect cambia.
 
