@@ -192,6 +192,9 @@ beats:
     out: 60
     rol: climax
     note: "chapter 2 GoPro: busqueda del taller, 'amigo que tal por alla'"
+    pull_quote: "amigo, ¿qué tal? ¿por allá?"
+    quote_offset: 6
+    quote_dur: 3.5
   - n: 15
     src: GX013963.MP4
     in: 0
@@ -290,13 +293,19 @@ beats:
     in: 0
     out: 55
     rol: paisaje_premium
-    note: "catarata y poza — paisaje paga la frustracion del trillo"
+    note: "catarata y poza — paisaje paga la frustracion del trillo; pull-quote signature canal"
+    pull_quote: "vamos al cielo"
+    quote_offset: 25
+    quote_dur: 4.0
   - n: 31
     src: GX013990.MP4
     in: 0
     out: 45
     rol: momento_humano
     note: "almuerzo del grupo — resolucion emocional calida"
+    pull_quote: "pura vida"
+    quote_offset: 20
+    quote_dur: 3.0
   - n: 32
     src: GX013992.MP4
     in: 0
@@ -318,15 +327,27 @@ chapters:
     end: 100
   - title: "Hacia Providencia"
     start: 100
+    end: 194
+  - title: "Llegando"
+    start: 194
     end: 233
   - title: "El estallido"
     start: 233
+    end: 313
+  - title: "En el taller"
+    start: 313
     end: 397
-  - title: "El trillo"
+  - title: "El barro"
     start: 397
+    end: 447
+  - title: "El trillo"
+    start: 447
     end: 617
   - title: "Volvemos"
     start: 617
+    end: 720
+  - title: "Pura vida"
+    start: 720
     end: 782
 ```
 

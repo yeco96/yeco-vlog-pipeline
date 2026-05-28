@@ -22,21 +22,41 @@
     {
       "title": "Hacia Providencia",
       "start": 100,
+      "end": 194
+    },
+    {
+      "title": "Llegando",
+      "start": 194,
       "end": 233
     },
     {
       "title": "El estallido",
       "start": 233,
+      "end": 313
+    },
+    {
+      "title": "En el taller",
+      "start": 313,
       "end": 397
     },
     {
-      "title": "El trillo",
+      "title": "El barro",
       "start": 397,
+      "end": 447
+    },
+    {
+      "title": "El trillo",
+      "start": 447,
       "end": 617
     },
     {
       "title": "Volvemos",
       "start": 617,
+      "end": 720
+    },
+    {
+      "title": "Pura vida",
+      "start": 720,
       "end": 782
     }
   ],
@@ -195,7 +215,10 @@
       "speed": 1.0,
       "act": "climax",
       "rol_editorial": "climax",
-      "note": "chapter 2 GoPro: busqueda del taller, 'amigo que tal por alla'"
+      "note": "chapter 2 GoPro: busqueda del taller, 'amigo que tal por alla'",
+      "pull_quote": "amigo, ¿qué tal? ¿por allá?",
+      "quote_start": 6.0,
+      "quote_end": 9.5
     },
     {
       "src": "GX013963.MP4",
@@ -361,7 +384,10 @@
       "speed": 1.0,
       "act": "paisaje_premium",
       "rol_editorial": "paisaje_premium",
-      "note": "catarata y poza — paisaje paga la frustracion del trillo"
+      "note": "catarata y poza — paisaje paga la frustracion del trillo; pull-quote signature canal",
+      "pull_quote": "vamos al cielo",
+      "quote_start": 25.0,
+      "quote_end": 29.0
     },
     {
       "src": "GX013990.MP4",
@@ -371,7 +397,10 @@
       "speed": 1.0,
       "act": "momento_humano",
       "rol_editorial": "momento_humano",
-      "note": "almuerzo del grupo — resolucion emocional calida"
+      "note": "almuerzo del grupo — resolucion emocional calida",
+      "pull_quote": "pura vida",
+      "quote_start": 20.0,
+      "quote_end": 23.0
     },
     {
       "src": "GX013992.MP4",
@@ -394,13 +423,7 @@
       "note": "ultima toma, outro corto"
     }
   ],
-  "output": {
-    "filename": "vlog_v3_rutas_abandonadas_en_providencia_de_dota.mp4",
-    "fps": 30,
-    "width": 1920,
-    "height": 1080,
-    "crf": 23
-  },
+  "output": "vlog_v3_rutas_abandonadas_en_providencia_de_dota.mp4",
   "music_schedule": [
     {
       "end": 33,
@@ -411,7 +434,15 @@
       "volume": 0.22
     },
     {
+      "end": 194,
+      "volume": 0.28
+    },
+    {
       "end": 233,
+      "volume": 0.28
+    },
+    {
+      "end": 313,
       "volume": 0.28
     },
     {
@@ -419,8 +450,16 @@
       "volume": 0.28
     },
     {
+      "end": 447,
+      "volume": 0.3
+    },
+    {
       "end": 617,
       "volume": 0.3
+    },
+    {
+      "end": 720,
+      "volume": 0.28
     },
     {
       "end": 782,
@@ -467,6 +506,21 @@
       "src": "whoosh_1.mp3",
       "at": 396.86,
       "volume": 0.55
+    },
+    {
+      "src": "impact_1.mp3",
+      "at": 511.5,
+      "volume": 0.7
+    },
+    {
+      "src": "impact_1.mp3",
+      "at": 514.5,
+      "volume": 0.75
+    },
+    {
+      "src": "impact_1.mp3",
+      "at": 597.5,
+      "volume": 0.8
     },
     {
       "src": "whoosh_1.mp3",

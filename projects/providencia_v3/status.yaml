@@ -7,12 +7,12 @@ project:
   route: "Los Santos -> Copey de Dota -> Providencia de Dota -> regreso"
   created: 2026-05-28
 
-stage: timeline
+stage: pending_approval
 
 stages:
   annotation:       in_progress    # base humana volcada; pendiente Fase 6 merge AI
   analysis:         done
-  timeline:         not_started
+  timeline:         done
   render:           not_started
   shorts:           not_started
   thumbnail:        not_started
