@@ -45,20 +45,18 @@ which python
 
 ### Paso 4: Análisis automático (1-1.5 hr CPU, sin atención)
 ```bash
-# Opción A: orquestador (corre todo en cadena)
-python scripts/orchestrator.py --stage analysis
+# Opción A: orquestador (corre todo en cadena, recibe el slug del viaje)
+python scripts/orchestrator.py <viaje> --stage analysis
 
-# Opción B: scripts individuales (más control)
-python scripts/inventory.py            # 5 min
-python scripts/detect_rotation.py      # 2 min
-python scripts/extract_samples.py      # 5 min
-python scripts/detect_orientation_cv.py # 10 min
-python scripts/orientation_combine.py  # 1 min
-python scripts/build_contact_sheet.py  # 1 min
-python scripts/whisper_batch.py        # 30-60 min ←  el más largo
-python scripts/extract_gps_batch.py    # 15 min
-python scripts/geocode_route.py        # 1.5 min
-python scripts/build_route_map.py      # 1 min
+# Opción B: scripts individuales (más control). Cada uno toma projects/<viaje> como arg.
+python scripts/inventory.py projects/<viaje>            # 5 min
+python scripts/detect_rotation.py projects/<viaje>      # 2 min
+python scripts/detect_orientation_cv.py projects/<viaje> # 10 min
+python scripts/orientation_combine.py projects/<viaje>  # 1 min · CRÍTICO (sin esto el render sale de cabeza)
+python scripts/whisper_batch.py projects/<viaje>        # 30-60 min ←  el más largo
+python scripts/extract_gps_batch.py projects/<viaje>    # 15 min
+python scripts/geocode_route.py projects/<viaje>        # 1.5 min
+python scripts/build_route_map.py projects/<viaje>      # 1 min
 python scripts/build_script.py         # < 1 min
 ```
 
@@ -112,13 +110,14 @@ python scripts/build_timeline_v3.py
 
 ### Paso 9: Bajar música + assets adicionales
 ```bash
-# Música por mood (si faltan tracks)
-python scripts/orchestrator.py --stage assets
+# Música + thumbs (cadena assets, global para música + por-viaje para thumbs)
+python scripts/orchestrator.py <viaje> --stage assets
 
 # O específico:
 python scripts/download_music_v3.py
-python scripts/build_thumb_gallery.py
-python scripts/build_thumb_bestof.py
+python scripts/analyze_music_beats.py
+python scripts/find_face_frames.py projects/<viaje>
+python scripts/generate_thumbnail_variants.py projects/<viaje>
 ```
 
 Revisar `work/contact_sheet_bestof.jpg` y elegir frame para thumbnail.

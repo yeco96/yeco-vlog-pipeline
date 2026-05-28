@@ -180,7 +180,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | Script | Qué hace |
 |---|---|
 | `new_project.py` | Bootstrap `projects/<viaje>/{raw,raw_proxy,work,output,scripts}` |
-| `orchestrator.py` | Runner secuencial del pipeline (Fase 3 completa) |
+| `orchestrator.py` | Runner secuencial del pipeline por proyecto. `python orchestrator.py <viaje> --stage analysis\|assets\|render\|all`. `--list` muestra cadenas, `--dry-run` no ejecuta |
 | `self_contain_project.py` | Snapshot intermedios al projects/<viaje>/ |
 | `archive_project.py` | Mover proyecto cerrado a archive/ |
 | `cleanup_workspace.py` | Limpia work/ root, mantiene per-project |
