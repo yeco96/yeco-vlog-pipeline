@@ -177,5 +177,5 @@ script concreto.
 - Auditar la edición real de 3 hits (Hotel Río Negro 2025, Nicoya 2024,
   7zero1 cap1 2021) para ver si pull-quotes, ritmo de corte, color y
   música ya están al nivel o hay brecha. Descarga en
-  `work/yeco_ref/` (corriendo).
+  `reference/videos/yeco_ref/`.
 - Definir subscriber count objetivo a 12 meses una vez se vea el actual.
