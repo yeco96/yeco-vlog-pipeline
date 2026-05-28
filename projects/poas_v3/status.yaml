@@ -1,0 +1,71 @@
+schema_version: 1
+
+project:
+  name: poas_v3
+  title: "Poás v3"
+  trip_date: 2026-05-15            # aproximado — confirmar con usuario
+  route: "Volcán Poás"
+  created: 2026-05-22
+
+stage: render
+
+stages:
+  annotation:   not_started        # clip_annotation.yaml no creado
+  analysis:     done
+  timeline:     done
+  render:       done
+  shorts:       done
+  thumbnail:    done
+  description:  done
+  srt:          done
+  validation:   in_progress        # pull-quotes rechazadas por robóticas (ver feedback_pull_quotes.md)
+  published:    not_started
+
+last_updated: 2026-05-27
+last_render: 2026-05-24T08:33:14-06:00
+last_render_seconds: null
+
+outputs:
+  - name: vlog principal
+    path: output/poas_v3.mp4
+    present: true
+  - name: vlog iteración 3.1
+    path: output/vlog_v3.1_Poas.mp4
+    present: true
+  - name: subtítulos español
+    path: output/poas_v3.srt
+    present: true
+  - name: shorts vertical
+    path: output/poas_v3_SHORTS.mp4
+    present: true
+  - name: shorts landscape (alt)
+    path: output/poas_v3_SHORT_landscape.mp4
+    present: true
+  - name: thumbnail final
+    path: output/thumbnail_poas_v3.jpg
+    present: true
+  - name: descripción YouTube
+    path: output/poas_v3_description.txt
+    present: true
+
+inputs:
+  raw_clips_count: 142             # subset de raw/POAS/ master (241)
+  raw_total_gb: 22
+  clip_annotation_filled: false
+  music_tracks_used: []
+
+overrides: []
+
+pending:
+  - "Llenar clip_annotation.yaml (template en templates/clip_annotation.yaml)"
+  - "Decidir si raw/POAS/ master (241 archivos) reemplaza el subset actual (142)"
+  - "Re-hacer pull-quotes con criterio natural (ver feedback_pull_quotes.md): literales, sentence case, máx 1 cada 90s, acento tico"
+  - "Re-validar render con pull-quotes corregidos"
+  - "Publicar en YouTube"
+
+blockers: []
+
+notes: |
+  - Existen 2 versiones renderizadas (poas_v3.mp4 y vlog_v3.1_Poas.mp4) — confirmar cuál es la canonical.
+  - Pull-quotes del render actual rechazadas en sesión previa (mayúsculas + parafraseadas + 9 en 8 min).
+    Whisper transcribió "qué chiva" como "qué chica" — re-transcribir clips clave con large-v3.

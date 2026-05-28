@@ -1,0 +1,49 @@
+schema_version: 1
+
+project:
+  name: camping
+  title: "<sin definir>"
+  trip_date: null                  # confirmar con usuario
+  route: "Camping (lugar por confirmar)"
+  created: 2026-05-22
+
+stage: not_started
+
+stages:
+  annotation:   not_started
+  analysis:     not_started
+  timeline:     not_started
+  render:       not_started
+  shorts:       not_started
+  thumbnail:    not_started
+  description:  not_started
+  srt:          not_started
+  validation:   not_started
+  published:    not_started
+
+last_updated: 2026-05-27
+last_render: null
+last_render_seconds: null
+
+outputs: []
+
+inputs:
+  raw_clips_count: 18              # secuencia GoPro consecutiva (GX01391X-022)
+  raw_total_gb: 2
+  clip_annotation_filled: false
+  music_tracks_used: []
+
+overrides: []
+
+pending:
+  - "Confirmar ubicación y fecha del camping con el usuario"
+  - "Decidir diseño narrativo: vlog corto independiente o parte de serie"
+  - "Correr análisis básico (inventory, rotation, whisper, GPS) — formato MP4 estándar, sin bloqueos"
+  - "Llenar clip_annotation.yaml"
+  - "Build timeline + render"
+
+blockers: []
+
+notes: |
+  - Material pequeño (2.3 GB, 18 clips) — bueno para vlog corto o piloto rápido.
+  - Formato MP4 estándar (no GPR), el pipeline corre directo.

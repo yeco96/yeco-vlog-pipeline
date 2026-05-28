@@ -1,0 +1,65 @@
+schema_version: 1
+
+project:
+  name: quepos_2025-06-22
+  title: "Entre Más Abajo Más Bonito"
+  trip_date: 2026-06-22
+  route: "Tarrazú → Quepos"
+  created: 2026-05-22
+
+stage: render
+
+stages:
+  annotation:   in_progress       # clip_annotation.yaml existe, falta verificar si está completo
+  analysis:     done
+  timeline:     done
+  render:       done
+  shorts:       done
+  thumbnail:    done
+  description:  done
+  srt:          done
+  validation:   in_progress       # falta revisión humana
+  published:    not_started
+
+last_updated: 2026-05-27
+last_render: 2026-05-23T20:45:44-06:00
+last_render_seconds: null
+
+outputs:
+  - name: vlog principal
+    path: output/vlog_v3_Quepos.mp4
+    present: true
+  - name: subtítulos español
+    path: output/vlog_v3_Quepos.srt
+    present: true
+  - name: shorts vertical
+    path: output/vlog_v3_Quepos_SHORTS.mp4
+    present: true
+  - name: shorts landscape (alt)
+    path: output/vlog_v3_Quepos_SHORT_landscape.mp4
+    present: true
+  - name: thumbnail final
+    path: output/thumbnail_quepos.jpg
+    present: true
+  - name: descripción YouTube
+    path: output/vlog_v3_Quepos_description.txt
+    present: true
+
+inputs:
+  raw_clips_count: 39             # 39 MP4 + 39 LRV = 78 entradas
+  raw_total_gb: 26
+  clip_annotation_filled: true    # archivo presente, verificar si está completo
+  music_tracks_used: []           # llenar al revisar timeline
+
+overrides: []
+
+pending:
+  - "Revisar mp4 + Shorts en VLC (orientación, audio, pull-quotes)"
+  - "Verificar si clip_annotation.yaml está realmente completo o solo iniciado"
+  - "Publicar en YouTube"
+
+blockers: []
+
+notes: |
+  - Renderizado el 2026-05-23, pendiente review.
+  - Detalle de re-edición rápida en NEXT_STEPS.md.

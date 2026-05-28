@@ -1,0 +1,51 @@
+schema_version: 1
+
+project:
+  name: turrialba
+  title: "<sin definir>"
+  trip_date: null                  # confirmar con usuario
+  route: "Turrialba (detalle por confirmar)"
+  created: 2026-05-22
+
+stage: not_started                 # bloqueado por formato GPR
+
+stages:
+  annotation:   not_started
+  analysis:     not_started
+  timeline:     not_started
+  render:       not_started
+  shorts:       not_started
+  thumbnail:    not_started
+  description:  not_started
+  srt:          not_started
+  validation:   not_started
+  published:    not_started
+
+last_updated: 2026-05-27
+last_render: null
+last_render_seconds: null
+
+outputs: []
+
+inputs:
+  raw_clips_count: 55              # .GPR + .JPG (formato GoPro Pro RAW)
+  raw_total_gb: 47
+  clip_annotation_filled: false
+  music_tracks_used: []
+
+overrides: []
+
+pending:
+  - "Decidir formato: convertir GPR → MP4/DNG (GoPro Player, gpr_tools) o re-exportar de cámara"
+  - "Confirmar fecha y contexto del viaje a Turrialba con usuario"
+  - "Una vez resuelto el formato, correr inventory + análisis estándar"
+  - "Llenar clip_annotation.yaml"
+
+blockers:
+  - "Formato GoPro Pro RAW (.GPR) no soportado nativamente por ffmpeg ni por el pipeline actual"
+
+notes: |
+  - Material recibido pero sin procesar.
+  - Cada clip viene como par GOPRxxxx.GPR + GOPRxxxx.JPG (RAW + thumb companion).
+  - Alternativas evaluadas: GPR→DNG con gpr_tools open-source, o exportar MP4 desde la cámara.
+  - El JPG companion sólo sirve como preview (1 frame), no útil para vlog largo.
