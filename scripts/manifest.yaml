@@ -335,6 +335,22 @@ scripts:
     depends_on: []
     duration_estimate: 2
 
+  build_highlight_intro:
+    one_line: "OBLIGATORIO: inyecta 5-8 cortes rápidos del top adrenaline al inicio del timeline. Hook de retention #1"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/clip_annotation.yaml (opcional, para privacidad)"
+    outputs: ["projects/<viaje>/work/timeline_v3.json (+ N highlight_intro clips + Cold Open chapter)"]
+    depends_on: ["clip_annotation_to_timeline", "score_adrenaline"]
+    duration_estimate: 1
+    flags:
+      - "--cuts N: cantidad de cortes (default 6, sweet spot 5-8)"
+      - "--cut-duration S: segundos por corte excepto primero (default 1.5)"
+      - "--write: graba in-place. --force regenera si ya existe"
+      - "Después de --write: re-correr music_scheduler + sfx_mapper (chapters cambiaron)"
+
   music_scheduler:
     one_line: "Asigna music_tracks[] + music_schedule[] por chapter mood (intro/camino/drama/reveal/camping/outro)"
     phase: timeline
@@ -350,7 +366,7 @@ scripts:
       - "--force: sobreescribe music_tracks existente"
 
   cold_open_picker:
-    one_line: "Top-N candidatos cold-open por adrenaline.score en los primeros N min cronológicos del raw"
+    one_line: "Opt-in modo Sinewan single-clip cold-open (viajes contemplativos sin picos). Para flow estándar usar build_highlight_intro"
     phase: timeline
     inputs:
       - "projects/<viaje>/work/adrenaline.json"

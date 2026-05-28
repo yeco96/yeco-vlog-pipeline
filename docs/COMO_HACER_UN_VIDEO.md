@@ -112,7 +112,8 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `clip_annotation_to_timeline.py` | YAML → timeline_v3_auto.json funcional. Aplica rotación, exclusiones, pull-quotes auto-extraídas, auto-climax detection |
 | `sfx_mapper.py` | Agrega `timeline.sfx[]` determinista — whoosh en chapter ends, ding en chapter starts, impact en picos `adrenaline.score >= 45`. Caps: ≥3s gap, máx 4 impacts. `--write` para grabar in-place |
 | `music_scheduler.py` | **NUEVO**: asigna `music_tracks[]` + `music_schedule[]` por chapter mood (intro/camino/drama/reveal/camping/outro) leyendo MUSIC_CATALOG. Sin esto el audio queda plano (un solo track @ default volume). `--write` graba in-place |
-| `cold_open_picker.py` | **NUEVO**: top-N candidatos cold-open por `adrenaline.score` en los primeros N min cronológicos del raw (default 30). `--pick-1 --write-yaml` anota `climax.usar_en_cold_open` en el ganador |
+| `build_highlight_intro.py` | **OBLIGATORIO** (todos los viajes): inyecta 5-8 cortes rápidos del top adrenaline al inicio del timeline. Primer cut con title del viaje + speed-ramp. Shiftea chapters[] y agrega chapter 0 "Cold Open". Corré DESPUÉS de `clip_annotation_to_timeline.py` y ANTES de music_scheduler / sfx_mapper |
+| `cold_open_picker.py` | **Opt-in** (modo Sinewan single-clip, solo para viajes contemplativos sin picos): top-N candidatos cold-open por `adrenaline.score` en los primeros N min cronológicos del raw. Para flow estándar usar `build_highlight_intro.py` |
 | `callback_finder.py` | **NUEVO**: propone clips de callback final que respondan la `pregunta` del `pretrip_brief.md`. Escanea último 20% del timeline + matching keywords transcripts. No escribe — la elección es editorial |
 | `validate_broll.py` | **NUEVO**: valida post-viaje si capturaste el b-roll obligatorio del brief (rollout/establecimiento/detalle/cara/despedida). Reporta ✅/❌/⚠️ por item cruzando contra anotación + timeline + transcripts (con `--deep`) |
 | `cross_reference_transcripts.py` | Para una lista de queries (clip + timestamp) extrae las frases exactas dichas |
@@ -480,6 +481,41 @@ python scripts/clip_annotation_to_timeline.py projects/<viaje> \
 - Reordenar chapters
 - Agregar overlays manuales (title/timestamp/stats/pull_quote)
 - Definir `music_schedule` si querés volume variable
+
+**🔥 OBLIGATORIO — Highlight reel intro** (todos los videos del canal lo llevan):
+
+```bash
+python scripts/build_highlight_intro.py projects/<viaje> --write
+# Inyecta 5-8 cortes rápidos (1.2-2.0s c/u) del top adrenaline al inicio
+# del timeline. Primer cut con title del viaje + speed-ramp como hook.
+# Shiftea chapters[] y agrega chapter 0 "Cold Open" (~10-12s).
+```
+
+Por qué: gancho de retention #1 en YouTube. Sin reel, perdemos audiencia
+en los primeros 15s. Patrón usado por todos los hits del canal y
+referentes (Sinewan, mrballen, Itchy Boots).
+
+⚠️ Re-correr `music_scheduler.py` y `sfx_mapper.py` después, porque los
+chapters absolutos cambian.
+
+Si tu viaje es atípico (puramente contemplativo, sin picos de adrenalina
+— ej: poas), usar `--cuts 3 --cut-duration 2.0` para reel más calmo.
+Solo en ese caso considerar `cold_open_picker.py --pick-1 --write-yaml`
+como alternativa (modo Sinewan: 1 clip único como title hook).
+
+**Auto-asignar música por chapter mood**:
+
+```bash
+python scripts/music_scheduler.py <viaje> --write
+# Asigna music_tracks[] + music_schedule[] por mood (intro/drama/reveal/...)
+```
+
+**Auto-mapear SFX deterministas**:
+
+```bash
+python scripts/sfx_mapper.py <viaje> --write
+# Whoosh chapter-ends, ding chapter-starts, impact en picos adrenaline
+```
 
 **Generar reporte editorial**:
 ```bash
