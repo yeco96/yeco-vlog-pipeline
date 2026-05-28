@@ -1,0 +1,53 @@
+# style_override.yaml — overrides editoriales SOLO para este viaje.
+#
+# El style profile global vive en `config/style_profile.yaml`. Esto sirve
+# para tunear cualquier key sin tocar el global. El merge es profundo
+# (override gana key por key). Ejecutá `python scripts/show_style.py
+# projects/<viaje>` para ver el style efectivo resultante.
+#
+# Cuándo usar:
+#   - Viaje corto/jornada de un día → bajar duration.sweet_spot
+#   - Viaje contemplativo (sin caída ni picos) → bajar hook.min_score
+#   - Special (hiking puro, parapente) → cambiar canal_descripcion + reglas
+#   - Viaje bilingüe forzado → activar youtube.bilingual_mix con peso distinto
+#
+# Todas las keys están COMENTADAS. Des-comentar SOLO las que querés overridear.
+# Ver `config/style_profile.yaml` para el listado completo y los defaults.
+
+schema_version: 1
+
+# ─── Ejemplos típicos (descomentar lo que aplique) ──────────────────
+
+# duration:
+#   sweet_spot_min: 12          # viaje corto, sin segundo día
+#   sweet_spot_max: 18
+#   hard_min: 8
+
+# hook:
+#   min_score: 55               # viaje contemplativo, no exigir hook fuerte
+
+# pacing:
+#   gap_threshold_s: 18.0       # viaje de paisaje, gaps más tolerados
+#   dialogue_density_target: 3.5
+
+# pull_quotes:
+#   max_per_90s: 2              # viaje con muchos cultural moments
+
+# intro:
+#   reel_cuts: 4                # cold open más respirado
+
+# music:
+#   default_volume: 0.20        # paisaje manda, música más baja
+
+# color:
+#   primary_lut: "alternative_lut.cube"   # solo si se justifica editorialmente
+
+# video:
+#   long_form:
+#     crf: 24                   # archivos más chicos si el viaje no necesita detalle
+
+# youtube:
+#   hashtags_max: 6             # foco SEO ajustado
+#   bilingual_mix: false
+
+# canal_descripcion: "Special — Cerro Chirripó hike"   # solo para specials

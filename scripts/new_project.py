@@ -17,6 +17,7 @@ Output:
         scripts/              -> scripts custom de este viaje
         clip_annotation.yaml  -> plantilla a llenar
         status.yaml           -> estado (schema v2 con decisions[])
+        style_override.yaml   -> overrides al style_profile global (todo comentado)
         README.md             -> overview del proyecto
 
 Convención: ver docs/reference/MULTI_PROJECT.md y CLAUDE.md §1.
@@ -55,6 +56,9 @@ for sub in ["raw", "raw_proxy", "work", "work/_archive", "work/_tmp",
 
 # clip_annotation.yaml desde template
 shutil.copy(TEMPLATES / "clip_annotation.yaml", PROJ / "clip_annotation.yaml")
+
+# style_override.yaml desde template (todo comentado por default)
+shutil.copy(TEMPLATES / "style_override.yaml", PROJ / "style_override.yaml")
 
 # status.yaml desde template con slug + fecha rellenos
 today = date.today().isoformat()
@@ -98,4 +102,6 @@ print()
 print("Próximos pasos:")
 print(f"  1. Hardlinkear/copiar clips GoPro a: projects/{slug}/raw/")
 print(f"  2. Editar: projects/{slug}/clip_annotation.yaml")
-print(f"  3. Seguir docs/COMO_HACER_UN_VIDEO.md (master playbook)")
+print(f"  3. (Opcional) Override editorial: projects/{slug}/style_override.yaml")
+print(f"     Ver style efectivo: python scripts/show_style.py projects/{slug}")
+print(f"  4. Seguir docs/COMO_HACER_UN_VIDEO.md (master playbook)")

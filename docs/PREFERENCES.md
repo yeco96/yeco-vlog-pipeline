@@ -168,12 +168,12 @@ Si el usuario delega, el pipeline ejecuta:
 
 ## 🔧 Override per-viaje
 
-Cualquier default editorial se puede overridear creando `projects/<viaje>/style_override.yaml` con las mismas keys que `config/style_profile.yaml`. Merge profundo.
+Cualquier default editorial se puede overridear creando `projects/<viaje>/style_override.yaml` con las mismas keys que `config/style_profile.yaml`. Merge profundo. `new_project.py` ya copia el template vacío (todo comentado) — basta con descomentar las keys que querés cambiar.
 
-Ejemplo: si un viaje contemplativo (tipo poas) necesita reel intro más calmo:
+Ejemplo: viaje contemplativo (sin caída, paisaje manda) → reel intro más calmo:
 
 ```yaml
-# projects/poas_v3/style_override.yaml
+# projects/<viaje>/style_override.yaml
 intro:
   reel_cuts: 3
   reel_duration_per_cut: 2.0
@@ -181,4 +181,4 @@ sfx:
   max_impacts_global: 1   # menos impacto, más respiro
 ```
 
-Verificar el efective config con `python scripts/show_style.py poas_v3`.
+Verificar el style efectivo con `python scripts/show_style.py projects/<viaje>`.

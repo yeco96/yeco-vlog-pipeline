@@ -873,7 +873,7 @@ projects/<viaje>/
 ├── pretrip_brief.md             # brief Fase 0 (si aplica)
 ├── status.yaml                  # estado + decisions[] (LEER PRIMERO, schema v2)
 ├── README.md                    # qué es este proyecto
-├── style_override.yaml          # opcional: override de config/style_profile.yaml
+├── style_override.yaml          # override de config/style_profile.yaml (creado por new_project.py, todo comentado)
 ├── raw/                         # clips originales (gitignored)
 ├── raw_proxy/                   # LRV proxies (gitignored)
 ├── work/                        # análisis intermedio
