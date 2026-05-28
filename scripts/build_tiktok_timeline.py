@@ -74,7 +74,7 @@ def main():
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     adr = load_json(pdir / "work" / "adrenaline.json") or {}
     top = adr.get("top_segments", [])
     if not top:

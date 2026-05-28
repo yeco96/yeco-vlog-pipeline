@@ -82,7 +82,7 @@ def main():
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     tl_path, tl = find_timeline(args.viaje)
     if not tl:
         print(f"[ERR] sin timeline en {pdir}/work/")

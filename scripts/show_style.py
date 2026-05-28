@@ -59,7 +59,7 @@ def main():
     profile = load_yaml(GLOBAL_PATH) or {}
     override_path = None
     if args.viaje:
-        override_path = PROJ / "projects" / args.viaje / "style_override.yaml"
+        override_path = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje)) / "style_override.yaml"
         if override_path.exists():
             override = load_yaml(override_path) or {}
             profile = deep_merge(profile, override)

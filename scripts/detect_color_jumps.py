@@ -101,7 +101,7 @@ def main():
                     help="Inyectar fade_in: 0.3 en clips con jump previo")
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     tl_path, tl = find_timeline(args.viaje)
     if not tl:
         print(f"[ERR] sin timeline para {args.viaje}")

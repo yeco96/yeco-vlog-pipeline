@@ -138,7 +138,7 @@ def main():
                     help="Incluir búsqueda en transcripts (más lento)")
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     brief = pdir / "pretrip_brief.md"
     if not brief.exists():
         print(f"[ERR] {brief.relative_to(PROJ)} no existe.")

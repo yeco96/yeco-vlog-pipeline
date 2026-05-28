@@ -64,7 +64,7 @@ def main():
                     help="Anota climax.usar_en_cold_open: true en clip_annotation.yaml (requiere --pick-1)")
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     adr = load_json(pdir / "work" / "adrenaline.json")
     inv = load_json(pdir / "work" / "inventory.json")
     if not adr:

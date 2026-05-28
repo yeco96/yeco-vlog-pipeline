@@ -189,7 +189,7 @@ def main():
     print(f"(Estilo aprendido de {len(hits)} titulares en channel_recent.jsonl)")
 
     if args.append:
-        brief = PROJ / "projects" / args.viaje / "pretrip_brief.md"
+        brief = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje)) / "pretrip_brief.md"
         if not brief.exists():
             print(f"[ERR] {brief} no existe. Correr primero scripts/pretrip_brief.py")
             sys.exit(1)

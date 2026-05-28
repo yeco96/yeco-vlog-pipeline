@@ -222,7 +222,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="Imprime sin escribir")
     args = ap.parse_args()
 
-    project_dir = PROJ / "projects" / args.viaje
+    project_dir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     if not project_dir.exists():
         print(f"[ERR] {project_dir} no existe")
         sys.exit(1)

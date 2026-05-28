@@ -184,7 +184,7 @@ def main():
     ap.add_argument("--timeline", default=None)
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     tl_path = find_timeline(args.viaje, Path(args.timeline) if args.timeline else None)
     if not tl_path:
         print(f"[ERR] No encontré timeline para {args.viaje}")

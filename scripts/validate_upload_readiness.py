@@ -156,7 +156,7 @@ def main():
     ap.add_argument("--video", default=None, help="Path al MP4 (override)")
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     if not pdir.exists():
         print(f"[ERR] {pdir} no existe")
         sys.exit(1)

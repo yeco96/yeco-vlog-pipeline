@@ -105,7 +105,7 @@ def main():
                     help="Override de la pregunta (si no hay pretrip_brief.md)")
     args = ap.parse_args()
 
-    pdir = PROJ / "projects" / args.viaje
+    pdir = (Path(args.viaje).resolve() if Path(args.viaje).is_dir() else (PROJ / "projects" / args.viaje))
     brief = pdir / "pretrip_brief.md"
     brief_md = brief.read_text(encoding="utf-8") if brief.exists() else ""
 
