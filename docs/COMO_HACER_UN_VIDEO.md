@@ -88,7 +88,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | `geocode_route.py` | Reverse geocode (Nominatim) primer punto de cada clip → nombre del lugar | `python scripts/geocode_route.py projects/<viaje>` | 2 min |
 | `build_route_map.py` | Mapa HTML interactivo folium con ruta completa | `python scripts/build_route_map.py projects/<viaje>` | 30 seg |
 | `whisper_batch.py` | faster-whisper medium, transcripción por clip (cache reanudable) | `python scripts/whisper_batch.py projects/<viaje>` | 30-40 min |
-| `whisper_retranscribe_largev3.py` | large-v3 + word_timestamps para clips colapsados/críticos | `python scripts/whisper_retranscribe_largev3.py projects/<viaje> --clip=GX012989.MP4` | 5 min/clip |
+| `whisper_retranscribe_largev3.py` | large-v3 + word_timestamps para clips colapsados/críticos | `python scripts/whisper_retranscribe_largev3.py projects/<viaje> --clip=<CLIP_ID>.MP4` | 5 min/clip |
 | `analyze_intensity.py` | Audio loudness ebur128 + frame diff + visual metrics por segundo | `python scripts/analyze_intensity.py projects/<viaje>` | 15-25 min |
 | `analyze_music_beats.py` | librosa beat_track sobre `music/*.mp3` (cache por track) | `python scripts/analyze_music_beats.py` | 30 seg |
 
@@ -340,19 +340,19 @@ sobre el ranking automático (intención editorial > score). Usar así:
 └── NO → no marcar nada. highlight_intro auto-pickea top adrenaline.
          Esto es el flujo default y está bien para 80% de viajes.
 
-¿Viaje contemplativo sin picos (puro paisaje, ej. poas)?
+¿Viaje contemplativo sin picos (puro paisaje, sin caídas / encuentros fuertes)?
 ├── SÍ → no marcar act: cold_open. Usar `--cuts 3 --cut-duration 2.0`
-│         (reel calmo) o `cold_open_picker.py --pick-1` (single-clip Sinewan)
+│         (reel calmo) o `cold_open_picker.py --pick-1 --write-yaml` (single-clip Sinewan)
 └── NO → flujo default
 ```
 
-**Patrón de referencia (montaña, primer vlog)**:
-- `act: cold_open` = caída con speed-ramp 0.65x (no era el pico de adrenalina,
-  era el drama)
-- `act: intro` x6 = montaje cronológico: carretera → pueblos → offroad →
-  post-caída → río épico → llegada playa
-- Sin esos `act:` marcados, el auto-script habría puesto la caída + 5 momentos
-  top-score, perdiendo el arco narrativo.
+**Patrón típico cuando el humano marca `act:` a mano**:
+- `act: cold_open` = el clip de mayor drama narrativo (no necesariamente el de
+  mayor adrenaline.score). Speed-ramp 0.65x suele funcionar para impactar.
+- `act: intro` x5-7 = montaje cronológico o temático que arma el arco del
+  viaje (no top-score crudo).
+- Sin esos `act:` marcados, el auto-script ranks por adrenaline puro —
+  válido como default pero pierde el arco narrativo cuando hay uno claro.
 
 ---
 
@@ -379,7 +379,7 @@ python scripts/new_project.py "<viaje>"
 Crea `projects/<viaje>/` con subdirs + `status.yaml` inicial + `README.md` stub.
 
 Decisiones a tomar ANTES:
-- Nombre slug (corto, lowercase, sin espacios): `providencia_v3`, `quepos_2025-06-22`
+- Nombre slug (corto, lowercase, sin espacios o con `_`): `<nombre_viaje>` o `<viaje>_<YYYY-MM-DD>`
 - ¿Single-vlog o serie? Default = single 25 min per OBJETIVO
 
 Actualizar status.yaml:
@@ -529,74 +529,39 @@ inputs.clip_annotation_filled: true
 ⚠️ Si rehacés #3 (highlight_intro), tenés que re-correr #4-#6 porque los chapters absolutos cambian.
 
 ```bash
+# 1. Timeline base desde anotación (YAML → JSON)
 python scripts/clip_annotation_to_timeline.py projects/<viaje> \
   --output=projects/<viaje>/work/timeline_v3_auto.json \
   --max-clips=35
-```
 
-Refinamiento humano:
-- Revisar in/out (especialmente clips sin timestamps_clave)
-- Confirmar/cambiar climax detectado
-- Reordenar chapters
-- Agregar overlays manuales (title/timestamp/stats/pull_quote)
+# 2. Refinamiento humano del timeline_v3.json: in/out, climax, chapters,
+#    overlays manuales (title/timestamp/stats/pull_quote). No hay script.
 
-**Highlight reel intro** (todos los videos del canal lo llevan):
-
-```bash
+# 3. Highlight reel intro: 5-8 cortes top adrenaline + title + speed-ramp en
+#    chapter 0 "Cold Open" (~10-12s). Sin esto se pierde retention 0-15s.
+#    Viaje contemplativo sin picos: agregar `--cuts 3 --cut-duration 2.0`
+#    o usar `cold_open_picker.py --pick-1 --write-yaml` (modo single-clip).
 python scripts/build_highlight_intro.py projects/<viaje> --write
-```
 
-Inyecta 5-8 cortes rápidos (1.2-2.0s c/u) del top adrenaline al inicio. Primer cut con title del viaje + speed-ramp. Shiftea chapters[] y agrega chapter 0 "Cold Open" (~10-12s). Sin reel se pierde audiencia en los primeros 15s.
-
-⚠️ Re-correr `music_scheduler.py` y `sfx_mapper.py` después, porque los chapters absolutos cambian.
-
-Si el viaje es puramente contemplativo sin picos: `--cuts 3 --cut-duration 2.0` para reel calmo, o `cold_open_picker.py --pick-1 --write-yaml` para modo single-clip.
-
-**Música por chapter mood**:
-
-```bash
+# 4. Música por chapter mood (intro/drama/reveal/...)
 python scripts/music_scheduler.py <viaje> --write
-```
 
-**SFX deterministas**:
-
-```bash
+# 5. SFX deterministas: whoosh chapter-ends, ding chapter-starts, impact en picos
 python scripts/sfx_mapper.py <viaje> --write
-```
 
-**Snap SFX a beats musicales**:
-
-```bash
+# 6. Snap SFX al downbeat más cercano (±300ms) — cinematográfico
 python scripts/snap_sfx_to_beats.py <viaje> --write
-```
 
-Mueve cada SFX al downbeat más cercano (±300ms).
-
-**Ambient track** (loop de fondo por mood):
-
-```bash
+# 7. Ambient track loop según mood dominante (requiere `sfx/ambient_*.mp3`)
 python scripts/assign_ambient_track.py <viaje> --write
-```
 
-Requiere `sfx/ambient_*.mp3` descargados.
-
-**Hook strength** (predicción retention 0-15s):
-
-```bash
+# 8. Validar hook 0-15s: ≥70 sano · 50-69 débil · <50 reescribir
 python scripts/score_hook_strength.py <viaje>
-```
 
-Score 0-100. ≥70 sano. Si <70, sugiere fixes específicos.
-
-**Reporte editorial**:
-
-```bash
+# 9. Reporte editorial multi-dim (top/missing/weak clips)
 python scripts/build_creative_summary.py projects/<viaje>
-```
 
-**Extender duración** (per OBJETIVO):
-
-```bash
+# 10. Solo si recommend_duration dice que está corto:
 python scripts/propose_timeline_extension.py projects/<viaje> --target=25
 ```
 
@@ -605,8 +570,8 @@ Decisiones a documentar en status.yaml:
 decisions:
   - date: <hoy>
     phase: 5
-    decision: "Climax = GX013962 'CUIDADO CHOCA'"
-    rationale: "Top adrenaline (47 picos) + matches narrative arc (caída)"
+    decision: "Climax = <CLIP_ID> '<frase memorable>'"
+    rationale: "<top adrenaline / matches narrative arc / etc>"
     made_by: human
 ```
 
@@ -637,7 +602,10 @@ Iterar timeline → re-correr proxy hasta que el ritmo se sienta bien.
 
 ```bash
 python scripts/render_v3.py projects/<viaje>/work/timeline_v3.json --target=youtube
+python scripts/validate_render.py projects/<viaje>/output/vlog_v3_*.mp4
 ```
+
+`validate_render.py` hace sanity check del MP4 (duración esperada vs timeline, codec, audio peaks). Si reporta drift >2s o codec inesperado, no avanzar a Fase 9.
 
 Output: `projects/<viaje>/output/vlog_v3_<nombre>.mp4`.
 

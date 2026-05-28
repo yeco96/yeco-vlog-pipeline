@@ -39,8 +39,7 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 │   ├── setup/                   # onboarding (SETUP, QUICKSTART_TUTORIAL)
 │   ├── reference/               # convenciones técnicas (MULTI_PROJECT, ADRENALINE_SCORING)
 │   ├── editorial/               # branding + referencias (TIER_SYSTEM, FILMING, BRAND, PUBLISHING, ...)
-│   ├── meta/                    # contexto AI/roadmap/backup (FUTURE, BACKUP, AI_GAPS)
-│   └── audits/                  # audits históricos (PLAN_MEJORAS_YYYY-MM)
+│   └── meta/                    # contexto AI/roadmap/backup (FUTURE, BACKUP, AI_GAPS)
 ├── templates/           # clip_annotation.yaml, timeline_skeleton.json, ...
 ├── examples/            # annotation_example_*.yaml, build_timeline_*.py
 ├── requirements.txt     # Python deps

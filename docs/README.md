@@ -56,7 +56,6 @@ Por orden de prioridad para una AI o humano nuevo:
 | `meta/FUTURE_IMPROVEMENTS.md` | Cuando hay tiempo libre — roadmap + research |
 | `meta/BACKUP_STRATEGY.md` | Pre/post viaje grande — regla 3-2-1 |
 | `meta/AI_CAPABILITIES_GAPS.md` | Honest assessment qué hace AI vs humano |
-| `audits/` | Audits históricos (PLAN_MEJORAS pasados) |
 
 ---
 

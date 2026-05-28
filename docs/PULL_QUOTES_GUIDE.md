@@ -84,8 +84,6 @@ Mismo criterio. Buscar en `projects/<viaje>/work/transcripts_v3/<clip>.json` la 
 - No limita cantidad por video. **TODO**: cap a 1 cada 90s o N total = duración_min / 1.5.
 - No verifica si el clip tiene visual impactante para skip. **TODO**: si el clip está en top cinematic, skip pull-quote (la imagen habla).
 
-Estos TODOs están priorizados en `docs/audits/PLAN_MEJORAS_2026-05.md` (ver M5 / M6).
-
 ## Referencias
 
 - Memoria original: `feedback_pull_quotes.md` (session d88611ff)
