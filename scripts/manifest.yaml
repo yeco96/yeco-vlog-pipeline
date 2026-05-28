@@ -328,6 +328,21 @@ scripts:
     duration_estimate: 8
 
   # ─── timeline ───────────────────────────────────────────────────────────
+  build_paper_edit:
+    one_line: "Paper edit minutado del video (texto, una página). Aprobar ANTES del timeline JSON. Lee la 'Decisión editorial' del story_report.md"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/story_report.md"
+      - "projects/<viaje>/work/inventory.json"
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/work/geocode.json"
+      - "projects/<viaje>/clip_annotation.yaml (opcional)"
+    outputs: ["projects/<viaje>/work/paper_edit.md"]
+    depends_on: ["build_story_report", "inventory", "score_adrenaline"]
+    duration_estimate: 1
+    flags:
+      - "--force: sobrescribe si existe"
+
   build_story_report:
     one_line: "Story report editorial RESUMIDO (top momentos/frases/paisajes, climax cand., descartes, 3 historias A/B/C, 3 títulos). Leer ANTES de timeline."
     phase: timeline
