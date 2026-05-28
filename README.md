@@ -57,14 +57,13 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 │   ├── fonts/           # BebasNeue, Anton (SIL OFL)
 │   ├── luts/            # yecoCR_Orange_and_teal.cube
 │   ├── rnnoise/         # sh.rnnn modelo AI denoise (~300KB)
-│   └── videos/          # ⚠️ downloads del canal — gitignored
-├── raw/                 # ⚠️ GoPro clips originales — gitignored (~71GB)
-├── raw_proxy/           # ⚠️ Proxies 480p — gitignored
-├── output/              # ⚠️ MP4 finales — gitignored
+│   └── videos/          # ⚠️ downloads del canal + yeco_ref/ — gitignored
 ├── music/               # ⚠️ Pixabay royalty-free — gitignored
-├── sfx/                 # ⚠️ SFX Pixabay — gitignored
-└── work/                # ⚠️ Scratch transitorio del render activo — gitignored
+└── sfx/                 # ⚠️ SFX Pixabay — gitignored
 ```
+
+> `raw/`, `raw_proxy/`, `work/`, `output/` ya **no existen** en la raíz. Cada
+> viaje los tiene self-contained bajo `projects/<viaje>/` (ver `docs/15_MULTI_PROJECT.md`).
 
 ## Stack técnico
 
