@@ -34,6 +34,8 @@ intro:
   first_cut_duration: 2.5
   max_per_clip: 2                      # diversidad
   min_gap_same_clip_s: 5
+  max_total_intro_s: 15                # NUEVO 2026-05-28: cap absoluto. Auditoría reveló que Hotel Río Negro 2025 tenía 52s de cold open antes del título — esa estructura "trailer Netflix" mata retención en YouTube. Los videos 2021 (mejor retention) tenían intros de 2-7s
+  title_must_appear_by_s: 10           # NUEVO 2026-05-28: el título del video debe aparecer dentro de los primeros 10s. validate_upload_readiness debería enforce esto (pendiente)
 
 # ─── Pull-quotes ────────────────────────────────────────────────────
 # Política completa en docs/PULL_QUOTES_GUIDE.md

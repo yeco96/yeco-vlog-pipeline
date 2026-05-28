@@ -119,6 +119,7 @@ Identificado sobre los 47 videos publicados.
 | **Salir de Los Santos vende más** | Top hits son Nicoya (17K), Hotel Río Negro (12K), Osa (6K), Chirripó (3.7K), Rincón Vieja (5K). El 60% del catálogo es Los Santos. | Tope de techo en views |
 | **Sin Shorts modernos** | "AVANCES" de 40s pero no Shorts verticales como funnel. | Discovery cero por TikTok-style |
 | **Variedad sin foco** | Hiking/parapente/escalada como videos sueltos diluye la promesa al algoritmo. | Audiencia incorrecta empuja CTR/retention abajo |
+| **Cold open largo en videos nuevos** (2025+) | Auditoría visual 2026-05-28: Hotel Río Negro 2025 tarda 52s en mostrar el título oficial (trailer-style cinematic). Videos 2021 (mejor retención) mostraban título a los 2-7s. Caída entre 5s y 90s: 2021 = -27 pts, 2026 = -46 pts. | Pierde la audiencia que sí enganchó en el primer impacto. La estructura "trailer Netflix" funciona donde hay suscripción cautiva, en YouTube castiga |
 
 ---
 
