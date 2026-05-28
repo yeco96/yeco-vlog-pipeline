@@ -1,126 +1,101 @@
-r"""Bootstrap de un nuevo proyecto de vlog. Crea estructura, copia templates,
-genera checklist con que inputs faltan.
+r"""Bootstrap de un nuevo proyecto de vlog.
+
+Crea la estructura canónica self-contained bajo projects/<slug>/ y copia los
+templates base (clip_annotation.yaml, status.yaml, skeleton README).
 
 Uso:
-    python new_project.py "nombre_viaje"
+    python scripts/new_project.py "nombre_viaje"
 
 Output:
-    C:\Users\Usuario\Videos\video\projects\<nombre_viaje>\
-        raw/                  -> copiar clips aqui
-        work/                 -> se llena con intermedios
-        output/               -> se llena con entregables
+    projects/<slug>/
+        raw/                  -> hardlinkear/copiar clips GoPro aquí
+        raw_proxy/            -> proxies 480p (build_proxies.py)
+        work/                 -> intermedios JSON + sub-dirs
+        work/_archive/        -> versiones viejas con fecha
+        work/_tmp/            -> ephemeral, gitignored
+        output/               -> entregables finales
+        scripts/              -> scripts custom de este viaje
         clip_annotation.yaml  -> plantilla a llenar
-        STATUS.md             -> checklist de progreso
+        status.yaml           -> estado (schema v2 con decisions[])
+        README.md             -> overview del proyecto
+
+Convención: ver docs/15_MULTI_PROJECT.md y CLAUDE.md §1.
 """
-import sys, os, shutil, json, io
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+import io
+import re
+import shutil
+import sys
+from datetime import date
 from pathlib import Path
-from datetime import datetime
+
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
 if len(sys.argv) < 2:
-    print("Uso: python new_project.py <nombre_viaje>")
-    print("Ejemplo: python new_project.py 'nicoya_loop_2026'")
+    print("Uso: python scripts/new_project.py <slug>")
+    print("Ejemplo: python scripts/new_project.py nicoya_loop_2026")
     sys.exit(1)
 
-nombre = sys.argv[1].lower().replace(" ", "_")
-ROOT = Path(r"C:\Users\Usuario\Videos\video")
-SEED = ROOT / "seed"
-PROJECTS = ROOT / "projects"
-PROJ = PROJECTS / nombre
+raw_name = sys.argv[1].strip()
+slug = re.sub(r"[^a-z0-9_\-]", "_", raw_name.lower().replace(" ", "_"))
+
+ROOT = Path(__file__).resolve().parent.parent
+TEMPLATES = ROOT / "templates"
+PROJ = ROOT / "projects" / slug
 
 if PROJ.exists():
     print(f"[ERR] Ya existe: {PROJ}")
-    print("Borralo manualmente o usa otro nombre.")
+    print("Borralo manualmente o usá otro slug.")
     sys.exit(1)
 
-# Crear estructura
-for sub in ["raw", "work", "output"]:
+# Estructura canónica
+for sub in ["raw", "raw_proxy", "work", "work/_archive", "work/_tmp",
+            "output", "scripts"]:
     (PROJ / sub).mkdir(parents=True)
+    (PROJ / sub / ".gitkeep").touch()
 
-# Copiar templates
-shutil.copy(SEED / "templates" / "clip_annotation.yaml", PROJ / "clip_annotation.yaml")
-shutil.copy(SEED / "templates" / "timeline_skeleton.json", PROJ / "work" / "timeline_v3.json")
+# clip_annotation.yaml desde template
+shutil.copy(TEMPLATES / "clip_annotation.yaml", PROJ / "clip_annotation.yaml")
 
-# Generar STATUS.md
-status_content = f"""# 📊 Status — {nombre}
+# status.yaml desde template con slug + fecha rellenos
+today = date.today().isoformat()
+status_text = (TEMPLATES / "status_skeleton.yaml").read_text(encoding="utf-8")
+status_text = status_text.replace("<slug>", slug)
+status_text = status_text.replace("2026-MM-DD", today)
+(PROJ / "status.yaml").write_text(status_text, encoding="utf-8")
 
-Proyecto creado: {datetime.now().strftime("%Y-%m-%d %H:%M")}
+# README.md skeleton
+readme = f"""# {slug}
 
-## ✅ Checklist
+<una línea describiendo el viaje>
 
-### Fase 1 — Insumos
-- [ ] Copiar clips GoPro raw a `raw/`
-- [ ] Llenar `clip_annotation.yaml` con anotación clip-por-clip
-- [ ] Confirmar uso de preferencias estándar (`../../docs/02_PREFERENCES.md`)
+## Detalles
 
-### Fase 2-4 — Análisis (automático)
-- [ ] `inventory.py` → `work/inventory.json`
-- [ ] `detect_rotation.py` + `detect_orientation_cv.py` → `work/orientation_final.json`
-- [ ] `build_contact_sheet.py` → validar `work/contact_sheet_orientation.jpg`
-- [ ] `whisper_batch.py` (modelo medium) → `work/transcripts/`
-- [ ] `extract_gps_batch.py` → `work/gps_track.json`
-- [ ] `geocode_route.py` → `work/geocode.json`
-- [ ] `build_route_map.py` → `work/route_map.html`
-- [ ] `build_script.py` → `work/script_analysis.json`
+- **Ruta**: <origen> → <destino>
+- **Fecha**: {today}
+- **Motos**: <modelo + modelo>
+- **Riders**: <nombres>
+- **Material**: <N clips, ~X GB>
 
-### Fase 4 — Re-transcripción selectiva
-- [ ] Identificar clips críticos donde medium falló
-- [ ] `whisper_retranscribe_largev3.py` sobre esos → `work/transcripts_v3/`
+## Estado actual
 
-### Fase 5 — Diseño narrativo
-- [ ] Cross-referenciar anotaciones con transcripts (`cross_reference_transcripts.py`)
-- [ ] Proponer guion (default: C+ Documental)
-- [ ] Definir Question Hook
-- [ ] Validar capítulos + timestamps
+Ver `status.yaml`.
 
-### Fase 7 — Assets
-- [ ] Verificar música en `../../music/` (reusable)
-- [ ] Bajar tracks nuevos si hace falta (`download_music_v3.py`)
-- [ ] SFX pack (whoosh, motor rev de tus clips, impact)
-- [ ] Thumbnail variants (`generate_thumbnail_variants.py`)
+## Re-renderizar
 
-### Fase 8 — Render
-- [ ] Llenar `work/timeline_v3.json` (basado en skeleton)
-- [ ] `render_v3.py work/timeline_v3.json` → `output/vlog_v3_<nombre>.mp4`
-- [ ] `generate_srt.py` → `output/vlog_v3_<nombre>.srt`
-- [ ] Render Shorts (timeline mini + conversión vertical)
-- [ ] `generate_final_thumbnail.py` → `output/thumbnail.jpg`
-- [ ] `generate_youtube_description.py` → `output/youtube_description.txt`
-
-### Fase 9 — Validación
-- [ ] Sample frames del .mp4 final
-- [ ] Verificar orientación de todos los segmentos
-- [ ] Escuchar audio sample
-- [ ] Si OK → subir a YouTube
-- [ ] Si feedback → iteración (editar timeline_v3.json + re-render)
-
-## 📁 Estructura
-
-```
-{PROJ}/
-├── raw/                        ← clips GoPro originales
-├── work/                       ← intermedios (transcripts, gpx, contact sheets)
-├── output/                     ← entregables finales
-├── clip_annotation.yaml        ← anotaciones del usuario
-└── STATUS.md                   ← (este archivo)
+```bash
+python scripts/render_v3.py projects/{slug}/work/timeline_v3.json
 ```
 
-## 🎯 Para invocar a Claude
+## Drafts / archivado
 
-```
-"Aplica el pipeline del seed sobre projects/{nombre}.
-Las anotaciones están en clip_annotation.yaml.
-Sigue las preferencias guardadas."
-```
+Versiones viejas de timeline/scratch viven en `work/_archive/<fecha>_<desc>/`.
+Scratch ephemeral en `work/_tmp/` (gitignored).
 """
-(PROJ / "STATUS.md").write_text(status_content, encoding='utf-8')
+(PROJ / "README.md").write_text(readme, encoding="utf-8")
 
-# Resumen
-print(f"✅ Proyecto creado: {PROJ}")
+print(f"[OK] Proyecto creado: {PROJ.relative_to(ROOT)}")
 print()
 print("Próximos pasos:")
-print(f"  1. Copiá tus clips GoPro a: {PROJ}/raw/")
-print(f"  2. Editá: {PROJ}/clip_annotation.yaml")
-print(f"  3. Decime a Claude: 'Aplica el pipeline del seed sobre projects/{nombre}'")
-print()
-print(f"Status checklist: {PROJ}/STATUS.md")
+print(f"  1. Hardlinkear/copiar clips GoPro a: projects/{slug}/raw/")
+print(f"  2. Editar: projects/{slug}/clip_annotation.yaml")
+print(f"  3. Seguir docs/COMO_HACER_UN_VIDEO.md (master playbook)")

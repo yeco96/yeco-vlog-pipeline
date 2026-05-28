@@ -66,4 +66,4 @@ blockers: []
 
 notes: |
   - Renderizado el 2026-05-23, pendiente review.
-  - Detalle de re-edición rápida en NEXT_STEPS.md.
+  - Re-edición rápida: editar work/timeline_v3_*.json y re-render con render_v3.py.

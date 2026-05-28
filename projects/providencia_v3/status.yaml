@@ -74,6 +74,6 @@ blockers: []
 
 notes: |
   - Vlog renderizado el 2026-05-24, NO subido a YouTube todavía.
-  - Detalle de re-edición rápida en NEXT_STEPS.md.
   - Master visual index: work/INDEX_all_clips.jpg.
   - Top adrenalina: work/adrenaline.json.
+  - Re-edición rápida: editar work/timeline_v3_*.json y re-render con render_v3.py.
