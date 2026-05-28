@@ -27,7 +27,7 @@ music/
 - `rock/` — listo ✓
 - `electro/` — pendiente
 - `latino/` — pendiente
-- `acoustic/` — pendiente
+- `acoustic/` — listo ✓
 - `country/` — pendiente
 - `pop/` — pendiente
 - `afro/` — pendiente
@@ -88,6 +88,28 @@ específica, usar 1 track y modular con volume. Ver issue futuro:
 | 8 | `09_reveal_mar.mp3` | Cinematic uplifting | ~115 | Reveal destino, primera vista mar |
 | 9 | `11_camping_ambient.mp3` | Emotional piano violin ambient | ~70 | Camping, atardecer, intimidad |
 | 10 | `12_regreso_reflective.mp3` | Reflective acoustic | ~85 | Día 2 regreso, contemplación |
+
+## 🎵 acoustic — peaceful / contemplative / reflective
+
+Curado para tono documental relajado: hiking, amanecer, naturaleza, paisaje
+contemplativo. Sin épica forzada, sin percusión fuerte. Pads ambient + piano +
+fingerpicking. **Royalty-free Pixabay Content License** (commercial OK, sin
+attribution requerida).
+
+| # | Archivo | Mood | Dur | Uso recomendado |
+|---|---|---|---|---|
+| 1 | `acoustic/01_dawn_sky_ambient.mp3` | Ambient pad pre-dawn | 177s | Cold open oscuro, subida nocturna, expectativa |
+| 2 | `acoustic/02_sunrise_piano_emotional.mp3` | Cinematic piano sunrise | 114s | **Reveal amanecer**, payoff visual, momento cumbre |
+| 3 | `acoustic/03_peaceful_guitar_travel.mp3` | Travel vlog suave acústico | 155s | Sendero, b-roll caminata, transiciones tranquilas |
+| 4 | `acoustic/04_finger_picking.mp3` | Solo guitar fingerstyle | 33s | Detalles cortos, transición rápida, micro-momento |
+| 5 | `acoustic/05_guitar_nature.mp3` | Acoustic group naturaleza | 132s | Regreso de día, paisajes con luz, conversación |
+| 6 | `acoustic/06_peaceful_guitar.mp3` | Peaceful acoustic warm | 127s | Cierre cálido, outro, despedida |
+| 7 | `acoustic/07_sunrise_grand_piano.mp3` | Solo piano + pad ambient | 40s | Introspección cráter, transición contemplativa |
+
+**Cuando usarlos en lugar del catálogo base**: vlogs sin moto (hiking,
+caminata, ciudad, café), o vlogs moto donde el tono es deliberadamente lento
+(camping, atardecer largo, llegada tranquila). Evitar mezclar con `02_epic_climax`
+ni `07_caida_dramatic` en el mismo timeline — chocan de tono.
 
 ## 🎯 Mapping mood → escenas típicas
 

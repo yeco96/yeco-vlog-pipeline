@@ -4,7 +4,8 @@
   "_built_from": "work/paper_edit.md (bloque yaml beats)",
   "_built_by": "scripts/paper_edit_to_timeline.py",
   "music_tracks": [
-    "rock/16_rock_instrumental_outro.mp3"
+    "rock/_14_funk_intro_35s.mp3",
+    "rock/_16_rock_segment_37s.mp3"
   ],
   "chapters": [
     {
@@ -437,12 +438,17 @@
     {
       "end": 35,
       "volume": 0.22,
-      "_chapter": "Cold open + título (única música)"
+      "_chapter": "Cold open con 14_funk (cut 35s)"
+    },
+    {
+      "end": 72,
+      "volume": 0.2,
+      "_chapter": "GX013952 muteado con 16_rock (cut 37s)"
     },
     {
       "end": 784,
       "volume": 0.0,
-      "_chapter": "SILENCIO (resto del video)"
+      "_chapter": "SILENCIO resto del video"
     }
   ],
   "sfx": [
@@ -486,5 +492,6 @@
       "at": 616.6,
       "volume": 0.55
     }
-  ]
+  ],
+  "music_crossfade_seconds": 0.5
 }

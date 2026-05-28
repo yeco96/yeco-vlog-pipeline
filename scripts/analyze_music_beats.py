@@ -74,7 +74,8 @@ def main():
         tracks = [Path(args.path)]
     else:
         music_dir = Path(args.dir)
-        tracks = sorted([p for p in music_dir.iterdir() if p.is_file() and p.suffix in AUDIO_EXTS])
+        tracks = sorted([p for p in music_dir.rglob("*")
+                         if p.is_file() and p.suffix in AUDIO_EXTS])
 
     if not tracks:
         print(f"[WARN] No hay tracks en {args.dir}")
