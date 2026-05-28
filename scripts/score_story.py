@@ -143,7 +143,32 @@ def main():
     out = {"top_clips": results[:args.top_n], "total": len(results)}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(f"\nGuardado: {out_path}")
+    print(f"\nGuardado JSON: {out_path}")
+
+    # Markdown report legible
+    md_path = work_dir / "story_score_top.md"
+    lines = [
+        f"# Top clips narrativos — {project_dir.name}",
+        f"",
+        f"_Generado por `score_story.py`. {len(results)} clips evaluados._",
+        f"",
+        f"**Métricas**: speech_density (% con voz, sweet 20-70%), vocab_richness (palabras únicas/total), dramatic_density (¿!¡? + frases clave), keywords_per_min (lugares/números/nombres), place_transition (cambia ubicación vs clip previo).",
+        f"",
+        f"## Top 30",
+        f"",
+        f"| # | Clip | Score | dur | sd | voc | drm | kw/min | trans | lugar | preview |",
+        f"|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for i, r in enumerate(results[:30], 1):
+        trans = "→" if r["place_transition"] else "·"
+        place = r["place"][:20] if r.get("place") else "-"
+        preview = r["preview_text"][:80].replace("|", "\\|").replace("\n", " ")
+        dur_mmss = f"{int(r['duration_s']//60)}:{int(r['duration_s']%60):02d}"
+        lines.append(f"| {i} | `{r['clip']}` | {r['score']} | {dur_mmss} | {r['speech_density']:.2f} | "
+                     f"{r['vocab_richness']:.2f} | {r['dramatic_density']:.1f} | "
+                     f"{r['keywords_per_min']:.1f} | {trans} | {place} | {preview} |")
+    md_path.write_text("\n".join(lines), encoding='utf-8')
+    print(f"Guardado MD:   {md_path}")
 
     print(f"\nTOP 20 clips narrativos:")
     print(f"{'#':<3}{'clip':<14}{'score':>6}  {'sd':>4} {'voc':>4} {'drm':>4} {'kw':>4}  trans  texto")

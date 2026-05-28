@@ -159,7 +159,42 @@ def main():
     out = {"top_segments": all_segments[:args.top_n], "total_candidates": len(all_segments)}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(f"\nGuardado: {out_path}")
+    print(f"\nGuardado JSON: {out_path}")
+
+    # Markdown report legible
+    md_path = work_dir / "cinematic_score_top.md"
+    lines = [
+        f"# Top momentos cinematográficos — {project_dir.name}",
+        f"",
+        f"_Generado por `score_cinematic.py`. {len(all_segments)} candidatos detectados._",
+        f"",
+        f"**Métricas**: contrast (dynamic range), sky_ratio (paisaje wide), elevation (altitud GPS), saturation (color), edge_density (menor = composición limpia)",
+        f"",
+        f"## Top 30",
+        f"",
+        f"| # | Clip | t | Score | brightness | contrast | sat | sky_ratio | elev m | razón visible |",
+        f"|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for i, s in enumerate(all_segments[:30], 1):
+        mmss = f"{s['start_s']//60}:{s['start_s']%60:02d}"
+        elev = f"{s['elevation_m']:.0f}" if s['elevation_m'] else "-"
+        # razón legible: qué métrica destaca
+        reasons = []
+        if s['sky_ratio'] > 1.15:
+            reasons.append("paisaje wide (cielo dominante)")
+        if s['elevation_m'] and s['elevation_m'] > 1500:
+            reasons.append(f"altura {s['elevation_m']:.0f}m")
+        if s['contrast'] > 50:
+            reasons.append("alto dynamic range")
+        if s['saturation'] > 90:
+            reasons.append("colores ricos")
+        if s['edge_density'] < 15:
+            reasons.append("composición limpia")
+        reason = ", ".join(reasons) or "balance general"
+        lines.append(f"| {i} | `{s['clip']}` | {mmss} | {s['score']} | {s['brightness']:.0f} | "
+                     f"{s['contrast']:.0f} | {s['saturation']:.0f} | {s['sky_ratio']:.2f} | {elev} | {reason} |")
+    md_path.write_text("\n".join(lines), encoding='utf-8')
+    print(f"Guardado MD:   {md_path}")
 
     print(f"\nTOP 20 momentos cinematográficos:")
     print(f"{'#':<3}{'clip':<14}{'t':>5}  {'score':>6}  {'bri':>4} {'con':>4} {'sat':>4} {'sky':>5}  elev_m")
