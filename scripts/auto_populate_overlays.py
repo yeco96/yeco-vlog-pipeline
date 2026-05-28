@@ -60,6 +60,46 @@ def format_hour(dt):
     return dt.strftime("%I:%M %p").lstrip("0")
 
 
+def derive_horas_from_gps(gps_track):
+    """Horas totales del viaje desde gps_track: max(last.time) - min(first.time).
+
+    Filtra timestamps GoPro inválidos (años <2020). Devuelve int o None.
+    """
+    if not gps_track or "clips" not in gps_track:
+        return None
+    times = []
+    for info in gps_track["clips"].values():
+        for slot in ("first", "last"):
+            t_str = (info.get(slot) or {}).get("time")
+            if not t_str:
+                continue
+            try:
+                dt = datetime.fromisoformat(t_str.replace("Z", "+00:00"))
+                if dt.year >= 2020:
+                    times.append(dt)
+            except Exception:
+                pass
+    if len(times) < 2:
+        return None
+    delta = max(times) - min(times)
+    horas = int(round(delta.total_seconds() / 3600))
+    if horas < 1 or horas > 72:
+        return None
+    return horas
+
+
+def derive_lugares_from_geocode(geocode):
+    """Count distinct places del geocode (excluye '?' y vacíos)."""
+    if not geocode:
+        return 0
+    seen = set()
+    for entry in geocode.values():
+        place = (entry or {}).get("place", "").strip()
+        if place and place != "?":
+            seen.add(place)
+    return len(seen)
+
+
 def chapter_for_clip_idx(clip_idx, n_clips, chapters):
     """Devuelve nombre del chapter al que pertenece el clip por orden cronológico."""
     if not chapters:
@@ -114,6 +154,7 @@ def main():
     project_dir = derive_project_dir(tl_path)
     inventory = load_json(project_dir / "work" / "inventory.json") if project_dir else None
     geocode = load_json(project_dir / "work" / "geocode.json") if project_dir else {}
+    gps_track = load_json(project_dir / "work" / "gps_track.json") if project_dir else None
     # YAML no es JSON — leer como yaml si está disponible
     annotation_yaml = None
     if project_dir:
@@ -178,13 +219,19 @@ def main():
             km = datos.get("km_real") or datos.get("km_estimados")
             dias = annotation_yaml.get("meta", {}).get("dias")
             caidas = datos.get("caidas")
+            horas = derive_horas_from_gps(gps_track)
+            lugares = derive_lugares_from_geocode(geocode)
             parts = []
             if km:
                 parts.append(f"{km} KM")
-            if dias:
+            if horas:
+                parts.append(f"{horas} HORA{'S' if horas != 1 else ''}")
+            elif dias:
                 parts.append(f"{dias} DÍA{'S' if dias != 1 else ''}")
             if caidas is not None and caidas > 0:
                 parts.append(f"{caidas} CAÍDA{'S' if caidas != 1 else ''}")
+            if lugares and lugares >= 2:
+                parts.append(f"{lugares} LUGARES")
             if parts:
                 clip["stats"] = " · ".join(parts)
                 clip["_overlay_auto"] = True

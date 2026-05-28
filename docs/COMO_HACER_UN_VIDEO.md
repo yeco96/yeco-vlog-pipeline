@@ -110,7 +110,11 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 |---|---|
 | `build_annotation_draft.py` | **NUEVO**: agent pre-llena `clip_annotation.yaml` con datos del análisis (transcripts, geocode, scores). Humano refina. **Reemplaza el "copiar template en blanco"** |
 | `clip_annotation_to_timeline.py` | YAML → timeline_v3_auto.json funcional. Aplica rotación, exclusiones, pull-quotes auto-extraídas, auto-climax detection |
-| `sfx_mapper.py` | **NUEVO**: agrega `timeline.sfx[]` determinista — whoosh en chapter ends, ding en chapter starts, impact en picos `adrenaline.score >= 45` dentro de cada clip. Caps: ≥3s gap, máx 4 impacts. Preview por defecto, `--write` para grabar in-place |
+| `sfx_mapper.py` | Agrega `timeline.sfx[]` determinista — whoosh en chapter ends, ding en chapter starts, impact en picos `adrenaline.score >= 45`. Caps: ≥3s gap, máx 4 impacts. `--write` para grabar in-place |
+| `music_scheduler.py` | **NUEVO**: asigna `music_tracks[]` + `music_schedule[]` por chapter mood (intro/camino/drama/reveal/camping/outro) leyendo MUSIC_CATALOG. Sin esto el audio queda plano (un solo track @ default volume). `--write` graba in-place |
+| `cold_open_picker.py` | **NUEVO**: top-N candidatos cold-open por `adrenaline.score` en los primeros N min cronológicos del raw (default 30). `--pick-1 --write-yaml` anota `climax.usar_en_cold_open` en el ganador |
+| `callback_finder.py` | **NUEVO**: propone clips de callback final que respondan la `pregunta` del `pretrip_brief.md`. Escanea último 20% del timeline + matching keywords transcripts. No escribe — la elección es editorial |
+| `validate_broll.py` | **NUEVO**: valida post-viaje si capturaste el b-roll obligatorio del brief (rollout/establecimiento/detalle/cara/despedida). Reporta ✅/❌/⚠️ por item cruzando contra anotación + timeline + transcripts (con `--deep`) |
 | `cross_reference_transcripts.py` | Para una lista de queries (clip + timestamp) extrae las frases exactas dichas |
 | `build_script.py` | Análisis editorial cross-señales → `script_analysis.json` (legacy, prefer build_creative_summary) |
 | `propose_timeline_extension.py` | Toma timeline actual + scores → sugiere clips a agregar para llegar a target duration |

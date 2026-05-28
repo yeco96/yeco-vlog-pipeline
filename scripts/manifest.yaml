@@ -335,6 +335,61 @@ scripts:
     depends_on: []
     duration_estimate: 2
 
+  music_scheduler:
+    one_line: "Asigna music_tracks[] + music_schedule[] por chapter mood (intro/camino/drama/reveal/camping/outro)"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "docs/MUSIC_CATALOG.md"
+      - "music/*.mp3"
+    outputs: ["projects/<viaje>/work/timeline_v3.json (+ music_tracks/schedule)"]
+    depends_on: ["clip_annotation_to_timeline"]
+    duration_estimate: 1
+    flags:
+      - "--write: graba in-place (default solo preview)"
+      - "--force: sobreescribe music_tracks existente"
+
+  cold_open_picker:
+    one_line: "Top-N candidatos cold-open por adrenaline.score en los primeros N min cronológicos del raw"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/adrenaline.json"
+      - "projects/<viaje>/work/inventory.json"
+    outputs: ["stdout (top candidates) | clip_annotation.yaml.climax (con --pick-1 --write-yaml)"]
+    depends_on: ["score_adrenaline", "inventory"]
+    duration_estimate: 1
+    flags:
+      - "--window N: minutos desde primer clip (default 30)"
+      - "--top N: cantidad de candidatos (default 3)"
+      - "--pick-1 --write-yaml: anota climax.usar_en_cold_open en el ganador"
+
+  callback_finder:
+    one_line: "Propone clips de callback final que respondan la pregunta del pretrip_brief.md"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/pretrip_brief.md"
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "projects/<viaje>/work/transcripts*/"
+    outputs: ["stdout (top candidates con transcripts del último 20%)"]
+    depends_on: ["pretrip_brief", "whisper_batch", "clip_annotation_to_timeline"]
+    duration_estimate: 1
+    flags:
+      - "--last-pct N: porcentaje final del timeline (default 20)"
+      - "--question \"...\": override si no hay brief"
+
+  validate_broll:
+    one_line: "Valida post-viaje si capturaste el b-roll obligatorio del pretrip_brief.md §3"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/pretrip_brief.md"
+      - "projects/<viaje>/clip_annotation.yaml"
+      - "projects/<viaje>/work/timeline_v3.json"
+    outputs: ["stdout (✅/❌/⚠️ por item)"]
+    depends_on: ["pretrip_brief"]
+    duration_estimate: 1
+    flags:
+      - "--deep: incluye búsqueda en transcripts (más lento)"
+
   sfx_mapper:
     one_line: "Genera timeline.sfx[] automáticamente: whoosh chapter-end, ding chapter-start, impact en picos adrenaline"
     phase: timeline
