@@ -355,6 +355,42 @@ scripts:
     depends_on: []
     duration_estimate: 2
 
+  propose_pacing_fixes:
+    one_line: "Sprint 2: NO solo reporta — propone fixes concretos por gap (overlay/b-roll/trim). --apply-safe auto-aplica low-risk"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "projects/<viaje>/work/adrenaline.json"
+    outputs: ["stdout (propuestas color-coded por risk) | timeline (+_pacing_overlay markers con --apply-safe)"]
+    depends_on: ["clip_annotation_to_timeline", "score_adrenaline"]
+    duration_estimate: 1
+
+  detect_color_jumps:
+    one_line: "Sprint 2: detecta jumps de white balance / luminancia / saturación entre clips. Alerta cortes 'sucios'"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "projects/<viaje>/raw/*.MP4 (o raw_proxy/ con --use-proxies)"
+    outputs: ["stdout (jumps reportados) | timeline (+fade_in con --inject-fade) | work/color_signatures.json (cache)"]
+    depends_on: ["clip_annotation_to_timeline"]
+    duration_estimate: 5
+    flags:
+      - "--use-proxies: usa raw_proxy/ (10x más rápido)"
+      - "--inject-fade: agrega fade_in=0.3 a clips con jump previo"
+
+  multi_lut_per_chapter:
+    one_line: "Sprint 2: plan de LUT secundario por chapter mood. Render_v3 NO soporta hoy — genera metadata para futuro"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "reference/luts/*.cube"
+    outputs: ["stdout (plan) | timeline (+chapter.lut con --write)"]
+    depends_on: ["clip_annotation_to_timeline"]
+    duration_estimate: 1
+    flags:
+      - "--list-needed: lista LUTs sugeridos faltantes"
+      - "--write: graba chapter.lut metadata"
+
   build_highlight_intro:
     one_line: "OBLIGATORIO: inyecta 5-8 cortes rápidos del top adrenaline al inicio del timeline. Hook de retention #1"
     phase: timeline

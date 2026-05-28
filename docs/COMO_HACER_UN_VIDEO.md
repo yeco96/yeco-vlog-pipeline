@@ -138,6 +138,9 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 | Script | Qué hace |
 |---|---|
 | `validate_pacing.py` | 5 chequeos: gaps >12s, dialogue density, road repetition, overlay overload, payoff position |
+| `propose_pacing_fixes.py` | **Sprint 2**: NO solo reporta — propone fixes concretos por gap. 🟢 overlay_in_clip (low risk, `--apply-safe` auto-aplica) · 🟡 insert_broll (sugiere clip adrenaline) · 🔴 trim_clip |
+| `detect_color_jumps.py` | **Sprint 2**: detecta jumps de white balance / luminancia / saturación entre clips consecutivos (cv2 + HSV/LAB). Alerta cortes "sucios" + opción `--inject-fade` para suavizar. Cachea signatures |
+| `multi_lut_per_chapter.py` | **Sprint 2**: plan de LUT secundario por chapter mood (drama → desaturated_cool, reveal → warm_sunset, camping → muted_warm). render_v3 hoy NO soporta multi-LUT — el script genera metadata `chapter.lut` para futuro |
 | `validate_render.py` | Sanity check del MP4 producido (duración, codec, audio peaks) |
 | `validate_upload_readiness.py` | **Sprint 1**: checklist pre-upload YouTube. Valida aspect 16:9, loudness, SRT, description (CTA + chapters + hashtags <15), thumbnail, hook present, chapter length sweet spot. ✅/⚠️/❌ con exit code 4 si bloquea |
 | `audio_diagnostics.py` | Spectrograma + loudness analysis del output |
@@ -597,6 +600,15 @@ python scripts/validate_pacing.py projects/<viaje>/work/timeline_v3.json
 ```
 
 5 chequeos automáticos. Si reporta warnings, iterar timeline antes de render.
+
+**Opcional Sprint 2 — fixes automáticos**:
+
+```bash
+python scripts/propose_pacing_fixes.py <viaje>              # ver propuestas
+python scripts/propose_pacing_fixes.py <viaje> --apply-safe # auto-aplica low risk
+python scripts/detect_color_jumps.py <viaje> --use-proxies  # alertas color
+python scripts/multi_lut_per_chapter.py <viaje>             # plan multi-LUT
+```
 
 ### Fase 7 — Preview con proxies (3-7 min CPU)
 
