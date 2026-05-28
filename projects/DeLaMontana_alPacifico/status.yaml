@@ -81,3 +81,13 @@ notes: |
   - Riders: Yeco + Deiby. Motos: Honda CRF250L + CRF230.
   - Climax: caída GX022997 0:19-0:24, encuentro con señora ofreciendo cataratas, cruces de río 6:00-6:31 GX013016.
   - Drafts históricos en work/_archive/2026-05-23_timeline_drafts/ (v2, v4, v5, BACKUP) — NO usar, son iteraciones previas.
+
+# Métricas YouTube importadas (data/yt_metrics/ está gitignored)
+metrics:
+  youtube:
+    video_id: pO7hH_QuZLg
+    imported_at: 2026-05-28
+    metrics_path: data/yt_metrics/pO7hH_QuZLg.json
+    retention_15pct: 33.0
+    retention_50pct: 24.3
+    cliffs_count: 4
