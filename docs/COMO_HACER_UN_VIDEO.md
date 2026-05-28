@@ -72,6 +72,13 @@ Lectura en orden recomendado para una AI nueva. Marcado con 🔴 lo crítico, �
 
 Agrupados por fase del pipeline. Todo en `scripts/`.
 
+### Pre-trip (Fase 0 — antes de filmar)
+
+| Script | Qué hace | Comando | ETA |
+|---|---|---|---|
+| `pretrip_brief.py` | **NUEVO**: genera `projects/<viaje>/pretrip_brief.md` con 7 secciones (pregunta-hook, dramas esperados, b-roll obligatorio, ruta GPS, atardecer, music mood, title placeholders). La pregunta acá es el cold open + callback final | `python scripts/pretrip_brief.py <viaje> --ruta "A → B" --km 234` | 1 min |
+| `suggest_titles.py` | **NUEVO**: 5 propuestas de título estilo @yecoCR aprendiendo de `reference/metadata/channel_recent.jsonl` + signals del `clip_annotation.yaml` (lugares, climax, km, encuentros) | `python scripts/suggest_titles.py <viaje> [--lang es\|en\|auto] [--append]` | 5 seg |
+
 ### Análisis (Fase 3)
 
 | Script | Qué hace | Comando | ETA |
@@ -103,6 +110,7 @@ Agrupados por fase del pipeline. Todo en `scripts/`.
 |---|---|
 | `build_annotation_draft.py` | **NUEVO**: agent pre-llena `clip_annotation.yaml` con datos del análisis (transcripts, geocode, scores). Humano refina. **Reemplaza el "copiar template en blanco"** |
 | `clip_annotation_to_timeline.py` | YAML → timeline_v3_auto.json funcional. Aplica rotación, exclusiones, pull-quotes auto-extraídas, auto-climax detection |
+| `sfx_mapper.py` | **NUEVO**: agrega `timeline.sfx[]` determinista — whoosh en chapter ends, ding en chapter starts, impact en picos `adrenaline.score >= 45` dentro de cada clip. Caps: ≥3s gap, máx 4 impacts. Preview por defecto, `--write` para grabar in-place |
 | `cross_reference_transcripts.py` | Para una lista de queries (clip + timestamp) extrae las frases exactas dichas |
 | `build_script.py` | Análisis editorial cross-señales → `script_analysis.json` (legacy, prefer build_creative_summary) |
 | `propose_timeline_extension.py` | Toma timeline actual + scores → sugiere clips a agregar para llegar a target duration |

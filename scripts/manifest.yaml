@@ -48,6 +48,14 @@ scripts:
     depends_on: []
     duration_estimate: 1
 
+  pretrip_brief:
+    one_line: "Pre-trip brief: pregunta-hook, dramas esperados, b-roll obligatorio, music mood, title placeholders"
+    phase: setup
+    inputs: ["templates/pretrip_brief.md"]
+    outputs: ["projects/<viaje>/pretrip_brief.md"]
+    depends_on: []
+    duration_estimate: 1
+
   build_proxies:
     one_line: "Genera proxies 480p, prefiere LRV nativos GoPro antes de encodear"
     phase: setup
@@ -327,6 +335,21 @@ scripts:
     depends_on: []
     duration_estimate: 2
 
+  sfx_mapper:
+    one_line: "Genera timeline.sfx[] automáticamente: whoosh chapter-end, ding chapter-start, impact en picos adrenaline"
+    phase: timeline
+    inputs:
+      - "projects/<viaje>/work/timeline_v3.json"
+      - "projects/<viaje>/work/adrenaline.json"
+      - "sfx/*.mp3"
+    outputs: ["projects/<viaje>/work/timeline_v3.json (+ sfx[])"]
+    depends_on: ["clip_annotation_to_timeline", "score_adrenaline"]
+    duration_estimate: 1
+    flags:
+      - "--write: graba in-place (default solo preview)"
+      - "--force: sobreescribe sfx[] existente"
+      - "--impact-threshold N: score mínimo para impact (default 45)"
+
   # ─── render ─────────────────────────────────────────────────────────────
   render_v3:
     one_line: "Render canonical: LUT + RNNoise + música + overlays + chapters (~30 min)"
@@ -463,3 +486,16 @@ scripts:
     outputs: ["stdout (summary table)"]
     depends_on: []
     duration_estimate: 1
+
+  suggest_titles:
+    one_line: "5 propuestas de título estilo @yecoCR aprendiendo de hits del canal + clip_annotation"
+    phase: utility
+    inputs:
+      - "reference/metadata/channel_recent.jsonl"
+      - "projects/<viaje>/clip_annotation.yaml"
+    outputs: ["stdout (5 titles) | projects/<viaje>/pretrip_brief.md (con --append)"]
+    depends_on: []
+    duration_estimate: 1
+    flags:
+      - "--lang es|en|auto: idioma de salida (default auto = 3 ES + 2 EN)"
+      - "--append: appendar block al pretrip_brief.md"
