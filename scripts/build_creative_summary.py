@@ -65,7 +65,16 @@ def main():
     adr = load_json_safe(work / "adrenaline.json")
     cin = load_json_safe(work / "cinematic.json")
     sto = load_json_safe(work / "story.json")
-    tl = load_json_safe(work / "timeline_v3.json")
+    # Auto-detect timeline_v3*.json (puede ser timeline_v3.json o timeline_v3_<viaje>.json)
+    tl = None
+    tl_candidates = sorted(work.glob("timeline_v3*.json"))
+    # Excluir snapped y shorts
+    tl_candidates = [p for p in tl_candidates
+                     if "_snapped" not in p.name and "_shorts" not in p.name
+                     and "_BACKUP" not in p.name]
+    if tl_candidates:
+        tl = load_json_safe(tl_candidates[0])
+        print(f"Timeline detectado: {tl_candidates[0].name}")
 
     if not (adr and cin and sto and tl):
         print(f"[ERR] Falta algún input. adr={bool(adr)} cin={bool(cin)} sto={bool(sto)} tl={bool(tl)}")

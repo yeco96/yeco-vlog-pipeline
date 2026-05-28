@@ -200,7 +200,7 @@
       "duration_s": 124.8,
       "speech_density": 0.91,
       "vocab_richness": 0.48,
-      "dramatic_density": 6.86,
+      "dramatic_density": 7.84,
       "place_transition": false,
       "keywords_per_min": 91.4,
       "place": "",
@@ -248,6 +248,19 @@
       "preview_text": "algo le está pasando a la cámara el micrófono, a ver si es eso pero me está apagando"
     },
     {
+      "clip": "GX013971.MP4",
+      "duration_s": 494.8,
+      "speech_density": 0.95,
+      "vocab_richness": 0.47,
+      "dramatic_density": 2.88,
+      "place_transition": false,
+      "keywords_per_min": 17.1,
+      "place": "",
+      "place_prev": "",
+      "score": 48.1,
+      "preview_text": "es que ahora y la batalla con la moto ni batalla o no ni batalla no no más está muy feo hay un padrón como como aquí esa hoja de que su vida y cerrado"
+    },
+    {
       "clip": "GX013955.MP4",
       "duration_s": 7.9,
       "speech_density": 0.93,
@@ -285,19 +298,6 @@
       "place_prev": "",
       "score": 42.3,
       "preview_text": "aquí vamos saliendo entonces son las 8 y 15 cuesta demasiado salir con tanta gente, van varias motos, una Norden, Husqvarna, van varias Jaguars, varia"
-    },
-    {
-      "clip": "GX013971.MP4",
-      "duration_s": 494.8,
-      "speech_density": 0.95,
-      "vocab_richness": 0.47,
-      "dramatic_density": 1.44,
-      "place_transition": false,
-      "keywords_per_min": 17.1,
-      "place": "",
-      "place_prev": "",
-      "score": 42.3,
-      "preview_text": "es que ahora y la batalla con la moto ni batalla o no ni batalla no no más está muy feo hay un padrón como como aquí esa hoja de que su vida y cerrado"
     },
     {
       "clip": "GX013953.MP4",

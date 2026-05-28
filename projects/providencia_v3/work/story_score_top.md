@@ -23,14 +23,14 @@ _Generado por `score_story.py`. 54 clips evaluados._
 | 13 | `GX013960.MP4` | 60.0 | 0:08 | 0.22 | 0.00 | 105.3 | 20.2 | · | - | ¿Me está lloviendo? |
 | 14 | `GX013947.MP4` | 59.8 | 5:32 | 0.97 | 0.63 | 5.6 | 22.0 | · | - | Esto es parte del camino, que bonito, no conocía yo aquí Este, aquí salimos a Co |
 | 15 | `GX013975.MP4` | 59.6 | 0:07 | 0.44 | 0.00 | 333.3 | 7.7 | · | - | ¡Dale! |
-| 16 | `GX023962.MP4` | 59.2 | 2:04 | 0.91 | 0.48 | 6.9 | 91.4 | · | - | Dei, no se, habría que preguntar. Igual no esta lloviendo, cambiamos la aquí, ig |
+| 16 | `GX023962.MP4` | 59.2 | 2:04 | 0.91 | 0.48 | 7.8 | 91.4 | · | - | Dei, no se, habría que preguntar. Igual no esta lloviendo, cambiamos la aquí, ig |
 | 17 | `GX013962.MP4` | 55.5 | 11:48 | 0.95 | 0.41 | 13.1 | 37.9 | · | - | Pero no que ayer acostaron al parqueo, algo así. Esa de los aros igual a la OVM. |
 | 18 | `GX013963.MP4` | 54.3 | 0:43 | 1.01 | 0.52 | 19.6 | 152.4 | · | - | Alpo tiene, pero Tarraja, ya ahí si está pidiendo mucho gusto la vida Yo lo pued |
 | 19 | `GX013957.MP4` | 52.8 | 0:07 | 0.86 | 0.89 | 0.0 | 120.9 | · | - | algo le está pasando a la cámara el micrófono, a ver si es eso pero me está apag |
-| 20 | `GX013955.MP4` | 45.8 | 0:07 | 0.93 | 0.79 | 0.0 | 173.8 | · | - | Bueno, cosas de grabar contenido. Me agarró un botado por qué y me está descarga |
-| 21 | `GX013941.MP4` | 45.1 | 0:26 | 0.97 | 0.86 | 0.0 | 70.9 | · | - | hoy vamos para providencia de dota, zona 7 y 27 este viajacito recreativo, hay u |
-| 22 | `GX013945.MP4` | 42.3 | 7:29 | 0.99 | 0.79 | 0.0 | 8.1 | · | - | aquí vamos saliendo entonces son las 8 y 15 cuesta demasiado salir con tanta gen |
-| 23 | `GX013971.MP4` | 42.3 | 8:14 | 0.95 | 0.47 | 1.4 | 17.1 | · | - | es que ahora y la batalla con la moto ni batalla o no ni batalla no no más está  |
+| 20 | `GX013971.MP4` | 48.1 | 8:14 | 0.95 | 0.47 | 2.9 | 17.1 | · | - | es que ahora y la batalla con la moto ni batalla o no ni batalla no no más está  |
+| 21 | `GX013955.MP4` | 45.8 | 0:07 | 0.93 | 0.79 | 0.0 | 173.8 | · | - | Bueno, cosas de grabar contenido. Me agarró un botado por qué y me está descarga |
+| 22 | `GX013941.MP4` | 45.1 | 0:26 | 0.97 | 0.86 | 0.0 | 70.9 | · | - | hoy vamos para providencia de dota, zona 7 y 27 este viajacito recreativo, hay u |
+| 23 | `GX013945.MP4` | 42.3 | 7:29 | 0.99 | 0.79 | 0.0 | 8.1 | · | - | aquí vamos saliendo entonces son las 8 y 15 cuesta demasiado salir con tanta gen |
 | 24 | `GX013953.MP4` | 40.0 | 0:05 | 0.34 | 0.00 | 0.0 | 60.6 | · | - | Bueno de ahi vamos, vamos saliendo |
 | 25 | `GX013983.MP4` | 40.0 | 0:03 | 0.53 | 0.00 | 0.0 | 63.7 | · | - | No, no se puede |
 | 26 | `GX013987.MP4` | 40.0 | 0:06 | 0.65 | 0.00 | 0.0 | 50.3 | · | - | pero bueno, y después les contaré |

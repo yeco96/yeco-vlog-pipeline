@@ -31,6 +31,12 @@ DRAMATIC_RE = re.compile(
     r"(\bmir[áa]\b|\bvi[ée]ndolo\b|\bincreíble\b|\bcuidado\b|\bnunca\b|"
     r"\bjamás\b|\bprimera vez\b|\b(este|esto|esa|aquí) es\b|"
     r"\bdebemos\b|\bvamos a\b|\bllegamos\b|\bsalimos\b|"
+    # Slang tica auténtica (per docs/OBJETIVO.md — la firma de voz del canal)
+    r"\bpura vida\b|\bdiay\b|\btuanis\b|\bqu[éeé] chiva\b|\bmae\b|\bmaje\b|"
+    r"\bjueputa\b|\bsalado\b|\bbrete\b|\btodo bien\b|"
+    # Micro-conflictos (los títulos que funcionan)
+    r"\bme ca[íi]\b|\bno logramos\b|\bme dio miedo\b|\bun carro\b|"
+    r"\bse atasc[óo]\b|\bse cay[óo]\b|\bnos perdimos\b|"
     r"\?+|!+|¿+|¡+)",
     re.IGNORECASE
 )
