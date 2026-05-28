@@ -1,18 +1,26 @@
 """Genera proxies 480p de los clips raw/ para preview rápido con render_v3.py --proxy.
 
 Estrategia:
-  - Scan raw/ (default) o <dir> custom
-  - Para cada *.MP4/MOV/LRV, generar raw_proxy/<name> con:
-      scale=854:480, CRF 30, preset ultrafast, AAC 96k
-  - Skip si el proxy ya existe y es más reciente que el raw
-  - Tiempo típico: ~10-20s por clip de 5min en CPU x264 ultrafast
-  - 1 clip raw 800MB → proxy ~25-40MB (~25x compression)
+  1. PREFERIR LRV nativo de GoPro: para cada raw GX01XXXX.MP4 (o GH/GP/GA/GO)
+     busca GL01XXXX.LRV hermano. Si existe → hardlink raw_proxy/GX01XXXX.MP4 →
+     raw/GL01XXXX.LRV (cero encoding, instantáneo, mismo inode).
+  2. FALLBACK encoding ffmpeg: si no hay LRV, scale=854:480 CRF 30 preset
+     ultrafast + AAC 96k. ~10-20s por clip de 5min, ~25x compresión.
+  3. Skip si proxy ya existe y es más reciente que el raw
+
+Por qué LRV nativo:
+  - GoPro Hero 7+ genera GL01XXXX.LRV junto al GX01XXXX.MP4 automáticamente
+  - Es H.264 480p ~6-8 Mbps, perfecto como proxy
+  - Hardlinkear ahorra ~30MB por clip + 15s de encoding
+  - Si tu GoPro no los genera (Protune off, modelo viejo), el fallback ffmpeg
+    cubre transparente
 
 Uso:
-  python build_proxies.py                    # raw/ → raw_proxy/
+  python build_proxies.py                    # raw/ → raw_proxy/ (auto LRV+fallback)
+  python build_proxies.py --no-lrv           # siempre encode, ignora LRV
   python build_proxies.py --force            # regenerar todo
   python build_proxies.py --dir=projects/<viaje>/raw  # custom dir
-  python build_proxies.py --concurrent=2     # paralelo (default 1)
+  python build_proxies.py --concurrent=2     # paralelo encoding (default 1)
 """
 import os, sys, io, subprocess, argparse, time, concurrent.futures
 from pathlib import Path
@@ -21,13 +29,41 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_bufferin
 PROJ = Path(r"C:\Users\Usuario\Videos\video")
 FFMPEG = r"C:\Users\Usuario\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-N-124279-g0f6ba39122-win64-gpl\bin\ffmpeg.exe"
 
-VIDEO_EXTS = {".mp4", ".MP4", ".mov", ".MOV", ".lrv", ".LRV"}
+VIDEO_EXTS = {".mp4", ".MP4", ".mov", ".MOV"}  # NO incluir .LRV — son proxies, no main
+
+
+def find_lrv_sibling(mp4_path):
+    """Busca el LRV hermano de GoPro: GX/GH/GP/GA/GO 01XXXX.MP4 → GL 01XXXX.LRV.
+    Devuelve Path al LRV si existe, None si no."""
+    name = mp4_path.stem  # GX012989
+    if len(name) < 3 or not name[0].isalpha() or not name[1].isalpha():
+        return None
+    # GoPro patrón: primer letra G, segunda varía (X/H/P/A/O), resto = chapter+id
+    if name[0].upper() != "G":
+        return None
+    lrv_stem = "GL" + name[2:]
+    for ext in (".LRV", ".lrv"):
+        candidate = mp4_path.parent / (lrv_stem + ext)
+        if candidate.exists():
+            return candidate
+    return None
 
 
 def needs_rebuild(raw, proxy, force):
     if force or not proxy.exists():
         return True
     return proxy.stat().st_mtime < raw.stat().st_mtime
+
+
+def hardlink_lrv(lrv_path, proxy_path):
+    """Hardlink LRV → proxy_path (cambia nombre+extensión a .MP4). Mismo inode.
+    Si proxy_path existe, lo borra primero."""
+    proxy_path.parent.mkdir(parents=True, exist_ok=True)
+    if proxy_path.exists():
+        proxy_path.unlink()
+    os.link(str(lrv_path), str(proxy_path))
+    size_mb = proxy_path.stat().st_size / 1024 / 1024
+    return size_mb
 
 
 def build_one(raw, proxy):
@@ -62,6 +98,7 @@ def main():
     parser.add_argument("--proxy-dir", default=None, help="Dir destino (default: <dir>_proxy)")
     parser.add_argument("--force", action="store_true", help="Regenerar todo aunque exista")
     parser.add_argument("--concurrent", type=int, default=1, help="Procesos paralelos (1=serial)")
+    parser.add_argument("--no-lrv", action="store_true", help="Ignora .LRV nativos GoPro y siempre encode con ffmpeg")
     args = parser.parse_args()
 
     raw_dir = Path(args.dir)
@@ -86,19 +123,42 @@ def main():
         print(f"[WARN] No hay clips de video en {raw_dir}")
         return
 
-    todo = []
+    # Triage: para cada clip raw, decidir si usamos LRV nativo o encoding
+    todo_encode = []
+    todo_lrv = []
     skipped = 0
     for raw in clips:
         proxy = proxy_dir / raw.name
-        if needs_rebuild(raw, proxy, args.force):
-            todo.append((raw, proxy))
-        else:
+        if not needs_rebuild(raw, proxy, args.force):
             skipped += 1
+            continue
+        lrv = None if args.no_lrv else find_lrv_sibling(raw)
+        if lrv:
+            todo_lrv.append((raw, lrv, proxy))
+        else:
+            todo_encode.append((raw, proxy))
 
-    print(f"{len(clips)} clips total, {len(todo)} a procesar, {skipped} ya al día")
-    if not todo:
+    print(f"{len(clips)} clips total")
+    print(f"  Ya al día:        {skipped}")
+    print(f"  LRV nativo:       {len(todo_lrv)}  (hardlink instantáneo)")
+    print(f"  Encoding ffmpeg:  {len(todo_encode)}  (~10-20s/clip)")
+    if not todo_lrv and not todo_encode:
         return
     print()
+
+    # PASO 1: hardlink todos los LRV (rápido)
+    lrv_total_mb = 0
+    for raw, lrv, proxy in todo_lrv:
+        try:
+            size_mb = hardlink_lrv(lrv, proxy)
+            lrv_total_mb += size_mb
+            print(f"  [LRV ] {raw.name:<25} ← {lrv.name:<25}  {size_mb:6.1f}MB")
+        except Exception as e:
+            print(f"  [LRV ] FAIL {raw.name}  {e}")
+            # Si fall hardlink, fallback a encoding
+            todo_encode.append((raw, proxy))
+
+    todo = todo_encode  # solo encoding queda
 
     t_start = time.time()
     ok = 0
@@ -129,13 +189,17 @@ def main():
                 done_n += 1
 
     elapsed_total = time.time() - t_start
-    compression = (total_in_mb / total_out_mb) if total_out_mb else 0
+    encode_compression = (total_in_mb / total_out_mb) if total_out_mb else 0
+    grand_proxy_mb = lrv_total_mb + total_out_mb
     print()
     print(f"=== Resumen ===")
-    print(f"  OK:       {ok}/{len(todo)}")
-    print(f"  Failed:   {len(failed)}")
-    print(f"  Tiempo:   {elapsed_total:.1f}s ({elapsed_total/60:.1f} min)")
-    print(f"  Tamaño:   {total_in_mb:.0f}MB raw → {total_out_mb:.0f}MB proxy  ({compression:.1f}x compression)")
+    print(f"  LRV hardlinked:   {len(todo_lrv)}  ({lrv_total_mb:.0f}MB, instantáneo)")
+    print(f"  Encoded OK:       {ok}/{len(todo)}  ({total_out_mb:.0f}MB)")
+    print(f"  Failed encoding:  {len(failed)}")
+    print(f"  Tiempo total:     {elapsed_total:.1f}s ({elapsed_total/60:.1f} min)")
+    print(f"  Tamaño proxy:     {grand_proxy_mb:.0f}MB total en raw_proxy/")
+    if total_out_mb:
+        print(f"  Compresión encode: {total_in_mb:.0f}MB raw → {total_out_mb:.0f}MB proxy ({encode_compression:.1f}x)")
     if failed:
         print(f"\n  Fallidos:")
         for raw, err in failed[:5]:
