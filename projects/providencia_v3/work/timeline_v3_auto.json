@@ -1,0 +1,648 @@
+{
+  "version": 3,
+  "title": "Untitled",
+  "_auto_generated_from": "clip_annotation.yaml",
+  "_auto_generated_note": "PRIMER DRAFT — requiere revisión humana de in/out, music_schedule, chapters, pull_quotes, climax flag, narrative ordering.",
+  "music_tracks": [
+    "01_intro_adventure.mp3",
+    "04_midtempo_background.mp3",
+    "06_epic_adventure.mp3",
+    "12_regreso_reflective.mp3"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "end": 180.9,
+      "title": "Intro"
+    },
+    {
+      "start": 180.9,
+      "end": 361.7,
+      "title": "Salida"
+    },
+    {
+      "start": 361.7,
+      "end": 542.6,
+      "title": "Carretera"
+    },
+    {
+      "start": 542.6,
+      "end": 723.4,
+      "title": "El Encuentro"
+    },
+    {
+      "start": 723.4,
+      "end": 904.3,
+      "title": "Trail"
+    },
+    {
+      "start": 904.3,
+      "end": 1085.2,
+      "title": "Climax"
+    },
+    {
+      "start": 1085.2,
+      "end": 1266.0,
+      "title": "Cambio de Plan"
+    },
+    {
+      "start": 1266.0,
+      "end": 1446.9,
+      "title": "Pura Vida"
+    }
+  ],
+  "clips": [
+    {
+      "src": "GX013941.MP4",
+      "in": 0,
+      "out": 26.23,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "ESTE VIAJACITO RECREATIVO, HAY UNA RUTA LASTRE, UN PUEBLITO BONITO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013942.MP4",
+      "in": 0,
+      "out": 23.56,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013943.MP4",
+      "in": 0,
+      "out": 10.11,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013944.MP4",
+      "in": 0,
+      "out": 57.66,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "VAMOS SALIENDO ENTONCES",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013945.MP4",
+      "in": 194.72,
+      "out": 254.72,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013946.MP4",
+      "in": 0,
+      "out": 49.88,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013947.MP4",
+      "in": 136.3,
+      "out": 196.3,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013948.MP4",
+      "in": 0,
+      "out": 36.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013949.MP4",
+      "in": 233.78,
+      "out": 293.78,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013950.MP4",
+      "in": 0,
+      "out": 42.98,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "QUE SI NO SE PONE EL CINTURÓN NO LO DEJA PASAR DE 20",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013951.MP4",
+      "in": 0,
+      "out": 40.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013952.MP4",
+      "in": 0,
+      "out": 37.04,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013953.MP4",
+      "in": 0,
+      "out": 5.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "BUENO DE AHI VAMOS, VAMOS SALIENDO",
+      "quote_start": 2.0,
+      "quote_end": 4.94
+    },
+    {
+      "src": "GX013954.MP4",
+      "in": 0,
+      "out": 14.95,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013955.MP4",
+      "in": 0,
+      "out": 7.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013956.MP4",
+      "in": 0,
+      "out": 5.67,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "NO SÉ QUÉ LE ESTÁ PASANDO A LA CÁMARA, SE ME ESTÁ QUEDANDO PEGADA",
+      "quote_start": 2.0,
+      "quote_end": 4.67
+    },
+    {
+      "src": "GX013957.MP4",
+      "in": 0,
+      "out": 7.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "ALGO LE ESTÁ PASANDO A LA CÁMARA",
+      "quote_start": 2.0,
+      "quote_end": 6.94
+    },
+    {
+      "src": "GX013958.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013959.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013960.MP4",
+      "in": 0,
+      "out": 8.91,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013961.MP4",
+      "in": 102.72,
+      "out": 162.72,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013962.MP4",
+      "in": 324.36,
+      "out": 384.36,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX023962.MP4",
+      "in": 32.38,
+      "out": 92.38,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "DÉJAME ABRIRME LAS LLANTAS TODOS, POR AQUELLO QUE LLOVIERA MUY DURO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013963.MP4",
+      "in": 0,
+      "out": 43.71,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "ALPO TIENE, PERO TARRAJA, YA AHÍ SI ESTÁ PIDIENDO MUCHO GUSTO LA VIDA",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013964.MP4",
+      "in": 0,
+      "out": 30.43,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "¡ALE MONTIEL! NOS TRAEMOS UN TEPEZCUENTO Y LO HACEMOS CHICHARRON",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013965.MP4",
+      "in": 0,
+      "out": 14.45,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "SI, SI, SI, CASI ME HE EMPECÉ A ESTALLAR O CAGAR",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013966.MP4",
+      "in": 0,
+      "out": 19.09,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "VENGAN TODOS, PON UNA FOTO AQUÍ EN EL TALLER",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013967.MP4",
+      "in": 0,
+      "out": 40.47,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "AHI SI? BUENO FOTO DE CON LA GATA QUE LA MONTRÓ A MOTO",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013968.MP4",
+      "in": 21.5,
+      "out": 81.5,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013969.MP4",
+      "in": 254.4,
+      "out": 314.4,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013970.MP4",
+      "in": 284.43,
+      "out": 344.43,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013971.MP4",
+      "in": 217.38,
+      "out": 277.38,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013972.MP4",
+      "in": 0,
+      "out": 25.06,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013973.MP4",
+      "in": 0,
+      "out": 52.05,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013974.MP4",
+      "in": 0,
+      "out": 5.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013975.MP4",
+      "in": 0,
+      "out": 7.81,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013976.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013977.MP4",
+      "in": 0,
+      "out": 6.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013978.MP4",
+      "in": 0,
+      "out": 31.0,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013979.MP4",
+      "in": 0,
+      "out": 19.95,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013980.MP4",
+      "in": 0,
+      "out": 17.95,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013981.MP4",
+      "in": 0,
+      "out": 43.01,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "BUENO, SI ME ESTÁS QUEDANDO LA BATERÍA ALGO LE PORTO A ESTA BOTADA",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX013982.MP4",
+      "in": 0,
+      "out": 26.99,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013983.MP4",
+      "in": 0,
+      "out": 3.77,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013984.MP4",
+      "in": 0,
+      "out": 7.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013985.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013986.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "ALGO LE ESTÁ PASANDO A MI CÁMARA QUE ME ESTÁ APAGANDO Y NO HE PODIDO GRABAR BIEN",
+      "quote_start": 2.0,
+      "quote_end": 4.97
+    },
+    {
+      "src": "GX013987.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "PERO BUENO, Y DESPUÉS LES CONTARÉ",
+      "quote_start": 2.0,
+      "quote_end": 4.97
+    },
+    {
+      "src": "GX013988.MP4",
+      "in": 0,
+      "out": 7.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013989.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013990.MP4",
+      "in": 0,
+      "out": 7.94,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    },
+    {
+      "src": "GX013991.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "BUENO, AHÍ NOS VAMOS",
+      "quote_start": 2.0,
+      "quote_end": 4.97
+    },
+    {
+      "src": "GX013992.MP4",
+      "in": 0,
+      "out": 5.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude",
+      "pull_quote": "BUENO, NOS FUIMOS ENTONCES",
+      "quote_start": 2.0,
+      "quote_end": 4.97
+    },
+    {
+      "src": "GX013993.MP4",
+      "in": 0,
+      "out": 3.97,
+      "rotate180": false,
+      "speed": 1.0,
+      "_auto_generated": true,
+      "note": "",
+      "act": "interlude"
+    }
+  ],
+  "output": "vlog_v3_untitled.mp4"
+}

@@ -63,14 +63,14 @@ Estos son los clips más versátiles — sirven para múltiples propósitos edit
 
 | Clip | Dimensiones | En TL |
 |---|---|---|
-| `GX013970.MP4` | ADR + CIN + STO | ✅ |
 | `GX013969.MP4` | ADR + CIN + STO | ✅ |
-| `GX013950.MP4` | ADR + CIN + STO | ✅ |
 | `GX013949.MP4` | ADR + CIN + STO | ✅ |
+| `GX013970.MP4` | ADR + CIN + STO | ✅ |
+| `GX013950.MP4` | ADR + CIN + STO | ✅ |
 | `GX013961.MP4` | ADR + CIN | ✅ |
+| `GX013967.MP4` | CIN + STO | ❌ |
 | `GX013971.MP4` | ADR + CIN | ✅ |
 | `GX013962.MP4` | ADR + CIN | ✅ |
-| `GX013967.MP4` | CIN + STO | ❌ |
 
 ## 🔍 Hallazgos vs timeline actual
 
