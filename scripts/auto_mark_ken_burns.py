@@ -32,10 +32,22 @@ PROJ = Path(__file__).resolve().parent.parent
 
 
 def find_timeline(pdir: Path, viaje: str) -> Path | None:
+    """Resuelve el timeline canónico. Prueba en orden:
+      1. timeline_v3_<viaje>.json (slug completo)
+      2. timeline_v3.json
+      3. fallback: primer timeline_v3_*.json que NO sea _auto / _short / _proposed.
+    """
+    work = pdir / "work"
     for name in (f"timeline_v3_{viaje}.json", "timeline_v3.json"):
-        p = pdir / "work" / name
+        p = work / name
         if p.exists():
             return p
+    if work.exists():
+        excluded = ("_auto", "_short", "_proposed", "_backup", "_snapped")
+        for p in sorted(work.glob("timeline_v3_*.json")):
+            stem = p.stem
+            if not any(token in stem for token in excluded):
+                return p
     return None
 
 
