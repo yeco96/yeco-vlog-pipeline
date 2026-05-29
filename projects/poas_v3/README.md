@@ -26,8 +26,11 @@ fue una iteración intermedia, descartada.
 ## Re-renderizar
 
 ```bash
-python scripts/render_v3.py projects/poas_v3/work/timeline_v4.json
+python scripts/render_v3.py projects/poas_v3/work/timeline_v3.json
 ```
+
+(El "v3" del nombre es la versión del **schema**, no la iteración editorial.
+La iteración editorial final es v4 — ver `work/paper_edit.md`.)
 
 ## Historia previa
 

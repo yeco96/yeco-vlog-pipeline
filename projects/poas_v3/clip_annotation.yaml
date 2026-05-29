@@ -1,19 +1,39 @@
 # Plantilla de anotación clip-por-clip
 # Llenar lo que sea relevante. Mientras más detalle, mejor.
 # Formato YAML — respetar indentación con espacios (no tabs).
+#
+# Taxonomía editorial — usar `rol_editorial:` (uno por clip).
+# Reemplaza el viejo `act:` (que sólo tenía cold_open/intro/climax).
+# El campo `act:` se mantiene compat para render_v3 — si ponés rol_editorial
+# se traduce automático en build_story_report / scripts derivados.
+#
+#   hook              clip que detiene el scroll en los primeros 5s
+#   contexto          ubica al espectador (de dónde, a dónde, cuándo)
+#   salida            arranque del viaje
+#   ruta              avance, transición entre lugares
+#   paisaje_premium   wide largo para respiración / cold-open contemplativo
+#   problema_tecnico  mecánico, ruta cerrada, clima — sube tensión
+#   momento_humano    encuentro con locales, conversación, reacción genuina
+#   humor_caida       risa, caída chistosa, momento espontáneo
+#   offroad           trillo / barro / cruce de río / técnica
+#   climax            el UNO más fuerte del viaje
+#   payoff            llegada / vista que cierra emocional
+#   cierre            outro corto (<60s)
+#   broll             relleno útil, cubre cortes
+#   descarte          no usar / usar mínimo
 
 meta:
-  viaje: "Nombre del viaje"
-  ruta: "Origen → destinos → final"
+  viaje: "Amanecer en el Volcán Poás"
+  ruta: "Bajos del Toro → cráter Volcán Poás → catarata (a pie)"
   dias: 2
-  km_estimados: 300
-  personas: ["Yeco", "Deiby"]
-  fecha_inicio: "2026-MM-DD"
-  fecha_fin: "2026-MM-DD"
+  km_estimados: 12
+  personas: ["Yeco"]
+  fecha_inicio: "2026-05-15"
+  fecha_fin: "2026-05-16"
   highlights:
-    - "Hubo caída en X lugar"
-    - "Encuentro con locales en Y"
-    - "Llegamos a la playa al atardecer"
+    - "Subida nocturna desde Bajos del Toro 23:45 sábado"
+    - "Amanecer en el cráter del Poás"
+    - "Catarata en el regreso"
 
 # === ANOTACIÓN POR CLIP ===
 # Para cada clip que importe, agregá una entrada.
@@ -24,6 +44,7 @@ clips:
   # Ejemplo de clip con narrativa clave
   GX012969:
     contenido: "Intro salida con toma de cara"
+    rol_editorial: "salida"
     timestamps_clave:
       - { in: "0:00", out: "0:15", tag: "intro_real", nota: "primera toma del viaje" }
     importancia: "alta"  # alta / media / baja
@@ -31,6 +52,7 @@ clips:
   # Ejemplo de clip con caída
   GX022997:
     contenido: "LA CAÍDA"
+    rol_editorial: "climax"
     timestamps_clave:
       - { in: "0:19", out: "0:24", tag: "impacto", nota: "momento de la caída" }
       - { in: "0:40", out: "1:00", tag: "deiby_llega", nota: "Deiby viene a ver" }
@@ -41,6 +63,7 @@ clips:
   # Ejemplo de clip con encuentro local
   GX013001:
     contenido: "Conversación con señora local en Zapatón"
+    rol_editorial: "momento_humano"
     timestamps_clave:
       - { in: "1:18", out: "2:00", tag: "saludo_senora" }
       - { in: "2:28", out: "3:15", tag: "ofrece_desayuno" }
@@ -88,13 +111,13 @@ privacidad:
 
 # === DATOS DEL VIAJE PARA OVERLAYS ===
 datos_viaje:
-  km_real: 300
-  msnm_inicio: 1800
-  msnm_minimo: 0
-  msnm_total_bajado: 1800
-  caidas: 1
-  encuentros_memorables: 2  # señora + Colochimba (mostrado en stats pero no en video)
-  tipo_terreno: "70% off-road / 30% pavimento"
+  km_real: 12
+  msnm_inicio: 1500
+  msnm_maximo: 2708
+  msnm_neto: 1200
+  caidas: 0
+  encuentros_memorables: 0
+  tipo_terreno: "hiking a pie, sendero montaña + páramo + catarata"
 
 # === MUSICA preferida si tenés override ===
 musica:

@@ -7,18 +7,18 @@ project:
   route: "Bajos del Toro → cráter Volcán Poás (a pie, madrugada → amanecer → regreso)"
   created: 2026-05-28
 
-stage: render_full
+stage: post_render
 
 stages:
   annotation:       done
   analysis:         done
   timeline:         done       # v4 canonical
   render:           done       # full 1920x1080 H264 10.2Mbps + AAC, 11:49
-  shorts:           not_started
-  thumbnail:        not_started
-  description:      not_started
-  srt:              not_started
-  validation:       not_started
+  shorts:           done       # 2 verticales (hook + payoff) 1080x1920
+  thumbnail:        done       # output/thumbnail_v3.jpg generado
+  description:      done       # output/youtube_description.txt
+  srt:              done       # output/vlog_v4_...srt (62 entradas)
+  validation:       done       # G1-G4,G6,G7 PASS; G5 fail intencional (climax temprano por brief)
   published:        not_started
 
 last_updated: 2026-05-29
@@ -44,10 +44,10 @@ approval_gates:
   - id: G2_EPISODE_STRUCTURE
     phase: 5
     level: REVIEW
-    status: pending
-    decided_by: null
-    decided_at: null
-    notes: ""
+    status: approved
+    decided_by: human
+    decided_at: 2026-05-29
+    notes: "v4 aprobado por Yeco: 33 beats, 11:53, estructura cold open → subida nocturna → climax amanecer → regreso montaña → catarata → despedida."
   - id: G3_TITLE_THUMBNAIL
     phase: 9
     level: APPROVE
@@ -78,6 +78,30 @@ outputs:
     present: true
     duration_s: 709
     size_mb: 879
+  - name: SRT subtítulos español
+    path: output/vlog_v4_amanecer_en_el_volcán_poás.srt
+    present: true
+    notes: "62 entradas, hasta 11.9 min"
+  - name: Short 1 vertical (hook amanecer reveal)
+    path: output/vlog_v4_amanecer_en_el_volcán_poás_SHORT1.mp4
+    present: true
+    duration_s: 40
+    size_mb: 16
+    notes: "auto-reframed 1080x1920 desde slice 175-215s del final"
+  - name: Short 2 vertical (payoff catarata)
+    path: output/vlog_v4_amanecer_en_el_volcán_poás_SHORT2.mp4
+    present: true
+    duration_s: 47
+    size_mb: 33
+    notes: "auto-reframed 1080x1920 desde slice 638-685s del final"
+  - name: Thumbnail final
+    path: output/thumbnail_v3.jpg
+    present: true
+    notes: "AMANECER EN EL VOLCÁN POÁS + ruta como subtítulo"
+  - name: Descripción YouTube
+    path: output/youtube_description.txt
+    present: true
+    notes: "1217 chars, 5 chapters, 6 music tracks, hashtags pendiente ajuste hiking (no moto)"
   - name: subtitulos espanol
     path: output/vlog_v4_amanecer_en_el_volcán_poás.srt
     present: false
@@ -135,9 +159,10 @@ decisions:
     references: ["work/timeline_v4.json", "output/vlog_v4_amanecer_en_el_volcán_poás_proxy.mp4"]
 
 pending:
-  - "Render full (sin --proxy) → output/vlog_v4_amanecer_en_el_volcán_poás.mp4"
-  - "Post-render: SRT, shorts, thumbnail, descripción"
-  - "Validación G1-G7 con validate_pacing.py"
+  - "Yeco revisar thumbnail visualmente (G3_TITLE_THUMBNAIL approval)"
+  - "Ajustar hashtags YouTube descripción (sacar #motoaventura #motovlog — es hiking)"
+  - "Yeco aprobar publicación (G4_PUBLISH_DECISION)"
+  - "Upload YouTube + métricas post-publicación"
 
 blockers: []
 
