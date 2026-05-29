@@ -7,13 +7,13 @@ project:
   route: "Bajos del Toro → cráter Volcán Poás (a pie, madrugada → amanecer → regreso)"
   created: 2026-05-28
 
-stage: render_proxy
+stage: render_full
 
 stages:
   annotation:       done
   analysis:         done
-  timeline:         done       # v3 + v4 ambos
-  render:           proxy_only # proxy v3 + proxy v4; full pendiente de aprobación
+  timeline:         done       # v4 canonical
+  render:           done       # full 1920x1080 H264 10.2Mbps + AAC, 11:49
   shorts:           not_started
   thumbnail:        not_started
   description:      not_started
@@ -23,8 +23,8 @@ stages:
 
 last_updated: 2026-05-29
 last_render: 2026-05-29
-last_render_seconds: 670
-last_render_version: v4
+last_render_seconds: 709
+last_render_version: v4_full
 
 approval_gates:
   - id: G0_FIRST_90S
@@ -73,9 +73,11 @@ outputs:
     present: true
     duration_s: 713
     size_mb: 710
-  - name: vlog v4 final (pendiente render full)
+  - name: vlog v4 final (1920x1080 H264 + AAC + chapters)
     path: output/vlog_v4_amanecer_en_el_volcán_poás.mp4
-    present: false
+    present: true
+    duration_s: 709
+    size_mb: 879
   - name: subtitulos espanol
     path: output/vlog_v4_amanecer_en_el_volcán_poás.srt
     present: false
