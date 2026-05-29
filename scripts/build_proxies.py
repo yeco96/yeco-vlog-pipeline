@@ -78,6 +78,7 @@ def build_one(raw, proxy):
         "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "96k",
         "-movflags", "+faststart",
+        "-f", "mp4",
         str(tmp),
     ]
     t0 = time.time()
