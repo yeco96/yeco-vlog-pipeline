@@ -28,6 +28,7 @@ Fase 9   Render full               25-40 min
 Fase 10  Post-render               10-20 min
 Fase 10b Multi-platform shorts     15-25 min (opt-in)
 Fase 11  Validación pre-upload     5-15 min
+Fase 12  Postmortem               ⏸️ 10-20 min  ← cierra el ciclo del proyecto
 ```
 
 **Total atención humana**: ~50-75 min · **Total CPU**: ~3-4 h.
@@ -322,6 +323,35 @@ python scripts/feedback_loop_adjust.py --write-report
 ```
 
 Cierra el ciclo — ajusta `style_profile` con base en retention real.
+
+---
+
+## Fase 12 — Postmortem ⏸️ (último paso)
+
+**Por qué**: el playbook describe el flujo "como debería ser". Los postmortems
+registran cómo realmente salió en la práctica: qué bugs se descubrieron, qué
+gotchas costaron tiempo, qué workarounds hubo, qué del flow editorial sirvió
+o falló. Sin esto, la próxima sesión tropieza con los mismos problemas.
+
+**Inputs**: el proyecto cerrado (status.yaml, commits, scripts modificados).
+**Outputs**: `docs/postmortems/YYYY-MM-DD_<slug>.md` + actualización del
+índice en `docs/postmortems/README.md`.
+
+**Cuándo**: justo antes del último commit del proyecto, cuando todo está
+entregado y `stage: pending_publish` o `published`.
+
+**Quién lo escribe**: la sesión (humano o AI) que cierra el proyecto.
+
+**Estructura sugerida** (ver `docs/postmortems/README.md` y los ejemplos
+existentes — `2026-05-29_turrialba.md`, `2026-05-29_providencia.md`):
+
+1. Resumen del proyecto (tipo, duración real, commits)
+2. **Bugs descubiertos en scripts** — síntoma + causa raíz + fix aplicado o workaround
+3. **Comportamientos no documentados** — sorpresas del pipeline
+4. **Lecciones editoriales** — qué del flow editorial sirvió, qué hubo que improvisar
+5. **Lecciones de timing/workflow** — tiempos reales medidos vs estimados
+6. **Para el próximo viaje** — checklist de "no olvidar"
+7. **Fixes candidatos** — qué deberían arreglar futuras sesiones (alimenta `docs/meta/FUTURE_IMPROVEMENTS.md`)
 
 ---
 

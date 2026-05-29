@@ -861,6 +861,43 @@ decisions:
 
 ---
 
+### Fase 12 — Postmortem ⏸️ (10-20 min, último paso antes del commit final)
+
+**Por qué**: cada vlog deja aprendizajes que sin documentar se pierden. La
+próxima sesión tropieza con los mismos bugs, redescubre los mismos gotchas,
+o pierde tiempo en lo que ya resolvimos. Los postmortems convierten ese
+conocimiento tribal en algo permanente.
+
+**Outputs**:
+- `docs/postmortems/YYYY-MM-DD_<slug>.md` (siguiendo la estructura del README
+  y los ejemplos: `2026-05-29_turrialba.md`, `2026-05-29_providencia.md`).
+- Actualizar el índice en `docs/postmortems/README.md` con el link nuevo.
+
+**Estructura sugerida** (no estricta, adaptar):
+
+1. **Resumen del proyecto** — tipo, duración real, commits totales.
+2. **Bugs descubiertos en scripts** — síntoma + causa raíz + fix aplicado o workaround. Cada uno con código si aplica.
+3. **Comportamientos no documentados del pipeline** — sorpresas que costó descubrir (cómo se comportan los scripts en casos edge).
+4. **Lecciones editoriales** — qué del flow editorial sirvió, qué hubo que improvisar, qué prefirió el usuario.
+5. **Lecciones de timing / workflow** — tiempos reales medidos vs estimados; qué se puede paralelizar; qué bloquea.
+6. **Para el próximo viaje — checklist de "no olvidar"** — bullets accionables para arrancar el siguiente proyecto sin tropezar igual.
+7. **Fixes candidatos** — lo que debería arreglar una sesión futura (alimenta `docs/meta/FUTURE_IMPROVEMENTS.md`).
+
+**Quién**: la sesión que cierra el proyecto. Para sesiones AI-asistidas, el
+asistente lo escribe; el humano revisa y ajusta.
+
+**Cuándo**: después de Fase 11 cuando todo está entregado (`stage:
+pending_publish` o `published`), antes del último commit.
+
+**Por qué importa**: el playbook describe el flujo "como debería ser". Los
+postmortems registran cómo realmente sale. Sin esto, el playbook no se
+actualiza con la realidad. Útil para:
+- Próxima sesión (no tropezar con el mismo bug).
+- Decidir qué fixar en scripts vs qué dejar como tribal knowledge.
+- Alimentar `docs/meta/FUTURE_IMPROVEMENTS.md` con candidates de fix.
+
+---
+
 ## 📋 status.yaml — schema
 
 Esquema completo (ver `templates/status_skeleton.yaml`):

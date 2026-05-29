@@ -29,3 +29,4 @@ qué accesos directos descubrimos. Útil para:
 ## Índice
 
 - [2026-05-29 — turrialba (Primer Viaje con mi CRF250L)](2026-05-29_turrialba.md)
+- [2026-05-29 — providencia (Rutas Abandonadas en Providencia de Dota)](2026-05-29_providencia.md)
