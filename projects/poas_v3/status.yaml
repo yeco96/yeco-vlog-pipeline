@@ -1,97 +1,146 @@
 schema_version: 3
+
 project:
   name: poas_v3
-  title: Poás v3
+  title: "Amanecer en el Volcán Poás"
   trip_date: 2026-05-15
-  route: Volcán Poás
-  created: 2026-05-22
-stage: render
+  route: "Bajos del Toro → cráter Volcán Poás (a pie, madrugada → amanecer → regreso)"
+  created: 2026-05-28
+
+stage: render_proxy
+
 stages:
-  annotation: not_started
-  analysis: done
-  timeline: done
-  render: done
-  shorts: done
-  thumbnail: done
-  description: done
-  srt: done
-  validation: in_progress
-  published: not_started
-last_updated: '2026-05-28'
-last_render: 2026-05-24 08:33:14-06:00
-last_render_seconds: null
+  annotation:       done
+  analysis:         done
+  timeline:         done       # v3 + v4 ambos
+  render:           proxy_only # proxy v3 + proxy v4; full pendiente de aprobación
+  shorts:           not_started
+  thumbnail:        not_started
+  description:      not_started
+  srt:              not_started
+  validation:       not_started
+  published:        not_started
+
+last_updated: 2026-05-29
+last_render: 2026-05-29
+last_render_seconds: 670
+last_render_version: v4
+
+approval_gates:
+  - id: G0_FIRST_90S
+    phase: 5
+    level: REVIEW
+    status: pending
+    decided_by: null
+    decided_at: null
+    notes: ""
+  - id: G1_CLIMAX_COLD_OPEN
+    phase: 5
+    level: REVIEW
+    status: approved
+    decided_by: human
+    decided_at: 2026-05-28
+    notes: "Climax = GX011789 (reveal amanecer). Cold open con paisaje/amanecer (hook 3, opción C documental contemplativo). Aprobado sin cambios sobre propuesta AI."
+  - id: G2_EPISODE_STRUCTURE
+    phase: 5
+    level: REVIEW
+    status: pending
+    decided_by: null
+    decided_at: null
+    notes: ""
+  - id: G3_TITLE_THUMBNAIL
+    phase: 9
+    level: APPROVE
+    status: pending
+    decided_by: null
+    decided_at: null
+    notes: ""
+  - id: G4_PUBLISH_DECISION
+    phase: 10
+    level: APPROVE
+    status: pending
+    decided_by: null
+    decided_at: null
+    notes: ""
+
+decision_packets: []
+
+human_approvals: []
+
 outputs:
-- name: vlog principal
-  path: output/vlog_v3.1_Poas.mp4
-  present: true
-- name: subtitulos espanol
-  path: output/poas_v3.srt
-  present: true
-- name: short 1 (hook conflicto)
-  path: output/vlog_v3_<viaje>_SHORT1.mp4
-  present: false
-- name: short 2 (payoff emocion)
-  path: output/vlog_v3_<viaje>_SHORT2.mp4
-  present: false
-- name: thumbnail final
-  path: output/thumbnail_poas_v3.jpg
-  present: true
-- name: descripcion YouTube
-  path: output/poas_v3_description.txt
-  present: true
+  - name: vlog v4 proxy (aprobado por Yeco 2026-05-29)
+    path: output/vlog_v4_amanecer_en_el_volcán_poás_proxy.mp4
+    present: true
+    duration_s: 713
+    size_mb: 710
+  - name: vlog v4 final (pendiente render full)
+    path: output/vlog_v4_amanecer_en_el_volcán_poás.mp4
+    present: false
+  - name: subtitulos espanol
+    path: output/vlog_v4_amanecer_en_el_volcán_poás.srt
+    present: false
+  - name: short 1 (hook conflicto)
+    path: output/vlog_v4_amanecer_en_el_volcán_poás_SHORT1.mp4
+    present: false
+  - name: short 2 (payoff emocion)
+    path: output/vlog_v4_amanecer_en_el_volcán_poás_SHORT2.mp4
+    present: false
+  - name: thumbnail final
+    path: output/thumbnail.jpg
+    present: false
+  - name: descripcion YouTube
+    path: output/youtube_description.txt
+    present: false
+
 inputs:
-  raw_clips_count: 142
-  raw_total_gb: 22
+  raw_clips_count: 72
+  raw_total_gb: 8
   clip_annotation_filled: false
   music_tracks_used: []
+
 overrides: []
+
 decisions:
-- date: 2026-05-27
-  phase: validation
-  decision: Re-hacer pull-quotes con criterio natural (sentence case, máx 1/90s)
-  rationale: Render actual fue rechazado por banners robóticos en mayúsculas
-  made_by: human
-  references:
-  - docs/PULL_QUOTES_GUIDE.md
+  - date: 2026-05-28
+    phase: 0
+    decision: "Reusar slug poas_v3 — versión anterior archivada en _archive/, raw refrescado con set de 72 clips"
+    rationale: "Set previo de 142 clips y render con pull-quotes rechazadas movidos a _archive/. Arrancar de cero con flujo v1 oficial."
+    made_by: human
+    references: ["_archive/status.yaml"]
+  - date: 2026-05-28
+    phase: 0
+    decision: "Tipo de viaje: hiking a pie (NO moto). Tono relajado-documental. Duración 10-12 min."
+    rationale: "Brief del usuario: ascenso madrugada para ver amanecer en cráter. Foco editorial en amanecer + paisajes + regreso hablado."
+    made_by: human
+    references: ["pretrip_brief.md"]
+  - date: 2026-05-28
+    phase: 3
+    decision: "Ruta real confirmada: Bajos del Toro (trailhead) → cráter Volcán Poás. NO solo Poás."
+    rationale: "Transcripts revelan que el hike arrancó en Bajos del Toro 11:45 PM sábado. Usuario confirmó: trailhead = Bajos del Toro, destino = cráter Poás."
+    made_by: human
+    references: ["work/transcripts/GX011764.json", "work/story_report.md"]
+  - date: 2026-05-29
+    phase: 6
+    decision: "Iterar de v3 → v4 con +9 beats (paisaje crater + páramo + parte quemada + trillo + catarata + epílogo + despedida)"
+    rationale: "Usuario aprobó v3 pero pidió mostrar más paisajes premium + catarata al final. v4 agrega: GX011822 (Esto es parte del paisaje), GX011837 (páramo charro), GX011842 (parte quemada + 8:10 AM), GX011855 (trillo entre la montaña), bloque catarata GX011864→011872→011867 (sonido del agua en 011872), GX011885 (epílogo 'luego de pasar a la catarata, esto fue el viaje al Poás'), GX011859 (vacas + despedida reemplazando outro suscríbete)."
+    made_by: human
+    references: ["work/paper_edit_v4.md", "work/timeline_v4.json"]
+  - date: 2026-05-29
+    phase: 6
+    decision: "Aprobado v4 final con fixes (timestamps + rotate fix). Borrar artefactos v3."
+    rationale: "v4 con 4 timestamps (11:45 PM sábado, 1:25 AM, 3:40 AM, 8:10 AM domingo) como referencia visual + rotate180=false en GX011867/011859 (orientation_cv falso positivo)."
+    made_by: human
+    references: ["work/timeline_v4.json", "output/vlog_v4_amanecer_en_el_volcán_poás_proxy.mp4"]
+
 pending:
-- Llenar clip_annotation.yaml (template en templates/clip_annotation.yaml)
-- Decidir si raw/POAS/ master (241 archivos) reemplaza el subset actual (142)
-- 'Re-hacer pull-quotes con criterio natural (ver feedback_pull_quotes.md): literales, sentence case, máx 1 cada 90s, acento
-  tico'
-- Re-validar render con pull-quotes corregidos
-- Publicar en YouTube
+  - "Render full (sin --proxy) → output/vlog_v4_amanecer_en_el_volcán_poás.mp4"
+  - "Post-render: SRT, shorts, thumbnail, descripción"
+  - "Validación G1-G7 con validate_pacing.py"
+
 blockers: []
-notes: "- Existen 2 versiones renderizadas (poas_v3.mp4 y vlog_v3.1_Poas.mp4) — confirmar cuál es la canonical.\n- Pull-quotes\
-  \ del render actual rechazadas en sesión previa (mayúsculas + parafraseadas + 9 en 8 min).\n  Whisper transcribió \"qué\
-  \ chiva\" como \"qué chica\" — re-transcribir clips clave con large-v3.\n"
-approval_gates:
-- id: G1_CLIMAX_COLD_OPEN
-  phase: 5
-  level: REVIEW
-  status: pending
-  decided_by: null
-  decided_at: null
-  notes: ''
-- id: G2_EPISODE_STRUCTURE
-  phase: 5
-  level: REVIEW
-  status: pending
-  decided_by: null
-  decided_at: null
-  notes: ''
-- id: G3_TITLE_THUMBNAIL
-  phase: 9
-  level: APPROVE
-  status: pending
-  decided_by: null
-  decided_at: null
-  notes: ''
-- id: G4_PUBLISH_DECISION
-  phase: 10
-  level: APPROVE
-  status: pending
-  decided_by: null
-  decided_at: null
-  notes: ''
-decision_packets: []
-human_approvals: []
+
+notes: |
+  - Proyecto re-arrancado desde cero 2026-05-28. Versión previa con render rechazado vive en _archive/.
+  - NO es vlog moto — es hiking a pie. Adaptar criterios editoriales (no rollouts, no sound de motor; sí pasos, respiración, naturaleza).
+  - Brief usuario: priorizar amanecer en cráter + paisajes premium + el regreso (donde habla más y muestra paisajes sorprendentes).
+  - Al inicio del viaje hay clips valiosos donde se ve la cara o dice algo importante — rescatar.

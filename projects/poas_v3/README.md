@@ -1,29 +1,42 @@
-# Poás v3 — Volcán Poás
+# poas_v3 — Amanecer en el Volcán Poás
 
-Vlog del Volcán Poás. **Renderizado, pendiente review antes de subir a YouTube.**
+Hiking a pie al cráter del Volcán Poás. Subida en la madrugada para llegar al amanecer, descenso de regreso con paisajes y reflexión hablada.
 
-## Detalles del viaje
+## Detalles
 
-- **Material**: 71 clips, ~22GB (subset de `raw/POAS/` master con 241 archivos)
-- Anotación humana: pendiente de llenar en `clip_annotation.yaml`
+- **Ruta**: Sendero al cráter del Volcán Poás (a pie)
+- **Fecha viaje**: 2026-05-15
+- **Tipo**: Hiking madrugada → amanecer → regreso
+- **Material**: 72 clips GoPro (~8.4 GB)
+- **Tono**: relajado-documental
+- **Duración objetivo**: 10-12 min
 
-## Outputs en `output/`
+## Foco editorial (del brief)
 
-- `poas_v3.mp4` — long-form principal
-- `poas_v3.srt` — subtítulos
-- `poas_v3_SHORTS.mp4` + `poas_v3_SHORT_landscape.mp4` — vertical + master horizontal
-- `thumbnail_poas_v3.jpg`
-- `poas_v3_description.txt` — descripción YouTube
-- `vlog_v3.1_Poas.mp4` — versión adicional (probable test/iteración)
+1. **Amanecer en el cráter** — momento culminante visual.
+2. **Paisajes premium** de la subida en madrugada.
+3. **El regreso** = más contenido hablado y paisajes sorprendentes (probable acto 3 cargado).
+4. **Inicio**: rescatar clips donde se ve la cara o dice algo valioso.
+
+## Estado actual
+
+Ver `status.yaml`. **v4 aprobado por Yeco 2026-05-29** (33 beats, 11:53). v3
+fue una iteración intermedia, descartada.
 
 ## Re-renderizar
 
 ```bash
-python scripts/render_v3.py projects/poas_v3/work/timeline_v3_poas.json
+python scripts/render_v3.py projects/poas_v3/work/timeline_v4.json
 ```
 
-## Pendiente
+## Historia previa
 
-- Llenar `clip_annotation.yaml` (template en `templates/clip_annotation.yaml`)
-- Decidir si `raw/POAS/` (master 241 archivos en `raw/` ROOT) reemplaza o complementa el subset actual de 142 archivos
-- Validar render + subir a YouTube
+- `_archive/` (raíz proyecto) = intento original con set de 142 clips y
+  render con pull-quotes rechazadas. Solo referencia histórica.
+- `work/_archive/2026-05-29_v4_first_attempt/` = primer v4 con duplicación
+  de diálogo de contexto, descartado.
+
+## Drafts / archivado
+
+Versiones viejas de timeline/scratch viven en `work/_archive/<fecha>_<desc>/`.
+Scratch ephemeral en `work/_tmp/` (gitignored).

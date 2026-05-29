@@ -1,0 +1,309 @@
+{
+  "version": "v3",
+  "title": "Amanecer en el Volcán Poás",
+  "_built_from": "work/paper_edit_v4.md (bloque yaml beats)",
+  "_built_by": "manual (preserva v3 intacto)",
+  "_iteration": "v4 (expandido a 11:10 con +8 beats)",
+  "music_tracks": [
+    "acoustic/01_dawn_sky_ambient.mp3",
+    "acoustic/02_sunrise_piano_emotional.mp3",
+    "acoustic/03_peaceful_guitar_travel.mp3",
+    "acoustic/05_guitar_nature.mp3",
+    "acoustic/06_peaceful_guitar.mp3",
+    "acoustic/07_sunrise_grand_piano.mp3"
+  ],
+  "chapters": [
+    { "title": "Cold open + setup", "start": 0, "end": 35 },
+    { "title": "Bajos del Toro a oscuras", "start": 35, "end": 212 },
+    { "title": "Amanecer en el cráter", "start": 212, "end": 379 },
+    { "title": "Regreso paisaje hablado", "start": 379, "end": 609 },
+    { "title": "Cierre + epílogo", "start": 609, "end": 670 }
+  ],
+  "clips": [
+    {
+      "src": "GX011789.MP4", "in": 0.0, "out": 3.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "hook", "rol_editorial": "hook",
+      "note": "Cold open: amanecer reveal con title overlay",
+      "title": "Amanecer en el Volcán Poás",
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011764.MP4", "in": 0.0, "out": 3.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "contexto", "rol_editorial": "contexto",
+      "note": "FACE shot Yeco 'Hola gente que tal' (hook boost)"
+    },
+    {
+      "src": "GX011789.MP4", "in": 3.0, "out": 7.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "contexto", "rol_editorial": "contexto",
+      "note": "Vuelta al amanecer wide (title sigue)",
+      "title": "Amanecer en el Volcán Poás",
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011764.MP4", "in": 3.0, "out": 13.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "contexto", "rol_editorial": "contexto",
+      "note": "Contexto: Bajos del Toro 11:45 sábado vamos para el Poás"
+    },
+    {
+      "src": "GX011762.MP4", "in": 5.0, "out": 20.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "contexto", "rol_editorial": "contexto",
+      "note": "v4 NEW: vamos a subir el volcán Poás, son las 11:45",
+      "pull_quote": "vamos a subir el volcán Poás",
+      "quote_start": 5.0,
+      "quote_end": 9.0
+    },
+    {
+      "src": "GX011769.MP4", "in": 0.0, "out": 25.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "Subida nocturna: 1:25 AM caminando"
+    },
+    {
+      "src": "GX011771.MP4", "in": 0.0, "out": 45.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "Subida nocturna: 3:40 AM, ya vamos llegando",
+      "ken_burns": true,
+      "pull_quote": "son las 3:40 y aquí continuamos",
+      "quote_start": 8.0,
+      "quote_end": 12.0
+    },
+    {
+      "src": "GX011835.MP4", "in": 0.0, "out": 25.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "offroad", "rol_editorial": "offroad",
+      "note": "Climb dialogue: 'Por allá wey, por allá que vamos'",
+      "ken_burns": true
+    },
+    {
+      "src": "GX011772.MP4", "in": 5.0, "out": 22.0,
+      "rotate180": true, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "v4 NEW: 'apenas amanezca, les prometo, verás que chiva' (siembra climax) (rotate180=true)",
+      "pull_quote": "apenas amanezca, les prometo",
+      "quote_start": 1.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX011776.MP4", "in": 0.0, "out": 25.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "Subida: 'llegamos posiblemente en un mes, mucho por el viento'"
+    },
+    {
+      "src": "GX011825.MP4", "in": 0.0, "out": 28.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "Pre-amanecer: 'el frío es tremendo, más que todo por el viento'",
+      "pull_quote": "el frío es tremendo, más que todo por el viento",
+      "quote_start": 5.0,
+      "quote_end": 10.0
+    },
+    {
+      "src": "GX011778.MP4", "in": 0.0, "out": 12.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "v4 NEW: 'son las 5:15, está haciendo demasiado viento' (marca temporal pre-amanecer)",
+      "pull_quote": "son las 5:15, está haciendo demasiado viento",
+      "quote_start": 1.0,
+      "quote_end": 5.5
+    },
+    {
+      "src": "GX011821.MP4", "in": 0.0, "out": 14.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "Wide ambient pre-amanecer (sin habla, silencio expectante)",
+      "ken_burns": true,
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011789.MP4", "in": 0.0, "out": 17.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "climax", "rol_editorial": "climax",
+      "note": "CLIMAX: 'llegamos a la parte de la amanecimiento' — REVEAL"
+    },
+    {
+      "src": "GX011821.MP4", "in": 14.0, "out": 39.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "El sol saliendo, paisaje wide premium (cinematic score 52.9)",
+      "ken_burns": true,
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011823.MP4", "in": 0.0, "out": 18.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "climax", "rol_editorial": "climax",
+      "note": "'Ahí está el cráter' — payoff visual + audio",
+      "ken_burns": true,
+      "pull_quote": "ahí está el cráter",
+      "quote_start": 3.0,
+      "quote_end": 6.5
+    },
+    {
+      "src": "GX011822.MP4", "in": 0.0, "out": 12.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "v4 NEW: 'Esto es parte del paisaje' + cinematic wide (40.1)",
+      "ken_burns": true,
+      "pull_quote": "esto es parte del paisaje",
+      "quote_start": 2.0,
+      "quote_end": 5.5
+    },
+    {
+      "src": "GX011793.MP4", "in": 0.0, "out": 22.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "Sustained crater wide (composición limpia, cinematic 44.9)",
+      "ken_burns": true,
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011835.MP4", "in": 115.0, "out": 130.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "Cráter en luz dorada (cinematic top 50.5, tramo 1:55-2:10)",
+      "ken_burns": true,
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011836.MP4", "in": 0.0, "out": 14.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "Wide crater contemplación",
+      "ken_burns": true,
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011827.MP4", "in": 0.0, "out": 30.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "Aire frío post-amanecer, vista del paisaje (cinematic 43.3)",
+      "ken_burns": true,
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011820.MP4", "in": 0.0, "out": 26.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "momento_humano", "rol_editorial": "momento_humano",
+      "note": "'Ya vinimos al amanecer, vamos a descender, voy a mostrarles el paisaje que en la madrugada no podemos ver'"
+    },
+    {
+      "src": "GX011819.MP4", "in": 0.0, "out": 21.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "momento_humano", "rol_editorial": "momento_humano",
+      "note": "Regreso: 'vamos a bajar un poco, el paisaje que de noche no pude mostrarles'",
+      "pull_quote": "el paisaje que de noche no pude mostrarles",
+      "quote_start": 7.0,
+      "quote_end": 12.0,
+      "is_payoff": true
+    },
+    {
+      "src": "GX011826.MP4", "in": 0.0, "out": 30.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "Paisaje descenso a plena luz (cinematic 42.4, colores ricos)",
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011837.MP4", "in": 0.0, "out": 25.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "v4 NEW: 'hay partes del sendero tipo páramo, literalmente es un charro'",
+      "pull_quote": "tipo páramo, literalmente es un charro",
+      "quote_start": 2.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX011842.MP4", "in": 0.0, "out": 30.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "momento_humano", "rol_editorial": "momento_humano",
+      "note": "v4 NEW: 'parte quemada... son las 8 y 10 de la mañana del día domingo' (marca temporal)",
+      "pull_quote": "son las 8 y 10 de la mañana del día domingo",
+      "quote_start": 22.0,
+      "quote_end": 27.0
+    },
+    {
+      "src": "GX011830.MP4", "in": 0.0, "out": 25.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "momento_humano", "rol_editorial": "momento_humano",
+      "note": "Reflexión: 'las montañas del frente están como desérticas, por la ceniza'",
+      "pull_quote": "las montañas también están como desérticas, por la ceniza",
+      "quote_start": 8.0,
+      "quote_end": 13.0
+    },
+    {
+      "src": "GX011835.MP4", "in": 30.0, "out": 78.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "ruta", "rol_editorial": "ruta",
+      "note": "Regreso por el sendero, climb-down dialogue + paisaje",
+      "ken_burns": true
+    },
+    {
+      "src": "GX011857.MP4", "in": 0.0, "out": 25.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "payoff", "rol_editorial": "payoff",
+      "note": "'Luego de haber terminado la parte de montaña, seguí un poco potrero'",
+      "pull_quote": "terminó la parte de montaña",
+      "quote_start": 5.0,
+      "quote_end": 9.0
+    },
+    {
+      "src": "GX011867.MP4", "in": 0.0, "out": 9.0,
+      "rotate180": true, "speed": 1.0,
+      "act": "paisaje_premium", "rol_editorial": "paisaje_premium",
+      "note": "v4 NEW: paisaje cinematic final wide (cinematic 40.1) (rotate180=true)",
+      "audio_volume_mult": 0.15
+    },
+    {
+      "src": "GX011885.MP4", "in": 0.0, "out": 30.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "payoff", "rol_editorial": "payoff",
+      "note": "v4 NEW EPILOGO: 'esto fue más o menos el viaje al volcán Poás' (cierre reflexivo)",
+      "pull_quote": "esto fue más o menos el viaje al volcán Poás",
+      "quote_start": 23.0,
+      "quote_end": 28.0,
+      "is_payoff": true
+    },
+    {
+      "src": "GX011852.MP4", "in": 0.0, "out": 22.0,
+      "rotate180": false, "speed": 1.0,
+      "act": "cierre", "rol_editorial": "cierre",
+      "note": "Cierre suscríbete (<60s)"
+    }
+  ],
+  "output": "vlog_v4_amanecer_en_el_volcán_poás.mp4",
+  "music_schedule": [
+    { "end": 3.0, "volume": 0.4 },
+    { "end": 6.0, "volume": 0.08 },
+    { "end": 10.0, "volume": 0.35 },
+    { "end": 200.0, "volume": 0.06 },
+    { "end": 212.0, "volume": 0.3 },
+    { "end": 226.0, "volume": 0.42 },
+    { "end": 243.0, "volume": 0.1 },
+    { "end": 268.0, "volume": 0.45 },
+    { "end": 286.0, "volume": 0.08 },
+    { "end": 298.0, "volume": 0.4 },
+    { "end": 379.0, "volume": 0.45 },
+    { "end": 456.0, "volume": 0.06 },
+    { "end": 536.0, "volume": 0.07 },
+    { "end": 584.0, "volume": 0.35 },
+    { "end": 609.0, "volume": 0.08 },
+    { "end": 618.0, "volume": 0.45 },
+    { "end": 648.0, "volume": 0.07 },
+    { "end": 670.0, "volume": 0.25 }
+  ],
+  "music_crossfade_seconds": 4,
+  "music_default_volume": 0.18,
+  "sfx": [
+    { "src": "whoosh_1.mp3", "at": 9.5, "volume": 0.55 },
+    { "src": "whoosh_1.mp3", "at": 211.5, "volume": 0.55 },
+    { "src": "whoosh_1.mp3", "at": 378.5, "volume": 0.55 },
+    { "src": "whoosh_1.mp3", "at": 608.5, "volume": 0.55 }
+  ]
+}
