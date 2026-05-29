@@ -157,6 +157,7 @@ def main():
     ap.add_argument("viaje", help="Slug del viaje (ej. providencia_v3) o path al proyecto (projects/providencia_v3)")
     ap.add_argument("--force", action="store_true", help="Sobrescribe timeline_v3.json existente")
     ap.add_argument("--output", default=None, help="Path al timeline.json output (default: <pdir>/work/timeline_v3.json)")
+    ap.add_argument("--paper-edit", default=None, help="Path al paper_edit.md alternativo (ej. paper_edit_v4.md para iteración paralela). Default: <pdir>/work/paper_edit.md")
     args = ap.parse_args()
 
     # Resolver slug O path (mismo patrón que el resto del flujo)
@@ -165,9 +166,14 @@ def main():
     if not pdir.exists():
         sys.exit(f"[ERR] No existe: {pdir}")
 
-    paper_edit = pdir / "work" / "paper_edit.md"
+    if args.paper_edit:
+        pe = Path(args.paper_edit)
+        paper_edit = pe if pe.is_absolute() else (pdir / "work" / pe.name)
+    else:
+        paper_edit = pdir / "work" / "paper_edit.md"
     if not paper_edit.exists():
         sys.exit(f"[ERR] Falta {paper_edit}. Correr primero build_paper_edit.py")
+    print(f"Paper edit: {paper_edit.relative_to(PROJ) if PROJ in paper_edit.parents else paper_edit}")
 
     md_text = paper_edit.read_text(encoding="utf-8")
 
