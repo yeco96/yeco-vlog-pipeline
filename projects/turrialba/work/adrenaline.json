@@ -1,0 +1,1005 @@
+{
+  "top_segments": [
+    {
+      "clip": "GX011940.MP4",
+      "start_s": 98,
+      "score": 33.1,
+      "frame_diff": 71.5,
+      "audio_lu": -11.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011940.MP4",
+      "start_s": 99,
+      "score": 33.1,
+      "frame_diff": 74.3,
+      "audio_lu": -12.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 231,
+      "score": 32.4,
+      "frame_diff": 75.8,
+      "audio_lu": -17.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 367,
+      "score": 32.2,
+      "frame_diff": 72.4,
+      "audio_lu": -12.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011947.MP4",
+      "start_s": 234,
+      "score": 32.1,
+      "frame_diff": 126.3,
+      "audio_lu": -21.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 281,
+      "score": 32.1,
+      "frame_diff": 107.3,
+      "audio_lu": -23.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011947.MP4",
+      "start_s": 231,
+      "score": 31.9,
+      "frame_diff": 127.6,
+      "audio_lu": -21.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 35,
+      "score": 31.7,
+      "frame_diff": 71.6,
+      "audio_lu": -12.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "está demasiado verde, hay hortalizas, voy a comer en esta calle también, está el río Fátima, generaria celestial"
+    },
+    {
+      "clip": "GX011946.MP4",
+      "start_s": 129,
+      "score": 31.6,
+      "frame_diff": 89.0,
+      "audio_lu": -21.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011947.MP4",
+      "start_s": 376,
+      "score": 31.6,
+      "frame_diff": 174.1,
+      "audio_lu": -22.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011965.MP4",
+      "start_s": 7,
+      "score": 31.6,
+      "frame_diff": 49.4,
+      "audio_lu": -12.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011969.MP4",
+      "start_s": 75,
+      "score": 31.5,
+      "frame_diff": 67.8,
+      "audio_lu": -13.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011965.MP4",
+      "start_s": 6,
+      "score": 31.4,
+      "frame_diff": 48.5,
+      "audio_lu": -13.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011943.MP4",
+      "start_s": 8,
+      "score": 31.3,
+      "frame_diff": 75.4,
+      "audio_lu": -14.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "¿Y aquí por dónde? ¿Por el río?"
+    },
+    {
+      "clip": "GX011936.MP4",
+      "start_s": 85,
+      "score": 31.2,
+      "frame_diff": 69.0,
+      "audio_lu": -13.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011942.MP4",
+      "start_s": 32,
+      "score": 31.2,
+      "frame_diff": 80.9,
+      "audio_lu": -13.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011945.MP4",
+      "start_s": 189,
+      "score": 31.0,
+      "frame_diff": 77.9,
+      "audio_lu": -14.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011947.MP4",
+      "start_s": 375,
+      "score": 31.0,
+      "frame_diff": 214.9,
+      "audio_lu": -22.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011943.MP4",
+      "start_s": 70,
+      "score": 30.9,
+      "frame_diff": 75.5,
+      "audio_lu": -14.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011954.MP4",
+      "start_s": 104,
+      "score": 30.9,
+      "frame_diff": 56.2,
+      "audio_lu": -14.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "y ni siquiera llovido"
+    },
+    {
+      "clip": "GX011954.MP4",
+      "start_s": 112,
+      "score": 30.8,
+      "frame_diff": 57.3,
+      "audio_lu": -14.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "y ni siquiera llovido"
+    },
+    {
+      "clip": "GX011936.MP4",
+      "start_s": 47,
+      "score": 30.6,
+      "frame_diff": 66.7,
+      "audio_lu": -14.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011947.MP4",
+      "start_s": 19,
+      "score": 30.6,
+      "frame_diff": 90.6,
+      "audio_lu": -14.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Voy a parar ya para que el gente vea eso, que voy a llegar a conocer ahí, en esa cerrada que tiene el guayado."
+    },
+    {
+      "clip": "GX011954.MP4",
+      "start_s": 302,
+      "score": 30.3,
+      "frame_diff": 55.7,
+      "audio_lu": -13.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011956.MP4",
+      "start_s": 91,
+      "score": 30.3,
+      "frame_diff": 182.5,
+      "audio_lu": -24.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011929.MP4",
+      "start_s": 9,
+      "score": 30.2,
+      "frame_diff": 68.2,
+      "audio_lu": -12.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011955.MP4",
+      "start_s": 148,
+      "score": 30.2,
+      "frame_diff": 71.2,
+      "audio_lu": -15.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "que curioso, que curioso"
+    },
+    {
+      "clip": "GX011964.MP4",
+      "start_s": 133,
+      "score": 30.2,
+      "frame_diff": 105.1,
+      "audio_lu": -14.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011941.MP4",
+      "start_s": 59,
+      "score": 30.1,
+      "frame_diff": 76.2,
+      "audio_lu": -15.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011942.MP4",
+      "start_s": 30,
+      "score": 30.0,
+      "frame_diff": 91.0,
+      "audio_lu": -16.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011943.MP4",
+      "start_s": 122,
+      "score": 30.0,
+      "frame_diff": 76.2,
+      "audio_lu": -16.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011951.MP4",
+      "start_s": 286,
+      "score": 30.0,
+      "frame_diff": 91.6,
+      "audio_lu": -21.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Gracias. Gracias."
+    },
+    {
+      "clip": "GX011951.MP4",
+      "start_s": 288,
+      "score": 30.0,
+      "frame_diff": 91.8,
+      "audio_lu": -21.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Gracias. Gracias."
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 265,
+      "score": 30.0,
+      "frame_diff": 98.0,
+      "audio_lu": -27.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 292,
+      "score": 30.0,
+      "frame_diff": 84.8,
+      "audio_lu": -26.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011963.MP4",
+      "start_s": 296,
+      "score": 30.0,
+      "frame_diff": 87.1,
+      "audio_lu": -19.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011964.MP4",
+      "start_s": 134,
+      "score": 30.0,
+      "frame_diff": 140.0,
+      "audio_lu": -14.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011969.MP4",
+      "start_s": 198,
+      "score": 30.0,
+      "frame_diff": 75.0,
+      "audio_lu": -15.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011969.MP4",
+      "start_s": 199,
+      "score": 30.0,
+      "frame_diff": 66.3,
+      "audio_lu": -16.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 34,
+      "score": 29.5,
+      "frame_diff": 69.5,
+      "audio_lu": -12.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "está demasiado verde, hay hortalizas, voy a comer en esta calle también, está el río Fátima, generaria celestial"
+    },
+    {
+      "clip": "GX011951.MP4",
+      "start_s": 229,
+      "score": 29.4,
+      "frame_diff": 82.5,
+      "audio_lu": -25.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Está bonito, hablamos también. ¿Está bonito? Ah bueno."
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 472,
+      "score": 29.3,
+      "frame_diff": 70.2,
+      "audio_lu": -13.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011950.MP4",
+      "start_s": 160,
+      "score": 29.2,
+      "frame_diff": 72.5,
+      "audio_lu": -14.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Listo, una consulta, a donde podré comprar algún super o algo donde venan cosillas como ferretería o algo así, no sabe"
+    },
+    {
+      "clip": "GX011962.MP4",
+      "start_s": 44,
+      "score": 29.2,
+      "frame_diff": 75.6,
+      "audio_lu": -15.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Creo que por aquí pasa el río Reventazón, creo que ahí lo logré ver, que será aquello, que será el brao, enorme este río"
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 84,
+      "score": 29.0,
+      "frame_diff": 70.6,
+      "audio_lu": -13.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011970.MP4",
+      "start_s": 27,
+      "score": 28.8,
+      "frame_diff": 74.0,
+      "audio_lu": -13.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Gente, espero que hayan disfrutado el video."
+    },
+    {
+      "clip": "GX011942.MP4",
+      "start_s": 198,
+      "score": 28.6,
+      "frame_diff": 72.0,
+      "audio_lu": -11.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011946.MP4",
+      "start_s": 77,
+      "score": 28.6,
+      "frame_diff": 90.7,
+      "audio_lu": -32.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011956.MP4",
+      "start_s": 244,
+      "score": 28.6,
+      "frame_diff": 99.3,
+      "audio_lu": -21.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 278,
+      "score": 28.4,
+      "frame_diff": 81.3,
+      "audio_lu": -27.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011966.MP4",
+      "start_s": 431,
+      "score": 28.3,
+      "frame_diff": 69.0,
+      "audio_lu": -13.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011938.MP4",
+      "start_s": 4,
+      "score": 28.2,
+      "frame_diff": 70.5,
+      "audio_lu": -12.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011946.MP4",
+      "start_s": 130,
+      "score": 28.2,
+      "frame_diff": 82.5,
+      "audio_lu": -19.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 199,
+      "score": 28.0,
+      "frame_diff": 64.2,
+      "audio_lu": -13.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011944.MP4",
+      "start_s": 143,
+      "score": 27.9,
+      "frame_diff": 69.5,
+      "audio_lu": -17.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011953.MP4",
+      "start_s": 19,
+      "score": 27.9,
+      "frame_diff": 66.0,
+      "audio_lu": -14.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Voy a seguir así un rato, a ver, pasé a recordar el pueblo de Santa Teresa"
+    },
+    {
+      "clip": "GX011954.MP4",
+      "start_s": 331,
+      "score": 27.8,
+      "frame_diff": 54.6,
+      "audio_lu": -14.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011936.MP4",
+      "start_s": 183,
+      "score": 27.6,
+      "frame_diff": 62.4,
+      "audio_lu": -13.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011942.MP4",
+      "start_s": 31,
+      "score": 27.5,
+      "frame_diff": 72.8,
+      "audio_lu": -14.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011943.MP4",
+      "start_s": 71,
+      "score": 27.5,
+      "frame_diff": 70.4,
+      "audio_lu": -14.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011940.MP4",
+      "start_s": 101,
+      "score": 27.3,
+      "frame_diff": 64.0,
+      "audio_lu": -12.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011956.MP4",
+      "start_s": 245,
+      "score": 27.3,
+      "frame_diff": 95.6,
+      "audio_lu": -21.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011956.MP4",
+      "start_s": 243,
+      "score": 27.2,
+      "frame_diff": 95.1,
+      "audio_lu": -21.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011938.MP4",
+      "start_s": 84,
+      "score": 27.1,
+      "frame_diff": 69.6,
+      "audio_lu": -12.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 81,
+      "score": 27.0,
+      "frame_diff": 68.9,
+      "audio_lu": -14.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 200,
+      "score": 27.0,
+      "frame_diff": 63.4,
+      "audio_lu": -14.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011963.MP4",
+      "start_s": 288,
+      "score": 27.0,
+      "frame_diff": 74.4,
+      "audio_lu": -18.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011954.MP4",
+      "start_s": 195,
+      "score": 26.9,
+      "frame_diff": 54.6,
+      "audio_lu": -16.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011936.MP4",
+      "start_s": 46,
+      "score": 26.8,
+      "frame_diff": 62.5,
+      "audio_lu": -14.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011966.MP4",
+      "start_s": 422,
+      "score": 26.8,
+      "frame_diff": 66.7,
+      "audio_lu": -13.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011927.MP4",
+      "start_s": 28,
+      "score": 26.7,
+      "frame_diff": 77.6,
+      "audio_lu": -13.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "y al menos ya a descartado el primer viaje que hago con ella, entonces..."
+    },
+    {
+      "clip": "GX011943.MP4",
+      "start_s": 54,
+      "score": 26.7,
+      "frame_diff": 69.1,
+      "audio_lu": -14.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011962.MP4",
+      "start_s": 45,
+      "score": 26.6,
+      "frame_diff": 71.5,
+      "audio_lu": -14.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Creo que por aquí pasa el río Reventazón, creo que ahí lo logré ver, que será aquello, que será el brao, enorme este río"
+    },
+    {
+      "clip": "GX011962.MP4",
+      "start_s": 110,
+      "score": 26.6,
+      "frame_diff": 73.4,
+      "audio_lu": -17.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Creo que por aquí pasa el río Reventazón, creo que ahí lo logré ver, que será aquello, que será el brao, enorme este río"
+    },
+    {
+      "clip": "GX011943.MP4",
+      "start_s": 7,
+      "score": 26.5,
+      "frame_diff": 69.1,
+      "audio_lu": -14.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "¿Y aquí por dónde? ¿Por el río?"
+    },
+    {
+      "clip": "GX011943.MP4",
+      "start_s": 123,
+      "score": 26.5,
+      "frame_diff": 69.6,
+      "audio_lu": -15.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011961.MP4",
+      "start_s": 7,
+      "score": 26.5,
+      "frame_diff": 66.1,
+      "audio_lu": -12.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Nos fuimos, perdón por no grabarles los trenes, había mucho ruido y mucha gente, me da vergüenza"
+    },
+    {
+      "clip": "GX011942.MP4",
+      "start_s": 1,
+      "score": 26.4,
+      "frame_diff": 71.9,
+      "audio_lu": -120.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "¡Pues ya o por aquí!"
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 81,
+      "score": 26.4,
+      "frame_diff": 63.6,
+      "audio_lu": -14.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "voy a hacerle un invento a esto, a ver si ya no se zafa, se vente y yo no se zafa, listo yo creo que ya no se zafa"
+    },
+    {
+      "clip": "GX011955.MP4",
+      "start_s": 111,
+      "score": 26.4,
+      "frame_diff": 69.1,
+      "audio_lu": -17.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "previa, un trapiche"
+    },
+    {
+      "clip": "GX011927.MP4",
+      "start_s": 27,
+      "score": 26.3,
+      "frame_diff": 76.6,
+      "audio_lu": -13.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "y al menos ya a descartado el primer viaje que hago con ella, entonces..."
+    },
+    {
+      "clip": "GX011950.MP4",
+      "start_s": 166,
+      "score": 26.3,
+      "frame_diff": 70.1,
+      "audio_lu": -15.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Sí, necesito comprar de estas chuchillas, de las fajillas plásticas"
+    },
+    {
+      "clip": "GX011955.MP4",
+      "start_s": 166,
+      "score": 26.3,
+      "frame_diff": 66.3,
+      "audio_lu": -14.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "que curioso, que curioso"
+    },
+    {
+      "clip": "GX011955.MP4",
+      "start_s": 243,
+      "score": 26.3,
+      "frame_diff": 67.6,
+      "audio_lu": -15.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "que curioso, que curioso"
+    },
+    {
+      "clip": "GX011942.MP4",
+      "start_s": 144,
+      "score": 26.2,
+      "frame_diff": 71.7,
+      "audio_lu": -16.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011944.MP4",
+      "start_s": 105,
+      "score": 26.2,
+      "frame_diff": 63.2,
+      "audio_lu": -12.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011964.MP4",
+      "start_s": 16,
+      "score": 26.2,
+      "frame_diff": 75.0,
+      "audio_lu": -14.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "idea y nosotros vamos hacia allá"
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 471,
+      "score": 26.1,
+      "frame_diff": 67.3,
+      "audio_lu": -13.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011963.MP4",
+      "start_s": 47,
+      "score": 26.0,
+      "frame_diff": 69.2,
+      "audio_lu": -13.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "estoy curioso aquello rojo, que alguien sabe que es, o para que funcionaba me avisa"
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 116,
+      "score": 25.9,
+      "frame_diff": 67.0,
+      "audio_lu": -13.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011966.MP4",
+      "start_s": 351,
+      "score": 25.8,
+      "frame_diff": 71.4,
+      "audio_lu": -26.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011969.MP4",
+      "start_s": 73,
+      "score": 25.8,
+      "frame_diff": 59.9,
+      "audio_lu": -15.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011946.MP4",
+      "start_s": 15,
+      "score": 25.7,
+      "frame_diff": 74.1,
+      "audio_lu": -14.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011939.MP4",
+      "start_s": 35,
+      "score": 25.6,
+      "frame_diff": 61.2,
+      "audio_lu": -14.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011952.MP4",
+      "start_s": 198,
+      "score": 25.6,
+      "frame_diff": 60.4,
+      "audio_lu": -13.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011937.MP4",
+      "start_s": 80,
+      "score": 25.5,
+      "frame_diff": 67.5,
+      "audio_lu": -14.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011944.MP4",
+      "start_s": 106,
+      "score": 25.4,
+      "frame_diff": 62.5,
+      "audio_lu": -12.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011941.MP4",
+      "start_s": 61,
+      "score": 25.2,
+      "frame_diff": 66.8,
+      "audio_lu": -15.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX011947.MP4",
+      "start_s": 23,
+      "score": 25.1,
+      "frame_diff": 74.9,
+      "audio_lu": -13.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Voy a parar ya para que el gente vea eso, que voy a llegar a conocer ahí, en esa cerrada que tiene el guayado."
+    },
+    {
+      "clip": "GX011969.MP4",
+      "start_s": 107,
+      "score": 25.1,
+      "frame_diff": 58.1,
+      "audio_lu": -13.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    }
+  ],
+  "total_candidates": 101
+}

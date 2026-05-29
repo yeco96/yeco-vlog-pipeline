@@ -1,0 +1,1120 @@
+{
+  "GX011927.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 7.8,
+        "top_brightness": 101.2,
+        "bot_brightness": 117.6,
+        "upside_down": true
+      },
+      {
+        "t": 19.6,
+        "top_brightness": 85.1,
+        "bot_brightness": 101.4,
+        "upside_down": true
+      },
+      {
+        "t": 31.3,
+        "top_brightness": 95.1,
+        "bot_brightness": 132.7,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011928.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 3.7,
+        "top_brightness": 90.4,
+        "bot_brightness": 142.6,
+        "upside_down": true
+      },
+      {
+        "t": 9.3,
+        "top_brightness": 113.4,
+        "bot_brightness": 103.1,
+        "upside_down": false
+      },
+      {
+        "t": 14.9,
+        "top_brightness": 61.8,
+        "bot_brightness": 118.9,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011929.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 4.9,
+        "top_brightness": 35.4,
+        "bot_brightness": 131.8,
+        "upside_down": true
+      },
+      {
+        "t": 12.3,
+        "top_brightness": 98.1,
+        "bot_brightness": 135.1,
+        "upside_down": true
+      },
+      {
+        "t": 19.7,
+        "top_brightness": 111.6,
+        "bot_brightness": 111.9,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011930.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 2.7,
+        "top_brightness": 92.8,
+        "bot_brightness": 140.0,
+        "upside_down": true
+      },
+      {
+        "t": 6.9,
+        "top_brightness": 84.2,
+        "bot_brightness": 142.2,
+        "upside_down": true
+      },
+      {
+        "t": 11.0,
+        "top_brightness": 86.5,
+        "bot_brightness": 134.9,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011931.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1,
+        "top_brightness": 118.4,
+        "bot_brightness": 132.6,
+        "upside_down": true
+      },
+      {
+        "t": 2.0,
+        "top_brightness": 108.5,
+        "bot_brightness": 142.8,
+        "upside_down": true
+      },
+      {
+        "t": 3.0,
+        "top_brightness": 96.8,
+        "bot_brightness": 152.8,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011932.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1,
+        "top_brightness": 105.5,
+        "bot_brightness": 137.9,
+        "upside_down": true
+      },
+      {
+        "t": 1.7,
+        "top_brightness": 102.2,
+        "bot_brightness": 135.8,
+        "upside_down": true
+      },
+      {
+        "t": 2.4,
+        "top_brightness": 99.4,
+        "bot_brightness": 134.6,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011933.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 10.5,
+        "top_brightness": 107.2,
+        "bot_brightness": 76.6,
+        "upside_down": false
+      },
+      {
+        "t": 26.1,
+        "top_brightness": 59.6,
+        "bot_brightness": 121.2,
+        "upside_down": true
+      },
+      {
+        "t": 41.8,
+        "top_brightness": 86.1,
+        "bot_brightness": 125.8,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011934.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1.0,
+        "top_brightness": 93.6,
+        "bot_brightness": 141.1,
+        "upside_down": true
+      },
+      {
+        "t": 2.5,
+        "top_brightness": 104.9,
+        "bot_brightness": 158.3,
+        "upside_down": true
+      },
+      {
+        "t": 4.1,
+        "top_brightness": 91.5,
+        "bot_brightness": 139.9,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011935.MP4": {
+    "meta_rotation": 0,
+    "cv_upside_down": false,
+    "votes_up": 0,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1,
+        "top_brightness": 170.3,
+        "bot_brightness": 95.4,
+        "upside_down": false
+      },
+      {
+        "t": 2.1,
+        "top_brightness": 171.3,
+        "bot_brightness": 87.5,
+        "upside_down": false
+      },
+      {
+        "t": 3.1,
+        "top_brightness": 172.7,
+        "bot_brightness": 80.1,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011936.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 41.3,
+        "top_brightness": 111.0,
+        "bot_brightness": 92.1,
+        "upside_down": false
+      },
+      {
+        "t": 103.3,
+        "top_brightness": 85.9,
+        "bot_brightness": 132.7,
+        "upside_down": true
+      },
+      {
+        "t": 165.3,
+        "top_brightness": 84.5,
+        "bot_brightness": 123.8,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011937.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 103.0,
+        "top_brightness": 97.4,
+        "bot_brightness": 106.4,
+        "upside_down": true
+      },
+      {
+        "t": 257.5,
+        "top_brightness": 92.2,
+        "bot_brightness": 137.3,
+        "upside_down": true
+      },
+      {
+        "t": 412.1,
+        "top_brightness": 82.5,
+        "bot_brightness": 140.2,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011938.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 25.9,
+        "top_brightness": 107.2,
+        "bot_brightness": 136.3,
+        "upside_down": true
+      },
+      {
+        "t": 64.7,
+        "top_brightness": 122.1,
+        "bot_brightness": 84.8,
+        "upside_down": false
+      },
+      {
+        "t": 103.5,
+        "top_brightness": 95.7,
+        "bot_brightness": 101.1,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011939.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 12.6,
+        "top_brightness": 95.6,
+        "bot_brightness": 117.7,
+        "upside_down": true
+      },
+      {
+        "t": 31.4,
+        "top_brightness": 77.1,
+        "bot_brightness": 139.6,
+        "upside_down": true
+      },
+      {
+        "t": 50.2,
+        "top_brightness": 82.1,
+        "bot_brightness": 133.7,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011940.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 22.2,
+        "top_brightness": 110.1,
+        "bot_brightness": 141.4,
+        "upside_down": true
+      },
+      {
+        "t": 55.5,
+        "top_brightness": 91.6,
+        "bot_brightness": 142.3,
+        "upside_down": true
+      },
+      {
+        "t": 88.7,
+        "top_brightness": 124.8,
+        "bot_brightness": 82.9,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011941.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 16.7,
+        "top_brightness": 99.4,
+        "bot_brightness": 151.8,
+        "upside_down": true
+      },
+      {
+        "t": 41.8,
+        "top_brightness": 136.1,
+        "bot_brightness": 99.9,
+        "upside_down": false
+      },
+      {
+        "t": 66.8,
+        "top_brightness": 59.7,
+        "bot_brightness": 80.3,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011942.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 45.6,
+        "top_brightness": 102.8,
+        "bot_brightness": 127.6,
+        "upside_down": true
+      },
+      {
+        "t": 114.1,
+        "top_brightness": 80.9,
+        "bot_brightness": 112.6,
+        "upside_down": true
+      },
+      {
+        "t": 182.5,
+        "top_brightness": 79.4,
+        "bot_brightness": 118.9,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011943.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 37.3,
+        "top_brightness": 82.7,
+        "bot_brightness": 97.8,
+        "upside_down": true
+      },
+      {
+        "t": 93.2,
+        "top_brightness": 142.4,
+        "bot_brightness": 102.7,
+        "upside_down": false
+      },
+      {
+        "t": 149.1,
+        "top_brightness": 100.2,
+        "bot_brightness": 114.3,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011944.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": false,
+    "votes_up": 1,
+    "agrees_with_metadata": false,
+    "samples": [
+      {
+        "t": 65.1,
+        "top_brightness": 71.5,
+        "bot_brightness": 154.1,
+        "upside_down": true
+      },
+      {
+        "t": 162.8,
+        "top_brightness": 104.6,
+        "bot_brightness": 105.8,
+        "upside_down": false
+      },
+      {
+        "t": 260.4,
+        "top_brightness": 114.4,
+        "bot_brightness": 105.1,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011945.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 40.2,
+        "top_brightness": 98.6,
+        "bot_brightness": 134.0,
+        "upside_down": true
+      },
+      {
+        "t": 100.4,
+        "top_brightness": 86.1,
+        "bot_brightness": 141.4,
+        "upside_down": true
+      },
+      {
+        "t": 160.7,
+        "top_brightness": 94.7,
+        "bot_brightness": 116.2,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011946.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": false,
+    "votes_up": 1,
+    "agrees_with_metadata": false,
+    "samples": [
+      {
+        "t": 34.2,
+        "top_brightness": 112.2,
+        "bot_brightness": 96.9,
+        "upside_down": false
+      },
+      {
+        "t": 85.6,
+        "top_brightness": 77.2,
+        "bot_brightness": 132.4,
+        "upside_down": true
+      },
+      {
+        "t": 137.0,
+        "top_brightness": 121.1,
+        "bot_brightness": 98.2,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011947.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 76.0,
+        "top_brightness": 87.8,
+        "bot_brightness": 135.9,
+        "upside_down": true
+      },
+      {
+        "t": 190.0,
+        "top_brightness": 48.1,
+        "bot_brightness": 65.8,
+        "upside_down": true
+      },
+      {
+        "t": 304.1,
+        "top_brightness": 0.0,
+        "bot_brightness": 0.1,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011948.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 9.2,
+        "top_brightness": 86.0,
+        "bot_brightness": 134.0,
+        "upside_down": true
+      },
+      {
+        "t": 23.1,
+        "top_brightness": 72.0,
+        "bot_brightness": 148.1,
+        "upside_down": true
+      },
+      {
+        "t": 36.9,
+        "top_brightness": 95.3,
+        "bot_brightness": 134.0,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011949.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1,
+        "top_brightness": 43.5,
+        "bot_brightness": 187.3,
+        "upside_down": true
+      },
+      {
+        "t": 0.6,
+        "top_brightness": 42.2,
+        "bot_brightness": 174.8,
+        "upside_down": true
+      },
+      {
+        "t": 0.1,
+        "top_brightness": 42.4,
+        "bot_brightness": 178.4,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011950.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 72.6,
+        "top_brightness": 87.5,
+        "bot_brightness": 103.1,
+        "upside_down": true
+      },
+      {
+        "t": 181.4,
+        "top_brightness": 112.5,
+        "bot_brightness": 106.8,
+        "upside_down": false
+      },
+      {
+        "t": 290.3,
+        "top_brightness": 105.1,
+        "bot_brightness": 115.6,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011951.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": false,
+    "votes_up": 0,
+    "agrees_with_metadata": false,
+    "samples": [
+      {
+        "t": 59.1,
+        "top_brightness": 103.3,
+        "bot_brightness": 99.1,
+        "upside_down": false
+      },
+      {
+        "t": 147.8,
+        "top_brightness": 123.5,
+        "bot_brightness": 101.9,
+        "upside_down": false
+      },
+      {
+        "t": 236.4,
+        "top_brightness": 96.1,
+        "bot_brightness": 94.8,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011952.MP4": {
+    "meta_rotation": 0,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": false,
+    "samples": [
+      {
+        "t": 87.5,
+        "top_brightness": 94.8,
+        "bot_brightness": 145.8,
+        "upside_down": true
+      },
+      {
+        "t": 218.8,
+        "top_brightness": 74.1,
+        "bot_brightness": 131.6,
+        "upside_down": true
+      },
+      {
+        "t": 350.1,
+        "top_brightness": 103.4,
+        "bot_brightness": 91.2,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011953.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 23.9,
+        "top_brightness": 59.0,
+        "bot_brightness": 184.8,
+        "upside_down": true
+      },
+      {
+        "t": 59.6,
+        "top_brightness": 76.1,
+        "bot_brightness": 161.0,
+        "upside_down": true
+      },
+      {
+        "t": 95.4,
+        "top_brightness": 65.6,
+        "bot_brightness": 168.0,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011954.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 69.1,
+        "top_brightness": 91.7,
+        "bot_brightness": 144.0,
+        "upside_down": true
+      },
+      {
+        "t": 172.6,
+        "top_brightness": 91.6,
+        "bot_brightness": 120.1,
+        "upside_down": true
+      },
+      {
+        "t": 276.2,
+        "top_brightness": 87.3,
+        "bot_brightness": 125.5,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011955.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 68.7,
+        "top_brightness": 97.8,
+        "bot_brightness": 131.6,
+        "upside_down": true
+      },
+      {
+        "t": 171.9,
+        "top_brightness": 103.8,
+        "bot_brightness": 115.8,
+        "upside_down": true
+      },
+      {
+        "t": 275.0,
+        "top_brightness": 97.8,
+        "bot_brightness": 92.0,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011956.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 51.2,
+        "top_brightness": 111.8,
+        "bot_brightness": 92.0,
+        "upside_down": false
+      },
+      {
+        "t": 128.0,
+        "top_brightness": 44.1,
+        "bot_brightness": 180.1,
+        "upside_down": true
+      },
+      {
+        "t": 204.8,
+        "top_brightness": 103.5,
+        "bot_brightness": 116.1,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011960.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 2,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 17.0,
+        "top_brightness": 115.0,
+        "bot_brightness": 99.4,
+        "upside_down": false
+      },
+      {
+        "t": 42.6,
+        "top_brightness": 100.7,
+        "bot_brightness": 143.0,
+        "upside_down": true
+      },
+      {
+        "t": 68.2,
+        "top_brightness": 91.8,
+        "bot_brightness": 119.8,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011961.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": false,
+    "votes_up": 1,
+    "agrees_with_metadata": false,
+    "samples": [
+      {
+        "t": 15.2,
+        "top_brightness": 104.8,
+        "bot_brightness": 142.9,
+        "upside_down": true
+      },
+      {
+        "t": 38.0,
+        "top_brightness": 101.8,
+        "bot_brightness": 85.1,
+        "upside_down": false
+      },
+      {
+        "t": 60.9,
+        "top_brightness": 105.6,
+        "bot_brightness": 96.8,
+        "upside_down": false
+      }
+    ]
+  },
+  "GX011962.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": false,
+    "votes_up": 1,
+    "agrees_with_metadata": false,
+    "samples": [
+      {
+        "t": 41.2,
+        "top_brightness": 123.1,
+        "bot_brightness": 98.8,
+        "upside_down": false
+      },
+      {
+        "t": 103.1,
+        "top_brightness": 121.6,
+        "bot_brightness": 89.3,
+        "upside_down": false
+      },
+      {
+        "t": 164.9,
+        "top_brightness": 66.6,
+        "bot_brightness": 173.8,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011963.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 128.4,
+        "top_brightness": 100.0,
+        "bot_brightness": 121.7,
+        "upside_down": true
+      },
+      {
+        "t": 320.9,
+        "top_brightness": 117.0,
+        "bot_brightness": 123.7,
+        "upside_down": true
+      },
+      {
+        "t": 513.4,
+        "top_brightness": 62.6,
+        "bot_brightness": 133.1,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011964.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 27.3,
+        "top_brightness": 92.3,
+        "bot_brightness": 146.4,
+        "upside_down": true
+      },
+      {
+        "t": 68.2,
+        "top_brightness": 121.2,
+        "bot_brightness": 134.3,
+        "upside_down": true
+      },
+      {
+        "t": 109.0,
+        "top_brightness": 89.7,
+        "bot_brightness": 188.1,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011965.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 13.7,
+        "top_brightness": 64.6,
+        "bot_brightness": 173.4,
+        "upside_down": true
+      },
+      {
+        "t": 34.2,
+        "top_brightness": 72.0,
+        "bot_brightness": 179.6,
+        "upside_down": true
+      },
+      {
+        "t": 54.7,
+        "top_brightness": 66.6,
+        "bot_brightness": 163.4,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011966.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 94.9,
+        "top_brightness": 78.5,
+        "bot_brightness": 137.7,
+        "upside_down": true
+      },
+      {
+        "t": 237.1,
+        "top_brightness": 95.0,
+        "bot_brightness": 120.1,
+        "upside_down": true
+      },
+      {
+        "t": 379.4,
+        "top_brightness": 59.9,
+        "bot_brightness": 170.0,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011967.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1.4,
+        "top_brightness": 79.8,
+        "bot_brightness": 187.6,
+        "upside_down": true
+      },
+      {
+        "t": 3.5,
+        "top_brightness": 81.6,
+        "bot_brightness": 167.6,
+        "upside_down": true
+      },
+      {
+        "t": 5.6,
+        "top_brightness": 72.9,
+        "bot_brightness": 174.7,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011968.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1.5,
+        "top_brightness": 80.3,
+        "bot_brightness": 173.7,
+        "upside_down": true
+      },
+      {
+        "t": 3.8,
+        "top_brightness": 78.7,
+        "bot_brightness": 162.0,
+        "upside_down": true
+      },
+      {
+        "t": 6.1,
+        "top_brightness": 80.8,
+        "bot_brightness": 151.5,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011969.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 52.9,
+        "top_brightness": 77.3,
+        "bot_brightness": 137.4,
+        "upside_down": true
+      },
+      {
+        "t": 132.2,
+        "top_brightness": 80.5,
+        "bot_brightness": 147.1,
+        "upside_down": true
+      },
+      {
+        "t": 211.5,
+        "top_brightness": 79.5,
+        "bot_brightness": 122.8,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011970.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 11.7,
+        "top_brightness": 71.0,
+        "bot_brightness": 150.5,
+        "upside_down": true
+      },
+      {
+        "t": 29.3,
+        "top_brightness": 47.3,
+        "bot_brightness": 112.6,
+        "upside_down": true
+      },
+      {
+        "t": 46.9,
+        "top_brightness": 43.7,
+        "bot_brightness": 100.6,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011971.MP4": {
+    "meta_rotation": -180,
+    "cv_upside_down": true,
+    "votes_up": 3,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1,
+        "top_brightness": 78.5,
+        "bot_brightness": 176.9,
+        "upside_down": true
+      },
+      {
+        "t": 0.6,
+        "top_brightness": 85.0,
+        "bot_brightness": 170.2,
+        "upside_down": true
+      },
+      {
+        "t": 0.1,
+        "top_brightness": 93.3,
+        "bot_brightness": 172.0,
+        "upside_down": true
+      }
+    ]
+  },
+  "GX011972.MP4": {
+    "meta_rotation": 0,
+    "cv_upside_down": false,
+    "votes_up": 0,
+    "agrees_with_metadata": true,
+    "samples": [
+      {
+        "t": 1,
+        "top_brightness": 114.0,
+        "bot_brightness": 100.6,
+        "upside_down": false
+      },
+      {
+        "t": 1.0,
+        "top_brightness": 113.3,
+        "bot_brightness": 98.3,
+        "upside_down": false
+      },
+      {
+        "t": 0.9,
+        "top_brightness": 106.3,
+        "bot_brightness": 110.3,
+        "upside_down": false
+      }
+    ]
+  }
+}

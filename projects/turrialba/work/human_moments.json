@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-05-28T19:51:00.357982",
+  "viaje": "projects/turrialba",
+  "count": 16,
+  "moments": [
+    {
+      "type": "emocion_llegada",
+      "start_s": 0.21,
+      "end_s": 2.21,
+      "score": 80,
+      "snippet": "y llegamos",
+      "reason": "frase de llegada al final del viaje",
+      "clip": "GX011965.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 0.24,
+      "end_s": 34.69,
+      "score": 60,
+      "snippet": "no se me fue quebrando el celular",
+      "reason": "13 utterances cortas seguidas",
+      "clip": "GX011950.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 178.16,
+      "end_s": 244.7,
+      "score": 60,
+      "snippet": "¿Qué vale?",
+      "reason": "4 utterances cortas seguidas",
+      "clip": "GX011951.MP4",
+      "start_mmss": "02:58"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 0.72,
+      "end_s": 87.16,
+      "score": 60,
+      "snippet": "ya las nuevas que me topé hace un rato",
+      "reason": "4 utterances cortas seguidas",
+      "clip": "GX011954.MP4",
+      "start_mmss": "00:01"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 36.29,
+      "end_s": 42.67,
+      "score": 60,
+      "snippet": "la iglesia es católica",
+      "reason": "13 utterances cortas seguidas",
+      "clip": "GX011955.MP4",
+      "start_mmss": "00:36"
+    },
+    {
+      "type": "equivocacion",
+      "start_s": 1.36,
+      "end_s": 3.36,
+      "score": 50,
+      "snippet": "¿Qué hay aquí?",
+      "reason": "auto-corrección breve",
+      "clip": "GX011940.MP4",
+      "start_mmss": "00:01"
+    },
+    {
+      "type": "equivocacion",
+      "start_s": 48.43,
+      "end_s": 55.39,
+      "score": 50,
+      "snippet": "sí correcto hay muchos pueblos aquí para abajo",
+      "reason": "auto-corrección breve",
+      "clip": "GX011955.MP4",
+      "start_mmss": "00:48"
+    },
+    {
+      "type": "equivocacion",
+      "start_s": 23.82,
+      "end_s": 30.2,
+      "score": 50,
+      "snippet": "Gente, espero que hayan disfrutado el video.",
+      "reason": "auto-corrección breve",
+      "clip": "GX011970.MP4",
+      "start_mmss": "00:24"
+    },
+    {
+      "type": "frase_espontanea",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "score": 45,
+      "snippet": "¡Pues ya o por aquí!",
+      "reason": "utterance corta con emoción",
+      "clip": "GX011942.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "frase_espontanea",
+      "start_s": 170.56,
+      "end_s": 173.17,
+      "score": 45,
+      "snippet": "¿Aquí es difícil?",
+      "reason": "utterance corta con emoción",
+      "clip": "GX011950.MP4",
+      "start_mmss": "02:51"
+    },
+    {
+      "type": "frase_espontanea",
+      "start_s": 177.63,
+      "end_s": 179.63,
+      "score": 45,
+      "snippet": "¿O algún super que vendan?",
+      "reason": "utterance corta con emoción",
+      "clip": "GX011950.MP4",
+      "start_mmss": "02:58"
+    },
+    {
+      "type": "frase_espontanea",
+      "start_s": 214.76,
+      "end_s": 216.94,
+      "score": 45,
+      "snippet": "Sí, claro. ¿Cómo está el camino?",
+      "reason": "utterance corta con emoción",
+      "clip": "GX011951.MP4",
+      "start_mmss": "03:35"
+    },
+    {
+      "type": "frase_espontanea",
+      "start_s": 242.06,
+      "end_s": 244.7,
+      "score": 45,
+      "snippet": "¿Qué? No, pequeña.",
+      "reason": "utterance corta con emoción",
+      "clip": "GX011951.MP4",
+      "start_mmss": "04:02"
+    },
+    {
+      "type": "frase_espontanea",
+      "start_s": 86.8,
+      "end_s": 88.8,
+      "score": 45,
+      "snippet": "ah que que, y eso que era?",
+      "reason": "utterance corta con emoción",
+      "clip": "GX011955.MP4",
+      "start_mmss": "01:27"
+    },
+    {
+      "type": "duda",
+      "start_s": 0.24,
+      "end_s": 3.64,
+      "score": 40,
+      "snippet": "no se me fue quebrando el celular",
+      "reason": "hesitación en momento bajo",
+      "clip": "GX011950.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "duda",
+      "start_s": 181.95,
+      "end_s": 183.95,
+      "score": 40,
+      "snippet": "Pura vida, tal vez va",
+      "reason": "hesitación en momento bajo",
+      "clip": "GX011950.MP4",
+      "start_mmss": "03:02"
+    }
+  ]
+}

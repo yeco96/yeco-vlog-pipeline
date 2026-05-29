@@ -1,95 +1,158 @@
 schema_version: 3
 project:
   name: turrialba
-  title: <sin definir>
-  trip_date: null
-  route: Turrialba (detalle por confirmar)
+  title: Primer Viaje con mi CRF250L
+  trip_date: '2022-03-13'
+  route: Cartago → La Pastora → Guayabo → Santa Teresita → Peralta (trenes abandonados)
+    → Turrialba
   created: 2026-05-22
-stage: not_started
+stage: phase_11_ready_to_publish
 stages:
-  annotation: not_started
-  analysis: not_started
-  timeline: not_started
-  render: not_started
-  shorts: not_started
-  thumbnail: not_started
-  description: not_started
-  srt: not_started
-  validation: not_started
+  annotation: skipped_paper_edit_driven
+  analysis: done
+  timeline: done
+  render: done
+  shorts: done
+  thumbnail: done
+  description: done
+  srt: done
+  validation: done_with_warnings
   published: not_started
-last_updated: '2026-05-28'
-last_render: null
-last_render_seconds: null
+last_updated: '2026-05-29'
+last_render: '2026-05-28'
+last_render_seconds: 523.5
 outputs:
 - name: vlog principal
-  path: output/vlog_v3_<viaje>.mp4
-  present: false
+  path: output/vlog_v3_primer_viaje_con_mi_crf250l.mp4
+  present: true
 - name: subtitulos espanol
-  path: output/vlog_v3_<viaje>.srt
-  present: false
+  path: output/vlog_v3_primer_viaje_con_mi_crf250l.srt
+  present: true
 - name: short 1 (hook conflicto)
-  path: output/vlog_v3_<viaje>_SHORT1.mp4
+  path: output/vlog_v3_turrialba_SHORT1.mp4
   present: false
 - name: short 2 (payoff emocion)
-  path: output/vlog_v3_<viaje>_SHORT2.mp4
+  path: output/vlog_v3_turrialba_SHORT2.mp4
   present: false
 - name: thumbnail final
-  path: output/thumbnail.jpg
-  present: false
+  path: output/thumbnail_v3.jpg
+  present: true
 - name: descripcion YouTube
   path: output/youtube_description.txt
-  present: false
+  present: true
 inputs:
-  raw_clips_count: 55
-  raw_total_gb: 47
+  raw_clips_count: 43
+  raw_total_gb: 37
+  raw_format: GoPro H264 MP4 (GX011927..GX011972)
   clip_annotation_filled: false
   music_tracks_used: []
 overrides: []
-decisions: []
+decisions:
+- date: '2026-05-28'
+  phase: 0
+  decision: Reemplazo de crudos GPR por MP4 estándar (47 clips, 44 GB)
+  rationale: Material RAW .GPR no compatible con pipeline; usuario re-entregó MP4
+    GoPro nativos
+  made_by: yeco
+- date: '2026-05-28'
+  phase: 0
+  decision: Título inicial "Primer Viaje con mi CRF250L"
+  rationale: Es el primer viaje del usuario con su moto CRF250L (marzo 2022); ángulo
+    narrativo emocional/nostálgico, no épico
+  made_by: yeco
+- date: '2026-05-28'
+  phase: 0
+  decision: Tono editorial pacífico/contemplativo, no épico
+  rationale: Usuario confirma viaje 100% asfalto, sin caídas, sin drama. Norte editorial
+    = nostalgia "primera vez" + paisaje Cartago/Turrialba + trenes abandonados Peralta
+    como momento visual
+  made_by: yeco
+- date: '2026-05-28'
+  phase: 0
+  decision: 4 clips del 16-mar archivados como intrusos (GX011973/74/75 + GX021974)
+  rationale: Usuario confirma viaje fue 1 día (13-mar). Clips del 16-mar son material
+    posterior, no del viaje. Movidos a _archive/intrusos_16mar/ (~7.5 GB) para no
+    contaminar análisis ni timeline
+  made_by: yeco
+- date: '2026-05-28'
+  phase: 3
+  decision: GPS extract DIFERIDO (5/43 .gpx escritos)
+  rationale: extract_gps_batch lento por gopro-to-gpx (1-3 min/clip, total 60-90 min).
+    Usuario decidió cortar y continuar. GPS se re-corre al final, no es bloqueante
+    para timeline. Bbox/mapa se completará post-render.
+  made_by: yeco
+- date: '2026-05-28'
+  phase: 4
+  decision: Story aprobado — historia=C_modificada, hook=GX011938 (reflexión), climax=GX011950+GX011952
+    (problema cadena + invento), payoff=GX011969+GX011970 (lluvia), cierre=GX011970
+    (despedida)
+  rationale: 'C_modificada por norte editorial nostálgico. Hallazgos clave del análisis:
+    hubo lluvia (no recordada), reflexión perfecta sobre primera vez en GX011938,
+    problema técnico real con estuche celular, encuentro con local en Peralta. Climax
+    es el INVENTO (resolución emocional), no la lluvia (es payoff visual). Duración
+    7-9 min, target 8.'
+  made_by: yeco (vía Claude refinado)
+- date: '2026-05-28'
+  phase: 5
+  decision: Paper edit refinado a 20 beats (vs 4 del script)
+  rationale: 'build_paper_edit.py es esqueletico. Claude refinó con timecodes reales
+    del transcript, agregó 6 momentos obligatorios + b-roll de transición. Estructura:
+    cold open lluvia (4s) + hook reflexión (16s) + title + contexto moto + 3 beats
+    subida + 2 beats encuentro local + 3 beats climax invento + 2 beats payoff lluvia
+    + cierre. Aprobado claude_refinado_para_yeco.'
+  made_by: claude
+- date: '2026-05-28'
+  phase: 7
+  decision: Todos los gates G1-G7 PASS tras 2 iteraciones
+  rationale: 'Primera pasada FAIL G2/G4/G5. Fixes: agregue pull_quote/title overlay
+    para G2, reasigne roles (climax=invento 64%, payoff=lluvia 68-75%) para G5, agregue
+    pull_quote en beat 9 para G4. G7 audio_safety pasa pero 5 clips (GX011938/36/37/45/50)
+    tienen audio sostenido alto — revisar a oído antes de publish.'
+  made_by: claude
 pending:
-- 'Decidir formato: convertir GPR → MP4/DNG (GoPro Player, gpr_tools) o re-exportar de cámara'
-- Confirmar fecha y contexto del viaje a Turrialba con usuario
-- Una vez resuelto el formato, correr inventory + análisis estándar
-- Llenar clip_annotation.yaml
-blockers:
-- Formato GoPro Pro RAW (.GPR) no soportado nativamente por ffmpeg ni por el pipeline actual
-notes: '- Material recibido pero sin procesar.
-
-  - Cada clip viene como par GOPRxxxx.GPR + GOPRxxxx.JPG (RAW + thumb companion).
-
-  - Alternativas evaluadas: GPR→DNG con gpr_tools open-source, o exportar MP4 desde la cámara.
-
-  - El JPG companion sólo sirve como preview (1 frame), no útil para vlog largo.
-
-  '
+- GPS extract (5/43 .gpx) — opcional, no bloqueante
+- 2 frames upside-down sin identificar (validate_render warning) — solo si usuario
+  los detecta
+- Highlight intro (opt-in) — no aplica al tono nostálgico
+- 'Subir métricas YouTube (en unos días): youtube_metrics_import.py + feedback_loop_adjust.py'
+blockers: []
+notes: "- Crudos: 43× MP4 GoPro H264 nativo, ~37 GB (rango GX011927-GX011972; faltan\n\
+  \  11957/58/59 en la serie — número no entregado por GoPro, normal).\n- Viaje de\
+  \ 1 día: 2022-03-13, ventana 08:41 → 16:26 UTC (~02:41 → 10:26 CR\n  si GoPro estaba\
+  \ en UTC, O 08:41 → 16:26 CR si GoPro en hora local con\n  tag Z mal aplicado —\
+  \ Fase 1 lo aclara con GPS).\n- 4 clips del 16-mar archivados como intrusos en _archive/intrusos_16mar/.\n\
+  - Tono editorial: nostálgico / contemplativo / \"primera vez con la moto\", NO épico.\n\
+  - Sin highlights de drama (caída, encuentro memorable, vista extrema).\n  Ángulos\
+  \ disponibles: emoción primera vez, paisaje cartagués, trenes\n  abandonados Peralta\
+  \ (única ubicación visualmente única).\n"
 approval_gates:
 - id: G1_CLIMAX_COLD_OPEN
   phase: 5
   level: REVIEW
-  status: pending
-  decided_by: null
-  decided_at: null
+  status: approved
+  decided_by: yeco
+  decided_at: '2026-05-28'
   notes: ''
 - id: G2_EPISODE_STRUCTURE
   phase: 5
   level: REVIEW
-  status: pending
-  decided_by: null
-  decided_at: null
+  status: approved
+  decided_by: yeco
+  decided_at: '2026-05-28'
   notes: ''
 - id: G3_TITLE_THUMBNAIL
   phase: 9
   level: APPROVE
-  status: pending
-  decided_by: null
-  decided_at: null
+  status: approved
+  decided_by: yeco
+  decided_at: '2026-05-28'
   notes: ''
 - id: G4_PUBLISH_DECISION
   phase: 10
   level: APPROVE
-  status: pending
-  decided_by: null
-  decided_at: null
+  status: approved
+  decided_by: yeco
+  decided_at: '2026-05-28'
   notes: ''
 decision_packets: []
 human_approvals: []

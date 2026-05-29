@@ -1,29 +1,40 @@
-# Turrialba — Proyecto pendiente
+# Turrialba — Primer Viaje con mi CRF250L
 
-Material crudo recibido. Vlog **no producido aún**.
+Vlog del **primer viaje** del usuario con su moto **Honda CRF250L** (marzo 2022).
+Material recibido, en Fase 0 (pretrip brief).
 
-## Detalles del material
+## Material
 
-- **Clips**: 55 archivos (.GPR + .JPG de GoPro Pro format)
-- **Tamaño**: 47 GB
-- **Formato**: `GOPR1957.GPR` + `GOPR1957.JPG` (GoPro Pro RAW + thumbnail JPG)
-- **Origen**: GoPro modo Pro/RAW (más calidad pero más procesamiento)
-- **Ubicación**: `projects/turrialba/raw/`
+- **Clips del viaje**: 43× MP4 H264 GoPro nativo (`GX011927.MP4` → `GX011972.MP4`)
+- **Tamaño**: ~37 GB
+- **Ubicación**: `raw/`
+- **Fecha**: 2022-03-13 (viaje de 1 día)
 
-## ⚠️ Particularidad: formato GPR
+> Nota 1: los crudos previos eran `.GPR` (GoPro Pro RAW, no soportados por el
+> pipeline). El usuario re-entregó el mismo material como MP4 estándar.
+>
+> Nota 2: 4 clips del 16-mar (GX011973/74/75 + chapter GX021974) estaban
+> mezclados en `raw/`. Fueron archivados en `_archive/intrusos_16mar/` por
+> no pertenecer al viaje. Ver README ahí.
 
-GoPro Pro `.GPR` no es leído nativamente por ffmpeg. Necesita:
-- Convertir a DNG/CinemaDNG con la GoPro Player o `gpr_tools` open-source
-- O usar la cámara para exportar como MP4 H.264 antes de procesar
-- Alternativa: skip GPR y trabajar con el JPG companion (1 frame por clip, no útil para vlog largo)
+## Ruta
 
-## Próximos pasos
+**Cartago → La Pastora → Guayabo → Santa Teresita → Peralta → Turrialba**
 
-1. **Decidir formato**: convertir GPR → MP4/DNG, o usar otros clips
-2. Estructura estándar de proyecto (inventory, rotation, whisper, anotación, timeline, render)
+- 100 % asfalto.
+- Punto visualmente único: **trenes abandonados en Peralta**.
 
-## Pendiente
+## Tono editorial
 
-- Confirmar fecha/contexto del viaje a Turrialba con usuario
-- Resolver formato GPR (no soportado por pipeline actual)
-- Llenar clip_annotation.yaml
+- **Pacífico, contemplativo, nostálgico.** Es la *primera vez* con la moto.
+- NO épico, sin caídas, sin drama.
+- Ángulo narrativo propuesto: "primera vez" + paisaje Cartago/Turrialba +
+  trenes Peralta como beat visual fuerte.
+
+## Estado actual
+
+- ✅ Fase 0 — pretrip brief escrito.
+- ⏳ Fase 1 — inventory + análisis (intensity / GPS / whisper).
+- ⏳ Resto del pipeline pendiente.
+
+Detalle vivo: ver `status.yaml`.
