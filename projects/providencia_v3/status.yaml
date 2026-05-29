@@ -7,7 +7,7 @@ project:
   route: "Los Santos -> Copey de Dota -> Providencia de Dota -> regreso"
   created: 2026-05-28
 
-stage: post_render
+stage: pending_publish
 
 stages:
   annotation:       in_progress    # base humana volcada; pendiente Fase 6 merge AI
@@ -145,17 +145,26 @@ decisions:
     made_by: human
     references:
       - work/story_report.md
+  - date: 2026-05-29
+    phase: 11
+    decision: "Proyecto CERRADO. 6 entregables listos: vlog 12:31 + SRT + thumbnail + description + 6 Shorts con descripciones individuales. v3 oficial. v4/v5 documentales explorados pero borrados (proyecto incorrecto para esas variantes)."
+    rationale: "Usuario aprobo todos los gates G1-G4 + valido manualmente preview. Pendiente solo el upload + metricas YouTube."
+    made_by: human
+    references:
+      - output/
 
 pending:
-  - "Correr Fase 3 (analisis ampliado) en background ~60-90 min"
-  - "Investigar GX023962 confirmado como chapter 2 del 3962 (ya documentado en overrides)"
-  - "Fase 4: build_story_report tras analisis -> esperar aprobacion humana seccion 12"
+  - "Usuario sube los 6 archivos a YouTube (vlog + 6 Shorts + thumbnail)"
+  - "Despues del upload: correr youtube_metrics_import.py <video_id> --link-viaje providencia_v3 + feedback_loop_adjust.py --write-report para cerrar ciclo de retencion y ajustar style_profile con data real"
 
 blockers: []
 
 notes: |
-  - Restart limpio. Brief y anotacion base ya cargados con notas del usuario.
-  - Notas humanas clip-por-clip en clip_annotation.yaml (campo contenido + timestamps_clave).
-  - Caidas documentadas: GX013970 4:35-4:38 y 4:50, GX013971 5:27.
-  - Climax candidato: arco "se estallo Tobias" GX013962 -> taller GX013963 -> gracias GX013966/67.
-  - Alternativa climax: trillo angosto + decision devolverse GX013970/71.
+  - Proyecto CERRADO 2026-05-29. v3 oficial entregado.
+  - Entregables finales (6 archivos + descripciones) en output/:
+    · vlog_v3_rutas_abandonadas_en_providencia_de_dota.mp4 (1.77 GB, 12:31, LUFS -13.9)
+    · .srt (73 entradas), thumbnail_v3.jpg, youtube_description.txt
+    · 6 Shorts 9:16: caidas, climax, tobias, armando, miradores, catarata
+    · 6 archivos _description.txt con hooks especificos por Short
+  - Pendiente solo: subir + metricas (en unos dias).
+  - 16 commits en la sesion + ~10 scripts mejorados durablemente para futuros vlogs.
