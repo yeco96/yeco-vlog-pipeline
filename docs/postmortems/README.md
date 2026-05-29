@@ -31,3 +31,4 @@ qué accesos directos descubrimos. Útil para:
 - [2026-05-29 — turrialba (Primer Viaje con mi CRF250L)](2026-05-29_turrialba.md)
 - [2026-05-29 — providencia (Rutas Abandonadas en Providencia de Dota)](2026-05-29_providencia.md)
 - [2026-05-29 — poas (Amanecer en el Volcán Poás — hiking overnight)](2026-05-29_poas.md)
+- [2026-05-29 — camping (CAMPING — ASMR · Laguna Don Manuel)](2026-05-29_camping.md)
