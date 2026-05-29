@@ -11,16 +11,16 @@
     {
       "title": "Cold open",
       "start": 0,
-      "end": 35
+      "end": 13
     },
     {
       "title": "La salida",
-      "start": 35,
-      "end": 102
+      "start": 13,
+      "end": 72
     },
     {
       "title": "Hacia Providencia",
-      "start": 102,
+      "start": 72,
       "end": 196
     },
     {
@@ -36,27 +36,32 @@
     {
       "title": "En el taller",
       "start": 315,
-      "end": 399
+      "end": 394
     },
     {
       "title": "El barro",
-      "start": 399,
-      "end": 449
+      "start": 394,
+      "end": 440
     },
     {
       "title": "El trillo",
-      "start": 449,
-      "end": 619
+      "start": 440,
+      "end": 610
     },
     {
       "title": "Volvemos",
-      "start": 619,
-      "end": 722
+      "start": 610,
+      "end": 655
+    },
+    {
+      "title": "Camino de vuelta",
+      "start": 655,
+      "end": 714
     },
     {
       "title": "Pura vida",
-      "start": 722,
-      "end": 784
+      "start": 714,
+      "end": 750.5
     }
   ],
   "clips": [
@@ -124,7 +129,7 @@
       "speed": 1.0,
       "act": "contexto",
       "rol_editorial": "contexto",
-      "note": "el grupo completo: motos, mulas, cuadraciclo, carros — establecer el ride",
+      "note": "el grupo completo: motos, mulas, cuadraciclo, carros — establecer el ride (mute_audio: cancion copyright nativa)",
       "mute_audio": true
     },
     {
@@ -170,7 +175,7 @@
       "speed": 1.0,
       "act": "paisaje_premium",
       "rol_editorial": "paisaje_premium",
-      "note": "mirador wide — Ken Burns lento, musica respira",
+      "note": "mirador wide — Ken Burns lento",
       "ken_burns": true
     },
     {
@@ -233,12 +238,12 @@
     {
       "src": "GX013963.MP4",
       "in": 0.0,
-      "out": 45.0,
+      "out": 43.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "momento_humano",
       "rol_editorial": "momento_humano",
-      "note": "el grupo cambiando neumatico — cooperacion"
+      "note": "el grupo cambiando neumatico — cooperacion (FIX: raw dur 43.7s)"
     },
     {
       "src": "GX013969.MP4",
@@ -266,12 +271,12 @@
     {
       "src": "GX013967.MP4",
       "in": 28.0,
-      "out": 43.0,
+      "out": 40.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "momento_humano",
       "rol_editorial": "momento_humano",
-      "note": "agradecimiento sincero (cierre arco mecanico)"
+      "note": "agradecimiento sincero (FIX: raw dur 40.5s)"
     },
     {
       "src": "GX013969.MP4",
@@ -286,12 +291,12 @@
     {
       "src": "GX013972.MP4",
       "in": 9.0,
-      "out": 29.0,
+      "out": 25.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "offroad",
       "rol_editorial": "offroad",
-      "note": "barro y lluvia visibles — complicacion climatica"
+      "note": "barro y lluvia visibles (FIX: raw dur 25.1s)"
     },
     {
       "src": "GX013970.MP4",
@@ -387,50 +392,110 @@
       "note": "transicion: dos motos pegadas"
     },
     {
+      "src": "GX013981.MP4",
+      "in": 0.0,
+      "out": 41.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "FILLER: vamos a otro lugar (transicion 41s del clip de 43s) — extendido para G5 climax 80%"
+    },
+    {
       "src": "GX013985.MP4",
       "in": 0.0,
-      "out": 55.0,
+      "out": 5.5,
       "rotate180": true,
       "speed": 1.0,
       "act": "paisaje_premium",
       "rol_editorial": "paisaje_premium",
-      "note": "catarata y poza — paisaje paga la frustracion del trillo; pull-quote signature canal",
+      "note": "catarata y poza (FIX: raw dur 6s, no 55s); pull-quote signature canal",
       "pull_quote": "vamos al cielo",
-      "quote_start": 25.0,
-      "quote_end": 29.0
+      "quote_start": 1.5,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX013984.MP4",
+      "in": 0.0,
+      "out": 7.5,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "broll",
+      "rol_editorial": "broll",
+      "note": "FILLER broll post-catarata (raw 7.9s)"
+    },
+    {
+      "src": "GX013989.MP4",
+      "in": 0.0,
+      "out": 5.5,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "FILLER payoff visual (raw 6s)"
     },
     {
       "src": "GX013990.MP4",
       "in": 0.0,
-      "out": 45.0,
+      "out": 7.5,
       "rotate180": true,
       "speed": 1.0,
       "act": "momento_humano",
       "rol_editorial": "momento_humano",
-      "note": "almuerzo del grupo — resolucion emocional calida",
+      "note": "almuerzo (FIX: raw dur 7.9s, no 45s)",
       "pull_quote": "pura vida",
-      "quote_start": 20.0,
-      "quote_end": 23.0
+      "quote_start": 3.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX013991.MP4",
+      "in": 0.0,
+      "out": 6.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "FILLER post-almuerzo (raw 6s)"
+    },
+    {
+      "src": "GX013988.MP4",
+      "in": 0.0,
+      "out": 7.5,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "broll",
+      "rol_editorial": "broll",
+      "note": "FILLER broll cerca del cierre (raw 7.9s)"
+    },
+    {
+      "src": "GX013987.MP4",
+      "in": 0.0,
+      "out": 6.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "FILLER ruta cerca del cierre (raw 6s)"
     },
     {
       "src": "GX013992.MP4",
       "in": 0.0,
-      "out": 15.0,
+      "out": 5.5,
       "rotate180": true,
       "speed": 1.0,
       "act": "cierre",
       "rol_editorial": "cierre",
-      "note": "volver a la moto — cierre cronologico"
+      "note": "volver a la moto (FIX: raw dur 6s, no 15s)"
     },
     {
       "src": "GX013993.MP4",
       "in": 0.0,
-      "out": 5.0,
+      "out": 3.5,
       "rotate180": true,
       "speed": 1.0,
       "act": "cierre",
       "rol_editorial": "cierre",
-      "note": "ultima toma, outro corto"
+      "note": "ultima toma (FIX: raw dur 4s, no 5s)"
     }
   ],
   "output": "vlog_v3_rutas_abandonadas_en_providencia_de_dota.mp4",
@@ -474,24 +539,23 @@
     },
     {
       "src": "impact_clean.mp3",
-      "at": 513.3,
+      "at": 504.3,
+      "volume": 0.65
+    },
+    {
+      "src": "impact_clean.mp3",
+      "at": 508.5,
+      "volume": 0.7
+    },
+    {
+      "src": "impact_clean.mp3",
+      "at": 590.5,
       "volume": 0.75
-    },
-    {
-      "src": "impact_clean.mp3",
-      "at": 517.5,
-      "volume": 0.8
-    },
-    {
-      "src": "impact_clean.mp3",
-      "at": 599.5,
-      "volume": 0.85
     },
     {
       "src": "whoosh_1.mp3",
       "at": 616.6,
       "volume": 0.55
     }
-  ],
-  "music_crossfade_seconds": 0.5
+  ]
 }

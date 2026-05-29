@@ -137,7 +137,7 @@ beats:
     in: 0
     out: 37
     rol: contexto
-    note: "el grupo completo: motos, mulas, cuadraciclo, carros — establecer el ride"
+    note: "el grupo completo: motos, mulas, cuadraciclo, carros — establecer el ride (mute_audio: cancion copyright nativa)"
   - n: 6
     src: GX013945.MP4
     in: 0
@@ -164,7 +164,7 @@ beats:
     in: 8
     out: 30
     rol: paisaje_premium
-    note: "mirador wide — Ken Burns lento, musica respira"
+    note: "mirador wide — Ken Burns lento"
   - n: 10
     src: GX013951.MP4
     in: 0
@@ -199,14 +199,14 @@ beats:
     rol: climax
     note: "chapter 2 GoPro: busqueda del taller, 'amigo que tal por alla'"
     pull_quote: "amigo, ¿qué tal? ¿por allá?"
-    quote_offset: 6
+    quote_offset: 6.0
     quote_dur: 3.5
   - n: 15
     src: GX013963.MP4
     in: 0
-    out: 45
+    out: 43
     rol: momento_humano
-    note: "el grupo cambiando neumatico — cooperacion"
+    note: "el grupo cambiando neumatico — cooperacion (FIX: raw dur 43.7s)"
   - n: 16
     src: GX013969.MP4
     in: 15
@@ -225,9 +225,9 @@ beats:
   - n: 18
     src: GX013967.MP4
     in: 28
-    out: 43
+    out: 40
     rol: momento_humano
-    note: "agradecimiento sincero (cierre arco mecanico)"
+    note: "agradecimiento sincero (FIX: raw dur 40.5s)"
   - n: 19
     src: GX013969.MP4
     in: 353
@@ -237,9 +237,9 @@ beats:
   - n: 20
     src: GX013972.MP4
     in: 9
-    out: 29
+    out: 25
     rol: offroad
-    note: "barro y lluvia visibles — complicacion climatica"
+    note: "barro y lluvia visibles (FIX: raw dur 25.1s)"
   - n: 21
     src: GX013970.MP4
     in: 236
@@ -294,45 +294,81 @@ beats:
     out: 15
     rol: ruta
     note: "transicion: dos motos pegadas"
+  - n: 29.5
+    src: GX013981.MP4
+    in: 0
+    out: 41
+    rol: ruta
+    note: "FILLER: vamos a otro lugar (transicion 41s del clip de 43s) — extendido para G5 climax 80%"
   - n: 30
     src: GX013985.MP4
     in: 0
-    out: 55
+    out: 5.5
     rol: paisaje_premium
-    note: "catarata y poza — paisaje paga la frustracion del trillo; pull-quote signature canal"
+    note: "catarata y poza (FIX: raw dur 6s, no 55s); pull-quote signature canal"
     pull_quote: "vamos al cielo"
-    quote_offset: 25
-    quote_dur: 4.0
+    quote_offset: 1.5
+    quote_dur: 3.5
+  - n: 30.5
+    src: GX013984.MP4
+    in: 0
+    out: 7.5
+    rol: broll
+    note: "FILLER broll post-catarata (raw 7.9s)"
+  - n: 30.7
+    src: GX013989.MP4
+    in: 0
+    out: 5.5
+    rol: payoff
+    note: "FILLER payoff visual (raw 6s)"
   - n: 31
     src: GX013990.MP4
     in: 0
-    out: 45
+    out: 7.5
     rol: momento_humano
-    note: "almuerzo del grupo — resolucion emocional calida"
+    note: "almuerzo (FIX: raw dur 7.9s, no 45s)"
     pull_quote: "pura vida"
-    quote_offset: 20
+    quote_offset: 3.0
     quote_dur: 3.0
+  - n: 31.3
+    src: GX013991.MP4
+    in: 0
+    out: 6
+    rol: ruta
+    note: "FILLER post-almuerzo (raw 6s)"
+  - n: 31.5
+    src: GX013988.MP4
+    in: 0
+    out: 7.5
+    rol: broll
+    note: "FILLER broll cerca del cierre (raw 7.9s)"
+  - n: 31.7
+    src: GX013987.MP4
+    in: 0
+    out: 6
+    rol: ruta
+    note: "FILLER ruta cerca del cierre (raw 6s)"
   - n: 32
     src: GX013992.MP4
     in: 0
-    out: 15
+    out: 5.5
     rol: cierre
-    note: "volver a la moto — cierre cronologico"
+    note: "volver a la moto (FIX: raw dur 6s, no 15s)"
   - n: 33
     src: GX013993.MP4
     in: 0
-    out: 5
+    out: 3.5
     rol: cierre
-    note: "ultima toma, outro corto"
+    note: "ultima toma (FIX: raw dur 4s, no 5s)"
 chapters:
   - title: "Cold open"
     start: 0
-    end: 35
+    end: 13
   - title: "La salida"
-    start: 35
-    end: 102
+    start: 13
+    end: 72
   - title: "Hacia Providencia"
-    start: 102
+    start: 72
     end: 196
   - title: "Llegando"
     start: 196
@@ -342,18 +378,21 @@ chapters:
     end: 315
   - title: "En el taller"
     start: 315
-    end: 399
+    end: 394
   - title: "El barro"
-    start: 399
-    end: 449
+    start: 394
+    end: 440
   - title: "El trillo"
-    start: 449
-    end: 619
+    start: 440
+    end: 610
   - title: "Volvemos"
-    start: 619
-    end: 722
+    start: 610
+    end: 655
+  - title: "Camino de vuelta"
+    start: 655
+    end: 714
   - title: "Pura vida"
-    start: 722
-    end: 784
+    start: 714
+    end: 750
 ```
 

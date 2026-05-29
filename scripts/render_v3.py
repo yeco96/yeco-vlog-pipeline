@@ -203,7 +203,10 @@ def build_clip_filter(clip, idx, total_clips, proxy=False, use_rnnoise=True):
     # (memoria del modelo cargado por instance). Si use_rnnoise=False,
     # fallback al chain anterior (highpass+lowpass+afftdn) que no usa AI.
     vol_mult = clip.get("audio_volume_mult", 1.0)
-    base_volume = 1.6 * vol_mult
+    # base_volume 1.0 (no boost per clip); loudnorm en el master se encarga del target.
+    # El 1.6 anterior (+4dB) combinado con compand upward AFTER loudnorm causaba
+    # output a -9 LUFS (vs target -14) y True Peak +13 dB. Ver fix master chain abajo.
+    base_volume = 1.0 * vol_mult
     if use_rnnoise:
         rnnoise_path = ff_escape_path(RNNOISE_MODEL)
         achain = [
@@ -303,14 +306,17 @@ def _add_master_audio(fc, timeline, music_paths, ambient, sfx_events,
             prev = out_label
         mix_label = prev
 
-    # 10. Loudnorm + master
+    # 10. Master chain + loudnorm AL FINAL.
+    # ORDEN crítico: compand (compresión dinámica) → deesser → highpass → loudnorm.
+    # Si loudnorm va antes de compand, compand re-boost los niveles y rompe el target
+    # (output -9 LUFS vs target -14, True Peak +13 dB).
     loudnorm = LOUDNORM_TARGETS.get(target, LOUDNORM_TARGETS["youtube"])
     fc.append(
         f"{mix_label}"
-        f"{loudnorm},"
+        "compand=attacks=0.3:decays=0.8:points=-90/-90|-60/-40|-30/-15|0/-5,"
         "deesser=i=0.5:m=0.5:f=0.5,"
         "highpass=f=80,"
-        "compand=attacks=0.3:decays=0.8:points=-90/-90|-60/-40|-30/-15|0/-5"
+        f"{loudnorm}"
         "[afinal]"
     )
 

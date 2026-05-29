@@ -1,21 +1,49 @@
 """Genera un archivo .srt para el vlog final.
-Toma el timeline.json + transcripciones por clip, y reconstruye los tiempos
+Toma el timeline_v3.json + transcripciones por clip, y reconstruye los tiempos
 en el video FINAL (no en los videos originales).
+
+Uso:
+  python scripts/generate_srt.py projects/<viaje>/work/timeline_v3.json
+  python scripts/generate_srt.py projects/<viaje>           # auto-detecta timeline
+  python scripts/generate_srt.py <viaje>                    # slug
 """
-import os, sys, json, io
+import os, sys, json, io, argparse
 from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-WORK = Path(r"C:\Users\Usuario\Videos\video\work")
-TR   = WORK / "transcripts"
+PROJ_ROOT = Path(r"C:\Users\Usuario\Videos\video")
 
 def secs_to_srt(t):
     h = int(t//3600); m = int((t%3600)//60); s = t%60
     return f"{h:02d}:{m:02d}:{int(s):02d},{int((s%1)*1000):03d}"
 
+def resolve_project(arg: str) -> tuple[Path, Path]:
+    """Devuelve (timeline_path, project_dir) desde slug, path al proyecto, o path al timeline."""
+    p = Path(arg)
+    if p.is_file() and p.suffix == '.json':
+        return p.resolve(), p.resolve().parent.parent
+    if p.is_dir():
+        pdir = p.resolve()
+    else:
+        pdir = PROJ_ROOT / "projects" / arg
+    if not pdir.exists():
+        sys.exit(f"[ERR] No existe: {pdir}")
+    for name in [f"timeline_v3_{pdir.name}.json", "timeline_v3.json"]:
+        tl = pdir / "work" / name
+        if tl.exists():
+            return tl, pdir
+    sys.exit(f"[ERR] No encontre timeline_v3 en {pdir / 'work'}")
+
 def main():
-    timeline = json.loads((WORK/"timeline.json").read_text(encoding='utf-8'))
-    out_srt = WORK / "vlog_subtitles.srt"
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("project_or_timeline")
+    args = ap.parse_args()
+    timeline_path, PROJECT_DIR = resolve_project(args.project_or_timeline)
+    WORK = PROJECT_DIR / "work"
+    TR = WORK / "transcripts"
+    timeline = json.loads(timeline_path.read_text(encoding='utf-8'))
+    out_srt = PROJECT_DIR / "output" / (timeline.get("output", "vlog_v3.mp4").replace(".mp4", ".srt"))
+    out_srt.parent.mkdir(parents=True, exist_ok=True)
 
     entries = []
     timeline_cursor = 0.0  # tiempo en el video final
