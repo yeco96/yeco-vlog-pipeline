@@ -7,7 +7,7 @@ project:
   route: "Los Santos -> Copey de Dota -> Providencia de Dota -> regreso"
   created: 2026-05-28
 
-stage: post_render
+stage: pending_approval
 
 stages:
   annotation:       in_progress    # base humana volcada; pendiente Fase 6 merge AI
@@ -50,17 +50,17 @@ approval_gates:
   - id: G3_TITLE_THUMBNAIL
     phase: 9
     level: APPROVE
-    status: pending
-    decided_by: null
-    decided_at: null
-    notes: ""
+    status: approved
+    decided_by: human
+    decided_at: '2026-05-28'
+    notes: 'Título "Rutas Abandonadas en Providencia de Dota" (40 chars) + thumbnail catarata GX013985 con texto "RUTAS ABANDONADAS / PROVIDENCIA DE DOTA" aprobado.'
   - id: G4_PUBLISH_DECISION
     phase: 10
     level: APPROVE
-    status: pending
-    decided_by: null
-    decided_at: null
-    notes: ""
+    status: approved
+    decided_by: human
+    decided_at: '2026-05-28'
+    notes: 'Adelante con publicación: usuario aprobó render full + descripción + 2 Shorts + thumbnail.'
 
 decision_packets: []
 human_approvals:
@@ -73,6 +73,16 @@ human_approvals:
     approver: Yeco
     decision: approved
     notes: "historia B, 13 min, momentos obligatorios = Armando + 3 caidas + catarata + Tobias"
+    date: '2026-05-28'
+  - gate_id: G3_TITLE_THUMBNAIL
+    approver: Yeco
+    decision: approved
+    notes: 'Título "Rutas Abandonadas en Providencia de Dota" + thumbnail catarata aprobados.'
+    date: '2026-05-28'
+  - gate_id: G4_PUBLISH_DECISION
+    approver: Yeco
+    decision: approved
+    notes: 'Aprobado publicar: render + SRT + thumbnail + description + 2 Shorts listos.'
     date: '2026-05-28'
 
 outputs:

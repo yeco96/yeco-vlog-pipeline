@@ -84,7 +84,11 @@ def find_output_video(pdir: Path, override: Path | None = None):
     if override:
         return override
     out_dir = pdir / "output"
-    candidates = sorted((out_dir.glob("vlog_v3_*.mp4") if out_dir.exists() else []), key=lambda p: p.stat().st_mtime, reverse=True)
+    # Excluye Shorts/Reels/TikTok del candidato principal (chequeo 16:9 falla con verticales).
+    SHORT_KW = ("short", "reel", "tiktok")
+    candidates = [p for p in (out_dir.glob("vlog_v3_*.mp4") if out_dir.exists() else [])
+                  if not any(k in p.name.lower() for k in SHORT_KW)]
+    candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
     return candidates[0] if candidates else None
 
 
