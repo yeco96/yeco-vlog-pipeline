@@ -78,10 +78,14 @@ en la raíz: `scripts/`, `docs/`, `templates/`, `reference/`, `music/`, `sfx/`.
   `docs/COMO_HACER_UN_VIDEO.md` § "Índice de scripts" y `scripts/manifest.yaml`.
   Probablemente ya existe.
 - **`scripts/legacy/`** = obsoletos. No los uses, no los importes, no los edites.
-- Scripts custom de un viaje van en `projects/<viaje>/scripts/`, NUNCA en
-  `scripts/` raíz (los custom tienen `clips=[...]` hardcoded de ese viaje).
-- Si tenés que parametrizar un script para reusarlo entre viajes, movelo a
-  `scripts/` y que tome `--project <viaje>` como flag.
+- **Regla superior**: TODO script nuevo se diseña **genérico desde el día 1**.
+  Vive en `scripts/` raíz, toma `--project <slug>` (o `--genre`, `--target`,
+  etc.) por argparse, es reusable por cualquier viaje futuro. NO crear scripts
+  hardcoded para un proyecto específico ni siquiera "rápido" — duplica trabajo
+  en el siguiente viaje (`scripts/legacy/` es la prueba).
+- `projects/<viaje>/scripts/` queda como **excepción muy rara**, solo si la
+  lógica es literalmente única e irreusable (caso muy poco común). Default
+  siempre `scripts/` raíz.
 
 ---
 

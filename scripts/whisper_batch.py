@@ -45,9 +45,11 @@ for i, name in enumerate(videos, 1):
     path = os.path.join(RAW_DIR, name)
     t1 = time.time()
     try:
+        # vad_filter=False: VAD hangs faster-whisper en clips quiet/nature sin
+        # speech detectable (común en hiking, paisaje). Con VAD off whisper
+        # transcribe todo el audio — segmentos vacíos quedan filtrados después.
         segments, info = model.transcribe(
-            path, language="es", vad_filter=True,
-            vad_parameters=dict(min_silence_duration_ms=500),
+            path, language="es", vad_filter=False,
             beam_size=5, condition_on_previous_text=False,
         )
         segs = [{"start": round(s.start,2), "end": round(s.end,2), "text": s.text.strip()} for s in segments]
