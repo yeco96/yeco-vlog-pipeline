@@ -1,9 +1,0 @@
-{
-  "clips": [
-    {"src": "GX012969.MP4", "in": 5.0, "out": 13.0, "rotate180": false, "speed": 1.0},
-    {"src": "GX012986.MP4", "in": 60.0, "out": 72.0, "rotate180": true, "speed": 1.0},
-    {"src": "GX012994.MP4", "in": 5.0, "out": 18.0, "rotate180": false, "speed": 1.0}
-  ],
-  "music_tracks": ["01_intro_adventure.mp3"],
-  "output": "test_render.mp4"
-}
