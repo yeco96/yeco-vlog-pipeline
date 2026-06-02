@@ -1,7 +1,7 @@
 # Cómo hacer un video — Playbook maestro @yecoCR
 
 **Este es el doc de entrada para cualquier trabajo de video en este repo.**
-Si sos una AI (Claude, otro modelo, agente) o vos mismo arrancando una sesión, leé esta página completa antes de tocar cualquier script. Cualquier otro doc o script se referencia desde acá.
+Si sos una AI (cualquier modelo / harness — Claude Code, Cursor, Aider, Codex, Cline, etc.) o vos mismo arrancando una sesión, leé esta página completa antes de tocar cualquier script. Las reglas globales del proyecto viven en [`AGENTS.md`](../AGENTS.md) (canonical portable); Claude Code adicionalmente carga [`CLAUDE.md`](../CLAUDE.md) que delega a `AGENTS.md`. Cualquier otro doc o script se referencia desde acá.
 
 ---
 
@@ -33,7 +33,7 @@ Antes de ejecutar cualquier script, hacé este checklist en orden:
    - Actualizar `last_updated`
    - Si tomaste alguna decisión que rompe defaults del canal: anotarla en `overrides`
 
-7. **Commits**: per `CLAUDE.md` global del usuario, commit per etapa significativa. Mensaje en español, 1-2 líneas, estilo del repo. NUNCA `git push` sin permiso explícito.
+7. **Commits**: per [`AGENTS.md §8`](../AGENTS.md) (auto-commit por etapa). Mensaje en español, 1-2 líneas, estilo del repo. Trailer identifica al agente (Claude Code, Cursor, Aider, etc.). NUNCA `git push` sin permiso explícito.
 
 ### Contrato de decisiones AI-Humano (AI-first)
 
@@ -1044,10 +1044,10 @@ Cada vez que una AI toca un proyecto, hace esto:
    - outputs: marcar present:true los nuevos
    - si hay gate APPROVE pendiente: stage = pending_approval
 7. Commit en español, 1-2 líneas, estilo repo:
-   ⚠️ Per `CLAUDE.md` regla cero: **NUNCA `git add -A` ni `git add .` literales**.
-   Stagear archivo por archivo solo lo que YO toqué en la sesión (la conversación
-   es la fuente, no `git status`). Correr `git status` solo para CONFIRMAR que
-   nada ajeno se cuela:
+   ⚠️ Per `AGENTS.md §8` regla cero: **NUNCA `git add -A` ni `git add .` literales**.
+   Stagear archivo por archivo solo lo que el agente tocó en la sesión actual
+   (la conversación es la fuente, no `git status`). Correr `git status` solo para
+   CONFIRMAR que nada ajeno se cuela:
        git status
        git add path/a/archivo1 path/a/archivo2
        git commit -m "<viaje>: fase X - <qué hizo>"

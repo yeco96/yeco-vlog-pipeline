@@ -1,8 +1,10 @@
 # Prompt inicial — arranque de sesión
 
-Copiá/pegá uno de estos prompts al arrancar una nueva sesión de Claude
-para producir un vlog. El harness carga `CLAUDE.md` automático, así que
-estos prompts asumen que el contexto de reglas ya está disponible.
+Copiá/pegá uno de estos prompts al arrancar una nueva sesión de cualquier
+agente AI (Claude Code, Cursor, Aider, Codex CLI, Cline, etc.) para producir
+un vlog. La mayoría de harnesses cargan `AGENTS.md` automático (Claude Code
+adicionalmente carga `CLAUDE.md` que delega a `AGENTS.md`), así que estos
+prompts asumen que el contexto de reglas ya está disponible.
 
 Si cambia el flujo, **actualizá `docs/FLUJO_COMPLETO.md` (SSOT)** —
 estos prompts apuntan al doc, no duplican su contenido.
@@ -47,13 +49,13 @@ Empezá preguntándome solo:
 
 ## Cuándo usar la versión larga
 
-Solo si arrancás con un modelo / harness que NO carga `CLAUDE.md`
-automático, o que ignora la indirección a docs. En ese caso, pegá la
-versión expandida con las 12 fases detalladas (que viven en
+Solo si arrancás con un modelo / harness que NO carga `AGENTS.md` ni
+`CLAUDE.md` automático, o que ignora la indirección a docs. En ese caso,
+pegá la versión expandida con las 12 fases detalladas (que viven en
 `docs/FLUJO_COMPLETO.md`).
 
-La versión corta + `CLAUDE.md` auto-cargado + `FLUJO_COMPLETO.md`
-linkeado cubren el 95% de los casos sin riesgo de drift.
+La versión corta + `AGENTS.md` (o `CLAUDE.md` en Claude Code) auto-cargado +
+`FLUJO_COMPLETO.md` linkeado cubren el 95% de los casos sin riesgo de drift.
 
 ---
 

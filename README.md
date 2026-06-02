@@ -9,10 +9,12 @@ clips GoPro crudos en vlogs largos (22-30 min) + Shorts 9:16 + thumbnail + SRT
 
 | Si sos... | Leer primero |
 |---|---|
-| 🤖 **Una AI (Claude, agente)** | [`CLAUDE.md`](CLAUDE.md) (se carga automático) → luego [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md) |
+| 🤖 **Cualquier agente AI (Cursor, Aider, Codex CLI, Cline, Copilot CLI, etc.)** | [`AGENTS.md`](AGENTS.md) (canonical portable, auto-cargado por la mayoría de harnesses) → luego [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md) |
+| 🤖 **Claude Code** | [`CLAUDE.md`](CLAUDE.md) (auto-cargado) → delega a [`AGENTS.md`](AGENTS.md) → luego [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md) |
 | 👤 **Vos (humano) por primera vez** | [`docs/COMO_HACER_UN_VIDEO.md`](docs/COMO_HACER_UN_VIDEO.md) — playbook 10 fases con comandos exactos |
 | 🛠️ **Vos retomando un proyecto** | `projects/<viaje>/status.yaml` — estado + decisiones tomadas |
 | 🎯 **Decisiones editoriales del canal** | [`docs/OBJETIVO.md`](docs/OBJETIVO.md) — norte editorial (manda sobre cualquier otro doc) |
+| ⚠️ **Gotchas validados en producción** | [`docs/DECISIONES_CANAL.md`](docs/DECISIONES_CANAL.md) — orientation flips, dialogue dup, proxy validation, GoPro chapters |
 
 ## Estructura
 

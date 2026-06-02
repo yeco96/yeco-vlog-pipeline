@@ -3,7 +3,8 @@
 Documentación del pipeline de producción de vlogs para
 [@yecoCR](https://www.youtube.com/@yecoCR).
 
-**Reglas operativas para la AI**: `../CLAUDE.md` (carga automática).
+**Reglas operativas para cualquier agente AI**: `../AGENTS.md` (canonical portable — Cursor, Aider, Codex CLI, Cline, etc. lo cargan automático).
+**Reglas Claude Code-específicas**: `../CLAUDE.md` (delega a `AGENTS.md`).
 **Overview público del repo**: `../README.md`.
 
 ## 🎯 Empezá ACÁ

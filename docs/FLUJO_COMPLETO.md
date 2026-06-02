@@ -412,7 +412,7 @@ Campo `rol_editorial` en `clip_annotation.yaml.clips[X]`. Pre-clasificado por
 | Pieza | Fuente |
 |---|---|
 | Pipeline 10+ fases | `docs/COMO_HACER_UN_VIDEO.md` (playbook histórico) |
-| Topología `projects/<viaje>/`, hardlinks, defaults | `CLAUDE.md` + `docs/PREFERENCES.md` |
+| Topología `projects/<viaje>/`, hardlinks, defaults | `AGENTS.md` (canonical) / `CLAUDE.md` (Claude Code add-on) + `docs/PREFERENCES.md` |
 | Inputs/outputs/deps por script | `scripts/manifest.yaml` |
 | Norte editorial canal | `docs/OBJETIVO.md` |
 | `pretrip_brief`, `clip_summary`, `score_hook_strength`, `suggest_titles`, `callback_finder`, `validate_broll`, `build_highlight_intro`, `validate_upload_readiness`, `youtube_metrics_import`, `feedback_loop_adjust` | Ya existían |
