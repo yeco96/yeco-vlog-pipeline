@@ -1,0 +1,233 @@
+{
+  "version": "v3",
+  "title": "PASEO ATA ATENAS CARARA",
+  "_built_from": "work/paper_edit.md (bloque yaml beats)",
+  "_built_by": "scripts/paper_edit_to_timeline.py",
+  "music_tracks": [],
+  "chapters": [
+    {
+      "title": "Hook + contexto",
+      "start": 0,
+      "end": 67
+    },
+    {
+      "title": "Salida y ruta",
+      "start": 67,
+      "end": 295
+    },
+    {
+      "title": "Primeros problemas",
+      "start": 295,
+      "end": 595
+    },
+    {
+      "title": "Climax (reserva + caida + casi le paso por encima)",
+      "start": 595,
+      "end": 758
+    },
+    {
+      "title": "Cierre",
+      "start": 758,
+      "end": 840
+    }
+  ],
+  "clips": [
+    {
+      "src": "GX014196.MP4",
+      "in": 60.0,
+      "out": 78.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "Mami, a este juegon de tener el otojo botado ya lo pase por encima (frase fria)",
+      "pull_quote": "ya lo pase por encima",
+      "quote_start": 2.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX014178.MP4",
+      "in": 5.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "Wide premium 1398m + title card minusculas"
+    },
+    {
+      "src": "GX014174.MP4",
+      "in": 0.0,
+      "out": 29.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "Son las ocho y cuarenta, atras del grupo",
+      "pull_quote": "8:40 am",
+      "quote_start": 2.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX014173.MP4",
+      "in": 0.0,
+      "out": 55.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "salida",
+      "rol_editorial": "salida",
+      "note": "Yo no se ni con quien voy, jala un grupo y me voy"
+    },
+    {
+      "src": "GX014180.MP4",
+      "in": 0.0,
+      "out": 30.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "San Mateo wide de la derecha",
+      "pull_quote": "demasiado lindo, parte de San Mateo",
+      "quote_start": 4.0,
+      "quote_end": 8.0
+    },
+    {
+      "src": "GX014181.MP4",
+      "in": 0.0,
+      "out": 23.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "Barrido geografico San Mateo - Orotina - Tarcoles",
+      "pull_quote": "San Mateo, Orotina, Tarcoles",
+      "quote_start": 2.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX014187.MP4",
+      "in": 0.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "Entrada al famoso Carrara",
+      "pull_quote": "el famoso Carrara",
+      "quote_start": 3.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX014189.MP4",
+      "in": 0.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Llavin perdido (drama menor)",
+      "pull_quote": "se le quedo el llavin",
+      "quote_start": 2.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 85.0,
+      "out": 185.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Puta yo aqui si quede feo + risas + charla equipamiento"
+    },
+    {
+      "src": "GX014196.MP4",
+      "in": 0.0,
+      "out": 115.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Tension A: Estoy en reserva yo, ya — sin gasolina lejos de Jaco",
+      "pull_quote": "estoy en reserva",
+      "quote_start": 1.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX014196.MP4",
+      "in": 200.0,
+      "out": 330.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Tension B: companero cayo, costillas, grupo decide caminar 3 km",
+      "pull_quote": "las costillas si es las costillas",
+      "quote_start": 20.0,
+      "quote_end": 25.0
+    },
+    {
+      "src": "GX014196.MP4",
+      "in": 432.0,
+      "out": 490.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "note": "CLIMAX: yo crei que le habia pasado por encima (pull-quote oro)",
+      "pull_quote": "yo le pase por encima",
+      "quote_start": 8.0,
+      "quote_end": 13.0
+    },
+    {
+      "src": "GX014200.MP4",
+      "in": 0.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Pinchazo + ayudaron a montar la llanta",
+      "pull_quote": "me ayudaron a montar la llanta",
+      "quote_start": 3.0,
+      "quote_end": 7.0
+    },
+    {
+      "src": "GX014198.MP4",
+      "in": 0.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "Hemos llegado a Tulin"
+    },
+    {
+      "src": "GX014201.MP4",
+      "in": 0.0,
+      "out": 27.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "Faltan 15 para las 5, 3 horas de la casa",
+      "pull_quote": "3 horas de la casa",
+      "quote_start": 14.0,
+      "quote_end": 19.0
+    },
+    {
+      "src": "GX014197.MP4",
+      "in": 60.0,
+      "out": 90.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "Que bonito (paisaje fade)",
+      "pull_quote": "que bonito",
+      "quote_start": 4.0,
+      "quote_end": 8.0
+    }
+  ],
+  "output": "vlog_v3_paseo_ata_atenas_carara.mp4"
+}

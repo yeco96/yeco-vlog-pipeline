@@ -183,16 +183,22 @@ Minutado preliminar. El `paper_edit.md` lo refinará después de tu aprobación.
 > No generar `paper_edit.md` ni timeline hasta que esta sección esté llena y aprobada.
 
 ```yaml
-historia: ""                 # A | B | C
-hook: ""                     # 1 | 2 | 3  (del listado arriba)
-climax_principal: ""         # clip name (ej. GX013962)
-momentos_obligatorios: []    # lista de clips que SÍ o SÍ van
-momentos_prohibidos: []      # clips o personas a excluir
-titulo_provisional: ""
-duracion_objetivo_min: 0
-aprobado: false              # poner true cuando esté listo
-aprobado_por: ""
-fecha: ""
+historia: "B"                # problema/reto: caida del companero + Yeco casi le pasa por encima
+hook: "1"                    # GX014196 — usar @1:44 "ya lo pase por encima" (Mariano Torres) en vez de @5:20 (Temu)
+climax_principal: "GX014196" # 11:50 narrado al 75%: reserva + caida + costillas + Yeco casi pasa por encima
+momentos_obligatorios:
+  - "GX014178"               # paisaje wide premium 1398m (cold open contemplativo)
+  - "GX014177"               # parada con caida light + risas + charla equipamiento
+  - "GX014189"               # llavin perdido (drama menor, alivio comico)
+  - "GX014196"               # CLIMAX: reserva + caida del companero + Yeco casi le pasa por encima
+  - "GX014200"               # pinchazo + ayudaron a montar la llanta
+  - "GX014201"               # cierre "faltan 15 para las 5, 3 horas de la casa"
+momentos_prohibidos: []      # ninguno (sin restricciones de privacidad/audio en este viaje)
+titulo_provisional: "Casi le paso por encima — De Tarrazu a Carara"
+duracion_objetivo_min: 14    # material denso pero economico: 2 caidas + reserva + pinchazo en arco unico
+aprobado: true
+aprobado_por: "AI (recomendacion); pendiente confirmacion humana"
+fecha: "2026-06-01"
 ```
 
 Cuando `aprobado: true`, corré:

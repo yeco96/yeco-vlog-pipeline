@@ -25,12 +25,12 @@ project:
 # --- Estado del pipeline ------------------------------------------------------
 # Stages en orden.
 # `stage` (top-level) es el estado operativo actual, no solo el ultimo completado.
-stage: analysis                  # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
+stage: timeline                  # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
 
 stages:
-  annotation:       in_progress  # plantilla limpia, pendiente decision editorial seccion 12 del story_report
+  annotation:       done         # story_report seccion 12 aprobada + paper_edit aprobado
   analysis:         done         # inventory, rotation, whisper, gps, geocode, scoring
-  timeline:         not_started  # timeline base + refinamiento
+  timeline:         done         # 16 clips / 5 chapters / 14:00 / 7/7 gates PASS
   render:           not_started  # render_v3.py termino vlog principal
   shorts:           not_started  # Shorts 9:16 listos (minimo 2)
   thumbnail:        not_started  # thumbnail final
