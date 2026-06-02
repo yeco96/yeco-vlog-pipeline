@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-06-01T15:05:10.385353",
+  "viaje": "carara",
+  "count": 20,
+  "moments": [
+    {
+      "type": "risa",
+      "start_s": 115.48,
+      "end_s": 117.48,
+      "score": 80,
+      "snippet": "jajaja",
+      "reason": "marker de risa en transcript",
+      "clip": "GX014177.MP4",
+      "start_mmss": "01:55"
+    },
+    {
+      "type": "risa",
+      "start_s": 436.08,
+      "end_s": 438.08,
+      "score": 80,
+      "snippet": "jajaja",
+      "reason": "marker de risa en transcript",
+      "clip": "GX014177.MP4",
+      "start_mmss": "07:16"
+    },
+    {
+      "type": "emocion_llegada",
+      "start_s": 266.62,
+      "end_s": 282.62,
+      "score": 80,
+      "snippet": "Le damos para arriba, llegamos a la bomba, echamos gasolina ",
+      "reason": "frase de llegada al final del viaje",
+      "clip": "GX014196.MP4",
+      "start_mmss": "04:27"
+    },
+    {
+      "type": "risa",
+      "start_s": 655.9,
+      "end_s": 657.9,
+      "score": 80,
+      "snippet": "jajaja",
+      "reason": "marker de risa en transcript",
+      "clip": "GX014196.MP4",
+      "start_mmss": "10:56"
+    },
+    {
+      "type": "risa",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "score": 80,
+      "snippet": "jajajajaja",
+      "reason": "marker de risa en transcript",
+      "clip": "GX024196.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "emocion_llegada",
+      "start_s": 324.0,
+      "end_s": 326.0,
+      "score": 80,
+      "snippet": "Ya está.",
+      "reason": "frase de llegada al final del viaje",
+      "clip": "GX024200.MP4",
+      "start_mmss": "05:24"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 8.0,
+      "end_s": 17.0,
+      "score": 60,
+      "snippet": "Por si me habían botado, pero aquí vamos",
+      "reason": "3 utterances cortas seguidas",
+      "clip": "GX014174.MP4",
+      "start_mmss": "00:08"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 135.16,
+      "end_s": 563.78,
+      "score": 60,
+      "snippet": "No se que es esto",
+      "reason": "5 utterances cortas seguidas",
+      "clip": "GX014175.MP4",
+      "start_mmss": "02:15"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 16.0,
+      "end_s": 228.0,
+      "score": 60,
+      "snippet": "Nada más que ya me enfríe",
+      "reason": "17 utterances cortas seguidas",
+      "clip": "GX014176.MP4",
+      "start_mmss": "00:16"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 64.0,
+      "end_s": 258.08,
+      "score": 60,
+      "snippet": "¡Gracias a la!",
+      "reason": "44 utterances cortas seguidas",
+      "clip": "GX014177.MP4",
+      "start_mmss": "01:04"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 35.0,
+      "end_s": 43.0,
+      "score": 60,
+      "snippet": "Ajá, si es cierto",
+      "reason": "65 utterances cortas seguidas",
+      "clip": "GX024177.MP4",
+      "start_mmss": "00:35"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 0.0,
+      "end_s": 320.44,
+      "score": 60,
+      "snippet": "Bueno, eh...",
+      "reason": "4 utterances cortas seguidas",
+      "clip": "GX014178.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 20.88,
+      "end_s": 160.88,
+      "score": 60,
+      "snippet": "vamos a ver que pasa",
+      "reason": "14 utterances cortas seguidas",
+      "clip": "GX014187.MP4",
+      "start_mmss": "00:21"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 0.0,
+      "end_s": 94.0,
+      "score": 60,
+      "snippet": "activa el eléctrico para quemarlo en el cómple",
+      "reason": "41 utterances cortas seguidas",
+      "clip": "GX014188.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 24.0,
+      "end_s": 180.88,
+      "score": 60,
+      "snippet": "Entonces vamos a ver que pasa",
+      "reason": "4 utterances cortas seguidas",
+      "clip": "GX014190.MP4",
+      "start_mmss": "00:24"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 0.0,
+      "end_s": 8.0,
+      "score": 60,
+      "snippet": "Estoy en reserva yo, ya.",
+      "reason": "111 utterances cortas seguidas",
+      "clip": "GX014196.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 30.0,
+      "end_s": 96.0,
+      "score": 60,
+      "snippet": "Voy más...",
+      "reason": "36 utterances cortas seguidas",
+      "clip": "GX024196.MP4",
+      "start_mmss": "00:30"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 0.0,
+      "end_s": 602.0,
+      "score": 60,
+      "snippet": "que bonito",
+      "reason": "3 utterances cortas seguidas",
+      "clip": "GX014197.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 30.0,
+      "end_s": 658.0,
+      "score": 60,
+      "snippet": "Cómo es, ¿sabes?",
+      "reason": "3 utterances cortas seguidas",
+      "clip": "GX014200.MP4",
+      "start_mmss": "00:30"
+    },
+    {
+      "type": "conversacion",
+      "start_s": 180.0,
+      "end_s": 304.0,
+      "score": 60,
+      "snippet": "No, no, no...",
+      "reason": "18 utterances cortas seguidas",
+      "clip": "GX024200.MP4",
+      "start_mmss": "03:00"
+    }
+  ]
+}

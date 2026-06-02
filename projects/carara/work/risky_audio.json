@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-06-01T15:05:10.687020",
+  "viaje": "carara",
+  "threshold_lu": -18.0,
+  "user_flagged": 0,
+  "auto_detected": 13,
+  "skipped_no_data": 0,
+  "clips": [
+    {
+      "clip": "GX014173.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.8 > -18.0 · 100% sostenido alto · std_lu=0.6 (extremadamente estable) · dur 86s",
+      "n_signals": 4,
+      "dur_s": 86.15,
+      "metrics": {
+        "mean_lu": -10.82,
+        "std_lu": 0.58,
+        "sustained_high_ratio": 1.0,
+        "samples": 832
+      }
+    },
+    {
+      "clip": "GX014176.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-13.1 > -18.0 · 100% sostenido alto · std_lu=2.3 (extremadamente estable) · dur 308s",
+      "n_signals": 4,
+      "dur_s": 307.64,
+      "metrics": {
+        "mean_lu": -13.14,
+        "std_lu": 2.32,
+        "sustained_high_ratio": 1.0,
+        "samples": 3046
+      }
+    },
+    {
+      "clip": "GX014178.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-11.0 > -18.0 · 100% sostenido alto · std_lu=0.9 (extremadamente estable) · dur 331s",
+      "n_signals": 4,
+      "dur_s": 331.16,
+      "metrics": {
+        "mean_lu": -10.96,
+        "std_lu": 0.95,
+        "sustained_high_ratio": 1.0,
+        "samples": 3282
+      }
+    },
+    {
+      "clip": "GX014179.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.5 > -18.0 · 100% sostenido alto · std_lu=0.8 (extremadamente estable) · dur 292s",
+      "n_signals": 4,
+      "dur_s": 292.33,
+      "metrics": {
+        "mean_lu": -10.49,
+        "std_lu": 0.75,
+        "sustained_high_ratio": 1.0,
+        "samples": 2894
+      }
+    },
+    {
+      "clip": "GX014183.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.4 > -18.0 · 99% sostenido alto · std_lu=1.6 (extremadamente estable) · dur 612s",
+      "n_signals": 4,
+      "dur_s": 612.11,
+      "metrics": {
+        "mean_lu": -10.39,
+        "std_lu": 1.62,
+        "sustained_high_ratio": 0.986,
+        "samples": 6091
+      }
+    },
+    {
+      "clip": "GX014184.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.2 > -18.0 · 100% sostenido alto · std_lu=0.6 (extremadamente estable) · dur 229s",
+      "n_signals": 4,
+      "dur_s": 229.3,
+      "metrics": {
+        "mean_lu": -10.17,
+        "std_lu": 0.59,
+        "sustained_high_ratio": 1.0,
+        "samples": 2263
+      }
+    },
+    {
+      "clip": "GX014189.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.5 > -18.0 · 100% sostenido alto · std_lu=0.9 (extremadamente estable) · dur 180s",
+      "n_signals": 4,
+      "dur_s": 179.85,
+      "metrics": {
+        "mean_lu": -10.54,
+        "std_lu": 0.92,
+        "sustained_high_ratio": 1.0,
+        "samples": 1769
+      }
+    },
+    {
+      "clip": "GX014190.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.3 > -18.0 · 100% sostenido alto · std_lu=0.8 (extremadamente estable) · dur 371s",
+      "n_signals": 4,
+      "dur_s": 371.27,
+      "metrics": {
+        "mean_lu": -10.35,
+        "std_lu": 0.79,
+        "sustained_high_ratio": 1.0,
+        "samples": 3683
+      }
+    },
+    {
+      "clip": "GX014191.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-9.6 > -18.0 · 100% sostenido alto · std_lu=0.3 (extremadamente estable) · dur 94s",
+      "n_signals": 4,
+      "dur_s": 93.63,
+      "metrics": {
+        "mean_lu": -9.59,
+        "std_lu": 0.3,
+        "sustained_high_ratio": 1.0,
+        "samples": 907
+      }
+    },
+    {
+      "clip": "GX014192.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-9.7 > -18.0 · 100% sostenido alto · std_lu=0.9 (extremadamente estable) · dur 274s",
+      "n_signals": 4,
+      "dur_s": 274.27,
+      "metrics": {
+        "mean_lu": -9.7,
+        "std_lu": 0.86,
+        "sustained_high_ratio": 1.0,
+        "samples": 2713
+      }
+    },
+    {
+      "clip": "GX014197.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.0 > -18.0 · 100% sostenido alto · std_lu=0.5 (extremadamente estable) · dur 600s",
+      "n_signals": 4,
+      "dur_s": 600.43,
+      "metrics": {
+        "mean_lu": -10.01,
+        "std_lu": 0.47,
+        "sustained_high_ratio": 1.0,
+        "samples": 5975
+      }
+    },
+    {
+      "clip": "GX014200.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.6 > -18.0 · 100% sostenido alto · std_lu=0.7 (extremadamente estable) · dur 710s",
+      "n_signals": 4,
+      "dur_s": 709.72,
+      "metrics": {
+        "mean_lu": -10.62,
+        "std_lu": 0.73,
+        "sustained_high_ratio": 1.0,
+        "samples": 7068
+      }
+    },
+    {
+      "clip": "GX024200.MP4",
+      "source": "auto",
+      "reason": "mean_lu=-10.3 > -18.0 · 100% sostenido alto · std_lu=0.7 (extremadamente estable) · dur 711s",
+      "n_signals": 4,
+      "dur_s": 710.72,
+      "metrics": {
+        "mean_lu": -10.32,
+        "std_lu": 0.66,
+        "sustained_high_ratio": 1.0,
+        "samples": 7078
+      }
+    }
+  ]
+}

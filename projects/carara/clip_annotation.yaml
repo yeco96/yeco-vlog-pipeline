@@ -1,0 +1,72 @@
+# Plantilla de anotación clip-por-clip
+# Llenar lo que sea relevante. Mientras más detalle, mejor.
+# Formato YAML — respetar indentación con espacios (no tabs).
+#
+# Taxonomía editorial — usar `rol_editorial:` (uno por clip).
+# Reemplaza el viejo `act:` (que sólo tenía cold_open/intro/climax).
+# El campo `act:` se mantiene compat para render_v3 — si ponés rol_editorial
+# se traduce automático en build_story_report / scripts derivados.
+#
+#   hook              clip que detiene el scroll en los primeros 5s
+#   contexto          ubica al espectador (de dónde, a dónde, cuándo)
+#   salida            arranque del viaje
+#   ruta              avance, transición entre lugares
+#   paisaje_premium   wide largo para respiración / cold-open contemplativo
+#   problema_tecnico  mecánico, ruta cerrada, clima — sube tensión
+#   momento_humano    encuentro con locales, conversación, reacción genuina
+#   humor_caida       risa, caída chistosa, momento espontáneo
+#   offroad           trillo / barro / cruce de río / técnica
+#   climax            el UNO más fuerte del viaje
+#   payoff            llegada / vista que cierra emocional
+#   cierre            outro corto (<60s)
+#   broll             relleno útil, cubre cortes
+#   descarte          no usar / usar mínimo
+
+meta:
+  viaje: "carara"
+  ruta: "Tarrazú → Santa Ana → Atenas → Orotina → Tárcoles → Carara → Jacó → Puriscal → Tarrazú (loop)"
+  dias: 1
+  km_estimados: 300
+  personas: ["Yeco", "grupo de motociclistas (desconocidos al inicio)"]
+  fecha_inicio: "2025-10-13"
+  fecha_fin: "2025-10-13"
+  highlights: []   # llenar tras revisar story_report
+
+# === ANOTACIÓN POR CLIP ===
+# Para cada clip que importe, agregá una entrada.
+# Los clips no listados se asumen como filler / descartables.
+#
+# Schema por clip (todos los campos son opcionales):
+#
+#   GX014XXX:
+#     contenido: "descripción 1 línea"
+#     rol_editorial: "hook" | "contexto" | ...
+#     timestamps_clave:
+#       - { in: "0:00", out: "0:15", tag: "etiqueta", nota: "opcional" }
+#     importancia: "alta" | "media" | "baja" | "critica"
+#     personas_visibles: ["Yeco", ...]
+#     privacidad: "OK — autorizó" | "NO MOSTRAR — no autorizado"
+#     audio_nota: "describir si hay música nativa / problema audio"
+#     mute_audio: true   # si el audio nativo no se puede usar
+#     excluir:
+#       - { desde: "0:00", hasta: "end", razon: "..." }
+
+clips: {}
+
+# === MOMENTO CLIMAX DEL VIAJE ===
+# El UNO más memorable de todo el viaje.
+# Llenar tras decidir en story_report sección 12.
+climax: {}
+
+# === RESTRICCIONES PRIVACIDAD ===
+privacidad:
+  no_mostrar_personas: []
+  no_mostrar_clips: []
+
+# === DATOS DEL VIAJE PARA OVERLAYS ===
+# Llenar tras revisar GPS / fotos / memoria del usuario.
+datos_viaje: {}
+
+# === MUSICA preferida si tenés override ===
+musica:
+  usar_default: true

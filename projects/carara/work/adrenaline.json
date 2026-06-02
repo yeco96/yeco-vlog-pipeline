@@ -1,0 +1,1005 @@
+{
+  "top_segments": [
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 320,
+      "score": 51.8,
+      "frame_diff": 72.9,
+      "audio_lu": -24.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "todos los accesorios de Temu a la mierda todos, se fueron con el carajo"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 114,
+      "score": 48.2,
+      "frame_diff": 77.8,
+      "audio_lu": -11.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 110,
+      "score": 47.6,
+      "frame_diff": 75.6,
+      "audio_lu": -11.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 107,
+      "score": 47.4,
+      "frame_diff": 73.9,
+      "audio_lu": -10.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 115,
+      "score": 46.8,
+      "frame_diff": 73.9,
+      "audio_lu": -12.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo. jajaja"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 95,
+      "score": 46.3,
+      "frame_diff": 70.6,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 99,
+      "score": 46.1,
+      "frame_diff": 71.0,
+      "audio_lu": -11.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 92,
+      "score": 46.0,
+      "frame_diff": 70.2,
+      "audio_lu": -10.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 97,
+      "score": 46.0,
+      "frame_diff": 70.2,
+      "audio_lu": -10.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 109,
+      "score": 45.5,
+      "frame_diff": 69.4,
+      "audio_lu": -11.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 96,
+      "score": 45.4,
+      "frame_diff": 68.0,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 93,
+      "score": 45.3,
+      "frame_diff": 69.5,
+      "audio_lu": -24.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "la rodillera de la perna"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 115,
+      "score": 45.3,
+      "frame_diff": 65.8,
+      "audio_lu": -24.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "no, esas son litros"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 2,
+      "score": 45.2,
+      "frame_diff": 101.6,
+      "audio_lu": -24.4,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": "activa el eléctrico para quemarlo en el cómple"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 114,
+      "score": 45.2,
+      "frame_diff": 66.9,
+      "audio_lu": -24.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "no, pero no son acohechadas esas como porteros no, esas son litros"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 103,
+      "score": 45.1,
+      "frame_diff": 67.7,
+      "audio_lu": -10.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 94,
+      "score": 45.1,
+      "frame_diff": 64.7,
+      "audio_lu": -24.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "la rodillera de la perna que riesgo"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 95,
+      "score": 45.1,
+      "frame_diff": 66.2,
+      "audio_lu": -24.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "que riesgo"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 112,
+      "score": 44.9,
+      "frame_diff": 68.6,
+      "audio_lu": -12.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 101,
+      "score": 44.7,
+      "frame_diff": 66.9,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 105,
+      "score": 44.7,
+      "frame_diff": 66.3,
+      "audio_lu": -10.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 91,
+      "score": 44.6,
+      "frame_diff": 67.0,
+      "audio_lu": -11.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 94,
+      "score": 44.6,
+      "frame_diff": 65.9,
+      "audio_lu": -10.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 109,
+      "score": 44.4,
+      "frame_diff": 49.8,
+      "audio_lu": -25.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 3,
+      "score": 44.2,
+      "frame_diff": 52.8,
+      "audio_lu": -26.3,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": "activa el eléctrico para quemarlo en el cómple"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 113,
+      "score": 44.2,
+      "frame_diff": 66.1,
+      "audio_lu": -26.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "no, pero no son acohechadas esas como porteros"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 116,
+      "score": 44.1,
+      "frame_diff": 48.3,
+      "audio_lu": -26.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "no, esas son litros es como la protección del pantalón"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 100,
+      "score": 43.7,
+      "frame_diff": 64.0,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 92,
+      "score": 43.4,
+      "frame_diff": 79.3,
+      "audio_lu": -27.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "da algo abajo el pantalón la rodillera de la perna"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 106,
+      "score": 43.3,
+      "frame_diff": 61.7,
+      "audio_lu": -10.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014176.MP4",
+      "start_s": 62,
+      "score": 43.1,
+      "frame_diff": 59.3,
+      "audio_lu": -10.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Pero wow!"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 121,
+      "score": 43.1,
+      "frame_diff": 49.4,
+      "audio_lu": -28.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "una radio mas para el tigre"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 111,
+      "score": 43.0,
+      "frame_diff": 62.8,
+      "audio_lu": -12.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 316,
+      "score": 42.9,
+      "frame_diff": 47.9,
+      "audio_lu": -20.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "todos los accesorios de Temu a la mierda"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 113,
+      "score": 42.6,
+      "frame_diff": 61.9,
+      "audio_lu": -12.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 91,
+      "score": 42.4,
+      "frame_diff": 46.8,
+      "audio_lu": -27.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "da algo abajo el pantalón"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 108,
+      "score": 42.1,
+      "frame_diff": 58.9,
+      "audio_lu": -10.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 98,
+      "score": 41.8,
+      "frame_diff": 79.1,
+      "audio_lu": -31.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "huevo"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 97,
+      "score": 41.6,
+      "frame_diff": 68.9,
+      "audio_lu": -31.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "huevo"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 118,
+      "score": 41.5,
+      "frame_diff": 52.6,
+      "audio_lu": -31.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "es como la protección del pantalón ah, que esta esta el..."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 99,
+      "score": 41.4,
+      "frame_diff": 51.3,
+      "audio_lu": -31.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 96,
+      "score": 41.3,
+      "frame_diff": 58.4,
+      "audio_lu": -32.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "que riesgo huevo"
+    },
+    {
+      "clip": "GX014176.MP4",
+      "start_s": 60,
+      "score": 41.2,
+      "frame_diff": 54.7,
+      "audio_lu": -10.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Pero wow!"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 104,
+      "score": 41.2,
+      "frame_diff": 56.2,
+      "audio_lu": -10.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 90,
+      "score": 41.1,
+      "frame_diff": 57.4,
+      "audio_lu": -12.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 4,
+      "score": 41.0,
+      "frame_diff": 56.2,
+      "audio_lu": -32.5,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 112,
+      "score": 41.0,
+      "frame_diff": 62.4,
+      "audio_lu": -32.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "no, pero no son acohechadas esas como porteros"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 282,
+      "score": 40.8,
+      "frame_diff": 67.0,
+      "audio_lu": -33.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 102,
+      "score": 40.5,
+      "frame_diff": 54.5,
+      "audio_lu": -10.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 111,
+      "score": 40.5,
+      "frame_diff": 51.0,
+      "audio_lu": -33.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 317,
+      "score": 40.3,
+      "frame_diff": 41.1,
+      "audio_lu": -19.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "todos los accesorios de Temu a la mierda"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 117,
+      "score": 40.2,
+      "frame_diff": 46.3,
+      "audio_lu": -31.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "es como la protección del pantalón"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 101,
+      "score": 39.9,
+      "frame_diff": 52.4,
+      "audio_lu": -34.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "de porteros"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 100,
+      "score": 39.8,
+      "frame_diff": 46.4,
+      "audio_lu": -32.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "de porteros"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 321,
+      "score": 38.9,
+      "frame_diff": 41.0,
+      "audio_lu": -24.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "todos, se fueron con el carajo"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 93,
+      "score": 38.2,
+      "frame_diff": 47.7,
+      "audio_lu": -10.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 122,
+      "score": 38.2,
+      "frame_diff": 41.9,
+      "audio_lu": -29.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "una radio mas para el tigre exactamente"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 108,
+      "score": 37.2,
+      "frame_diff": 38.3,
+      "audio_lu": -25.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "es donde el madre está señalando"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 110,
+      "score": 37.0,
+      "frame_diff": 37.9,
+      "audio_lu": -25.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 318,
+      "score": 37.0,
+      "frame_diff": 33.4,
+      "audio_lu": -20.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "todos los accesorios de Temu a la mierda"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 609,
+      "score": 37.0,
+      "frame_diff": 34.7,
+      "audio_lu": -21.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Cuidado, por ma No, no, no, no"
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 98,
+      "score": 36.9,
+      "frame_diff": 43.9,
+      "audio_lu": -11.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Puta, yo aquí sí quedé feo."
+    },
+    {
+      "clip": "GX014176.MP4",
+      "start_s": 61,
+      "score": 36.8,
+      "frame_diff": 45.1,
+      "audio_lu": -11.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Pero wow!"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 151,
+      "score": 36.8,
+      "frame_diff": 88.8,
+      "audio_lu": -14.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "nos amamos todos"
+    },
+    {
+      "clip": "GX014199.MP4",
+      "start_s": 18,
+      "score": 36.3,
+      "frame_diff": 59.3,
+      "audio_lu": -37.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 322,
+      "score": 36.2,
+      "frame_diff": 32.1,
+      "audio_lu": -21.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "todos, se fueron con el carajo el apelo de la pendeja, me fue el carajo"
+    },
+    {
+      "clip": "GX014198.MP4",
+      "start_s": 319,
+      "score": 36.2,
+      "frame_diff": 91.6,
+      "audio_lu": -20.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 608,
+      "score": 35.7,
+      "frame_diff": 32.7,
+      "audio_lu": -23.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Cuidado, por ma"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 152,
+      "score": 35.6,
+      "frame_diff": 86.2,
+      "audio_lu": -14.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "nos amamos todos de estar viendo aquella"
+    },
+    {
+      "clip": "GX024196.MP4",
+      "start_s": 268,
+      "score": 35.4,
+      "frame_diff": 63.7,
+      "audio_lu": -19.7,
+      "gps_speed_kmh": 287735.9,
+      "voice_excl": false,
+      "transcript_hint": "y"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 319,
+      "score": 35.1,
+      "frame_diff": 30.7,
+      "audio_lu": -22.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "todos los accesorios de Temu a la mierda"
+    },
+    {
+      "clip": "GX024196.MP4",
+      "start_s": 21,
+      "score": 35.0,
+      "frame_diff": 81.5,
+      "audio_lu": -10.1,
+      "gps_speed_kmh": 4812.0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 20,
+      "score": 34.9,
+      "frame_diff": 81.5,
+      "audio_lu": -10.5,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014197.MP4",
+      "start_s": 339,
+      "score": 34.8,
+      "frame_diff": 80.0,
+      "audio_lu": -10.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014198.MP4",
+      "start_s": 169,
+      "score": 34.8,
+      "frame_diff": 79.9,
+      "audio_lu": -10.4,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": "esta ya, esta ya, ome"
+    },
+    {
+      "clip": "GX024196.MP4",
+      "start_s": 56,
+      "score": 34.5,
+      "frame_diff": 88.5,
+      "audio_lu": -12.3,
+      "gps_speed_kmh": 921.0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 357,
+      "score": 34.4,
+      "frame_diff": 114.4,
+      "audio_lu": -15.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Tiene un poco..."
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 672,
+      "score": 33.8,
+      "frame_diff": 78.4,
+      "audio_lu": -10.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 342,
+      "score": 33.7,
+      "frame_diff": 84.6,
+      "audio_lu": -18.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "este malauso asi el malauso asi"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 437,
+      "score": 33.5,
+      "frame_diff": 85.5,
+      "audio_lu": -19.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "si se me cae la moto, yo estoy mas adelante, aqui me tengo que quedar a que venga alguien"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 707,
+      "score": 33.4,
+      "frame_diff": 77.8,
+      "audio_lu": -10.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Gracias por ver el video, si te gustó, dale me gusta y suscríbete a mi canal."
+    },
+    {
+      "clip": "GX024196.MP4",
+      "start_s": 45,
+      "score": 33.3,
+      "frame_diff": 83.9,
+      "audio_lu": -11.6,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 283,
+      "score": 32.8,
+      "frame_diff": 37.0,
+      "audio_lu": -32.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014187.MP4",
+      "start_s": 441,
+      "score": 32.4,
+      "frame_diff": 94.5,
+      "audio_lu": -10.1,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 99,
+      "score": 32.4,
+      "frame_diff": 79.3,
+      "audio_lu": -15.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "La bomba está muy allá"
+    },
+    {
+      "clip": "GX024196.MP4",
+      "start_s": 16,
+      "score": 32.4,
+      "frame_diff": 78.2,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 106.6,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 102,
+      "score": 32.3,
+      "frame_diff": 37.7,
+      "audio_lu": -34.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "de porteros imagina, tiene justo donde usted se golpea"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 45,
+      "score": 32.3,
+      "frame_diff": 77.2,
+      "audio_lu": -13.1,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": "que es lo que pasa de ella"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 323,
+      "score": 32.3,
+      "frame_diff": 21.5,
+      "audio_lu": -20.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "el apelo de la pendeja, me fue el carajo"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 324,
+      "score": 32.2,
+      "frame_diff": 21.4,
+      "audio_lu": -21.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "el apelo de la pendeja, me fue el carajo el apelo de la pendeja es una verga"
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 159,
+      "score": 32.0,
+      "frame_diff": 5.2,
+      "audio_lu": -40.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Vale, pero igual el paso es aquí, ¿no? Están mirando el contacto de la hostia de la vez que está."
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 607,
+      "score": 32.0,
+      "frame_diff": 26.3,
+      "audio_lu": -26.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Pura vida, ma Cuidado, por ma"
+    },
+    {
+      "clip": "GX014198.MP4",
+      "start_s": 321,
+      "score": 32.0,
+      "frame_diff": 82.8,
+      "audio_lu": -21.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 160,
+      "score": 31.9,
+      "frame_diff": 3.3,
+      "audio_lu": -40.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Están mirando el contacto de la hostia de la vez que está."
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 655,
+      "score": 31.9,
+      "frame_diff": 74.8,
+      "audio_lu": -11.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "se ve el reno jajaja"
+    },
+    {
+      "clip": "GX014196.MP4",
+      "start_s": 218,
+      "score": 31.8,
+      "frame_diff": 83.1,
+      "audio_lu": -22.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "este maldito despichón que me dice que me anda jodido en las costillas"
+    },
+    {
+      "clip": "GX014198.MP4",
+      "start_s": 171,
+      "score": 31.7,
+      "frame_diff": 72.2,
+      "audio_lu": -10.1,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": "esta ya, esta ya, ome"
+    },
+    {
+      "clip": "GX014198.MP4",
+      "start_s": 193,
+      "score": 31.7,
+      "frame_diff": 75.9,
+      "audio_lu": -14.5,
+      "gps_speed_kmh": 0.0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014177.MP4",
+      "start_s": 263,
+      "score": 31.6,
+      "frame_diff": 101.6,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014188.MP4",
+      "start_s": 161,
+      "score": 31.6,
+      "frame_diff": 3.7,
+      "audio_lu": -41.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Están mirando el contacto de la hostia de la vez que está. ¡Parece que estaban!"
+    }
+  ],
+  "total_candidates": 421
+}
