@@ -6,41 +6,51 @@
   "music_tracks": [],
   "chapters": [
     {
-      "title": "Hook + contexto",
+      "title": "Hook + cold open",
       "start": 0,
-      "end": 67
+      "end": 65
     },
     {
-      "title": "Salida y ruta",
-      "start": 67,
-      "end": 295
+      "title": "Salida y descenso al Pacifico",
+      "start": 65,
+      "end": 85
     },
     {
-      "title": "Primeros problemas",
-      "start": 295,
-      "end": 595
+      "title": "Offroad: lastre, barro, barriales, cruce, cuadron",
+      "start": 85,
+      "end": 272
     },
     {
-      "title": "Climax (reserva + caida + casi le paso por encima)",
-      "start": 595,
-      "end": 758
+      "title": "Caida Yeco + narracion post-caida",
+      "start": 272,
+      "end": 430
+    },
+    {
+      "title": "Llavin + climax compañero (reserva + costillas + casi le paso por encima)",
+      "start": 430,
+      "end": 755
+    },
+    {
+      "title": "Resolucion Jaco + pinchazo + Tulin",
+      "start": 755,
+      "end": 905
     },
     {
       "title": "Cierre",
-      "start": 758,
-      "end": 840
+      "start": 905,
+      "end": 949.0
     }
   ],
   "clips": [
     {
-      "src": "GX014196.MP4",
-      "in": 60.0,
-      "out": 78.0,
+      "src": "GX014187.MP4",
+      "in": 145.0,
+      "out": 157.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "hook",
       "rol_editorial": "hook",
-      "note": "Mami, a este juegon de tener el otojo botado ya lo pase por encima (frase fria)",
+      "note": "Hook visual: caida Yeco (frames 2:25-2:37) + voz overlay 'ya lo pase por encima'",
       "pull_quote": "ya lo pase por encima",
       "quote_start": 2.0,
       "quote_end": 7.0
@@ -48,74 +58,171 @@
     {
       "src": "GX014178.MP4",
       "in": 5.0,
-      "out": 25.0,
+      "out": 18.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "contexto",
       "rol_editorial": "contexto",
-      "note": "Wide premium 1398m + title card minusculas"
-    },
-    {
-      "src": "GX014174.MP4",
-      "in": 0.0,
-      "out": 29.0,
-      "rotate180": true,
-      "speed": 1.0,
-      "act": "contexto",
-      "rol_editorial": "contexto",
-      "note": "Son las ocho y cuarenta, atras del grupo",
-      "pull_quote": "8:40 am",
+      "note": "Wide 1398m + title card minusculas 'casi le paso por encima'",
+      "pull_quote": "casi le paso por encima",
       "quote_start": 2.0,
-      "quote_end": 5.0
+      "quote_end": 7.0
     },
     {
       "src": "GX014173.MP4",
       "in": 0.0,
-      "out": 55.0,
+      "out": 25.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "salida",
       "rol_editorial": "salida",
-      "note": "Yo no se ni con quien voy, jala un grupo y me voy"
+      "note": "Outsider: yo no se ni con quien voy",
+      "pull_quote": "yo no se ni con quien voy",
+      "quote_start": 2.0,
+      "quote_end": 6.0
     },
     {
-      "src": "GX014180.MP4",
+      "src": "GX014176.MP4",
       "in": 0.0,
-      "out": 30.0,
+      "out": 15.0,
       "rotate180": true,
       "speed": 1.0,
-      "act": "paisaje_premium",
-      "rol_editorial": "paisaje_premium",
-      "note": "San Mateo wide de la derecha",
-      "pull_quote": "demasiado lindo, parte de San Mateo",
-      "quote_start": 4.0,
-      "quote_end": 8.0
+      "act": "salida",
+      "rol_editorial": "salida",
+      "note": "Foreshadow ironico antes de la caida",
+      "pull_quote": "no me he caido ni nada",
+      "quote_start": 8.0,
+      "quote_end": 12.0
     },
     {
       "src": "GX014181.MP4",
       "in": 0.0,
-      "out": 23.0,
+      "out": 20.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "ruta",
       "rol_editorial": "ruta",
-      "note": "Barrido geografico San Mateo - Orotina - Tarcoles",
+      "note": "Geografia rapida: San Mateo - Orotina - Tarcoles",
       "pull_quote": "San Mateo, Orotina, Tarcoles",
       "quote_start": 2.0,
       "quote_end": 6.0
     },
     {
-      "src": "GX014187.MP4",
-      "in": 0.0,
-      "out": 60.0,
+      "src": "GX014183.MP4",
+      "in": 60.0,
+      "out": 85.0,
       "rotate180": true,
       "speed": 1.0,
-      "act": "ruta",
-      "rol_editorial": "ruta",
-      "note": "Entrada al famoso Carrara",
-      "pull_quote": "el famoso Carrara",
-      "quote_start": 3.0,
-      "quote_end": 7.0
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Lastre puro arranca",
+      "pull_quote": "viene lo bonito",
+      "quote_start": 5.0,
+      "quote_end": 8.0
+    },
+    {
+      "src": "GX014184.MP4",
+      "in": 0.0,
+      "out": 30.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "BARRO majaditos",
+      "pull_quote": "que rico andar asi, majaditos",
+      "quote_start": 2.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX014192.MP4",
+      "in": 88.0,
+      "out": 110.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Pique selva con grito",
+      "pull_quote": "que lindo pique",
+      "quote_start": 2.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX014193.MP4",
+      "in": 0.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Malastre + barriales narrados",
+      "pull_quote": "barriales pero todo bajo control",
+      "quote_start": 12.0,
+      "quote_end": 17.0
+    },
+    {
+      "src": "GX014176.MP4",
+      "in": 200.0,
+      "out": 260.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "CRUCE DE POZA — estan sacando uno + por la poza pasan",
+      "pull_quote": "por la poza estan pasando",
+      "quote_start": 47.0,
+      "quote_end": 52.0
+    },
+    {
+      "src": "GX014199.MP4",
+      "in": 0.0,
+      "out": 19.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Cuadron solo, abandonado por el grupo",
+      "pull_quote": "ellos se fueron adelante",
+      "quote_start": 10.0,
+      "quote_end": 14.0
+    },
+    {
+      "src": "GX014187.MP4",
+      "in": 135.0,
+      "out": 173.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "note": "🔥 CAIDA YECO: pre 2:15 + caida 2:27 + moto piso 2:28 + me paro 2:32 + paro moto 2:39",
+      "pull_quote": "rumbo al piso",
+      "quote_start": 12.0,
+      "quote_end": 16.0
+    },
+    {
+      "src": "GX024177.MP4",
+      "in": 25.0,
+      "out": 115.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Narracion post-caida: esa es la cagada, ya tenia el barro bajo",
+      "pull_quote": "ya tenia el barro bajo",
+      "quote_start": 8.0,
+      "quote_end": 13.0
+    },
+    {
+      "src": "GX014188.MP4",
+      "in": 88.0,
+      "out": 118.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Revision rodillera post-golpe",
+      "pull_quote": "la rodillera de la perna, que riesgo",
+      "quote_start": 5.0,
+      "quote_end": 10.0
     },
     {
       "src": "GX014189.MP4",
@@ -125,30 +232,20 @@
       "speed": 1.0,
       "act": "problema_tecnico",
       "rol_editorial": "problema_tecnico",
-      "note": "Llavin perdido (drama menor)",
+      "note": "Llavin perdido (drama menor, alivio comico)",
       "pull_quote": "se le quedo el llavin",
       "quote_start": 2.0,
       "quote_end": 6.0
     },
     {
-      "src": "GX014177.MP4",
-      "in": 85.0,
-      "out": 185.0,
-      "rotate180": true,
-      "speed": 1.0,
-      "act": "momento_humano",
-      "rol_editorial": "momento_humano",
-      "note": "Puta yo aqui si quede feo + risas + charla equipamiento"
-    },
-    {
       "src": "GX014196.MP4",
       "in": 0.0,
-      "out": 115.0,
+      "out": 110.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "problema_tecnico",
       "rol_editorial": "problema_tecnico",
-      "note": "Tension A: Estoy en reserva yo, ya — sin gasolina lejos de Jaco",
+      "note": "CLIMAX A: Estoy en reserva yo, ya — sin gasolina lejos de Jaco",
       "pull_quote": "estoy en reserva",
       "quote_start": 1.0,
       "quote_end": 5.0
@@ -156,12 +253,12 @@
     {
       "src": "GX014196.MP4",
       "in": 200.0,
-      "out": 330.0,
+      "out": 300.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "momento_humano",
       "rol_editorial": "momento_humano",
-      "note": "Tension B: companero cayo, costillas, grupo decide caminar 3 km",
+      "note": "CLIMAX B: companero cayo, costillas, grupo decide caminar",
       "pull_quote": "las costillas si es las costillas",
       "quote_start": 20.0,
       "quote_end": 25.0
@@ -169,15 +266,28 @@
     {
       "src": "GX014196.MP4",
       "in": 432.0,
-      "out": 490.0,
+      "out": 487.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "climax",
       "rol_editorial": "climax",
-      "note": "CLIMAX: yo crei que le habia pasado por encima (pull-quote oro)",
+      "note": "CLIMAX C: yo crei que le habia pasado por encima (pull-quote oro)",
       "pull_quote": "yo le pase por encima",
       "quote_start": 8.0,
       "quote_end": 13.0
+    },
+    {
+      "src": "GX024196.MP4",
+      "in": 60.0,
+      "out": 90.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "Resolucion Jaco: ocupa comida pues — llegaron, comieron",
+      "pull_quote": "ocupa comida pues",
+      "quote_start": 2.0,
+      "quote_end": 6.0
     },
     {
       "src": "GX014200.MP4",
@@ -195,12 +305,15 @@
     {
       "src": "GX014198.MP4",
       "in": 0.0,
-      "out": 25.0,
+      "out": 60.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "payoff",
       "rol_editorial": "payoff",
-      "note": "Hemos llegado a Tulin"
+      "note": "Llegada a Tulin",
+      "pull_quote": "hemos llegado a Tulin",
+      "quote_start": 2.0,
+      "quote_end": 6.0
     },
     {
       "src": "GX014201.MP4",
@@ -210,7 +323,7 @@
       "speed": 1.0,
       "act": "cierre",
       "rol_editorial": "cierre",
-      "note": "Faltan 15 para las 5, 3 horas de la casa",
+      "note": "Cierre: faltan 15 para las 5, 3 horas de la casa",
       "pull_quote": "3 horas de la casa",
       "quote_start": 14.0,
       "quote_end": 19.0
@@ -218,12 +331,12 @@
     {
       "src": "GX014197.MP4",
       "in": 60.0,
-      "out": 90.0,
+      "out": 83.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "cierre",
       "rol_editorial": "cierre",
-      "note": "Que bonito (paisaje fade)",
+      "note": "Outro: que bonito + fade",
       "pull_quote": "que bonito",
       "quote_start": 4.0,
       "quote_end": 8.0
