@@ -30,7 +30,7 @@ stage: render                    # not_started | annotation | analysis | timelin
 stages:
   annotation:       done         # story_report seccion 12 aprobada + paper_edit v2 aprobado
   analysis:         done         # inventory, rotation, whisper, gps, geocode, scoring
-  timeline:         done         # v3: 24 clips / 7 chapters / 14:01 / 7/7 gates PASS · hook barriales literal · acortado climax compañero
+  timeline:         done         # v4 (2026-06-12): 25 clips / 7 chapters / 10:43 · borrado poza + climax falso · agregado GX014177 (subida barro) + quebrada · climax = caida Yeco real
   render:           not_started  # render_v3.py termino vlog principal
   shorts:           not_started  # Shorts 9:16 listos (minimo 2)
   thumbnail:        not_started  # thumbnail final
@@ -39,7 +39,7 @@ stages:
   validation:       not_started  # validaciones tecnicas/editoriales
   published:        not_started  # subido a YouTube
 
-last_updated: 2026-06-01         # ULTIMA mod a este archivo
+last_updated: 2026-06-12         # ULTIMA mod a este archivo
 last_render: null                # ISO datetime del ultimo render_v3 ejecutado, o null
 last_render_seconds: null        # duracion del ultimo render (para estimar el proximo)
 
@@ -179,6 +179,18 @@ decisions:
     rationale: "build_proxies con concurrent=2; retry de los 2 chapters fallidos tras liberar disco"
     made_by: ai
     references: ["work/_tmp/proxies.log"]
+  - date: 2026-06-12
+    phase: 5
+    decision: "Re-edit v4 del timeline por feedback usuario: borrado cruce de poza (GX014176 200-290) y climax falso 'casi le paso por encima' + 'costillas' (GX014196 215-265 y 432-487, eran lentes de sol / anecdota de otro paseo). Agregado GX014177 (subida empinada barro, 3 fragmentos) + quebrada GX014187 360-372. Cambiado beat rodillera por GX014188 25-41 (sacar moto del hueco). Cortes internos llavin 7:00-7:10 y reserva 7:52-8:20."
+    rationale: "Usuario revisó el corte y marcó tramos sin valor + un climax que en realidad no pasaba nada; pidió mantener la secuencia historica sin perder lo bueno. Nuevo climax = caida Yeco real."
+    made_by: human
+    references: ["work/paper_edit.md", "work/timeline_v3.json"]
+  - date: 2026-06-12
+    phase: 5
+    decision: "Clímax (caida Yeco) queda al ~42% (G5 fuera del rango sano 55-85%)"
+    rationale: "Consecuencia directa de eliminar el climax falso del final; aceptado por usuario. validate_pacing lo va a flaggear pero es decisión editorial consciente."
+    made_by: human
+    references: ["work/paper_edit.md"]
 
 # --- Pendientes y bloqueadores ------------------------------------------------
 pending:

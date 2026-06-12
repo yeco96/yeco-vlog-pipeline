@@ -16,29 +16,29 @@
       "end": 82
     },
     {
-      "title": "Offroad: lastre, barro, barriales, cruce, cuadrón",
+      "title": "Offroad: barro, empinada, quebrada, barriales, cuadrón",
       "start": 82,
-      "end": 293
+      "end": 267
     },
     {
-      "title": "Caída Yeco + post-caída",
-      "start": 293,
-      "end": 391
+      "title": "Caída Yeco + sacar la moto del hueco",
+      "start": 267,
+      "end": 351
     },
     {
-      "title": "Llavín + climax compañero + casi le paso por encima",
-      "start": 391,
-      "end": 621
+      "title": "Llavín + reserva",
+      "start": 351,
+      "end": 422
     },
     {
       "title": "Resolución Jacó + pinchazo + Tulín",
-      "start": 621,
-      "end": 791
+      "start": 422,
+      "end": 592
     },
     {
       "title": "Cierre",
-      "start": 791,
-      "end": 841.0
+      "start": 592,
+      "end": 643.3
     }
   ],
   "clips": [
@@ -134,6 +134,49 @@
       "quote_end": 6.0
     },
     {
+      "src": "GX014177.MP4",
+      "in": 64.0,
+      "out": 93.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: subida empinada llena de barro (fragmento 1)",
+      "pull_quote": "yo aquí sí quedé feo",
+      "quote_start": 26.0,
+      "quote_end": 29.0
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 230.0,
+      "out": 234.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: subida empinada barro (flash 2)"
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 390.0,
+      "out": 411.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: subida empinada barro (cierre 3)"
+    },
+    {
+      "src": "GX014187.MP4",
+      "in": 360.0,
+      "out": 372.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: pasada de quebrada pequeña (relleno, sin diálogo)"
+    },
+    {
       "src": "GX014192.MP4",
       "in": 88.0,
       "out": 110.0,
@@ -160,27 +203,14 @@
       "quote_end": 10.0
     },
     {
-      "src": "GX014176.MP4",
-      "in": 200.0,
-      "out": 290.0,
-      "rotate180": true,
-      "speed": 1.0,
-      "act": "offroad",
-      "rol_editorial": "offroad",
-      "note": "CRUCE DE POZA extendido — están sacando uno + por la poza pasan",
-      "pull_quote": "por la poza están pasando",
-      "quote_start": 47.0,
-      "quote_end": 52.0
-    },
-    {
       "src": "GX014199.MP4",
       "in": 0.0,
-      "out": 19.0,
+      "out": 18.5,
       "rotate180": true,
       "speed": 1.0,
       "act": "offroad",
       "rol_editorial": "offroad",
-      "note": "Cuadrón solo, abandonado por el grupo",
+      "note": "Me estallé y me quedé solo (beat narrativo)",
       "pull_quote": "ellos se fueron adelante",
       "quote_start": 10.0,
       "quote_end": 14.0
@@ -193,7 +223,7 @@
       "speed": 1.0,
       "act": "climax",
       "rol_editorial": "climax",
-      "note": "🔥 CAÍDA YECO — sin pull-quote, que hable la imagen"
+      "note": "CAÍDA YECO (clímax real) — sin pull-quote, que hable la imagen"
     },
     {
       "src": "GX024177.MP4",
@@ -210,78 +240,49 @@
     },
     {
       "src": "GX014188.MP4",
-      "in": 88.0,
-      "out": 118.0,
+      "in": 25.0,
+      "out": 41.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "momento_humano",
       "rol_editorial": "momento_humano",
-      "note": "Revisión rodillera post-golpe",
-      "pull_quote": "la rodillera de la pierna, qué riesgo",
-      "quote_start": 5.0,
-      "quote_end": 10.0
+      "note": "Sacar la moto del hueco (se cayó el compa) — 1,2,3, sin título"
     },
     {
       "src": "GX014189.MP4",
       "in": 0.0,
-      "out": 60.0,
+      "out": 29.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "problema_tecnico",
       "rol_editorial": "problema_tecnico",
-      "note": "Llavin perdido (drama menor, alivio cómico)",
+      "note": "Llavin perdido parte 1 (corte interno antes del 7:00-7:10)",
       "pull_quote": "se le quedó el llavín",
       "quote_start": 2.0,
       "quote_end": 6.0
     },
     {
-      "src": "GX014196.MP4",
-      "in": 0.0,
-      "out": 50.0,
+      "src": "GX014189.MP4",
+      "in": 39.0,
+      "out": 60.0,
       "rotate180": true,
       "speed": 1.0,
       "act": "problema_tecnico",
       "rol_editorial": "problema_tecnico",
-      "note": "CLIMAX A acortado: estoy en reserva",
+      "note": "Llavin perdido parte 2 (tras corte interno 7:00-7:10)"
+    },
+    {
+      "src": "GX014196.MP4",
+      "in": 0.0,
+      "out": 21.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Reserva acortado (se quitó 7:52-8:20)",
       "pull_quote": "estoy en reserva",
       "quote_start": 1.0,
       "quote_end": 5.0
-    },
-    {
-      "src": "GX014190.MP4",
-      "in": 0.0,
-      "out": 15.0,
-      "rotate180": true,
-      "speed": 1.0,
-      "act": "ruta",
-      "rol_editorial": "ruta",
-      "note": "B-roll respiración: carretera de avance entre climax A → B"
-    },
-    {
-      "src": "GX014196.MP4",
-      "in": 215.0,
-      "out": 265.0,
-      "rotate180": true,
-      "speed": 1.0,
-      "act": "momento_humano",
-      "rol_editorial": "momento_humano",
-      "note": "CLIMAX B acortado: las costillas sí es las costillas",
-      "pull_quote": "las costillas sí es las costillas",
-      "quote_start": 5.0,
-      "quote_end": 10.0
-    },
-    {
-      "src": "GX014196.MP4",
-      "in": 432.0,
-      "out": 487.0,
-      "rotate180": true,
-      "speed": 1.0,
-      "act": "climax",
-      "rol_editorial": "climax",
-      "note": "CLIMAX C: yo le pasé por encima (pull-quote oro)",
-      "pull_quote": "yo le pasé por encima",
-      "quote_start": 8.0,
-      "quote_end": 13.0
     },
     {
       "src": "GX024196.MP4",
@@ -322,7 +323,7 @@
     {
       "src": "GX014201.MP4",
       "in": 0.0,
-      "out": 27.0,
+      "out": 26.8,
       "rotate180": true,
       "speed": 1.0,
       "act": "cierre",
