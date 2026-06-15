@@ -8,10 +8,14 @@ Royalty-free de Pixabay Music + YouTube (No Copyright) — uso comercial OK.
 ```
 music/
 ├── 01_intro_adventure.mp3 .. 12_regreso_reflective.mp3   ← catálogo base (cinematic)
-└── rock/
-    ├── 13_intro_cinematic_tension.mp3   (31s, build-up tenso para cold open)
-    ├── 14_funk_sport_motovlog.mp3       (186s, midtempo motovlog, vibe funk)
-    └── 16_rock_instrumental_outro.mp3   (110s, rock instrumental general-purpose)
+├── rock/
+│   ├── 13_intro_cinematic_tension.mp3   (31s, build-up tenso para cold open)
+│   ├── 14_funk_sport_motovlog.mp3       (186s, midtempo motovlog, vibe funk)
+│   └── 16_rock_instrumental_outro.mp3   (110s, rock instrumental general-purpose)
+└── cinematic/
+    ├── 01_cinematic_postrock_drive.mp3  (154s, post-rock driving spine, offroad)
+    ├── 02_tension_percussion_caida.mp3  (85s, percusión oscura tensa, caída)
+    └── 03_piano_strings_reflective.mp3  (117s, piano+cuerdas reflexivo, outro)
 ```
 
 > **NOTA**: el slot `15_*` está vacío — el track original ahí (`15_heavy_rock_offroad.mp3`)
@@ -143,6 +147,29 @@ ni `07_caida_dramatic` en el mismo timeline — chocan de tono.
 ### Outro / cierre (#6, #1)
 - Despedida, "300 km pura vida"
 - Callback al intro
+
+## 🎵 cinematic — hybrid post-rock / cinematic electro / tension
+
+Curado para vlog moto offroad épico-documental estilo "punchy/estilizado". Percusión
+que construye, post-rock instrumental con pulso, piano+cuerdas cinematico. Sin épica
+orquestal tipo Inception, sin EDM pop, sin voz cantada. **Royalty-free Pixabay Content
+License** (commercial OK, sin attribution requerida).
+
+| # | Archivo | Mood | Dur | BPM aprox | Uso recomendado |
+|---|---|---|---|---|---|
+| 1 | `cinematic/01_cinematic_postrock_drive.mp3` | Post-rock driving cinematic | 154s | ~110 | Track "spine" offroad: subidas de barro, riding épico, b-roll adventure |
+| 2 | `cinematic/02_tension_percussion_caida.mp3` | Dark percussive tension | 85s | ~120 | CLIMAX caída real, momento de impacto, suspenso pre-caida |
+| 3 | `cinematic/03_piano_strings_reflective.mp3` | Cinematic piano strings warm | 117s | ~70 | Final reflexivo post-caída, outro documental, contemplación |
+
+Fuentes Pixabay:
+- `01_` → "Cinematic Post Rock" by SOULFULJAMTRACKS: https://pixabay.com/music/rock-cinematic-post-rock-255724/
+- `02_` → "Cinematic Percussion Trailer (Beyond Horizons)" by Stockaudios: https://pixabay.com/music/suspense-cinematic-percussion-trailer-beyond-horizons-190750/
+- `03_` → "Cinematic Inspirational Piano And Strings" by music_for_creator: https://pixabay.com/music/modern-classical-cinematic-inspirational-piano-and-strings-127170/
+
+**Cuando usarlos**: vlogs offroad con drama real (caídas, barro, adrenalina) donde se
+quiere vibe modern/cinematic diferente al catálogo base orquestal (01-12). El track `01_`
+es loop-friendly a 154s; combinar `02_` solo en el segmento de climax (~30-85s); `03_`
+para outro/reflexión sin que suene a fingerstyle folk.
 
 ## 🎵 Cómo agregar nuevas tracks
 
