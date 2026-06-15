@@ -14,7 +14,7 @@ schema_version: 3
 # --- Identidad del viaje ------------------------------------------------------
 project:
   name: carara
-  title: "PASEO ATA ATENAS CARARA"  # provisional usuario; refinar en Fase 4/10
+  title: "Paseo ATA Costa Rica - Carara"  # titulo final publicado (2026-06-15)
   trip_date: 2025-10-13
   route: "Tarrazu -> Santa Ana -> Atenas -> Orotina -> Carara -> Jaco -> Puriscal -> Tarrazu (loop)"
   created: 2026-05-29
@@ -25,21 +25,21 @@ project:
 # --- Estado del pipeline ------------------------------------------------------
 # Stages en orden.
 # `stage` (top-level) es el estado operativo actual, no solo el ultimo completado.
-stage: post_render               # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
+stage: published                 # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
 
 stages:
   annotation:       done         # story_report seccion 12 aprobada + paper_edit v2 aprobado
   analysis:         done         # inventory, rotation, whisper, gps, geocode, scoring
   timeline:         done         # v4-polish (2026-06-14): corte v3 congelado + capa produccion (slow-mo caida, badges, CTA, intro music)
   render:           done         # FINAL 1080p (2026-06-14): output/vlog_v4_polish_carara.mp4 (~10:57). v3 proxy preservado
-  shorts:           not_started  # Shorts 9:16 listos (minimo 2)
-  thumbnail:        not_started  # thumbnail final
-  description:      not_started  # youtube_description.txt
-  srt:              not_started  # .srt espanol
-  validation:       not_started  # validaciones tecnicas/editoriales
-  published:        not_started  # subido a YouTube
+  shorts:           in_progress  # 2 Shorts curados (caida + barro) reframeando a 9:16
+  thumbnail:        done         # output/thumbnail_v3.jpg "SE ME FUE LA MOTO" sobre moto caida
+  description:      done         # output/youtube_description.txt (titulo + capitulos + CTA + atribucion)
+  srt:              done         # output/vlog_v4_polish_carara.srt (59 subs)
+  validation:       done         # proxy + final validados (audio continuo, color, overlays)
+  published:        done         # video principal publicado por usuario 2026-06-15
 
-last_updated: 2026-06-14         # ULTIMA mod a este archivo
+last_updated: 2026-06-15         # ULTIMA mod a este archivo
 last_render: 2026-06-14          # ISO datetime del ultimo render_v3 ejecutado, o null
 last_render_seconds: null        # duracion del ultimo render (para estimar el proximo)
 
@@ -79,10 +79,10 @@ approval_gates:
   - id: G4_PUBLISH_DECISION
     phase: 10
     level: APPROVE
-    status: pending
-    decided_by: null
-    decided_at: null
-    notes: ""
+    status: approved
+    decided_by: human
+    decided_at: 2026-06-15
+    notes: "Usuario publico el video principal en YouTube. Titulo: Paseo ATA Costa Rica - Carara."
 
 # Propuestas estructuradas que la AI genera para cada gate REVIEW/APPROVE.
 decision_packets:
@@ -104,11 +104,16 @@ decision_packets:
 
 # Trazabilidad de aprobaciones humanas.
 human_approvals:
-  # - gate_id: G3_TITLE_THUMBNAIL
-  #   approver: "<nombre>"
-  #   decision: approved          # approved | rejected | changed
-  #   notes: "Texto final de titulo aprobado"
-  #   date: 2026-05-29
+  - gate_id: G3_TITLE_THUMBNAIL
+    approver: "Usuario"
+    decision: approved
+    notes: "Titulo final 'Paseo ATA Costa Rica - Carara'. Thumbnail 'SE ME FUE LA MOTO' (cambiado de 'ME CAI EN BARRO' por sonar robotico)."
+    date: 2026-06-15
+  - gate_id: G4_PUBLISH_DECISION
+    approver: "Usuario"
+    decision: approved
+    notes: "Video principal publicado en YouTube."
+    date: 2026-06-15
 
 # --- Outputs esperados vs presentes ------------------------------------------
 outputs:
@@ -215,10 +220,17 @@ decisions:
     rationale: "Feedback usuario: distinto a videos previos + menos drama (musica solo intro). One-pass arregla el silencio de 4 min (5:58-10:09) que dejaba el acrossfade de xfade_chapters."
     made_by: ai
     references: ["docs/MUSIC_CATALOG.md", "work/timeline_v4_polish.json"]
+  - date: 2026-06-15
+    phase: 10
+    decision: "Paquete de publicacion generado y video PUBLICADO. Titulo final 'Paseo ATA Costa Rica - Carara'. Descripcion (capitulos+CTA+atribucion), SRT (59 subs), thumbnail 'SE ME FUE LA MOTO' (cambiado de 'ME CAI EN BARRO' por robotico), 2 Shorts curados a mano (caida + barro; NO se usaron los auto-pickers porque metian GX014196 que es contenido cortado)."
+    rationale: "Usuario pidio armar el paquete con ese titulo; publico el video. Shorts curados manualmente para no resucitar el climax falso eliminado del corte v4."
+    made_by: ai
+    references: ["output/youtube_description.txt", "output/thumbnail_v3.jpg", "output/vlog_v4_polish_carara.srt"]
 
 # --- Pendientes y bloqueadores ------------------------------------------------
 pending:
-  - "Paquete publicacion sobre vlog_v4_polish_carara.mp4: SRT espanol, descripcion YouTube (chapters+CTA+atribucion Pixabay), thumbnail 'ME CAI EN BARRO', minimo 2 Shorts"
+  - "2 Shorts (caida + barro) terminando reframe a 9:16; validar encuadre vertical antes de subir"
+  - "Post-publicacion: importar metricas YouTube (retention/CTR) con youtube_metrics_import.py"
   - "Opcional: strip del stream bin_data (text/subtitle vacio) con remux copy"
   - "Opcional: arreglar bug audio del modo xfade_chapters two-pass para recuperar fades entre capitulos"
 
