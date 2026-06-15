@@ -6,42 +6,105 @@
   "music_tracks": [],
   "chapters": [
     {
+      "start": 0.0,
+      "end": 11.17,
+      "title": "Cold Open"
+    },
+    {
       "title": "Hook + cold open",
-      "start": 0,
-      "end": 62
+      "start": 11.17,
+      "end": 73.17
     },
     {
       "title": "Salida y descenso",
-      "start": 62,
-      "end": 82
+      "start": 73.17,
+      "end": 93.17
     },
     {
       "title": "Offroad: barro, empinada, quebrada, barriales, cuadrón",
-      "start": 82,
-      "end": 267
+      "start": 93.17,
+      "end": 278.17
     },
     {
       "title": "Caída Yeco + sacar la moto del hueco",
-      "start": 267,
-      "end": 351
+      "start": 278.17,
+      "end": 362.17
     },
     {
       "title": "Llavín + reserva",
-      "start": 351,
-      "end": 422
+      "start": 362.17,
+      "end": 433.17
     },
     {
       "title": "Resolución Jacó + pinchazo + Tulín",
-      "start": 422,
-      "end": 592
+      "start": 433.17,
+      "end": 603.17
     },
     {
       "title": "Cierre",
-      "start": 592,
-      "end": 643.3
+      "start": 603.17,
+      "end": 654.47
     }
   ],
   "clips": [
+    {
+      "src": "GX014187.MP4",
+      "in": 145.8,
+      "out": 148.3,
+      "rotate180": true,
+      "speed": 0.7,
+      "act": "highlight_intro",
+      "mute_audio": true,
+      "pull_quote": "CARARA",
+      "quote_start": 0.4,
+      "quote_end": 3.3,
+      "note": "highlight_intro 1/6: CAIDA Yeco slow-mo + titulo (cold open)"
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 108.0,
+      "out": 109.6,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 2/6: subida empinada barro"
+    },
+    {
+      "src": "GX014192.MP4",
+      "in": 96.0,
+      "out": 97.4,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 3/6: pique selva (velocidad)"
+    },
+    {
+      "src": "GX014193.MP4",
+      "in": 6.0,
+      "out": 7.4,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 4/6: barriales singletrack"
+    },
+    {
+      "src": "GX014188.MP4",
+      "in": 94.0,
+      "out": 95.4,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 5/6: moto en el suelo + riders"
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 112.0,
+      "out": 113.8,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 6/6: barro climax (lanza al video)"
+    },
     {
       "src": "GX014194.MP4",
       "in": 0.0,
