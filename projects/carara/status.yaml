@@ -25,13 +25,13 @@ project:
 # --- Estado del pipeline ------------------------------------------------------
 # Stages en orden.
 # `stage` (top-level) es el estado operativo actual, no solo el ultimo completado.
-stage: render                    # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
+stage: post_render               # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
 
 stages:
   annotation:       done         # story_report seccion 12 aprobada + paper_edit v2 aprobado
   analysis:         done         # inventory, rotation, whisper, gps, geocode, scoring
-  timeline:         done         # v4 (2026-06-12): 25 clips / 7 chapters / 10:43 · borrado poza + climax falso · agregado GX014177 (subida barro) + quebrada · climax = caida Yeco real
-  render:           not_started  # render_v3.py termino vlog principal
+  timeline:         done         # v4-polish (2026-06-14): corte v3 congelado + capa produccion (slow-mo caida, badges, CTA, intro music)
+  render:           done         # FINAL 1080p (2026-06-14): output/vlog_v4_polish_carara.mp4 (~10:57). v3 proxy preservado
   shorts:           not_started  # Shorts 9:16 listos (minimo 2)
   thumbnail:        not_started  # thumbnail final
   description:      not_started  # youtube_description.txt
@@ -39,8 +39,8 @@ stages:
   validation:       not_started  # validaciones tecnicas/editoriales
   published:        not_started  # subido a YouTube
 
-last_updated: 2026-06-12         # ULTIMA mod a este archivo
-last_render: null                # ISO datetime del ultimo render_v3 ejecutado, o null
+last_updated: 2026-06-14         # ULTIMA mod a este archivo
+last_render: 2026-06-14          # ISO datetime del ultimo render_v3 ejecutado, o null
 last_render_seconds: null        # duracion del ultimo render (para estimar el proximo)
 
 # --- Gates de aprobacion AI <-> humano ---------------------------------------
@@ -112,9 +112,12 @@ human_approvals:
 
 # --- Outputs esperados vs presentes ------------------------------------------
 outputs:
-  - name: vlog principal
-    path: output/vlog_v3_<viaje>.mp4
-    present: false
+  - name: vlog principal (v4-polish FINAL)
+    path: output/vlog_v4_polish_carara.mp4
+    present: true
+  - name: vlog v3 (corte base, proxy preservado)
+    path: output/vlog_v3_paseo_ata_atenas_carara_proxy.mp4
+    present: true
   - name: subtitulos espanol
     path: output/vlog_v3_<viaje>.srt
     present: false
@@ -145,7 +148,16 @@ inputs:
 
 # --- Overrides y decisiones editoriales --------------------------------------
 # Si este viaje rompe algun default de docs/PREFERENCES.md, documentarlo.
-overrides: []
+overrides:
+  - key: pacing.climax_position
+    value: "~42% (G5 fuera del rango sano 55-85%)"
+    rationale: "Consecuencia de usar la caida real como climax y eliminar el climax falso del final. Mitigado con mini-pico 'PINCHAZO' en la 2a mitad. Aceptado por usuario."
+  - key: render.xfade_chapters
+    value: "false (one-pass)"
+    rationale: "El modo xfade_chapters (two-pass) tiene un bug: el encadenado de acrossfade deja mudos los caps 5-6 (silencio 357-607s). Se desactivo hasta arreglar el two-pass; transiciones quedan en corte seco."
+  - key: music.scope
+    value: "solo intro (~primeros 60s + fade)"
+    rationale: "Feedback usuario: musica en todo el video se sentia sobre-dramatica. Resto del viaje con audio natural (motor+voz). Sin scoring en el climax."
 
 # Decisiones tomadas durante produccion (cada agente/humano agrega entry).
 decisions:
@@ -191,11 +203,24 @@ decisions:
     rationale: "Consecuencia directa de eliminar el climax falso del final; aceptado por usuario. validate_pacing lo va a flaggear pero es decisión editorial consciente."
     made_by: human
     references: ["work/paper_edit.md"]
+  - date: 2026-06-14
+    phase: 8
+    decision: "Version v4-polish creada SIN tocar el corte v3 (timeline_v4_polish.json). Capa de produccion 'editor profesional' sobre el mismo corte: slow-mo de impacto en la caida (~2s mute + golpe seco), badges de ubicacion estilo documental, title card CARARA, CTA end-screen 'SUSCRIBITE @YECOCR', mini-pico PINCHAZO en 2a mitad, ken-burns en planos quietos, whooshes en el reel de cold-open."
+    rationale: "Usuario pidio pulir al 100% sin modificar la version casi-perfecta. Se derivo del v3 (mismos clips/orden/in-out) y se agrego solo la capa de produccion + obligatorios del canal que faltaban (CTA, stats climax)."
+    made_by: ai
+    references: ["work/timeline_v4_polish.json", "work/timeline_v3.json"]
+  - date: 2026-06-14
+    phase: 8
+    decision: "Musica nueva 'cinematic' (post-rock driving) bajada para diferenciar de turrialba/providencia; usada solo en el intro. Bug de audio del modo xfade two-pass detectado y evitado con one-pass."
+    rationale: "Feedback usuario: distinto a videos previos + menos drama (musica solo intro). One-pass arregla el silencio de 4 min (5:58-10:09) que dejaba el acrossfade de xfade_chapters."
+    made_by: ai
+    references: ["docs/MUSIC_CATALOG.md", "work/timeline_v4_polish.json"]
 
 # --- Pendientes y bloqueadores ------------------------------------------------
 pending:
-  - "Fase 3: analisis ampliado (en curso, background, ~60-90 min)"
-  - "Fase 4: build_story_report.py + aprobacion humana"
+  - "Paquete publicacion sobre vlog_v4_polish_carara.mp4: SRT espanol, descripcion YouTube (chapters+CTA+atribucion Pixabay), thumbnail 'ME CAI EN BARRO', minimo 2 Shorts"
+  - "Opcional: strip del stream bin_data (text/subtitle vacio) con remux copy"
+  - "Opcional: arreglar bug audio del modo xfade_chapters two-pass para recuperar fades entre capitulos"
 
 blockers: []                     # solo si algo esta bloqueado
 

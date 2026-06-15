@@ -1,0 +1,518 @@
+{
+  "version": "v4-polish",
+  "title": "PASEO ATA ATENAS CARARA",
+  "_built_from": "timeline_v3.json (corte congelado) + capa produccion punchy",
+  "_note": "NO sobreescribe v3. Slow-mo climax (split 3), xfade chapters, sfx, badges, ken-burns, title card.",
+  "music_tracks": [
+    "cinematic/01_cinematic_postrock_drive.mp3"
+  ],
+  "music_default_volume": 0.0,
+  "music_schedule": [
+    {
+      "end": 11.2,
+      "volume": 0.24,
+      "_seg": "Cold open reel (intro)"
+    },
+    {
+      "end": 60.0,
+      "volume": 0.2,
+      "_seg": "Hook + title card (intro)"
+    },
+    {
+      "end": 70.0,
+      "volume": 0.12,
+      "_seg": "Fade out: arranca el viaje"
+    },
+    {
+      "end": 78.0,
+      "volume": 0.05,
+      "_seg": "Fade out"
+    },
+    {
+      "end": 660.0,
+      "volume": 0.0,
+      "_seg": "Resto del viaje: SIN musica (audio natural motor+voz)"
+    }
+  ],
+  "music_crossfade_seconds": 2.0,
+  "xfade_chapters": false,
+  "xfade_chapters_duration_s": 0.0,
+  "sfx": [
+    {
+      "src": "whoosh_1.mp3",
+      "at": 3.57,
+      "volume": 0.5
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 5.17,
+      "volume": 0.5
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 6.57,
+      "volume": 0.5
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 7.97,
+      "volume": 0.5
+    },
+    {
+      "src": "whoosh_1.mp3",
+      "at": 9.37,
+      "volume": 0.5
+    },
+    {
+      "src": "impact_clean.mp3",
+      "at": 291.77,
+      "volume": 0.6
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Cold Open",
+      "start": 0.0,
+      "end": 11.171
+    },
+    {
+      "title": "Hook + cold open",
+      "start": 11.171,
+      "end": 73.171
+    },
+    {
+      "title": "Salida y descenso",
+      "start": 73.171,
+      "end": 93.171
+    },
+    {
+      "title": "Offroad: barro, empinada, quebrada, barriales, cuadrón",
+      "start": 93.171,
+      "end": 279.671
+    },
+    {
+      "title": "Caída Yeco + sacar la moto del hueco",
+      "start": 279.671,
+      "end": 364.894
+    },
+    {
+      "title": "Llavín + reserva",
+      "start": 364.894,
+      "end": 435.894
+    },
+    {
+      "title": "Resolución Jacó + pinchazo + Tulín",
+      "start": 435.894,
+      "end": 605.894
+    },
+    {
+      "title": "Cierre",
+      "start": 605.894,
+      "end": 655.694
+    }
+  ],
+  "clips": [
+    {
+      "src": "GX014187.MP4",
+      "in": 145.8,
+      "out": 148.3,
+      "rotate180": true,
+      "speed": 0.7,
+      "act": "highlight_intro",
+      "mute_audio": true,
+      "note": "highlight_intro 1/6: CAIDA Yeco slow-mo + titulo (cold open)",
+      "title": "CARARA"
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 108.0,
+      "out": 109.6,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 2/6: subida empinada barro"
+    },
+    {
+      "src": "GX014192.MP4",
+      "in": 96.0,
+      "out": 97.4,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 3/6: pique selva (velocidad)"
+    },
+    {
+      "src": "GX014193.MP4",
+      "in": 6.0,
+      "out": 7.4,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 4/6: barriales singletrack"
+    },
+    {
+      "src": "GX014188.MP4",
+      "in": 94.0,
+      "out": 95.4,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 5/6: moto en el suelo + riders"
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 112.0,
+      "out": 113.8,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "highlight_intro",
+      "note": "highlight_intro 6/6: barro climax (lanza al video)"
+    },
+    {
+      "src": "GX014194.MP4",
+      "in": 0.0,
+      "out": 9.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "Hook barriales: visual barrial profundo + voz literal",
+      "pull_quote": "hay unos barriales, hay unos barrancos",
+      "quote_start": 1.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX014178.MP4",
+      "in": 5.0,
+      "out": 18.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "Title card sobre wide 1398m",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014173.MP4",
+      "in": 0.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "salida",
+      "rol_editorial": "salida",
+      "note": "Outsider: yo no sé ni con quién voy",
+      "pull_quote": "yo no sé ni con quién voy",
+      "quote_start": 2.0,
+      "quote_end": 6.0,
+      "stats": "TARRAZU, COSTA RICA"
+    },
+    {
+      "src": "GX014176.MP4",
+      "in": 0.0,
+      "out": 15.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "salida",
+      "rol_editorial": "salida",
+      "note": "Foreshadow irónico antes de la caída",
+      "pull_quote": "no me he caído ni nada",
+      "quote_start": 8.0,
+      "quote_end": 12.0
+    },
+    {
+      "src": "GX014181.MP4",
+      "in": 0.0,
+      "out": 20.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "Geografía rápida: San Mateo → Orotina → Tárcoles",
+      "pull_quote": "San Mateo, Orotina, Tárcoles",
+      "quote_start": 2.0,
+      "quote_end": 6.0,
+      "stats": "SAN RAMON, ALAJUELA"
+    },
+    {
+      "src": "GX014183.MP4",
+      "in": 60.0,
+      "out": 85.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Lastre puro arranca",
+      "pull_quote": "viene lo bonito",
+      "quote_start": 5.0,
+      "quote_end": 8.0,
+      "stats": "RUTA OFFROAD"
+    },
+    {
+      "src": "GX014184.MP4",
+      "in": 0.0,
+      "out": 30.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "BARRO majaditos",
+      "pull_quote": "qué rico andar así, majaditos",
+      "quote_start": 2.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 64.0,
+      "out": 93.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: subida empinada llena de barro (fragmento 1)",
+      "pull_quote": "yo aquí sí quedé feo",
+      "quote_start": 26.0,
+      "quote_end": 29.0
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 230.0,
+      "out": 234.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: subida empinada barro (flash 2)"
+    },
+    {
+      "src": "GX014177.MP4",
+      "in": 390.0,
+      "out": 411.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: subida empinada barro (cierre 3)"
+    },
+    {
+      "src": "GX014187.MP4",
+      "in": 360.0,
+      "out": 372.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "NUEVO: pasada de quebrada pequeña (relleno, sin diálogo)"
+    },
+    {
+      "src": "GX014192.MP4",
+      "in": 88.0,
+      "out": 110.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Pique selva con grito",
+      "pull_quote": "qué lindo pique",
+      "quote_start": 2.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX014193.MP4",
+      "in": 0.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Málastre + barriales narrados",
+      "pull_quote": "se pica y se enfiebra",
+      "quote_start": 6.0,
+      "quote_end": 10.0
+    },
+    {
+      "src": "GX014199.MP4",
+      "in": 0.0,
+      "out": 18.5,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "Me estallé y me quedé solo (beat narrativo)",
+      "pull_quote": "ellos se fueron adelante",
+      "quote_start": 10.0,
+      "quote_end": 14.0
+    },
+    {
+      "src": "GX014187.MP4",
+      "in": 135.0,
+      "out": 146.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "note": "climax 1/3 approach"
+    },
+    {
+      "src": "GX014187.MP4",
+      "in": 146.0,
+      "out": 147.0,
+      "rotate180": true,
+      "speed": 0.45,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "mute_audio": true,
+      "note": "climax 2/3 IMPACTO slow-mo (~2s mute)"
+    },
+    {
+      "src": "GX014187.MP4",
+      "in": 147.0,
+      "out": 173.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "stats": "1 CAIDA - BARRO",
+      "note": "climax 3/3 aftermath"
+    },
+    {
+      "src": "GX024177.MP4",
+      "in": 25.0,
+      "out": 55.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Narración post-caída acortada: ya tenía el barro bajo",
+      "pull_quote": "ya tenía el barro bajo",
+      "quote_start": 8.0,
+      "quote_end": 12.0
+    },
+    {
+      "src": "GX014188.MP4",
+      "in": 25.0,
+      "out": 41.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Sacar la moto del hueco (se cayó el compa) — 1,2,3, sin título"
+    },
+    {
+      "src": "GX014189.MP4",
+      "in": 0.0,
+      "out": 29.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Llavin perdido parte 1 (corte interno antes del 7:00-7:10)",
+      "pull_quote": "se le quedó el llavín",
+      "quote_start": 2.0,
+      "quote_end": 6.0
+    },
+    {
+      "src": "GX014189.MP4",
+      "in": 39.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Llavin perdido parte 2 (tras corte interno 7:00-7:10)"
+    },
+    {
+      "src": "GX014196.MP4",
+      "in": 0.0,
+      "out": 21.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Reserva acortado (se quitó 7:52-8:20)",
+      "pull_quote": "estoy en reserva",
+      "quote_start": 1.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX024196.MP4",
+      "in": 0.0,
+      "out": 50.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "Resolución Jacó: risas + llegada",
+      "stats": "JACO, GARABITO"
+    },
+    {
+      "src": "GX014200.MP4",
+      "in": 0.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "Pinchazo + ayudaron a montar la llanta",
+      "pull_quote": "me ayudaron a montar la llanta",
+      "quote_start": 3.0,
+      "quote_end": 7.0,
+      "stats": "PINCHAZO"
+    },
+    {
+      "src": "GX014198.MP4",
+      "in": 0.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "Llegada a Tulín",
+      "pull_quote": "hemos llegado a Tulín",
+      "quote_start": 2.0,
+      "quote_end": 6.0,
+      "stats": "TULIN",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014201.MP4",
+      "in": 0.0,
+      "out": 26.8,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "Cierre: faltan 15 para las 5, 3 horas de la casa",
+      "pull_quote": "3 horas de la casa",
+      "quote_start": 14.0,
+      "quote_end": 19.0,
+      "stats": "PURISCAL, SAN JOSE",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014197.MP4",
+      "in": 60.0,
+      "out": 77.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "outro paisaje + 'que bonito'",
+      "pull_quote": "qué bonito",
+      "quote_start": 4.0,
+      "quote_end": 8.0,
+      "ken_burns": true
+    },
+    {
+      "src": "GX014197.MP4",
+      "in": 77.0,
+      "out": 83.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "title": "SUSCRIBITE  @YECOCR",
+      "note": "END-SCREEN / CTA suscripcion (ultimos 6s)"
+    }
+  ],
+  "output": "vlog_v4_polish_carara.mp4"
+}
