@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-06-15T17:07:01.186438",
+  "viaje": "2025-08-04-viaje",
+  "count": 15,
+  "candidates": [
+    {
+      "type": "reaccion",
+      "start_s": 51,
+      "score": 85,
+      "reason": "pico adrenaline 43 + tensión",
+      "clip": "GX014233.MP4",
+      "start_mmss": "00:51"
+    },
+    {
+      "type": "reaccion",
+      "start_s": 163,
+      "score": 85,
+      "reason": "pico adrenaline 47 + tensión",
+      "clip": "GX014238.MP4",
+      "start_mmss": "02:43"
+    },
+    {
+      "type": "entrevista",
+      "start_s": 368.64,
+      "score": 65,
+      "reason": "saludo / conversación con local",
+      "clip": "GX014230.MP4",
+      "start_mmss": "06:09"
+    },
+    {
+      "type": "entrevista",
+      "start_s": 575.0,
+      "score": 65,
+      "reason": "saludo / conversación con local",
+      "clip": "GX014231.MP4",
+      "start_mmss": "09:35"
+    },
+    {
+      "type": "entrevista",
+      "start_s": 120.0,
+      "score": 65,
+      "reason": "saludo / conversación con local",
+      "clip": "GX014234.MP4",
+      "start_mmss": "02:00"
+    },
+    {
+      "type": "entrevista",
+      "start_s": 450.0,
+      "score": 65,
+      "reason": "saludo / conversación con local",
+      "clip": "GX014235.MP4",
+      "start_mmss": "07:30"
+    },
+    {
+      "type": "entrevista",
+      "start_s": 60.0,
+      "score": 65,
+      "reason": "saludo / conversación con local",
+      "clip": "GX014241.MP4",
+      "start_mmss": "01:00"
+    },
+    {
+      "type": "entrevista",
+      "start_s": 0.0,
+      "score": 65,
+      "reason": "saludo / conversación con local",
+      "clip": "GX014242.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "entrevista",
+      "start_s": 175.0,
+      "score": 65,
+      "reason": "saludo / conversación con local",
+      "clip": "GX014243.MP4",
+      "start_mmss": "02:55"
+    },
+    {
+      "type": "trillo",
+      "start_s": 0.0,
+      "score": 60,
+      "reason": "mención de trillo",
+      "clip": "GX014237.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "rio",
+      "start_s": 0.0,
+      "score": 60,
+      "reason": "mención de rio",
+      "clip": "GX014242.MP4",
+      "start_mmss": "00:00"
+    },
+    {
+      "type": "reaccion",
+      "start_s": 56.0,
+      "score": 55,
+      "reason": "risa o expresión espontánea",
+      "clip": "GX014230.MP4",
+      "start_mmss": "00:56"
+    },
+    {
+      "type": "reaccion",
+      "start_s": 30.0,
+      "score": 55,
+      "reason": "risa o expresión espontánea",
+      "clip": "GX014237.MP4",
+      "start_mmss": "00:30"
+    },
+    {
+      "type": "reaccion",
+      "start_s": 248.0,
+      "score": 55,
+      "reason": "risa o expresión espontánea",
+      "clip": "GX014239.MP4",
+      "start_mmss": "04:08"
+    },
+    {
+      "type": "reaccion",
+      "start_s": 120.0,
+      "score": 55,
+      "reason": "risa o expresión espontánea",
+      "clip": "GX014243.MP4",
+      "start_mmss": "02:00"
+    }
+  ]
+}

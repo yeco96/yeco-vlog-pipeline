@@ -1,0 +1,945 @@
+{
+  "top_segments": [
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 163,
+      "score": 47.3,
+      "frame_diff": 70.4,
+      "audio_lu": -16.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "puta esta muy parada, a ver si me va"
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 51,
+      "score": 43.3,
+      "frame_diff": 76.4,
+      "audio_lu": -10.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "cuidado de los paisajes, eso es lo malo, pero todo bonito bonito Ah, era por atrás."
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 42,
+      "score": 37.7,
+      "frame_diff": 62.1,
+      "audio_lu": -11.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 54,
+      "score": 37.6,
+      "frame_diff": 61.9,
+      "audio_lu": -11.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 45,
+      "score": 36.1,
+      "frame_diff": 60.9,
+      "audio_lu": -11.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 162,
+      "score": 34.4,
+      "frame_diff": 50.0,
+      "audio_lu": -17.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "puta esta muy parada, a ver si me va"
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 47,
+      "score": 34.0,
+      "frame_diff": 59.7,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "cuidado de los paisajes, eso es lo malo, pero todo bonito bonito"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 53,
+      "score": 33.3,
+      "frame_diff": 57.7,
+      "audio_lu": -10.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 46,
+      "score": 33.0,
+      "frame_diff": 58.5,
+      "audio_lu": -11.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 47,
+      "score": 32.8,
+      "frame_diff": 58.1,
+      "audio_lu": -11.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 41,
+      "score": 32.3,
+      "frame_diff": 57.4,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 44,
+      "score": 31.8,
+      "frame_diff": 54.9,
+      "audio_lu": -9.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "Bueno, casi ni he hablado yo, pero bueno aquí vamos, sé donde estoy pero no he ponido mucho cuidado de los paisajes, eso"
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 161,
+      "score": 31.8,
+      "frame_diff": 52.0,
+      "audio_lu": -26.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "puta esta muy parada, a ver si me va"
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 142,
+      "score": 31.7,
+      "frame_diff": 82.9,
+      "audio_lu": -14.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "No hay campo ahí abajo por aquello, que no hay campo ahí abajo por aquello, que no"
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 175,
+      "score": 31.3,
+      "frame_diff": 95.5,
+      "audio_lu": -9.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014240.MP4",
+      "start_s": 458,
+      "score": 31.3,
+      "frame_diff": 83.2,
+      "audio_lu": -9.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 117,
+      "score": 31.2,
+      "frame_diff": 95.2,
+      "audio_lu": -9.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 46,
+      "score": 31.2,
+      "frame_diff": 55.2,
+      "audio_lu": -10.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "cuidado de los paisajes, eso es lo malo, pero todo bonito bonito"
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 49,
+      "score": 31.2,
+      "frame_diff": 54.0,
+      "audio_lu": -10.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "cuidado de los paisajes, eso es lo malo, pero todo bonito bonito"
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 136,
+      "score": 31.1,
+      "frame_diff": 95.5,
+      "audio_lu": -9.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 174,
+      "score": 31.1,
+      "frame_diff": 107.1,
+      "audio_lu": -9.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 266,
+      "score": 31.1,
+      "frame_diff": 95.7,
+      "audio_lu": -9.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 49,
+      "score": 31.1,
+      "frame_diff": 56.0,
+      "audio_lu": -10.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 250,
+      "score": 30.9,
+      "frame_diff": 97.1,
+      "audio_lu": -9.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014239.MP4",
+      "start_s": 30,
+      "score": 30.9,
+      "frame_diff": 85.6,
+      "audio_lu": -12.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "¡Bien! ¡Bien!"
+    },
+    {
+      "clip": "GX024240.MP4",
+      "start_s": 50,
+      "score": 30.9,
+      "frame_diff": 75.7,
+      "audio_lu": -9.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 507,
+      "score": 30.8,
+      "frame_diff": 104.7,
+      "audio_lu": -9.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014242.MP4",
+      "start_s": 271,
+      "score": 30.8,
+      "frame_diff": 73.2,
+      "audio_lu": -10.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "¡SUSCRÍBETE!"
+    },
+    {
+      "clip": "GX014228.MP4",
+      "start_s": 35,
+      "score": 30.5,
+      "frame_diff": 90.5,
+      "audio_lu": -12.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 164,
+      "score": 30.5,
+      "frame_diff": 116.2,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "a"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 37,
+      "score": 30.5,
+      "frame_diff": 56.7,
+      "audio_lu": -13.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 168,
+      "score": 30.3,
+      "frame_diff": 104.0,
+      "audio_lu": -10.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 93,
+      "score": 30.2,
+      "frame_diff": 78.8,
+      "audio_lu": -12.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 165,
+      "score": 30.1,
+      "frame_diff": 123.7,
+      "audio_lu": -10.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "a a"
+    },
+    {
+      "clip": "GX014240.MP4",
+      "start_s": 540,
+      "score": 30.0,
+      "frame_diff": 88.1,
+      "audio_lu": -12.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 137,
+      "score": 29.8,
+      "frame_diff": 81.6,
+      "audio_lu": -15.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "No hay campo ahí abajo por aquello, que no hay campo ahí abajo por aquello, que no"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 55,
+      "score": 29.5,
+      "frame_diff": 55.0,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 48,
+      "score": 29.4,
+      "frame_diff": 55.1,
+      "audio_lu": -11.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 50,
+      "score": 29.4,
+      "frame_diff": 54.2,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 44,
+      "score": 29.3,
+      "frame_diff": 55.0,
+      "audio_lu": -11.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 19,
+      "score": 29.2,
+      "frame_diff": 91.5,
+      "audio_lu": -9.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 149,
+      "score": 29.2,
+      "frame_diff": 85.2,
+      "audio_lu": -19.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 50,
+      "score": 29.0,
+      "frame_diff": 49.8,
+      "audio_lu": -9.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "cuidado de los paisajes, eso es lo malo, pero todo bonito bonito"
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 45,
+      "score": 28.9,
+      "frame_diff": 50.0,
+      "audio_lu": -10.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "cuidado de los paisajes, eso es lo malo, pero todo bonito bonito"
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 51,
+      "score": 28.8,
+      "frame_diff": 86.0,
+      "audio_lu": -9.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 83,
+      "score": 28.7,
+      "frame_diff": 76.6,
+      "audio_lu": -13.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 231,
+      "score": 28.6,
+      "frame_diff": 87.4,
+      "audio_lu": -10.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 109,
+      "score": 28.5,
+      "frame_diff": 90.1,
+      "audio_lu": -9.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 109,
+      "score": 28.5,
+      "frame_diff": 87.2,
+      "audio_lu": -27.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 584,
+      "score": 28.2,
+      "frame_diff": 86.8,
+      "audio_lu": -10.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "¡Gracias por ver el vídeo!"
+    },
+    {
+      "clip": "GX014239.MP4",
+      "start_s": 535,
+      "score": 28.2,
+      "frame_diff": 80.2,
+      "audio_lu": -11.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014239.MP4",
+      "start_s": 615,
+      "score": 28.2,
+      "frame_diff": 88.4,
+      "audio_lu": -21.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014241.MP4",
+      "start_s": 29,
+      "score": 28.2,
+      "frame_diff": 71.6,
+      "audio_lu": -10.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 34,
+      "score": 28.1,
+      "frame_diff": 54.7,
+      "audio_lu": -13.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 40,
+      "score": 28.1,
+      "frame_diff": 53.7,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014233.MP4",
+      "start_s": 48,
+      "score": 27.9,
+      "frame_diff": 42.5,
+      "audio_lu": -10.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "cuidado de los paisajes, eso es lo malo, pero todo bonito bonito"
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 339,
+      "score": 27.8,
+      "frame_diff": 91.2,
+      "audio_lu": -11.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 508,
+      "score": 27.8,
+      "frame_diff": 86.1,
+      "audio_lu": -9.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014240.MP4",
+      "start_s": 306,
+      "score": 27.7,
+      "frame_diff": 77.1,
+      "audio_lu": -8.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014240.MP4",
+      "start_s": 592,
+      "score": 27.5,
+      "frame_diff": 77.1,
+      "audio_lu": -9.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 25,
+      "score": 27.2,
+      "frame_diff": 89.3,
+      "audio_lu": -10.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 153,
+      "score": 27.2,
+      "frame_diff": 83.6,
+      "audio_lu": -21.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014241.MP4",
+      "start_s": 28,
+      "score": 27.1,
+      "frame_diff": 70.6,
+      "audio_lu": -11.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 419,
+      "score": 27.0,
+      "frame_diff": 85.5,
+      "audio_lu": -10.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 420,
+      "score": 27.0,
+      "frame_diff": 85.6,
+      "audio_lu": -10.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 51,
+      "score": 26.9,
+      "frame_diff": 51.8,
+      "audio_lu": -10.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 85,
+      "score": 26.9,
+      "frame_diff": 77.9,
+      "audio_lu": -16.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014240.MP4",
+      "start_s": 265,
+      "score": 26.8,
+      "frame_diff": 77.0,
+      "audio_lu": -9.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014242.MP4",
+      "start_s": 231,
+      "score": 26.7,
+      "frame_diff": 68.6,
+      "audio_lu": -10.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX024240.MP4",
+      "start_s": 19,
+      "score": 26.7,
+      "frame_diff": 71.5,
+      "audio_lu": -9.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 36,
+      "score": 26.6,
+      "frame_diff": 53.4,
+      "audio_lu": -13.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 52,
+      "score": 26.6,
+      "frame_diff": 46.4,
+      "audio_lu": -10.5,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 16,
+      "score": 26.3,
+      "frame_diff": 71.0,
+      "audio_lu": -11.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 31,
+      "score": 26.2,
+      "frame_diff": 53.0,
+      "audio_lu": -13.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014242.MP4",
+      "start_s": 275,
+      "score": 26.2,
+      "frame_diff": 67.8,
+      "audio_lu": -10.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "¡SUSCRÍBETE!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 76,
+      "score": 26.1,
+      "frame_diff": 72.1,
+      "audio_lu": -9.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 43,
+      "score": 26.0,
+      "frame_diff": 50.6,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 80,
+      "score": 25.9,
+      "frame_diff": 76.5,
+      "audio_lu": -16.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014239.MP4",
+      "start_s": 415,
+      "score": 25.7,
+      "frame_diff": 75.5,
+      "audio_lu": -11.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": "Voy para arriba"
+    },
+    {
+      "clip": "GX014243.MP4",
+      "start_s": 74,
+      "score": 25.7,
+      "frame_diff": 64.6,
+      "audio_lu": -10.4,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 39,
+      "score": 25.6,
+      "frame_diff": 46.2,
+      "audio_lu": -11.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014231.MP4",
+      "start_s": 52,
+      "score": 25.5,
+      "frame_diff": 82.9,
+      "audio_lu": -9.1,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014239.MP4",
+      "start_s": 616,
+      "score": 25.5,
+      "frame_diff": 84.4,
+      "audio_lu": -22.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 246,
+      "score": 25.4,
+      "frame_diff": 87.7,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 38,
+      "score": 25.4,
+      "frame_diff": 52.4,
+      "audio_lu": -12.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014241.MP4",
+      "start_s": 1,
+      "score": 25.4,
+      "frame_diff": 69.2,
+      "audio_lu": -120.7,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014230.MP4",
+      "start_s": 102,
+      "score": 25.3,
+      "frame_diff": 87.7,
+      "audio_lu": -10.3,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014238.MP4",
+      "start_s": 82,
+      "score": 25.3,
+      "frame_diff": 71.6,
+      "audio_lu": -13.6,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX024240.MP4",
+      "start_s": 186,
+      "score": 25.2,
+      "frame_diff": 70.8,
+      "audio_lu": -10.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014239.MP4",
+      "start_s": 268,
+      "score": 25.1,
+      "frame_diff": 75.6,
+      "audio_lu": -11.8,
+      "gps_speed_kmh": 0,
+      "voice_excl": false,
+      "transcript_hint": ""
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 30,
+      "score": 25.0,
+      "frame_diff": 50.8,
+      "audio_lu": -13.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 32,
+      "score": 25.0,
+      "frame_diff": 48.2,
+      "audio_lu": -13.2,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 33,
+      "score": 25.0,
+      "frame_diff": 48.3,
+      "audio_lu": -13.0,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    },
+    {
+      "clip": "GX014237.MP4",
+      "start_s": 35,
+      "score": 25.0,
+      "frame_diff": 47.1,
+      "audio_lu": -12.9,
+      "gps_speed_kmh": 0,
+      "voice_excl": true,
+      "transcript_hint": "¡Uy, Maeku ya!"
+    }
+  ],
+  "total_candidates": 94
+}
