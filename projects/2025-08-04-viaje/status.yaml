@@ -26,7 +26,7 @@ project:
 # --- Estado del pipeline ------------------------------------------------------
 # Stages en orden.
 # `stage` (top-level) es el estado operativo actual, no solo el ultimo completado.
-stage: post_render               # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
+stage: published                 # not_started | annotation | analysis | timeline | render | post_render | pending_approval | published
 
 stages:
   annotation:       done         # clip_annotation meta + analisis; corte se define en paper_edit
@@ -38,9 +38,9 @@ stages:
   description:      done         # output/youtube_description.txt
   srt:              done         # output/vlog_v4_acosta.srt (89 subs)
   validation:       done         # orientacion (rotate180=true via -noautorotate), audio natural continuo
-  published:        not_started  # usuario acepto el edit; falta subir a YouTube
+  published:        done         # subido a YouTube por usuario 2026-06-17
 
-last_updated: 2026-06-16         # ULTIMA mod a este archivo
+last_updated: 2026-06-17         # ULTIMA mod a este archivo
 last_render: 2026-06-16          # ISO datetime del ultimo render_v3 ejecutado, o null
 last_render_seconds: null        # duracion del ultimo render (para estimar el proximo)
 
@@ -80,10 +80,10 @@ approval_gates:
   - id: G4_PUBLISH_DECISION
     phase: 10
     level: APPROVE
-    status: pending
-    decided_by: null
-    decided_at: null
-    notes: ""
+    status: approved
+    decided_by: human
+    decided_at: 2026-06-17
+    notes: "Usuario subio el video a YouTube."
 
 # Propuestas estructuradas que la AI genera para cada gate REVIEW/APPROVE.
 decision_packets:
@@ -172,8 +172,7 @@ decisions:
 
 # --- Pendientes y bloqueadores ------------------------------------------------
 pending:
-  - "Subir a YouTube (usuario). Titulo final a definir (provisional: Enduro en Acosta - Ruta Avanzada)."
-  - "Post-publicacion: importar metricas YouTube con youtube_metrics_import.py"
+  - "Post-publicacion: importar metricas YouTube (retention/CTR) con youtube_metrics_import.py"
 
 blockers: []                     # solo si algo esta bloqueado
 
