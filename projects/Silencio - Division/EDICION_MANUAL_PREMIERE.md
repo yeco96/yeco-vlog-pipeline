@@ -2,7 +2,7 @@
 
 > Pasos concretos para terminar ESTE video en Adobe Premiere a nivel profesional, partiendo
 > del corte ya armado. El XML te da el montaje; vos hacés color, audio y títulos.
-> Para el "cómo" detallado de cada técnica, ver **`docs/GUIA_EDICION_PREMIERE.md`**.
+> Para el "cómo" detallado de cada técnica, ver **`docs/premier/GUIA_EDICION_PREMIERE.md`**.
 >
 > **Archivos en `output/`:**
 > - `Silencio - Division_premiere.xml` — el corte (importás esto)
