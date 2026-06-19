@@ -144,7 +144,8 @@
       "speed": 1.0,
       "act": "contexto",
       "rol_editorial": "contexto",
-      "note": "nombra las motos (TM390 Adventure + Hero XPulse + la suya)"
+      "note": "nombra las motos (TM390 Adventure + Hero XPulse + la suya)",
+      "dewind": true
     },
     {
       "src": "GX014265.MP4",
@@ -157,7 +158,8 @@
       "note": "el famoso Pifo (une Los Santos)",
       "pull_quote": "el famoso Pifo",
       "quote_start": 2.0,
-      "quote_end": 5.0
+      "quote_end": 5.0,
+      "verify_audio": true
     },
     {
       "src": "GX014278.MP4",
@@ -234,7 +236,8 @@
       "speed": 1.0,
       "act": "ruta",
       "rol_editorial": "ruta",
-      "note": "cruce de puente (transicion corta)"
+      "note": "cruce de puente (transicion corta)",
+      "dewind": true
     },
     {
       "src": "GX014318.MP4",
@@ -247,7 +250,9 @@
       "note": "PILOT: PLANTA EL LOOP DE GASOLINA temprano (open loop L2). pull_quote ⚠️verificar de oido (audio sin mic).",
       "pull_quote": "a mí lo que me preocupa es que no tengo gasolina",
       "quote_start": 13.4,
-      "quote_end": 16.4
+      "quote_end": 16.4,
+      "open_loop": "plant",
+      "verify_audio": true
     },
     {
       "src": "GX014279.MP4",
@@ -278,7 +283,8 @@
       "speed": 1.0,
       "act": "momento_humano",
       "rol_editorial": "momento_humano",
-      "note": "Felix, piedras gigantes, rio grande"
+      "note": "Felix, piedras gigantes, rio grande",
+      "dewind": true
     },
     {
       "src": "GX014287.MP4",
@@ -301,7 +307,8 @@
       "note": "CRUZAR el puente colgante (set-piece 1a mitad)",
       "pull_quote": "mira cómo se mueve esto",
       "quote_start": 25.0,
-      "quote_end": 29.0
+      "quote_end": 29.0,
+      "thumb_frame": true
     },
     {
       "src": "GX014290.MP4",
@@ -311,7 +318,8 @@
       "speed": 1.0,
       "act": "ruta",
       "rol_editorial": "ruta",
-      "note": "pasado el puente, ya no hay ruta + pura vida"
+      "note": "pasado el puente, ya no hay ruta + pura vida",
+      "dewind": true
     },
     {
       "src": "GX014292.MP4",
@@ -344,7 +352,8 @@
       "speed": 1.0,
       "act": "offroad",
       "rol_editorial": "offroad",
-      "note": "otro cruce de rio (puente peatonal)"
+      "note": "otro cruce de rio (puente peatonal)",
+      "dewind": true
     },
     {
       "src": "GX014296.MP4",
@@ -579,7 +588,8 @@
       "act": "paisaje_premium",
       "rol_editorial": "paisaje_premium",
       "note": "PILOT: SILENCIO deliberado extendido (motor calla, neblina, ambiente puro, SIN dialogo). Beat de reflexion / silencio ANTES del payoff de gasolina. Instrumento del titulo.",
-      "ken_burns": true
+      "ken_burns": true,
+      "silence": true
     },
     {
       "src": "GX014320.MP4",
@@ -622,7 +632,9 @@
       "note": "PILOT: PAGA el loop de gasolina (en reserva). pull_quote ⚠️verificar de oido.",
       "pull_quote": "yo llevo reservas ya",
       "quote_start": 5.0,
-      "quote_end": 9.0
+      "quote_end": 9.0,
+      "open_loop": "payoff",
+      "verify_audio": true
     },
     {
       "src": "GX014327.MP4",

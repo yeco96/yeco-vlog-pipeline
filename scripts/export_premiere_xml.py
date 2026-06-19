@@ -70,6 +70,10 @@ MARKER_COLORS = {
     "QUOTE":     (50,  200, 80),   # green
     "TODO":      (230, 60,  50),   # red
     "BEAT":      (255, 120, 0),    # orange
+    "AUDIO":     (230, 60,  50),   # red    — de-wind / verificar audio (sin mic)
+    "LOOP":      (160, 80,  255),  # purple — open loop (plant/payoff)
+    "SILENCE":   (120, 120, 120),  # gray   — silencio deliberado
+    "THUMB":     (255, 120, 0),    # orange — frame candidato a miniatura
 }
 
 
@@ -422,6 +426,23 @@ def make_markers_for_clip(clip: dict, in_src_frame: int, out_src_frame: int,
         add("TODO", "[TODO ROTATE 180]", f"Rotación 180° vía Transform · {src}")
     if clip.get("mute_audio"):
         add("TODO", "[TODO MUTE AUDIO]", f"Audio nativo deshabilitado (enabled=FALSE) · {src}")
+    # --- Markers semánticos de la crew de agentes (campos opcionales; ausentes = sin marker) ---
+    if clip.get("dewind"):
+        add("AUDIO", "[AUDIO] de-wind",
+            f"Viento: Highpass 80-150Hz + Reduce Noise 3-5 + Reduce Rumble · {src}")
+    if clip.get("verify_audio"):
+        add("AUDIO", "[AUDIO] verificar de oído",
+            f"Audio sin mic: confirmar la frase antes de hornear el título · {src}")
+    if clip.get("open_loop"):
+        ol = str(clip["open_loop"])
+        add("LOOP", f"[LOOP {ol}]",
+            f"Open loop ({ol}) · proteger este beat en el corte · {src} · {note}".strip(" ·"))
+    if clip.get("silence"):
+        add("SILENCE", "[SILENCIO]",
+            f"Silencio deliberado 3-5s · ambiente puro, sin texto · {src}")
+    if clip.get("thumb_frame"):
+        add("THUMB", "[THUMB] frame miniatura",
+            f"Candidato a frame de miniatura · {src}")
     return items
 
 

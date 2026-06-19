@@ -41,6 +41,7 @@
 17. [Plantillas de guion flexible](#17-plantillas-de-guion)
 18. [Ejemplos por nicho](#18-ejemplos-por-nicho)
 19. [Checklist maestro y métricas](#19-checklist-y-metricas)
+20. [Bibliografía y fuentes de la investigación](#20-bibliografia)
 
 ---
 
@@ -733,6 +734,49 @@ edit*. Llenalo en ruta (a cámara) y en frío (en `work/paper_edit.md`).
 - [ ] **70%+ a 0:30** · **>40% de pérdida en intro = arreglarla**.
 - [ ] **% promedio visto:** 50%+ (<10 min) / 40%+ (long-form).
 - [ ] Una **lección por video**: qué prometió / dónde perdió gente / qué repetir.
+
+---
+
+<a id="20-bibliografia"></a>
+## 20. Bibliografía y fuentes de la investigación
+
+Fuentes consultadas para esta guía (investigación web 2026-06-18), agrupadas por tema. Las dos
+guías de Premiere del repo (`docs/premier/`) aportaron todo el detalle técnico de edición/color/audio.
+
+**Idea→historia, premisa y promesa:** overseeros.com (youtube-hook-framework), retentionrabbit.com
+(youtube-hook-strategy), automateed.com (three-act-structure), itchyboots.com/academy
+(motorcycle-vlogging-101), dualwheeljourney.com (review Itchy Boots course), 7minutestoriespod.com.
+
+**Estructuras narrativas:** videomaker.com (three-act nonfiction), artlist.io (3-act story
+structure), nofilmschool.com (how-influencers-structure-longform-youtube-content), studiobinder.com
+(dan-harmon-story-circle), andregarzia.com (story circle).
+
+**Hooks y cold opens:** 1of10.com (hook first 30s), prepublish.ai (first-30-seconds), opus.pro
+(retention-graphs-explained), overseeros.com, 2bridges.nyc + getcapte.com (pattern-interrupt),
+studiobinder.com (cold-open), en.wikipedia.org/Cold_open.
+
+**Tensión, pacing y retención:** opus.pro (retention graphs / benchmarks), nofilmschool.com
+(longform structure), retentionrabbit.com (open loops +32% watch time), skillmanvideogroup.com
+(rhythmic editing), jiyushe.com (rhythm & pacing), humbleandbrag.com (retention benchmarks).
+
+**Cierre emocional:** automateed.com, artlist.io, studiobinder.com (story circle), opus.pro.
+
+**Miniaturas y títulos:** tubeanalytics.net (CTR optimization), blog.viewsmax.com + growthos.in
+(thumbnail best practices).
+
+**Shot lists y grabar-para-editar:** studiobinder.com (shot-list-example), milanote.com,
+techsmith.com, adobe.com (shot-list), blog.audionetwork.com (shot list), epidemicsound.com +
+diyphotography.net (Peter McKinnon b-roll).
+
+**Sonido, música y silencio:** nofilmschool.com (music vs silence / Scorsese silence), ecgprod.com,
+wayline.io (power of silence), filmcrux.com (sound design), jonnyelwyn.co.uk (editing through sound).
+
+**Color y montaje:** async.com + empoweryouth.com (McKinnon cinematic b-roll), skillmanvideogroup.com,
+fiveable.me (rhythm/pacing/timing), nofilmschool.com (editor glossary), youtube.com/kraigadams +
+blog.hiiker.app (slow-cinema), en.wikipedia.org/Slow_cinema + /Slow_cutting.
+
+> Nota: el archivo `docs/premier/deep-research-report (1).md` que estaba en el repo resultó ser un
+> plan de lanzamiento de hardware **sin relación con video** — no se usó como fuente (se puede borrar).
 
 ---
 

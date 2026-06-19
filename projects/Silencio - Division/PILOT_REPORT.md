@@ -67,7 +67,7 @@ El flujo, los gates y los loops están definidos en [`agents/pipeline.yaml`](../
 
 | Archivo | Qué es |
 |---|---|
-| `Silencio - Division_pilot_premiere.xml` | **XML FCP7 para Adobe Premiere** (corte v5, 52 clips, 9 caps, markers) |
+| `Silencio - Division_pilot_premiere.xml` | **XML FCP7 para Adobe Premiere** (corte v5, 52 clips, 9 caps). Incluye **markers semánticos** de la crew: `[AUDIO] de-wind`/`verificar de oído` (8), `[LOOP plant]`+`[LOOP payoff]` (gasolina), `[SILENCIO]`, `[THUMB]` — además de chapter/title/quote. Ver mejora del export abajo |
 | `vlog_v5_silencio_pilot.mp4` | **Video terminado del corte v5 — FULL 1080p** — 25.58 min, 1920×1080 H.264, AAC, 3.7 GB. Con LUT 65%, rotate180, pull-quotes y loudnorm −14 LUFS horneados (render chunked 4×13 clips + concat) |
 | `Silencio_-_Division_pilot_pull_quotes.csv` | 17 pull-quotes con timecode en la secuencia (para pegar en Premiere) |
 | `Silencio_-_Division_pilot_chapters.txt` | 9 capítulos para la descripción de YouTube |

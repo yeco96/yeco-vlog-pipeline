@@ -63,7 +63,11 @@ para que el finishing manual en Premiere sea reproducible (ver `EDICION_MANUAL_P
   - **B (sidecars/presets)**: CSV de pull-quotes, preset Lumetri 65%, export preset YouTube,
     `.cube`, `chapters.txt`.
   - **C (markers de guía color-coded)**: rojo=verificar-audio, azul=título+texto,
-    amarillo=b-roll-aquí, verde=color.
+    amarillo=b-roll-aquí, verde=color. **Markers semánticos de la crew** (campos opcionales
+    del timeline que `export_premiere_xml.py` ya serializa, ausentes = sin marker):
+    `dewind:true`→`[AUDIO] de-wind`, `verify_audio:true`→`[AUDIO] verificar de oído`,
+    `open_loop:plant|payoff`→`[LOOP …]`, `silence:true`→`[SILENCIO]`,
+    `thumb_frame:true`→`[THUMB] frame miniatura`. Pediles a 04/09/01 que pueblen estos campos.
 - LUT al **65%** (no full) y **0 música** respetados (overrides del `status.yaml`).
 - Los hallazgos de 07/08/09 quedaron reflejados como markers C (no se perdieron en el handoff).
 
