@@ -32,3 +32,5 @@ qué accesos directos descubrimos. Útil para:
 - [2026-05-29 — providencia (Rutas Abandonadas en Providencia de Dota)](2026-05-29_providencia.md)
 - [2026-05-29 — poas (Amanecer en el Volcán Poás — hiking overnight)](2026-05-29_poas.md)
 - [2026-05-29 — camping (CAMPING — ASMR · Laguna Don Manuel)](2026-05-29_camping.md)
+- [2026-06-15 — carara (Paseo ATA Costa Rica · Carara)](2026-06-15_carara.md)
+- [2026-06-17 — acosta (Enduro en Acosta · Ruta Avanzada)](2026-06-17_acosta.md)
