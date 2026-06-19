@@ -136,9 +136,11 @@ chapters*.txt
 # === YOUTUBE METRICS (privado del canal — no commitear) ===
 data/yt_metrics/
 
-# === CLAUDE: commitear settings.json (permisos del proyecto), ignorar el resto ===
+# === CLAUDE: commitear settings.json + agentes versionados, ignorar el resto ===
 .claude/*
 !.claude/settings.json
+!.claude/agents/
+!.claude/agents/**
 .claude/settings.local.json
 
 # === Allow-list: assets binarios que SÍ se commitean ===

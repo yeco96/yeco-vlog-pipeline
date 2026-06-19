@@ -1,0 +1,139 @@
+# pipeline.yaml — Orquestación machine-readable de la crew de agentes.
+#
+# El Showrunner (agente 00) lee este archivo para saber el orden, las dependencias,
+# los contratos de entrada/salida y los gates. Es genérico: opera sobre cualquier
+# projects/<viaje>. Los paths son relativos a projects/<viaje>/ salvo que empiecen con `/`.
+#
+# Convención de estados por agente: pending | running | done | needs_rework | blocked
+
+version: 1
+system: "Sala de Edicion"
+
+# Precondiciones antes de correr la crew sobre un proyecto.
+preconditions:
+  - "raw/ poblado con clips GoPro (MP4 full-res; LRV/THM nativos opcionales)"
+  - "Fase 3 analisis corrida: python scripts/orchestrator.py '<viaje>' --stage analysis"
+  - "existen: work/story.json work/adrenaline.json work/cinematic.json work/inventory.json work/transcripts_master.json work/orientation_final.json"
+  - "status.yaml presente (template en templates/status_skeleton.yaml)"
+
+# Carpeta donde la crew deja su razonamiento/reportes (trazabilidad).
+agents_workdir: "work/_agents"
+
+# Orden topologico de ejecucion. `depends_on` define el grafo; el Showrunner respeta eso.
+stages:
+
+  - id: 01_analisis_narrativo
+    agent: analista-narrativo
+    depends_on: []
+    reads: [work/story.json, work/adrenaline.json, work/cinematic.json,
+            work/transcripts_master.json, work/human_moments.json, work/geocode.json,
+            clip_annotation.yaml, status.yaml]
+    writes: [work/_agents/01_story_brief.md]
+    produces: ["logline", "pregunta_central", "conflicto_dominante", "climax_candidato", "highlights"]
+
+  - id: 03_direccion_creativa
+    agent: director-creativo
+    depends_on: [01_analisis_narrativo]
+    reads: [work/_agents/01_story_brief.md, /docs/OBJETIVO.md, /docs/PREFERENCES.md,
+            status.yaml, style_override.yaml]
+    writes: [work/_agents/03_vision.md]
+    gate: { id: VISION_LOCK, level: REVIEW }
+    produces: ["tono", "promesa", "look_intent", "duracion_objetivo"]
+
+  - id: 02_guion
+    agent: guionista
+    depends_on: [01_analisis_narrativo, 03_direccion_creativa]
+    reads: [work/_agents/01_story_brief.md, work/_agents/03_vision.md,
+            work/transcripts_master.json, work/risky_audio.json]
+    writes: [work/paper_edit.md, work/_agents/02_pull_quotes.md]
+    rules:
+      - "pull-quotes LITERALES del transcript; verificar de oido si audio sin mic"
+      - "max 1 pull-quote / ~90s; MAYUSCULAS 1-2 veces en todo el video"
+
+  - id: 04_retencion
+    agent: estratega-retencion
+    depends_on: [02_guion, 03_direccion_creativa]
+    reads: [work/paper_edit.md, work/_agents/03_vision.md, work/adrenaline.json]
+    writes: [work/_agents/04_retention.md]
+    gate: { id: G0_FIRST_90S, level: REVIEW }
+    loop_back_to: 02_guion   # si hook < min_hook_score
+
+  - id: 05_estructura_escenas
+    agent: arquitecto-escenas
+    depends_on: [02_guion, 04_retencion]
+    reads: [work/paper_edit.md, work/_agents/04_retention.md, work/inventory.json]
+    writes: [work/_agents/05_scene_map.yaml]
+    produces: ["escenas[] con rol_editorial, clips, orden"]
+
+  - id: 06_montaje
+    agent: editor
+    depends_on: [05_estructura_escenas]
+    reads: [work/_agents/05_scene_map.yaml, work/inventory.json, work/adrenaline.json,
+            work/cinematic.json, work/story.json, /templates/timeline_skeleton.json]
+    writes: [work/timeline_v_pilot.json]
+    runs: ["python scripts/validate_pacing.py work/timeline_v_pilot.json"]
+    passes: [assembly, story, retention, polish]
+
+  - id: 07_continuidad
+    agent: continuidad
+    depends_on: [06_montaje]
+    reads: [work/timeline_v_pilot.json, work/orientation_final.json, work/inventory.json]
+    writes: [work/_agents/07_continuity.md]
+    loop_back_to: 06_montaje
+    parallel_group: revision
+
+  - id: 08_color
+    agent: colorista
+    depends_on: [06_montaje]
+    reads: [work/timeline_v_pilot.json, /config/style_profile.yaml, style_override.yaml]
+    writes: [work/_agents/08_color.md]
+    runs_optional: ["python scripts/blend_lut.py ... (genera .cube al 65% si no existe)"]
+    parallel_group: revision
+
+  - id: 09_sonido
+    agent: sonido
+    depends_on: [06_montaje]
+    reads: [work/timeline_v_pilot.json, work/risky_audio.json, work/intensity_master.json]
+    writes: [work/_agents/09_sound.md]
+    parallel_group: revision
+
+  - id: 10_export_xml
+    agent: exportador-xml
+    depends_on: [07_continuidad, 08_color, 09_sonido]
+    reads: [work/timeline_v_pilot.json, work/_agents/07_continuity.md,
+            work/_agents/08_color.md, work/_agents/09_sound.md]
+    runs:
+      - "python scripts/export_premiere_xml.py projects/<viaje> --timeline work/timeline_v_pilot.json"
+      - "python scripts/premiere_sidecars.py projects/<viaje>"
+    writes: [output/<viaje>_premiere.xml, output/*_pull_quotes.csv, output/*_chapters.txt]
+
+  - id: 11_qc
+    agent: control-calidad
+    depends_on: [10_export_xml]
+    reads: [work/timeline_v_pilot.json, output/, work/_agents/, status.yaml]
+    writes: [work/_agents/11_qc_report.md]
+    gate: { id: QC_APPROVE, level: APPROVE }
+    loop_back_to: 06_montaje
+    checks: [pacing, orientation, audio_safety, retention_gates_G1_G7, outputs_present]
+
+  - id: 12_piloto
+    agent: productor-piloto
+    depends_on: [11_qc]
+    reads: [todo]
+    runs:
+      - "python scripts/render_v3.py work/timeline_v_pilot.json [--proxy]"
+      - "post-render: generate_srt.py / generate_youtube_description.py / generate_final_thumbnail.py"
+    writes: [output/<deliverables>, PILOT_REPORT.md]
+    rules:
+      - "NO sobrescribir la version legacy: nueva linea/carpeta o timeline versionado"
+
+# Gates con aprobacion (espejo de status.yaml > approval_gates).
+gates:
+  VISION_LOCK:   { owner: director-creativo,   level: REVIEW,  blocks: [02_guion] }
+  G0_FIRST_90S:  { owner: estratega-retencion, level: REVIEW,  blocks: [05_estructura_escenas] }
+  QC_APPROVE:    { owner: control-calidad,     level: APPROVE, blocks: [12_piloto] }
+
+# Politica de loops de revision.
+loop_policy:
+  max_iterations: 2
+  on_exhaustion: "Showrunner genera decision_packet y escala al humano (status.yaml)"
