@@ -631,6 +631,14 @@ def main():
     tp = Path(timeline_path)
     timeline = json.loads(tp.read_text(encoding='utf-8'))
 
+    # Override de LUT por viaje (ej. version a intensidad reducida via blend_lut.py).
+    # Default: LUT del canal. timeline["lut"] = path rel a repo root o absoluto.
+    _lut = timeline.get("lut")
+    if _lut:
+        global LUT_PATH
+        LUT_PATH = Path(_lut) if Path(_lut).is_absolute() else (PROJ / _lut)
+        print(f"[LUT override] {LUT_PATH.name}")
+
     work_dir, output_dir, project_dir = derive_project_dirs(timeline_path)
     # Si el usuario forzó --rnnoise explícito, NO auto-disable (override safety)
     if force_rnnoise and use_rnnoise:
