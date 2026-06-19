@@ -657,6 +657,22 @@ scripts:
     inputs: ["raw/*.MP4", "work/orientation_final.json", "reference/fonts/*"]
     outputs: ["output/thumbnail_variants/<variant>.jpg"]
     depends_on: ["orientation_combine"]
+
+  blend_lut:
+    one_line: "Genera un .cube a intensidad reducida (new = (1-S)*identidad + S*lut). Para cuando el LUT del canal queda muy naranja; el render lo usa via timeline['lut']. Ver DECISIONES_CANAL #7"
+    phase: timeline
+    inputs: ["reference/luts/<cube>"]
+    outputs: ["reference/luts/<cube>_sNNN.cube"]
+    depends_on: []
+    duration_estimate: 1
+
+  premiere_sidecars:
+    one_line: "Sidecars para finalizar en Premiere: CSV de pull-quotes con timecode, chapters.txt para YouTube, y copia del LUT. Complementa export_premiere_xml.py (los titulos no importan via FCP7 XML)"
+    phase: post_render
+    inputs: ["work/timeline_v4_prod.json"]
+    outputs: ["output/<viaje>_pull_quotes.csv", "output/<viaje>_chapters.txt", "output/<cube>"]
+    depends_on: ["export_premiere_xml"]
+    duration_estimate: 1
     duration_estimate: 2
 
   generate_youtube_description:
