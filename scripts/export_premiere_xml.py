@@ -19,6 +19,12 @@ What IS exported (video pipeline -> Premiere):
       between adjacent music clips
     - Per-clip markers (chapter, title, timestamp, stats, pull_quote, TODOs)
       with <comment> context and color hints
+    - Semantic crew markers per clip (optional fields, absent = none):
+      dewind / verify_audio (red), open_loop plant|payoff (purple),
+      silence (gray), thumb_frame (orange)
+    - Narrative-spine sequence markers on the ruler: [FIN COLD OPEN], [CLIMAX],
+      [LOOP ...], [SILENCIO] (derived from clip act/rol_editorial + crew fields)
+    - Finale dip-to-black transition on the tail of the last clip
     - Sequence-level chapter markers visible on the timeline ruler
     - Constant speed via <timeremap> when clip.speed != 1.0
     - Cross-dissolve transitions on V1 at chapter boundaries (30 frames)
@@ -40,6 +46,17 @@ What is NOT exported (re-apply in Premiere):
     - Ambient track (assign_ambient_track output)
     - Title clips for pull-quotes (recreate with a saved MOGRT preset)
     - Ken Burns crops, grain, loudness normalization
+
+Future enhancements (documented so they're not lost):
+    - A-roll on V1 / B-roll on V2 auto-split by rol_editorial (enables the
+      J/L-cut workflow). Not done yet: it changes the cut model (b-roll covers
+      a-roll instead of adding time) and is editorial, not mechanical — would
+      need to be opt-in (flag) to preserve the proven flat V1+A1 behavior.
+    - Native-audio volume keyframes by rol_editorial (ambience up on landscape,
+      down under dialogue). The machinery exists (audio_level_filter, used for
+      A2 music) and could be reused for A1.
+    - GFX bin with title placeholders; Lumetri .prfpset and export .epr presets
+      (currently delivered as sidecars by premiere_sidecars.py).
 """
 
 from __future__ import annotations
@@ -237,6 +254,12 @@ def build_transition(start_f: int, end_f: int, seq_tb: int, seq_ntsc: str,
 def build_chapter_transition(start_f: int, end_f: int, seq_tb: int, seq_ntsc: str) -> str:
     return build_transition(start_f, end_f, seq_tb, seq_ntsc,
                             "video", "Cross Dissolve", "Cross Dissolve", "Dissolve")
+
+
+def build_dip_to_black(start_f: int, end_f: int, seq_tb: int, seq_ntsc: str) -> str:
+    """Cierre cinematográfico: fundido a negro en la cola del último clip."""
+    return build_transition(start_f, end_f, seq_tb, seq_ntsc,
+                            "video", "Dip to Black", "Dip to Black", "Dissolve")
 
 
 def build_music_crossfade(start_f: int, end_f: int, seq_tb: int, seq_ntsc: str) -> str:
@@ -773,6 +796,10 @@ def build_xml(project_dir: Path, timeline: dict, seq_fps: int,
         ts, te = max(0, b - half), min(seq_total_frames, b + half)
         if te - ts >= 2:
             transitions_xml.append(build_chapter_transition(ts, te, seq_tb, seq_ntsc))
+    # finale: dip-to-black en la cola del último clip (cierre cinematográfico)
+    if seq_total_frames > CHAPTER_TRANSITION_FRAMES + 2:
+        transitions_xml.append(build_dip_to_black(
+            seq_total_frames - CHAPTER_TRANSITION_FRAMES, seq_total_frames, seq_tb, seq_ntsc))
 
     # 7. A2 music + audio crossfades
     music_clipitems: list[str] = []
@@ -835,6 +862,32 @@ def build_xml(project_dir: Path, timeline: dict, seq_fps: int,
                 "BEAT", f"[BEAT {bi+1}]", None, secs_to_frames(float(t_s), seq_rate)))
     else:
         print("[xml] beats: no beats file (beats.json/snap_beats.json) — skipped")
+
+    # 8b. columna vertebral narrativa a nivel secuencia (markers de guía en la regla)
+    cum_s = 0.0
+    last_hook_end = None
+    for clip in timeline["clips"]:
+        seg = max(1 / seq_fps, float(clip["out"]) - float(clip["in"]))
+        dur = seg / float(clip.get("speed", 1.0))
+        start_f = secs_to_frames(cum_s, seq_rate)
+        role = clip.get("act") or clip.get("rol_editorial") or ""
+        if role == "hook":
+            last_hook_end = cum_s + dur
+        if clip.get("open_loop"):
+            seq_markers.append(build_sequence_marker(
+                "LOOP", f"[LOOP {clip['open_loop']}]",
+                f"Open loop ({clip['open_loop']}) · proteger este beat · {clip.get('src','')}", start_f))
+        if clip.get("silence"):
+            seq_markers.append(build_sequence_marker(
+                "SILENCE", "[SILENCIO]", f"Silencio deliberado 3-5s · {clip.get('src','')}", start_f))
+        if role == "climax":
+            seq_markers.append(build_sequence_marker(
+                "TODO", "[CLIMAX]", f"Punto más alto del video · {clip.get('src','')}", start_f))
+        cum_s += dur
+    if last_hook_end is not None:
+        seq_markers.append(build_sequence_marker(
+            "TODO", "[FIN COLD OPEN]", "Acá termina el cold open / arranca el cuerpo",
+            secs_to_frames(last_hook_end, seq_rate)))
 
     # 9. assemble main sequence
     video_items_full = list(video_clipitems) + transitions_xml

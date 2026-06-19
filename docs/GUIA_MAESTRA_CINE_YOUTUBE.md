@@ -743,6 +743,10 @@ edit*. Llenalo en ruta (a cámara) y en frío (en `work/paper_edit.md`).
 Fuentes consultadas para esta guía (investigación web 2026-06-18), agrupadas por tema. Las dos
 guías de Premiere del repo (`docs/premier/`) aportaron todo el detalle técnico de edición/color/audio.
 
+> **La investigación cruda íntegra (con todas las URLs y settings) está preservada en
+> [`docs/research/`](research/README.md)** — `RESEARCH_STORYTELLING_YOUTUBE.md` (storytelling) y
+> `RESEARCH_EDICION_PREMIERE.md` (técnica). Esta sección es solo el índice resumido.
+
 **Idea→historia, premisa y promesa:** overseeros.com (youtube-hook-framework), retentionrabbit.com
 (youtube-hook-strategy), automateed.com (three-act-structure), itchyboots.com/academy
 (motorcycle-vlogging-101), dualwheeljourney.com (review Itchy Boots course), 7minutestoriespod.com.
