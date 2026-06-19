@@ -30,20 +30,30 @@ el proxy (min 10:58 catarata 011867, min 11:39 despedida vacas 011859).
 - Si `rotate180: true` hace que el clip se vea **invertido en el render** → el raw ya estaba bien → `rotate180: false`
 - Si `rotate180: false` hace que el clip se vea **invertido en el render** → el raw está flipped → `rotate180: true`
 
-**Procedimiento**:
-1. Para cada clip que `orientation_final.json` marque `final_flip: true`,
-   samplear un frame con ffmpeg antes de aceptar el flip:
+**🚨 TRAMPA CRÍTICA — validar con `-noautorotate`** (caso `Silencio-Division`, 2026-06-18):
+extraer un frame con `ffmpeg -i ... -frames:v 1` **SIN `-noautorotate` ENGAÑA**. Las GoPro
+guardan un flag de rotación en metadata (`rotation=-180` cuando van invertidas) y ffmpeg lo
+**auto-aplica** al decodificar → el frame sale **al derecho aunque el render lo saque invertido**.
+`render_v3.py` usa `-noautorotate` (ignora el flag, trabaja el pixel crudo). Por eso la
+validación TIENE que imitar al render. En Silencio los 18... (51 clips) tenían `rotation=-180`
+y `orientation_final.flip=true` era **CORRECTO**; casi se renderiza todo al revés por validar
+con auto-rotate y "corregir" a false. **Conclusión: el "default seguro = false" NO siempre
+aplica** — depende del flag de metadata.
+
+**Procedimiento (confiable)**:
+1. Chequear el flag de metadata primero:
    ```bash
-   ffmpeg -ss 1 -i projects/<viaje>/raw/GXXXXX.MP4 -frames:v 1 work/_tmp/check_GXXXXX.jpg
+   ffprobe -v error -show_streams projects/<viaje>/raw_proxy/GXXXXX.MP4 | grep -i rotat
    ```
-2. Abrir la imagen:
-   - Yeco / paisaje al derecho → `rotate180: false` (falso positivo del CV).
-   - Invertido → `rotate180: true` (CV correcto).
-3. Si no se valida visualmente, **default seguro** = `rotate180: false`. Es más
-   fácil corregir 1-2 clips post-render que descubrir que todo el video está
-   al revés.
-4. **Reportar al usuario** los clips con `final_flip: true` que se incluyan
-   en el timeline, para que pueda revisar específicamente esos en el proxy.
+   `rotation=-180` (o 180) ⇒ cámara invertida ⇒ el render necesita `rotate180: true`.
+2. Si querés verlo, extraé **como lo ve el render** (con `-noautorotate`):
+   ```bash
+   ffmpeg -noautorotate -ss 5 -i projects/<viaje>/raw_proxy/GXXXXX.MP4 -frames:v 1 work/_tmp/chk.jpg
+   ```
+   Eso = lo que sale con `rotate180: false`. Si ahí el manubrio/RENTHAL está ARRIBA → invertido → `rotate180: true`.
+3. Aún más directo: extraé un frame del **proxy ya renderizado** y mirá el manubrio (abajo = OK).
+4. `orientation_final.flip=true` suele ser CORRECTO cuando hay `rotation=±180`; NO override-es a false sin confirmar con -noautorotate.
+5. **Reportar al usuario** los clips con `final_flip: true` para que revise el proxy.
 
 ---
 
@@ -157,6 +167,64 @@ viven ahí. Resumen:
 - MAYÚSCULAS solo 1-2 veces en todo el video.
 - Acento tico se respeta y se verifica de oído.
 - Máximo **1 pull-quote cada ~90 s**. Paisaje épico = silencio de texto.
+
+---
+
+## 6. Render OOM con muchos clips → render por bloques (chunking)
+
+**Regla**: si un timeline tiene **~50+ clips**, el one-pass de `render_v3.py` puede hacer
+**OOM** (`ffmpeg exit 4294967284` = -12 = `AVERROR(ENOMEM)`) y dejar el mp4 **truncado**
+(output más corto que el timeline, video y audio cortados en el mismo punto). Con ~45 clips
+funciona; con 51 reventó. A 1080p el umbral es **más bajo** que a 480p (más RAM por clip).
+
+**Caso real** — `Silencio-Division` (51 clips, 25 min), 2026-06-18.
+
+**Diagnóstico**: si el output sale más corto que `sum((out-in)/speed)`, buscar `[ERR] ffmpeg
+exit` en el log. -12 = OOM. (El two-pass `xfade_chapters` NO es solución: tiene bug de audio,
+ver gotcha de abajo / memoria.)
+
+**Procedimiento (fix)**:
+1. Partir `timeline_v4_prod.json` en N timelines de ≤~13-25 clips (≤13 para 1080p, ≤25 para proxy).
+2. Renderizar cada chunk por separado (cada uno bajo el umbral → no OOM).
+3. Concatenar con concat demuxer **stream-copy** (sin re-encode, audio intacto):
+   ```bash
+   ffmpeg -f concat -safe 0 -i list.txt -c copy out.mp4
+   ```
+   - `list.txt` con **paths Windows `C:/...`** (NO `/c/...` estilo Git Bash — ffmpeg no los abre).
+4. **Verificar SIEMPRE** la duración del output vs el timeline tras renders de muchos clips.
+
+---
+
+## 7. LUT del canal muy naranja → reducir intensidad con `blend_lut.py`
+
+**Regla**: si el usuario dice que el grade quedó "muy naranja/rojo", NO se cambia el LUT
+global del canal. Se genera una versión a intensidad reducida y se aplica **solo a ese viaje**.
+
+**Caso real** — `Silencio-Division`, 2026-06-18: el `yecoCR_Orange_and_teal.cube` full quedó
+muy naranja; el usuario eligió **65%**.
+
+**Procedimiento**:
+1. `python scripts/blend_lut.py reference/luts/yecoCR_Orange_and_teal.cube 0.65`
+   → genera `..._s065.cube` (= LUT al 65% + 35% identidad, idéntico a `blend=all_opacity=0.65`).
+2. En el timeline del viaje: `"lut": "reference/luts/yecoCR_Orange_and_teal_s065.cube"`.
+   `render_v3.py` toma `timeline["lut"]` como override (default = LUT del canal).
+3. Para que el **thumbnail** matchee: `generate_final_thumbnail.py ... --lut <cube>`.
+4. Validar el nivel con una comparación de frames ANTES de renderizar 25 min (no adivinar).
+
+---
+
+## 8. Transcripts sin micrófono = con errores → reconstruir, no inventar
+
+**Regla**: Yeco narra a la cámara **sin micrófono externo**; `whisper_batch` sale con MUCHOS
+errores (palabras mal, lugares deformados: "Sabegre"=Savegre, "Pito" mal oído, "dos noches"
+**alucinado**). Tratar el transcript como **guía aproximada**.
+
+**Procedimiento**:
+- Reconstruir frases garbled por **contexto** (moto/offroad/CR + lo que se ve).
+- Pull-quotes en pantalla: la regla es NO inventar → marcar los dudosos `⚠️verificar de oído`
+  y dejarlos como **marcadores** (en el XML de Premiere) para que el usuario confirme, o
+  re-transcribir el clip con `whisper_retranscribe_largev3.py --clip=X`.
+- El SRT auto-generado necesita **revisión manual** antes de subir.
 
 ---
 
