@@ -35,6 +35,17 @@ escribir scripts paralelos o hacer el trabajo a mano en el thread principal:
 en `scripts/` o en `projects/<viaje>/scripts/` que dupliquen su función. Detalle
 del agente de música en memoria `reference_music_downloader_agent.md`.
 
+### Sala de Edición — crew de agentes editoriales (`.claude/agents/`)
+
+13 agentes especializados que convierten metraje en vlog cinematográfico
+(analista narrativo, guion, dirección, retención, escenas, edición, continuidad,
+color, sonido, export XML Adobe, QC, productor piloto), orquestados por el agente
+`showrunner`. **Orquestan los scripts del repo, no los reimplementan.** Doc, flujo
+de colaboración, gates y cómo reusarlos en otros viajes: [`agents/README.md`](agents/README.md)
+y [`agents/pipeline.yaml`](agents/pipeline.yaml). Punto de entrada: invocá
+`subagent_type: showrunner` sobre un `projects/<viaje>` con la Fase 3 (análisis) ya
+corrida. Prueba piloto de referencia: `projects/Silencio - Division/PILOT_REPORT.md`.
+
 ---
 
 ## 2. Skills disponibles (Claude Code)
