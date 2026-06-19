@@ -45,7 +45,12 @@ def main():
     ap.add_argument("--time", type=float, default=None, help="segundo del clip (default = c['in'])")
     ap.add_argument("--title", default=None, help="titulo MAYUSCULA")
     ap.add_argument("--subtitle", default=None, help="subtitulo")
+    ap.add_argument("--lut", default=None, help="override del LUT (path rel a repo o absoluto). Default: LUT del canal")
     args = ap.parse_args()
+    lut_path = LUT_PATH
+    if args.lut:
+        _l = Path(args.lut)
+        lut_path = _l if _l.is_absolute() else (PROJ / args.lut)
 
     arg_path = Path(args.viaje)
     pdir = arg_path.resolve() if arg_path.is_dir() else (PROJ / "projects" / args.viaje)
@@ -95,7 +100,7 @@ def main():
         sys.exit(f"[ERR] No existe raw: {raw_path}")
     out_frame = pdir / "work" / "thumb_v3_frame.jpg"
     rot_filter = "transpose=2,transpose=2," if rotate180 else ""
-    vf = f"{rot_filter}scale=1920:1080,lut3d='{lut_path_escape(LUT_PATH)}'"
+    vf = f"{rot_filter}scale=1920:1080,lut3d='{lut_path_escape(lut_path)}'"
     cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
            "-noautorotate", "-ss", str(t),
            "-i", str(raw_path),
