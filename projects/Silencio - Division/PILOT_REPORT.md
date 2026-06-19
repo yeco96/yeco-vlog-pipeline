@@ -68,15 +68,16 @@ El flujo, los gates y los loops están definidos en [`agents/pipeline.yaml`](../
 | Archivo | Qué es |
 |---|---|
 | `Silencio - Division_pilot_premiere.xml` | **XML FCP7 para Adobe Premiere** (corte v5, 52 clips, 9 caps, markers) |
-| `vlog_v5_silencio_pilot_proxy.mp4` | **Video terminado del corte v5** — 25.58 min, 1920×1080, 2.3 GB (render proxy: sin LUT/grain, sourced de proxies 480p) |
+| `vlog_v5_silencio_pilot.mp4` | **Video terminado del corte v5 — FULL 1080p** — 25.58 min, 1920×1080 H.264, AAC, 3.7 GB. Con LUT 65%, rotate180, pull-quotes y loudnorm −14 LUFS horneados (render chunked 4×13 clips + concat) |
 | `Silencio_-_Division_pilot_pull_quotes.csv` | 17 pull-quotes con timecode en la secuencia (para pegar en Premiere) |
 | `Silencio_-_Division_pilot_chapters.txt` | 9 capítulos para la descripción de YouTube |
 | `youtube_description_pilot.txt` | descripción YouTube lista |
 | `yecoCR_Orange_and_teal_s065.cube` | el LUT del canal al 65% (importar en Lumetri) |
 
-> El **video terminado** entregado es el render **proxy** (corte completo, watchable end-to-end),
-> elegido por seguridad: el disco estaba al 98-99% (~8-10 GB libres) y un full 1080p chunked + temps
-> arriesgaba ENOSPC sin supervisión. El **render full-quality 1080p** queda a un comando (ver §5).
+> El **video terminado** entregado es el **render full 1080p** (`vlog_v5_silencio_pilot.mp4`,
+> 3.7 GB), generado con el método chunked (4 sub-timelines de ~13 clips renderizados full + concat
+> stream-copy, ver §5) para evitar el OOM del one-pass. Se hizo liberando primero el render proxy
+> previo; el disco quedó en ~6.8 GB. El proxy `_proxy.mp4` ya no está (regenerable con `--proxy`).
 
 ---
 
@@ -97,19 +98,23 @@ Pasos detallados (genéricos del canal): `docs/premier/GUIA_EDICION_PREMIERE.md`
 
 ---
 
-## 5. Cómo obtener el render full-quality 1080p (cuando haya disco)
+## 5. Cómo se hizo el render full-quality 1080p (✅ ya entregado)
 
-Necesita **≥ 8-10 GB libres** (output ~3.4 GB + temporales). El one-pass con 52 clips hace OOM, así
-que se usa el método **chunked** (el mismo del legacy):
+Necesita **≥ 8-10 GB libres** (output ~3.7 GB + chunks temporales). El one-pass con 52 clips hace
+OOM, así que se usa el método **chunked**:
 
 ```bash
-# Preview rápido (lo que ya se entregó):
+# Preview rápido (proxy):
 python scripts/render_v3.py "projects/Silencio - Division/work/timeline_v5_pilot.json" --proxy
 
-# Full 1080p en bloques: partir timeline_v5_pilot.json en ~4 sub-timelines de ~13 clips,
-# renderizar cada uno con render_v3.py (full, sin --proxy) y concatenar con ffmpeg stream-copy.
-# (El legacy lo hizo con los scripts efímeros work/_tmp/split_render.py + build_prod.py.)
+# Full 1080p chunked (lo que se entregó): driver efímero que parte timeline_v5_pilot.json en
+# 4 sub-timelines de ~13 clips, renderiza cada uno full (render_v3.py, target=youtube), concatena
+# con ffmpeg -f concat -c copy y verifica. Con guardas de disco (aborta <4.5 GB):
+python "projects/Silencio - Division/work/_tmp/render_pilot_full.py"
 ```
+
+Resultado: `output/pilot_v2/vlog_v5_silencio_pilot.mp4` (25.58 min, 1080p, 3.7 GB). El campo
+`output` del timeline ya apunta ahí, sin pisar el legacy.
 
 El campo `output` del timeline ya apunta a `pilot_v2/vlog_v5_silencio_pilot.mp4`, así que el full no
 pisa el proxy ni el legacy.

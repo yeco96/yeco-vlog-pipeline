@@ -178,12 +178,12 @@ decisions:
     rationale: "Gate G6_cierre paso de 194s FAIL a 28s PASS. 0 musica: el silencio es el instrumento."
     made_by: ai
     references: ["work/_agents/09_sound.md"]
-  - date: 2026-06-18
+  - date: 2026-06-19
     phase: 6
-    decision: "Video terminado del piloto entregado como render PROXY (25.58 min, 1080p, 2.3GB)"
-    rationale: "Disco al 98-99% (~8-10GB libres). Full 1080p chunked + temps arriesgaba ENOSPC sin supervision. Full-quality queda a un comando (PILOT_REPORT.md §5)."
+    decision: "Video terminado del piloto: render FULL 1080p (25.58 min, 3.7GB) por metodo chunked 4x13 clips + concat"
+    rationale: "El usuario pidio el full. Se libero el proxy previo para hacer espacio (disco quedo ~6.8GB). One-pass con 52 clips hace OOM -> chunked con guardas de disco. LUT 65% + loudnorm horneados. Driver: work/_tmp/render_pilot_full.py."
     made_by: ai
-    references: ["PILOT_REPORT.md"]
+    references: ["PILOT_REPORT.md", "output/pilot_v2/vlog_v5_silencio_pilot.mp4"]
   # - date: 2026-MM-DD
   #   phase: 5
   #   decision: "Climax = GX012989 'cuidado choca'"
