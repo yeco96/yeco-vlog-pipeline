@@ -1,0 +1,644 @@
+{
+  "version": "v5-pilot",
+  "title": "Silencio - Division",
+  "_built_from": "work/timeline_v4_prod.json (legacy probado) + work/_agents/05_scene_map.yaml",
+  "_built_by": "Sala de Edicion crew (PILOT v5): loop de gasolina temprano + cierre emocional reforzado",
+  "music_tracks": [],
+  "chapters": [
+    {
+      "title": "6 de la mañana",
+      "start": 0,
+      "end": 105
+    },
+    {
+      "title": "Barro hasta el mar",
+      "start": 105,
+      "end": 222
+    },
+    {
+      "title": "¿Y la gasolina?",
+      "start": 222,
+      "end": 254
+    },
+    {
+      "title": "El puente que se mueve",
+      "start": 254,
+      "end": 420
+    },
+    {
+      "title": "Silencio",
+      "start": 420,
+      "end": 502
+    },
+    {
+      "title": "Ríos, cables y puentes cerrados",
+      "start": 502,
+      "end": 792
+    },
+    {
+      "title": "Arriba hace frío",
+      "start": 792,
+      "end": 1042
+    },
+    {
+      "title": "Huellas en el barro",
+      "start": 1042,
+      "end": 1174
+    },
+    {
+      "title": "En reserva",
+      "start": 1174,
+      "end": 1551.5
+    }
+  ],
+  "clips": [
+    {
+      "src": "GX014263.MP4",
+      "in": 2.0,
+      "out": 4.5,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "OPENING reel 0: cara de Yeco (6am) + TITULO en pantalla",
+      "title": "SILENCIO Y DIVISION"
+    },
+    {
+      "src": "GX014289.MP4",
+      "in": 25.0,
+      "out": 28.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "OPENING reel 1: puente colgante (slow-mo)"
+    },
+    {
+      "src": "GX014271.MP4",
+      "in": 64.0,
+      "out": 66.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "OPENING reel 2/6: barro"
+    },
+    {
+      "src": "GX014298.MP4",
+      "in": 30.0,
+      "out": 32.5,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "OPENING reel 3/6: cruce de rio (Felix)"
+    },
+    {
+      "src": "GX014299.MP4",
+      "in": 8.0,
+      "out": 10.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "OPENING reel 4/6: teleferico artesanal"
+    },
+    {
+      "src": "GX014305.MP4",
+      "in": 2.0,
+      "out": 4.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "OPENING reel 5/6: quebrada azul"
+    },
+    {
+      "src": "GX014296.MP4",
+      "in": 88.0,
+      "out": 90.5,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "OPENING reel 6/6: subida picante (lanza a la historia)"
+    },
+    {
+      "src": "GX014263.MP4",
+      "in": 0.0,
+      "out": 33.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "hook",
+      "rol_editorial": "hook",
+      "note": "6am San Marcos: declara la mision",
+      "pull_quote": "esta vez sí sé para dónde vamos",
+      "quote_start": 12.0,
+      "quote_end": 16.0
+    },
+    {
+      "src": "GX014266.MP4",
+      "in": 58.0,
+      "out": 98.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "nombra las motos (TM390 Adventure + Hero XPulse + la suya)"
+    },
+    {
+      "src": "GX014265.MP4",
+      "in": 0.0,
+      "out": 22.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "el famoso Pifo (une Los Santos)",
+      "pull_quote": "el famoso Pifo",
+      "quote_start": 2.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX014278.MP4",
+      "in": 0.0,
+      "out": 13.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "salida, frio de montana (recortado)",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014269.MP4",
+      "in": 0.0,
+      "out": 18.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "pueblo + empieza el calor (recortado)"
+    },
+    {
+      "src": "GX014271.MP4",
+      "in": 58.0,
+      "out": 128.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "BARRO resbaloso, un ride de esos",
+      "pull_quote": "no es un barro, es un mar de barro",
+      "quote_start": 8.0,
+      "quote_end": 12.0
+    },
+    {
+      "src": "GX014272.MP4",
+      "in": 0.0,
+      "out": 25.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "payoff",
+      "rol_editorial": "payoff",
+      "note": "llegan a la costa",
+      "pull_quote": "hemos llegado a la Costanera",
+      "quote_start": 1.0,
+      "quote_end": 5.0
+    },
+    {
+      "src": "GX014273.MP4",
+      "in": 0.0,
+      "out": 32.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "desayuno + el viejito de los carros"
+    },
+    {
+      "src": "GX014274.MP4",
+      "in": 0.0,
+      "out": 18.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "pregunta si el puente esta abierto + susto (dejo el carro sin freno de mano)"
+    },
+    {
+      "src": "GX014275.MP4",
+      "in": 36.0,
+      "out": 41.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "cruce de puente (transicion corta)"
+    },
+    {
+      "src": "GX014318.MP4",
+      "in": 200.0,
+      "out": 232.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "PILOT: PLANTA EL LOOP DE GASOLINA temprano (open loop L2). pull_quote ⚠️verificar de oido (audio sin mic).",
+      "pull_quote": "a mí lo que me preocupa es que no tengo gasolina",
+      "quote_start": 13.4,
+      "quote_end": 16.4
+    },
+    {
+      "src": "GX014279.MP4",
+      "in": 0.0,
+      "out": 22.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "quebrada bonita (out a 22s = cabe en dur 22.76)",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014280.MP4",
+      "in": 0.0,
+      "out": 28.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "puentes colgantes, rumbo al Silencio"
+    },
+    {
+      "src": "GX014283.MP4",
+      "in": 58.0,
+      "out": 104.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Felix, piedras gigantes, rio grande"
+    },
+    {
+      "src": "GX014287.MP4",
+      "in": 0.0,
+      "out": 23.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "revela el puente de hamaca"
+    },
+    {
+      "src": "GX014289.MP4",
+      "in": 0.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "climax",
+      "rol_editorial": "climax",
+      "note": "CRUZAR el puente colgante (set-piece 1a mitad)",
+      "pull_quote": "mira cómo se mueve esto",
+      "quote_start": 25.0,
+      "quote_end": 29.0
+    },
+    {
+      "src": "GX014290.MP4",
+      "in": 0.0,
+      "out": 55.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "ruta",
+      "rol_editorial": "ruta",
+      "note": "pasado el puente, ya no hay ruta + pura vida"
+    },
+    {
+      "src": "GX014292.MP4",
+      "in": 0.0,
+      "out": 28.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "contexto",
+      "rol_editorial": "contexto",
+      "note": "SILENCIO (waypoint=titulo)",
+      "pull_quote": "estamos en Silencio",
+      "quote_start": 1.0,
+      "quote_end": 4.0
+    },
+    {
+      "src": "GX014293.MP4",
+      "in": 16.0,
+      "out": 24.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "montando la llanta"
+    },
+    {
+      "src": "GX014295.MP4",
+      "in": 0.0,
+      "out": 12.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "otro cruce de rio (puente peatonal)"
+    },
+    {
+      "src": "GX014296.MP4",
+      "in": 60.0,
+      "out": 112.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "la subida: mas inercia. pull_quote ⚠️verificar de oido (abs ~82s, dentro de in60/out112).",
+      "pull_quote": "más inercia, más inercia",
+      "quote_start": 22.0,
+      "quote_end": 26.0
+    },
+    {
+      "src": "GX014296.MP4",
+      "in": 206.0,
+      "out": 236.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "reveal del aire de altura",
+      "pull_quote": "qué lindo este aire",
+      "quote_start": 2.0,
+      "quote_end": 5.0,
+      "ken_burns": true
+    },
+    {
+      "src": "GX014297.MP4",
+      "in": 3.0,
+      "out": 11.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "bajada/pendiente dificil (transicion)"
+    },
+    {
+      "src": "GX014297.MP4",
+      "in": 56.0,
+      "out": 150.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "cruce de rio, se ayudan",
+      "pull_quote": "venga, yo le ayudo",
+      "quote_start": 47.0,
+      "quote_end": 50.0
+    },
+    {
+      "src": "GX014298.MP4",
+      "in": 19.0,
+      "out": 60.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Felix CRUZA (payoff de la ayuda - cuidado con la piedra)"
+    },
+    {
+      "src": "GX014299.MP4",
+      "in": 0.0,
+      "out": 35.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "teleferico artesanal (endalivelo)",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014300.MP4",
+      "in": 0.0,
+      "out": 52.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "puente CERRADO, pasar por abajo. pull_quote ⚠️verificar de oido (adrenaline s49=50.4).",
+      "pull_quote": "para mandar el helicóptero, ¿verdad?",
+      "quote_start": 47.0,
+      "quote_end": 50.0
+    },
+    {
+      "src": "GX014300.MP4",
+      "in": 145.0,
+      "out": 212.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "is_payoff": true,
+      "note": "le ensena a Alex a pasar lo tecnico (payoff de resolucion al ~60%)"
+    },
+    {
+      "src": "GX014302.MP4",
+      "in": 1.0,
+      "out": 4.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "cruce de quebrada (transicion muy corta)"
+    },
+    {
+      "src": "GX014305.MP4",
+      "in": 0.0,
+      "out": 20.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "quebrada azul",
+      "pull_quote": "se ve como azul",
+      "quote_start": 1.0,
+      "quote_end": 4.0,
+      "ken_burns": true
+    },
+    {
+      "src": "GX014306.MP4",
+      "in": 28.0,
+      "out": 92.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "ganado + trillo a Providencia"
+    },
+    {
+      "src": "GX014307.MP4",
+      "in": 0.0,
+      "out": 30.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "catarata + torsalos",
+      "pull_quote": "qué linda catarata",
+      "quote_start": 18.0,
+      "quote_end": 21.0,
+      "ken_burns": true
+    },
+    {
+      "src": "GX014303.MP4",
+      "in": 0.0,
+      "out": 50.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "Savegre Nuevo, cansados, puente viejo (adrenaline pico s92=65.6)"
+    },
+    {
+      "src": "GX014309.MP4",
+      "in": 0.0,
+      "out": 28.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "offroad",
+      "rol_editorial": "offroad",
+      "note": "mas picante, mas tecnico, brutal"
+    },
+    {
+      "src": "GX014311.MP4",
+      "in": 0.0,
+      "out": 8.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "mas neblina, mas frio (recortado a ~4-8s)",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014314.MP4",
+      "in": 0.0,
+      "out": 7.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "una pequena iglesia",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014317.MP4",
+      "in": 58.0,
+      "out": 128.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "note": "la moto de Felix no sube. pull_quote ⚠️verificar de oido (abs ~112s, dentro de in58/out128).",
+      "pull_quote": "si yo me devuelvo no me sube la moto",
+      "quote_start": 54.0,
+      "quote_end": 58.0
+    },
+    {
+      "src": "GX014318.MP4",
+      "in": 0.0,
+      "out": 52.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "problema_tecnico",
+      "rol_editorial": "problema_tecnico",
+      "breathing_room": true,
+      "note": "duda tecnica: si sigue mas feo hay que volvernos (refuerza loop L4). breathing_room: silencio deliberado a mitad del clip (0 musica = el silencio es el instrumento, guia §12)."
+    },
+    {
+      "src": "GX014319.MP4",
+      "in": 58.0,
+      "out": 140.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "HUELLAS DE ANTA (tapir) - fauna unica, CLIMAX NARRATIVO (paga la travesia al ~67%)",
+      "is_payoff": true,
+      "pull_quote": "huellas de anta",
+      "quote_start": 20.0,
+      "quote_end": 23.0,
+      "ken_burns": true
+    },
+    {
+      "src": "GX014310.MP4",
+      "in": 0.0,
+      "out": 14.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "paisaje_premium",
+      "rol_editorial": "paisaje_premium",
+      "note": "PILOT: SILENCIO deliberado extendido (motor calla, neblina, ambiente puro, SIN dialogo). Beat de reflexion / silencio ANTES del payoff de gasolina. Instrumento del titulo.",
+      "ken_burns": true
+    },
+    {
+      "src": "GX014320.MP4",
+      "in": 0.0,
+      "out": 35.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "cabana abandonada + gasolina (empieza a pagar el loop L2)"
+    },
+    {
+      "src": "GX014315.MP4",
+      "in": 0.0,
+      "out": 5.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "broll",
+      "rol_editorial": "broll",
+      "note": "unos segundos de ambiente (whisper alucino 'dos noches' - ignorar; sin titulo)"
+    },
+    {
+      "src": "GX014323.MP4",
+      "in": 0.0,
+      "out": 13.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "momento_humano",
+      "rol_editorial": "momento_humano",
+      "note": "humor: los espiritus no quieren que grabe"
+    },
+    {
+      "src": "GX014326.MP4",
+      "in": 0.0,
+      "out": 35.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "PILOT: PAGA el loop de gasolina (en reserva). pull_quote ⚠️verificar de oido.",
+      "pull_quote": "yo llevo reservas ya",
+      "quote_start": 5.0,
+      "quote_end": 9.0
+    },
+    {
+      "src": "GX014327.MP4",
+      "in": 0.0,
+      "out": 32.0,
+      "rotate180": true,
+      "speed": 1.0,
+      "act": "cierre",
+      "rol_editorial": "cierre",
+      "note": "la bajada - callback a volver a casa (bookend)",
+      "pull_quote": "voy bajando",
+      "quote_start": 4.0,
+      "quote_end": 6.0
+    }
+  ],
+  "output": "pilot_v2/vlog_v5_silencio_pilot.mp4",
+  "xfade_chapters": false,
+  "lut": "reference/luts/yecoCR_Orange_and_teal_s065.cube"
+}

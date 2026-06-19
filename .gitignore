@@ -47,6 +47,11 @@ projects/*/work/_archive/*
 !projects/*/work/_archive/*/
 !projects/*/work/_archive/**/*.json
 !projects/*/work/_archive/**/*.md
+# Reportes de los agentes (trazabilidad editorial/tecnica) - SI se versionan (sin logs pesados)
+!projects/*/work/_agents/
+projects/*/work/_agents/*
+!projects/*/work/_agents/*.md
+!projects/*/work/_agents/*.yaml
 projects/*/work/transcripts_master.json
 projects/*/work/transcripts/
 projects/*/work/transcripts_*/

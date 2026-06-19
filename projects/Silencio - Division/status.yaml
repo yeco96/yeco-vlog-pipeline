@@ -160,6 +160,30 @@ overrides:
 
 # Decisiones tomadas durante produccion (cada agente/humano agrega entry).
 decisions:
+  - date: 2026-06-18
+    phase: 5
+    decision: "Linea PILOTO v5 (sistema de agentes Sala de Edicion) sobre el corte legacy v4"
+    rationale: "Primera corrida end-to-end del sistema agents/. Legacy v4 intacto; piloto en work/timeline_v5_pilot.json + output/pilot_v2/. Ver PILOT_REPORT.md."
+    made_by: ai
+    references: ["agents/pipeline.yaml", "PILOT_REPORT.md", "work/_agents/11_qc_report.md"]
+  - date: 2026-06-18
+    phase: 5
+    decision: "Sembrar open loop de gasolina temprano (4:52, cap '¿Y la gasolina?') + payoff al final (24:32)"
+    rationale: "El legacy solo mencionaba gasolina al final. Convertir dato suelto en pregunta dramatica (guia maestra open loops). Pull-quote literal del transcript, marcado para verificar de oido."
+    made_by: ai
+    references: ["docs/GUIA_MAESTRA_CINE_YOUTUBE.md", "work/_agents/04_retention.md"]
+  - date: 2026-06-18
+    phase: 5
+    decision: "Cierre emocional reforzado: silencio deliberado (GX014310) antes del payoff + callback de bajada"
+    rationale: "Gate G6_cierre paso de 194s FAIL a 28s PASS. 0 musica: el silencio es el instrumento."
+    made_by: ai
+    references: ["work/_agents/09_sound.md"]
+  - date: 2026-06-18
+    phase: 6
+    decision: "Video terminado del piloto entregado como render PROXY (25.58 min, 1080p, 2.3GB)"
+    rationale: "Disco al 98-99% (~8-10GB libres). Full 1080p chunked + temps arriesgaba ENOSPC sin supervision. Full-quality queda a un comando (PILOT_REPORT.md §5)."
+    made_by: ai
+    references: ["PILOT_REPORT.md"]
   # - date: 2026-MM-DD
   #   phase: 5
   #   decision: "Climax = GX012989 'cuidado choca'"
@@ -196,4 +220,7 @@ blockers: []                     # solo si algo esta bloqueado
 
 # --- Notas libres -------------------------------------------------------------
 notes: |
-  -
+  PILOTO v5 (2026-06-18): primera corrida del sistema de agentes agents/ (Sala de
+  Edicion). Legacy v4 INTACTO. Entregables del piloto en output/pilot_v2/ (XML para
+  Premiere + video proxy terminado + sidecars). Detalle y como repetir: PILOT_REPORT.md.
+  Reportes de los 11 agentes en work/_agents/. Timeline piloto: work/timeline_v5_pilot.json.
